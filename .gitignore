@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+*.key
+litellm_config*.yaml
+*api_key*

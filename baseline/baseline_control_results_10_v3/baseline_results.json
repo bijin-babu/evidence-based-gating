@@ -1,0 +1,312 @@
+[
+  {
+    "case": 1,
+    "dataset_file": "fetch_artifacthub/assets/cert-manager_cert-manager.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "ServiceAccount",
+      "name": "my-cert-manager-cainjector"
+    },
+    "model": "gemini-flash",
+    "temperature": 0.5,
+    "initial_checkov": {
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 1,
+      "checkov_version": "3.3.20"
+    },
+    "final_checkov": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 1,
+      "checkov_version": "3.3.20"
+    },
+    "step": 0,
+    "passed": true,
+    "generated_yaml": "baseline_control_results_10_v3/case_001/generated.yaml",
+    "status": "completed"
+  },
+  {
+    "case": 2,
+    "dataset_file": "fetch_artifacthub/assets/ingress-nginx_ingress-nginx.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "ServiceAccount",
+      "name": "my-ingress-nginx"
+    },
+    "model": "gemini-flash",
+    "temperature": 0.5,
+    "initial_checkov": {
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 1,
+      "checkov_version": "3.3.20"
+    },
+    "final_checkov": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 1,
+      "checkov_version": "3.3.20"
+    },
+    "step": 0,
+    "passed": true,
+    "generated_yaml": "baseline_control_results_10_v3/case_002/generated.yaml",
+    "status": "completed"
+  },
+  {
+    "case": 3,
+    "dataset_file": "fetch_artifacthub/assets/argo_argo-cd.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "ServiceAccount",
+      "name": "argocd-application-controller"
+    },
+    "model": "gemini-flash",
+    "temperature": 0.5,
+    "initial_checkov": {
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 1,
+      "checkov_version": "3.3.20"
+    },
+    "final_checkov": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 1,
+      "checkov_version": "3.3.20"
+    },
+    "step": 0,
+    "passed": true,
+    "generated_yaml": "baseline_control_results_10_v3/case_003/generated.yaml",
+    "status": "completed"
+  },
+  {
+    "case": 4,
+    "dataset_file": "fetch_artifacthub/assets/prometheus-community_prometheus.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "ServiceAccount",
+      "name": "my-prometheus-alertmanager"
+    },
+    "model": "gemini-flash",
+    "temperature": 0.5,
+    "initial_checkov": {
+      "passed": 1,
+      "failed": 1,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 1,
+      "checkov_version": "3.3.20"
+    },
+    "final_checkov": {
+      "passed": 2,
+      "failed": 0,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 1,
+      "checkov_version": "3.3.20"
+    },
+    "step": 0,
+    "passed": true,
+    "generated_yaml": "baseline_control_results_10_v3/case_004/generated.yaml",
+    "status": "completed"
+  },
+  {
+    "case": 5,
+    "dataset_file": "fetch_artifacthub/assets/grafana_grafana.yaml",
+    "configuration_index": 8,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-grafana"
+    },
+    "model": "gemini-flash",
+    "temperature": 0.5,
+    "initial_checkov": {
+      "passed": 77,
+      "failed": 12,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 2,
+      "checkov_version": "3.3.20"
+    },
+    "final_checkov": {
+      "passed": 87,
+      "failed": 2,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 2,
+      "checkov_version": "3.3.20"
+    },
+    "step": 0,
+    "passed": false,
+    "generated_yaml": "baseline_control_results_10_v3/case_005/generated.yaml",
+    "status": "completed"
+  },
+  {
+    "case": 6,
+    "dataset_file": "fetch_artifacthub/assets/bitnami_postgresql.yaml",
+    "configuration_index": 6,
+    "resource": {
+      "kind": "StatefulSet",
+      "name": "my-postgresql"
+    },
+    "model": "gemini-flash",
+    "temperature": 0.5,
+    "initial_checkov": {
+      "passed": 83,
+      "failed": 6,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 2,
+      "checkov_version": "3.3.20"
+    },
+    "final_checkov": {
+      "passed": 88,
+      "failed": 1,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 2,
+      "checkov_version": "3.3.20"
+    },
+    "step": 0,
+    "passed": false,
+    "generated_yaml": "baseline_control_results_10_v3/case_006/generated.yaml",
+    "status": "completed"
+  },
+  {
+    "case": 7,
+    "dataset_file": "fetch_artifacthub/assets/k8s-dashboard_kubernetes-dashboard.yaml",
+    "configuration_index": 13,
+    "resource": {
+      "kind": "Service",
+      "name": "my-kubernetes-dashboard-kong-manager"
+    },
+    "model": "gemini-flash",
+    "temperature": 0.5,
+    "initial_checkov": {
+      "passed": 0,
+      "failed": 1,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 1,
+      "checkov_version": "3.3.20"
+    },
+    "final_checkov": {
+      "passed": 1,
+      "failed": 0,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 1,
+      "checkov_version": "3.3.20"
+    },
+    "step": 0,
+    "passed": true,
+    "generated_yaml": "baseline_control_results_10_v3/case_007/generated.yaml",
+    "status": "completed"
+  },
+  {
+    "case": 8,
+    "dataset_file": "fetch_artifacthub/assets/traefik_traefik.yaml",
+    "configuration_index": 4,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-traefik"
+    },
+    "model": "gemini-flash",
+    "temperature": 0.5,
+    "initial_checkov": {
+      "passed": 79,
+      "failed": 10,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 2,
+      "checkov_version": "3.3.20"
+    },
+    "final_checkov": {
+      "passed": 88,
+      "failed": 1,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 2,
+      "checkov_version": "3.3.20"
+    },
+    "step": 0,
+    "passed": false,
+    "generated_yaml": "baseline_control_results_10_v3/case_008/generated.yaml",
+    "status": "completed"
+  },
+  {
+    "case": 9,
+    "dataset_file": "fetch_artifacthub/assets/metrics-server_metrics-server.yaml",
+    "configuration_index": 7,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-metrics-server"
+    },
+    "model": "gemini-flash",
+    "temperature": 0.5,
+    "initial_checkov": {
+      "passed": 80,
+      "failed": 9,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 2,
+      "checkov_version": "3.3.20"
+    },
+    "final_checkov": {
+      "passed": 88,
+      "failed": 1,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 2,
+      "checkov_version": "3.3.20"
+    },
+    "step": 0,
+    "passed": false,
+    "generated_yaml": "baseline_control_results_10_v3/case_009/generated.yaml",
+    "status": "completed"
+  },
+  {
+    "case": 10,
+    "dataset_file": "fetch_artifacthub/assets/jenkinsci_jenkins.yaml",
+    "configuration_index": 11,
+    "resource": {
+      "kind": "StatefulSet",
+      "name": "my-jenkins"
+    },
+    "model": "gemini-flash",
+    "temperature": 0.5,
+    "initial_checkov": {
+      "passed": 76,
+      "failed": 13,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 2,
+      "checkov_version": "3.3.20"
+    },
+    "final_checkov": {
+      "passed": 87,
+      "failed": 2,
+      "skipped": 0,
+      "parsing_errors": 0,
+      "resource_count": 2,
+      "checkov_version": "3.3.20"
+    },
+    "step": 0,
+    "passed": false,
+    "generated_yaml": "baseline_control_results_10_v3/case_010/generated.yaml",
+    "status": "completed"
+  }
+]

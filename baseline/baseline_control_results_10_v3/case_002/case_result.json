@@ -1,0 +1,31 @@
+{
+  "case": 2,
+  "dataset_file": "fetch_artifacthub/assets/ingress-nginx_ingress-nginx.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "ServiceAccount",
+    "name": "my-ingress-nginx"
+  },
+  "model": "gemini-flash",
+  "temperature": 0.5,
+  "initial_checkov": {
+    "passed": 1,
+    "failed": 1,
+    "skipped": 0,
+    "parsing_errors": 0,
+    "resource_count": 1,
+    "checkov_version": "3.3.20"
+  },
+  "final_checkov": {
+    "passed": 2,
+    "failed": 0,
+    "skipped": 0,
+    "parsing_errors": 0,
+    "resource_count": 1,
+    "checkov_version": "3.3.20"
+  },
+  "step": 0,
+  "passed": true,
+  "generated_yaml": "baseline_control_results_10_v3/case_002/generated.yaml",
+  "status": "completed"
+}

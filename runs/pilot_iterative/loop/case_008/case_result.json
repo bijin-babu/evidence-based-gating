@@ -1,0 +1,36 @@
+{
+  "case": 8,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/traefik_traefik.yaml",
+  "configuration_index": 4,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-traefik"
+  },
+  "model": "gemini-flash",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 10,
+    "kics": 11,
+    "kubescape": 18
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 6
+  },
+  "no_scanner_worse": true,
+  "seconds": 91.0,
+  "folder": "loop"
+}

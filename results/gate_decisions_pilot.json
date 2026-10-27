@@ -1,0 +1,1032 @@
+{
+ "case_001": {
+  "scanners_run": [
+   "checkov",
+   "kubescape"
+  ],
+  "n_findings": 1,
+  "n_auto": 0,
+  "n_defer": 1,
+  "auto_check_ids": [],
+  "resource_decision": "DEFER",
+  "sa_has_rbac": false,
+  "references": {
+   "Secret": [],
+   "ConfigMap": [],
+   "PersistentVolumeClaim": [],
+   "ServiceAccount": []
+  },
+  "findings": [
+   {
+    "check_id": "CKV_K8S_21",
+    "title": "The default namespace should not be used",
+    "category": "default_namespace",
+    "votes": 1,
+    "scanners_run": 2,
+    "voters": [
+     "checkov"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R2 risky change: fix alters namespace, image or credentials",
+     "R3 low agreement: 1/2 scanners"
+    ]
+   }
+  ],
+  "scanner_errors": {}
+ },
+ "case_002": {
+  "scanners_run": [
+   "checkov",
+   "kubescape"
+  ],
+  "n_findings": 1,
+  "n_auto": 0,
+  "n_defer": 1,
+  "auto_check_ids": [],
+  "resource_decision": "DEFER",
+  "sa_has_rbac": false,
+  "references": {
+   "Secret": [],
+   "ConfigMap": [],
+   "PersistentVolumeClaim": [],
+   "ServiceAccount": []
+  },
+  "findings": [
+   {
+    "check_id": "CKV_K8S_21",
+    "title": "The default namespace should not be used",
+    "category": "default_namespace",
+    "votes": 1,
+    "scanners_run": 2,
+    "voters": [
+     "checkov"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R2 risky change: fix alters namespace, image or credentials",
+     "R3 low agreement: 1/2 scanners"
+    ]
+   }
+  ],
+  "scanner_errors": {}
+ },
+ "case_003": {
+  "scanners_run": [
+   "checkov",
+   "kubescape"
+  ],
+  "n_findings": 1,
+  "n_auto": 0,
+  "n_defer": 1,
+  "auto_check_ids": [],
+  "resource_decision": "DEFER",
+  "sa_has_rbac": false,
+  "references": {
+   "Secret": [],
+   "ConfigMap": [],
+   "PersistentVolumeClaim": [],
+   "ServiceAccount": []
+  },
+  "findings": [
+   {
+    "check_id": "CKV_K8S_21",
+    "title": "The default namespace should not be used",
+    "category": "default_namespace",
+    "votes": 1,
+    "scanners_run": 2,
+    "voters": [
+     "checkov"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R2 risky change: fix alters namespace, image or credentials",
+     "R3 low agreement: 1/2 scanners"
+    ]
+   }
+  ],
+  "scanner_errors": {}
+ },
+ "case_004": {
+  "scanners_run": [
+   "checkov",
+   "kubescape"
+  ],
+  "n_findings": 1,
+  "n_auto": 0,
+  "n_defer": 1,
+  "auto_check_ids": [],
+  "resource_decision": "DEFER",
+  "sa_has_rbac": false,
+  "references": {
+   "Secret": [],
+   "ConfigMap": [],
+   "PersistentVolumeClaim": [],
+   "ServiceAccount": []
+  },
+  "findings": [
+   {
+    "check_id": "CKV_K8S_21",
+    "title": "The default namespace should not be used",
+    "category": "default_namespace",
+    "votes": 1,
+    "scanners_run": 2,
+    "voters": [
+     "checkov"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R2 risky change: fix alters namespace, image or credentials",
+     "R3 low agreement: 1/2 scanners"
+    ]
+   }
+  ],
+  "scanner_errors": {}
+ },
+ "case_005": {
+  "scanners_run": [
+   "checkov",
+   "kubescape"
+  ],
+  "n_findings": 12,
+  "n_auto": 5,
+  "n_defer": 7,
+  "auto_check_ids": [
+   "CKV_K8S_12",
+   "CKV_K8S_10",
+   "CKV_K8S_11",
+   "CKV_K8S_13",
+   "CKV_K8S_22"
+  ],
+  "resource_decision": "AUTO",
+  "sa_has_rbac": true,
+  "references": {
+   "Secret": [
+    "my-grafana"
+   ],
+   "ConfigMap": [
+    "my-grafana"
+   ],
+   "PersistentVolumeClaim": [],
+   "ServiceAccount": [
+    "my-grafana"
+   ]
+  },
+  "findings": [
+   {
+    "check_id": "CKV_K8S_12",
+    "title": "Memory requests should be set",
+    "category": "resource_limits",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "AUTO",
+    "reasons": []
+   },
+   {
+    "check_id": "CKV_K8S_10",
+    "title": "CPU requests should be set",
+    "category": "resource_limits",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "AUTO",
+    "reasons": []
+   },
+   {
+    "check_id": "CKV_K8S_11",
+    "title": "CPU limits should be set",
+    "category": "resource_limits",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "AUTO",
+    "reasons": []
+   },
+   {
+    "check_id": "CKV_K8S_43",
+    "title": "Image should use digest",
+    "category": "image_digest",
+    "votes": 1,
+    "scanners_run": 2,
+    "voters": [
+     "checkov"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R2 risky change: fix alters namespace, image or credentials",
+     "R3 low agreement: 1/2 scanners"
+    ]
+   },
+   {
+    "check_id": "CKV_K8S_38",
+    "title": "Ensure that Service Account Tokens are only mounted where necessary",
+    "category": "sa_token",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R4 incomplete context: ServiceAccount has RBAC bindings, token likely needed"
+    ]
+   },
+   {
+    "check_id": "CKV_K8S_35",
+    "title": "Prefer using secrets as files over secrets as environment variables",
+    "category": "secrets_in_env",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R2 risky change: fix alters namespace, image or credentials"
+    ]
+   },
+   {
+    "check_id": "CKV_K8S_15",
+    "title": "Image Pull Policy should be Always",
+    "category": "image_pull_policy",
+    "votes": 1,
+    "scanners_run": 2,
+    "voters": [
+     "checkov"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R3 low agreement: 1/2 scanners"
+    ]
+   },
+   {
+    "check_id": "CKV_K8S_40",
+    "title": "Containers should run as a high UID to avoid host conflict",
+    "category": "run_as_high_uid",
+    "votes": 1,
+    "scanners_run": 2,
+    "voters": [
+     "checkov"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R3 low agreement: 1/2 scanners"
+    ]
+   },
+   {
+    "check_id": "CKV_K8S_21",
+    "title": "The default namespace should not be used",
+    "category": "default_namespace",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R2 risky change: fix alters namespace, image or credentials"
+    ]
+   },
+   {
+    "check_id": "CKV_K8S_13",
+    "title": "Memory limits should be set",
+    "category": "resource_limits",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "AUTO",
+    "reasons": []
+   },
+   {
+    "check_id": "CKV_K8S_22",
+    "title": "Use read-only filesystem for containers where possible",
+    "category": "readonly_rootfs",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "AUTO",
+    "reasons": []
+   },
+   {
+    "check_id": "CKV2_K8S_6",
+    "title": "Minimize the admission of pods which lack an associated NetworkPolicy",
+    "category": "network_policy",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R1 cross-resource: fix needs another Kubernetes object"
+    ]
+   }
+  ],
+  "scanner_errors": {}
+ },
+ "case_006": {
+  "scanners_run": [
+   "checkov",
+   "kubescape"
+  ],
+  "n_findings": 6,
+  "n_auto": 0,
+  "n_defer": 6,
+  "auto_check_ids": [],
+  "resource_decision": "DEFER",
+  "sa_has_rbac": false,
+  "references": {
+   "Secret": [
+    "my-postgresql"
+   ],
+   "ConfigMap": [],
+   "PersistentVolumeClaim": [],
+   "ServiceAccount": [
+    "my-postgresql"
+   ]
+  },
+  "findings": [
+   {
+    "check_id": "CKV_K8S_43",
+    "title": "Image should use digest",
+    "category": "image_digest",
+    "votes": 1,
+    "scanners_run": 2,
+    "voters": [
+     "checkov"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R2 risky change: fix alters namespace, image or credentials",
+     "R3 low agreement: 1/2 scanners"
+    ]
+   },
+   {
+    "check_id": "CKV_K8S_35",
+    "title": "Prefer using secrets as files over secrets as environment variables",
+    "category": "secrets_in_env",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R2 risky change: fix alters namespace, image or credentials"
+    ]
+   },
+   {
+    "check_id": "CKV_K8S_15",
+    "title": "Image Pull Policy should be Always",
+    "category": "image_pull_policy",
+    "votes": 1,
+    "scanners_run": 2,
+    "voters": [
+     "checkov"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R3 low agreement: 1/2 scanners"
+    ]
+   },
+   {
+    "check_id": "CKV_K8S_40",
+    "title": "Containers should run as a high UID to avoid host conflict",
+    "category": "run_as_high_uid",
+    "votes": 1,
+    "scanners_run": 2,
+    "voters": [
+     "checkov"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R3 low agreement: 1/2 scanners"
+    ]
+   },
+   {
+    "check_id": "CKV_K8S_21",
+    "title": "The default namespace should not be used",
+    "category": "default_namespace",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R2 risky change: fix alters namespace, image or credentials"
+    ]
+   },
+   {
+    "check_id": "CKV2_K8S_6",
+    "title": "Minimize the admission of pods which lack an associated NetworkPolicy",
+    "category": "network_policy",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R1 cross-resource: fix needs another Kubernetes object"
+    ]
+   }
+  ],
+  "scanner_errors": {}
+ },
+ "case_007": {
+  "scanners_run": [
+   "checkov",
+   "kubescape"
+  ],
+  "n_findings": 1,
+  "n_auto": 0,
+  "n_defer": 1,
+  "auto_check_ids": [],
+  "resource_decision": "DEFER",
+  "sa_has_rbac": false,
+  "references": {
+   "Secret": [],
+   "ConfigMap": [],
+   "PersistentVolumeClaim": [],
+   "ServiceAccount": []
+  },
+  "findings": [
+   {
+    "check_id": "CKV_K8S_21",
+    "title": "The default namespace should not be used",
+    "category": "default_namespace",
+    "votes": 1,
+    "scanners_run": 2,
+    "voters": [
+     "checkov"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R2 risky change: fix alters namespace, image or credentials",
+     "R3 low agreement: 1/2 scanners"
+    ]
+   }
+  ],
+  "scanner_errors": {}
+ },
+ "case_008": {
+  "scanners_run": [
+   "checkov",
+   "kubescape"
+  ],
+  "n_findings": 10,
+  "n_auto": 5,
+  "n_defer": 5,
+  "auto_check_ids": [
+   "CKV_K8S_12",
+   "CKV_K8S_10",
+   "CKV_K8S_11",
+   "CKV_K8S_13",
+   "CKV_K8S_31"
+  ],
+  "resource_decision": "AUTO",
+  "sa_has_rbac": true,
+  "references": {
+   "Secret": [],
+   "ConfigMap": [],
+   "PersistentVolumeClaim": [],
+   "ServiceAccount": [
+    "my-traefik"
+   ]
+  },
+  "findings": [
+   {
+    "check_id": "CKV_K8S_12",
+    "title": "Memory requests should be set",
+    "category": "resource_limits",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "AUTO",
+    "reasons": []
+   },
+   {
+    "check_id": "CKV_K8S_10",
+    "title": "CPU requests should be set",
+    "category": "resource_limits",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "AUTO",
+    "reasons": []
+   },
+   {
+    "check_id": "CKV_K8S_11",
+    "title": "CPU limits should be set",
+    "category": "resource_limits",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "AUTO",
+    "reasons": []
+   },
+   {
+    "check_id": "CKV_K8S_43",
+    "title": "Image should use digest",
+    "category": "image_digest",
+    "votes": 1,
+    "scanners_run": 2,
+    "voters": [
+     "checkov"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R2 risky change: fix alters namespace, image or credentials",
+     "R3 low agreement: 1/2 scanners"
+    ]
+   },
+   {
+    "check_id": "CKV_K8S_38",
+    "title": "Ensure that Service Account Tokens are only mounted where necessary",
+    "category": "sa_token",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R4 incomplete context: ServiceAccount has RBAC bindings, token likely needed"
+    ]
+   },
+   {
+    "check_id": "CKV_K8S_15",
+    "title": "Image Pull Policy should be Always",
+    "category": "image_pull_policy",
+    "votes": 1,
+    "scanners_run": 2,
+    "voters": [
+     "checkov"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R3 low agreement: 1/2 scanners"
+    ]
+   },
+   {
+    "check_id": "CKV_K8S_21",
+    "title": "The default namespace should not be used",
+    "category": "default_namespace",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R2 risky change: fix alters namespace, image or credentials"
+    ]
+   },
+   {
+    "check_id": "CKV_K8S_13",
+    "title": "Memory limits should be set",
+    "category": "resource_limits",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "AUTO",
+    "reasons": []
+   },
+   {
+    "check_id": "CKV_K8S_31",
+    "title": "Ensure that the seccomp profile is set to docker/default or runtime/default",
+    "category": "seccomp",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "AUTO",
+    "reasons": []
+   },
+   {
+    "check_id": "CKV2_K8S_6",
+    "title": "Minimize the admission of pods which lack an associated NetworkPolicy",
+    "category": "network_policy",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R1 cross-resource: fix needs another Kubernetes object"
+    ]
+   }
+  ],
+  "scanner_errors": {}
+ },
+ "case_009": {
+  "scanners_run": [
+   "checkov",
+   "kubescape"
+  ],
+  "n_findings": 9,
+  "n_auto": 3,
+  "n_defer": 6,
+  "auto_check_ids": [
+   "CKV_K8S_11",
+   "CKV_K8S_29",
+   "CKV_K8S_13"
+  ],
+  "resource_decision": "AUTO",
+  "sa_has_rbac": true,
+  "references": {
+   "Secret": [],
+   "ConfigMap": [],
+   "PersistentVolumeClaim": [],
+   "ServiceAccount": [
+    "my-metrics-server"
+   ]
+  },
+  "findings": [
+   {
+    "check_id": "CKV_K8S_11",
+    "title": "CPU limits should be set",
+    "category": "resource_limits",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "AUTO",
+    "reasons": []
+   },
+   {
+    "check_id": "CKV_K8S_43",
+    "title": "Image should use digest",
+    "category": "image_digest",
+    "votes": 1,
+    "scanners_run": 2,
+    "voters": [
+     "checkov"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R2 risky change: fix alters namespace, image or credentials",
+     "R3 low agreement: 1/2 scanners"
+    ]
+   },
+   {
+    "check_id": "CKV_K8S_38",
+    "title": "Ensure that Service Account Tokens are only mounted where necessary",
+    "category": "sa_token",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R4 incomplete context: ServiceAccount has RBAC bindings, token likely needed"
+    ]
+   },
+   {
+    "check_id": "CKV_K8S_15",
+    "title": "Image Pull Policy should be Always",
+    "category": "image_pull_policy",
+    "votes": 1,
+    "scanners_run": 2,
+    "voters": [
+     "checkov"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R3 low agreement: 1/2 scanners"
+    ]
+   },
+   {
+    "check_id": "CKV_K8S_40",
+    "title": "Containers should run as a high UID to avoid host conflict",
+    "category": "run_as_high_uid",
+    "votes": 1,
+    "scanners_run": 2,
+    "voters": [
+     "checkov"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R3 low agreement: 1/2 scanners"
+    ]
+   },
+   {
+    "check_id": "CKV_K8S_29",
+    "title": "Apply security context to your pods and containers",
+    "category": "security_context",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "AUTO",
+    "reasons": []
+   },
+   {
+    "check_id": "CKV_K8S_21",
+    "title": "The default namespace should not be used",
+    "category": "default_namespace",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R2 risky change: fix alters namespace, image or credentials"
+    ]
+   },
+   {
+    "check_id": "CKV_K8S_13",
+    "title": "Memory limits should be set",
+    "category": "resource_limits",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "AUTO",
+    "reasons": []
+   },
+   {
+    "check_id": "CKV2_K8S_6",
+    "title": "Minimize the admission of pods which lack an associated NetworkPolicy",
+    "category": "network_policy",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R1 cross-resource: fix needs another Kubernetes object"
+    ]
+   }
+  ],
+  "scanner_errors": {}
+ },
+ "case_010": {
+  "scanners_run": [
+   "checkov",
+   "kubescape"
+  ],
+  "n_findings": 13,
+  "n_auto": 5,
+  "n_defer": 8,
+  "auto_check_ids": [
+   "CKV_K8S_9",
+   "CKV_K8S_11",
+   "CKV_K8S_13",
+   "CKV_K8S_8",
+   "CKV_K8S_31"
+  ],
+  "resource_decision": "AUTO",
+  "sa_has_rbac": true,
+  "references": {
+   "Secret": [],
+   "ConfigMap": [
+    "my-jenkins"
+   ],
+   "PersistentVolumeClaim": [
+    "my-jenkins"
+   ],
+   "ServiceAccount": [
+    "my-jenkins"
+   ]
+  },
+  "findings": [
+   {
+    "check_id": "CKV_K8S_9",
+    "title": "Readiness Probe Should be Configured",
+    "category": "probes",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "AUTO",
+    "reasons": []
+   },
+   {
+    "check_id": "CKV_K8S_11",
+    "title": "CPU limits should be set",
+    "category": "resource_limits",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "AUTO",
+    "reasons": []
+   },
+   {
+    "check_id": "CKV_K8S_43",
+    "title": "Image should use digest",
+    "category": "image_digest",
+    "votes": 1,
+    "scanners_run": 2,
+    "voters": [
+     "checkov"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R2 risky change: fix alters namespace, image or credentials",
+     "R3 low agreement: 1/2 scanners"
+    ]
+   },
+   {
+    "check_id": "CKV_K8S_37",
+    "title": "Minimize the admission of containers with capabilities assigned",
+    "category": "capabilities",
+    "votes": 1,
+    "scanners_run": 2,
+    "voters": [
+     "checkov"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R3 low agreement: 1/2 scanners"
+    ]
+   },
+   {
+    "check_id": "CKV_K8S_28",
+    "title": "Minimize the admission of containers with the NET_RAW capability",
+    "category": "capabilities",
+    "votes": 1,
+    "scanners_run": 2,
+    "voters": [
+     "checkov"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R3 low agreement: 1/2 scanners"
+    ]
+   },
+   {
+    "check_id": "CKV_K8S_38",
+    "title": "Ensure that Service Account Tokens are only mounted where necessary",
+    "category": "sa_token",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R4 incomplete context: ServiceAccount has RBAC bindings, token likely needed"
+    ]
+   },
+   {
+    "check_id": "CKV_K8S_15",
+    "title": "Image Pull Policy should be Always",
+    "category": "image_pull_policy",
+    "votes": 1,
+    "scanners_run": 2,
+    "voters": [
+     "checkov"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R3 low agreement: 1/2 scanners"
+    ]
+   },
+   {
+    "check_id": "CKV_K8S_40",
+    "title": "Containers should run as a high UID to avoid host conflict",
+    "category": "run_as_high_uid",
+    "votes": 1,
+    "scanners_run": 2,
+    "voters": [
+     "checkov"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R3 low agreement: 1/2 scanners"
+    ]
+   },
+   {
+    "check_id": "CKV_K8S_21",
+    "title": "The default namespace should not be used",
+    "category": "default_namespace",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R2 risky change: fix alters namespace, image or credentials"
+    ]
+   },
+   {
+    "check_id": "CKV_K8S_13",
+    "title": "Memory limits should be set",
+    "category": "resource_limits",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "AUTO",
+    "reasons": []
+   },
+   {
+    "check_id": "CKV_K8S_8",
+    "title": "Liveness Probe Should be Configured",
+    "category": "probes",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "AUTO",
+    "reasons": []
+   },
+   {
+    "check_id": "CKV_K8S_31",
+    "title": "Ensure that the seccomp profile is set to docker/default or runtime/default",
+    "category": "seccomp",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "AUTO",
+    "reasons": []
+   },
+   {
+    "check_id": "CKV2_K8S_6",
+    "title": "Minimize the admission of pods which lack an associated NetworkPolicy",
+    "category": "network_policy",
+    "votes": 2,
+    "scanners_run": 2,
+    "voters": [
+     "checkov",
+     "kubescape"
+    ],
+    "decision": "DEFER",
+    "reasons": [
+     "R1 cross-resource: fix needs another Kubernetes object"
+    ]
+   }
+  ],
+  "scanner_errors": {}
+ }
+}

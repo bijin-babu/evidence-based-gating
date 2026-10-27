@@ -1,0 +1,36 @@
+{
+  "case": 3,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/argo_argo-cd.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "ServiceAccount",
+    "name": "argocd-application-controller"
+  },
+  "model": "gemini-flash",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 1,
+    "kics": 2,
+    "kubescape": 0
+  },
+  "findings_end": {
+    "checkov": 0,
+    "kics": 2,
+    "kubescape": 0
+  },
+  "no_scanner_worse": true,
+  "seconds": 71.8,
+  "folder": "gated"
+}

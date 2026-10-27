@@ -1,0 +1,13 @@
+scanners: ['checkov', 'kics', 'kubescape']
+case_001 ServiceAccount findings 3 -> 1 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_002 ServiceAccount findings 3 -> 1 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_003 ServiceAccount findings 3 -> 1 -> 1 -> 2  not_converged  DEFER  (3 LLM calls)
+case_004 ServiceAccount findings 3 -> 1 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_005 Deployment   findings 46 -> 12 -> 12  converged_stable  ACCEPT  (2 LLM calls)
+case_006 StatefulSet  findings 25 -> 16 -> 16  converged_stable  ACCEPT  (2 LLM calls)
+case_007 Service      findings 6 -> 3 -> 3  converged_stable  ACCEPT  (2 LLM calls)
+case_008 Deployment   findings 39 -> 11 -> 11 -> 11  converged_stable  ACCEPT  (3 LLM calls)
+case_009 Deployment   findings 34 -> 12 -> 12  converged_stable  ACCEPT  (2 LLM calls)
+case_010 StatefulSet  findings 53 -> 15 -> 13 -> 13  converged_stable  ACCEPT  (3 LLM calls)
+
+9/10 accepted, 1 deferred; mean iterations 2.6

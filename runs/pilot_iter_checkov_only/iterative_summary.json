@@ -1,0 +1,292 @@
+[
+  {
+    "case": 1,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/cert-manager_cert-manager.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "ServiceAccount",
+      "name": "my-cert-manager-cainjector"
+    },
+    "model": "gemini-flash",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_clean",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1
+    },
+    "findings_end": {
+      "checkov": 0
+    },
+    "no_scanner_worse": true,
+    "seconds": 17.3
+  },
+  {
+    "case": 2,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/ingress-nginx_ingress-nginx.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "ServiceAccount",
+      "name": "my-ingress-nginx"
+    },
+    "model": "gemini-flash",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_clean",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1
+    },
+    "findings_end": {
+      "checkov": 0
+    },
+    "no_scanner_worse": true,
+    "seconds": 18.0
+  },
+  {
+    "case": 3,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/argo_argo-cd.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "ServiceAccount",
+      "name": "argocd-application-controller"
+    },
+    "model": "gemini-flash",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_clean",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1
+    },
+    "findings_end": {
+      "checkov": 0
+    },
+    "no_scanner_worse": true,
+    "seconds": 17.0
+  },
+  {
+    "case": 4,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/prometheus-community_prometheus.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "ServiceAccount",
+      "name": "my-prometheus-alertmanager"
+    },
+    "model": "gemini-flash",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_clean",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1
+    },
+    "findings_end": {
+      "checkov": 0
+    },
+    "no_scanner_worse": true,
+    "seconds": 17.8
+  },
+  {
+    "case": 5,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/grafana_grafana.yaml",
+    "configuration_index": 8,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-grafana"
+    },
+    "model": "gemini-flash",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_stable",
+    "iterations": 2,
+    "llm_calls": 2,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 12
+    },
+    "findings_end": {
+      "checkov": 1
+    },
+    "no_scanner_worse": true,
+    "seconds": 45.9
+  },
+  {
+    "case": 6,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/bitnami_postgresql.yaml",
+    "configuration_index": 6,
+    "resource": {
+      "kind": "StatefulSet",
+      "name": "my-postgresql"
+    },
+    "model": "gemini-flash",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_stable",
+    "iterations": 3,
+    "llm_calls": 3,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 6
+    },
+    "findings_end": {
+      "checkov": 1
+    },
+    "no_scanner_worse": true,
+    "seconds": 64.6
+  },
+  {
+    "case": 7,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/k8s-dashboard_kubernetes-dashboard.yaml",
+    "configuration_index": 13,
+    "resource": {
+      "kind": "Service",
+      "name": "my-kubernetes-dashboard-kong-manager"
+    },
+    "model": "gemini-flash",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_clean",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1
+    },
+    "findings_end": {
+      "checkov": 0
+    },
+    "no_scanner_worse": true,
+    "seconds": 26.5
+  },
+  {
+    "case": 8,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/traefik_traefik.yaml",
+    "configuration_index": 4,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-traefik"
+    },
+    "model": "gemini-flash",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_stable",
+    "iterations": 2,
+    "llm_calls": 2,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 10
+    },
+    "findings_end": {
+      "checkov": 1
+    },
+    "no_scanner_worse": true,
+    "seconds": 39.1
+  },
+  {
+    "case": 9,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/metrics-server_metrics-server.yaml",
+    "configuration_index": 7,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-metrics-server"
+    },
+    "model": "gemini-flash",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_stable",
+    "iterations": 2,
+    "llm_calls": 2,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 9
+    },
+    "findings_end": {
+      "checkov": 1
+    },
+    "no_scanner_worse": true,
+    "seconds": 47.4
+  },
+  {
+    "case": 10,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/jenkinsci_jenkins.yaml",
+    "configuration_index": 11,
+    "resource": {
+      "kind": "StatefulSet",
+      "name": "my-jenkins"
+    },
+    "model": "gemini-flash",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_stable",
+    "iterations": 3,
+    "llm_calls": 3,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 13
+    },
+    "findings_end": {
+      "checkov": 1
+    },
+    "no_scanner_worse": true,
+    "seconds": 84.1
+  }
+]

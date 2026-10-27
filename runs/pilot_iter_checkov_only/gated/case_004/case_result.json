@@ -1,0 +1,30 @@
+{
+  "case": 4,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/prometheus-community_prometheus.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "ServiceAccount",
+    "name": "my-prometheus-alertmanager"
+  },
+  "model": "gemini-flash",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_clean",
+  "iterations": 1,
+  "llm_calls": 1,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 1
+  },
+  "findings_end": {
+    "checkov": 0
+  },
+  "no_scanner_worse": true,
+  "seconds": 17.8,
+  "folder": "gated"
+}

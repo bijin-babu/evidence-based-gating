@@ -1,0 +1,52 @@
+[
+ {
+  "case": 1,
+  "dataset_file": "fetch_artifacthub/assets/cert-manager_cert-manager.yaml",
+  "configuration_index": 0
+ },
+ {
+  "case": 2,
+  "dataset_file": "fetch_artifacthub/assets/ingress-nginx_ingress-nginx.yaml",
+  "configuration_index": 0
+ },
+ {
+  "case": 3,
+  "dataset_file": "fetch_artifacthub/assets/argo_argo-cd.yaml",
+  "configuration_index": 0
+ },
+ {
+  "case": 4,
+  "dataset_file": "fetch_artifacthub/assets/prometheus-community_prometheus.yaml",
+  "configuration_index": 0
+ },
+ {
+  "case": 5,
+  "dataset_file": "fetch_artifacthub/assets/grafana_grafana.yaml",
+  "configuration_index": 8
+ },
+ {
+  "case": 6,
+  "dataset_file": "fetch_artifacthub/assets/bitnami_postgresql.yaml",
+  "configuration_index": 6
+ },
+ {
+  "case": 7,
+  "dataset_file": "fetch_artifacthub/assets/k8s-dashboard_kubernetes-dashboard.yaml",
+  "configuration_index": 13
+ },
+ {
+  "case": 8,
+  "dataset_file": "fetch_artifacthub/assets/traefik_traefik.yaml",
+  "configuration_index": 4
+ },
+ {
+  "case": 9,
+  "dataset_file": "fetch_artifacthub/assets/metrics-server_metrics-server.yaml",
+  "configuration_index": 7
+ },
+ {
+  "case": 10,
+  "dataset_file": "fetch_artifacthub/assets/jenkinsci_jenkins.yaml",
+  "configuration_index": 11
+ }
+]

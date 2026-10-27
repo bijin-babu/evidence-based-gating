@@ -1,0 +1,31 @@
+{
+  "case": 8,
+  "dataset_file": "fetch_artifacthub/assets/traefik_traefik.yaml",
+  "configuration_index": 4,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-traefik"
+  },
+  "model": "gemini-flash",
+  "temperature": 0.5,
+  "initial_checkov": {
+    "passed": 79,
+    "failed": 10,
+    "skipped": 0,
+    "parsing_errors": 0,
+    "resource_count": 2,
+    "checkov_version": "3.3.20"
+  },
+  "final_checkov": {
+    "passed": 88,
+    "failed": 1,
+    "skipped": 0,
+    "parsing_errors": 0,
+    "resource_count": 2,
+    "checkov_version": "3.3.20"
+  },
+  "step": 0,
+  "passed": false,
+  "generated_yaml": "baseline_control_results_10_v3/case_008/generated.yaml",
+  "status": "completed"
+}

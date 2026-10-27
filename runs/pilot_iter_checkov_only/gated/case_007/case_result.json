@@ -1,0 +1,30 @@
+{
+  "case": 7,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/k8s-dashboard_kubernetes-dashboard.yaml",
+  "configuration_index": 13,
+  "resource": {
+    "kind": "Service",
+    "name": "my-kubernetes-dashboard-kong-manager"
+  },
+  "model": "gemini-flash",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_clean",
+  "iterations": 1,
+  "llm_calls": 1,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 1
+  },
+  "findings_end": {
+    "checkov": 0
+  },
+  "no_scanner_worse": true,
+  "seconds": 26.5,
+  "folder": "gated"
+}
