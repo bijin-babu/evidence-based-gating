@@ -8,7 +8,7 @@
     "name": "my-cert-manager-cainjector"
   },
   "feedback": "together",
-  "model": "pixtral-large",
+  "model": "fake",
   "temperature": 0.5,
   "max_iter": 3,
   "scanners": [
@@ -16,22 +16,22 @@
     "kics",
     "kubescape"
   ],
-  "status": "error: OpenAIRateLimitError: Error code: 429 - litellm.RateLimitError: BedrockException - {\"message\":\"Too many requests, please wait before trying again.\"}. Received Model Group=pixtral-large\nAvailable Model Group Fallbacks=None",
+  "status": "converged_stable",
   "iterations": 1,
   "llm_calls": 1,
   "decision": "DEFER",
-  "output_unchanged": false,
+  "output_unchanged": true,
   "findings_start": {
     "checkov": 1,
     "kics": 2,
     "kubescape": 0
   },
   "findings_end": {
-    "checkov": 0,
-    "kics": 1,
+    "checkov": 1,
+    "kics": 2,
     "kubescape": 0
   },
   "no_scanner_worse": true,
-  "seconds": 36.0,
-  "folder": "gated"
+  "seconds": 17.1,
+  "folder": "loop"
 }
