@@ -1,0 +1,202 @@
+System: You are a Kubernetes configuration checker and fixer. Your task is to analyze the provided configuration, identify potential errors, and provide a corrected version only.
+-----------------------------------------------------------------
+Human: ###Input
+####I. Kubernetes Configuration
+The following `YAML` configuration contains errors:
+
+```yaml
+apiVersion: v1
+automountServiceAccountToken: true
+kind: ServiceAccount
+metadata:
+    labels:
+        app: cainjector
+        app.kubernetes.io/component: cainjector
+        app.kubernetes.io/instance: my-cert-manager
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: cainjector
+        app.kubernetes.io/version: v1.15.3
+        helm.sh/chart: cert-manager-v1.15.3
+    name: my-cert-manager-cainjector
+    namespace: default
+
+```
+-----------------------------------------------------------------
+Human: ####II. Checkov Output
+This is the output from the `checkov` tool:
+
+```json
+{
+    "check_id": "CKV_K8S_21",
+    "bc_check_id": "BC_K8S_20",
+    "check_name": "The default namespace should not be used",
+    "check_result": {
+        "result": "FAILED",
+        "evaluated_keys": []
+    },
+    "code_block": null,
+    "file_path": "/../../../../tmp/tmpcwagreug.yaml",
+    "file_abs_path": "/tmp/tmpcwagreug.yaml",
+    "repo_file_path": "/tmp/tmpcwagreug.yaml",
+    "file_line_range": [
+        1,
+        14
+    ],
+    "resource": "ServiceAccount.default.my-cert-manager-cainjector",
+    "evaluations": {},
+    "check_class": "checkov.kubernetes.checks.resource.k8s.DefaultNamespace",
+    "fixed_definition": null,
+    "entity_tags": null,
+    "caller_file_path": null,
+    "caller_file_line_range": null,
+    "resource_address": null,
+    "severity": null,
+    "bc_category": null,
+    "benchmarks": null,
+    "description": null,
+    "short_description": null,
+    "vulnerability_details": null,
+    "connected_node": null,
+    "guideline": "https://docs.prismacloud.io/en/enterprise-edition/policy-reference/kubernetes-policies/kubernetes-policy-index/bc-k8s-20",
+    "details": [],
+    "check_len": null,
+    "definition_context_file_path": null
+}
+```
+```json
+{
+    "scanner": "kics",
+    "rule_id": "611ab018-c4aa-4ba2-b0f6-a448337509a6",
+    "issue": "Using Unrecommended Namespace",
+    "severity": "MEDIUM"
+}
+```
+```json
+{
+    "scanner": "kics",
+    "rule_id": "e84eaf4d-2f45-47b2-abe8-e581b06deb66",
+    "issue": "Ensure Administrative Boundaries Between Resources",
+    "severity": "INFO"
+}
+```
+
+Each `JSON` object includes:
+- Check ID
+- BC Check ID
+- Check Name (Description)
+- Check result
+- File Line Range
+- Resource and Check Class
+- Guideline (pair with bc_check_id)
+- Other relevant information
+
+Pay close attention to the `check_name` and `check_result` fields, as they contain crucial information about the error and potential remediation steps.
+-----------------------------------------------------------------
+Human: ####III. Python/YAML File
+This is the `python`/`yaml` file associated with the JSON error information:
+
+---CKV_K8S_21---
+```python
+from __future__ import annotations
+
+import os
+from typing import Any
+
+from checkov.common.models.enums import CheckCategories, CheckResult
+from checkov.kubernetes.checks.resource.base_spec_check import BaseK8Check
+
+
+class DefaultNamespace(BaseK8Check):
+    def __init__(self) -> None:
+        # CIS-1.5 5.7.4
+        name = "The default namespace should not be used"
+        # default Service Account and Service/kubernetes are ignored
+        id = "CKV_K8S_21"
+        supported_kind = (
+            "Pod",
+            "Deployment",
+            "DaemonSet",
+            "StatefulSet",
+            "ReplicaSet",
+            "ReplicationController",
+            "Job",
+            "CronJob",
+            "Service",
+            "Secret",
+            "ServiceAccount",
+            "Role",
+            "RoleBinding",
+            "ConfigMap",
+            "Ingress",
+        )
+        categories = (CheckCategories.KUBERNETES,)
+        super().__init__(name=name, id=id, categories=categories, supported_entities=supported_kind)
+
+    def scan_spec_conf(self, conf: dict[str, Any]) -> CheckResult:
+        metadata = conf.get("metadata")
+        if metadata:
+            if "namespace" in metadata and metadata["namespace"] != "default":
+                return CheckResult.PASSED
+            if os.getenv('HELM_NAMESPACE') and os.getenv('HELM_NAMESPACE') != "default":
+                return CheckResult.PASSED
+
+            # If namespace not defined it is default -> Ignore default Service account and kubernetes service
+            if conf.get("kind") == "ServiceAccount" and metadata.get("name") == "default":
+                return CheckResult.PASSED
+            if conf.get("kind") == "Service" and metadata.get("name") == "kubernetes":
+                return CheckResult.PASSED
+            return CheckResult.FAILED
+        return CheckResult.FAILED
+
+
+check = DefaultNamespace()
+
+```
+
+Each `python` code includes:
+- Error Description: `name` in __init__()
+- Error ID: `id` in __init__()
+- Detection Function: attibute functions in the class
+
+Each `YAML` object includes:
+- Metadata
+    - ID
+    - Description
+- Definition
+    - Actual Implementation
+
+The `python` file contains the code used to detect errors in the Kubernetes configuration.
+For `yaml`, pay close attention to the `Description` and `Definition` fields, as they contain crucial information about the error and potential remediation steps.
+-----------------------------------------------------------------
+Human: ####IV. Prisma Cloud Information
+This `ADOC` file contain detailed information about the errors:
+
+
+
+Each `ADOC` object includes:
+- Policy Details
+    - Checkov ID
+    - Severity
+    - Other Relevant Information
+- Description
+- Fix - Buildtime
+    - Namespace & Description
+    - Examples (Important)
+        - if line start with `-`, you should remove the line from the input YAML
+        - if line start with `+`, you should add the line to the input YAML
+
+Pay close attention to the `Description` and `Fix - Buildtime` fields, as they contain crucial information about the error and potential remediation steps.
+-----------------------------------------------------------------
+System: ###Instructions
+1. Carefully analyze the provided Kubernetes configuration.
+2. Review the `checkov` output, `python` file and Prisma Cloud/YAML Information to understand the nature and context of each error.
+3. For each identified error:
+    a. Determine the root cause based on the provided information.
+    b. Develop a solution that addresses the issue while maintaining the original intent of the configuration.
+    c. Apply the fix to the YAML configuration.
+4. Ensure that your fixes do not introduce new errors or conflicts.
+5. Double-check that all identified errors have been addressed.
+6. Do not introduce new errors or conflicts into your result.
+-----------------------------------------------------------------
+###Output
+Provide the fully corrected Kubernetes configuration in `YAML` format. Include only the fixed `YAML` file in your response, without any additional explanations or comments, code block starts with '```yaml' and ends with '```'.

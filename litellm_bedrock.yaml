@@ -1,0 +1,10 @@
+model_list:
+  - model_name: pixtral-large
+    litellm_params:
+      model: bedrock/eu.mistral.pixtral-large-2502-v1:0
+      aws_region_name: eu-north-1
+litellm_settings:
+  num_retries: 8
+  request_timeout: 600
+router_settings:
+  retry_after: 30
