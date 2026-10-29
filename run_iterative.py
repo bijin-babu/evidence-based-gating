@@ -115,6 +115,8 @@ def main():
     ap.add_argument("--feedback", choices=["together", "chain"], default="together",
                     help="together: all findings in one prompt per round; chain: one scanner at a time, repairs passed on")
     ap.add_argument("--fake-llm", choices=["simulate", "echo"], help="testing only: simulate = built-in fix without the prompt; echo = real prompt path, model returns the input unchanged")
+    ap.add_argument("--sleep", type=float, default=0,
+                    help="seconds to wait after each LLM call (helps with low API rate limits)")
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
 
@@ -145,6 +147,7 @@ def main():
         model = ChatOpenAI(model=a.model, temperature=a.temperature, openai_api_base=a.api_base, api_key=a.api_key)
     full = Checkov(mode=a.mode)
     summary = []
+    errors_seen = 0
 
     def llm_repair(doc, use_checkov, extra_blocks):
         """One LLMSecConfig repair call. use_checkov: include Checkov findings with their
@@ -167,6 +170,8 @@ def main():
         name = f"case_{case_no:03d}"
         loop_dir, gated_dir = os.path.join(out_root, "loop", name), os.path.join(out_root, "gated", name)
         if os.path.exists(os.path.join(gated_dir, "case_result.json")):
+            prev = json.load(open(os.path.join(gated_dir, "case_result.json")))
+            prev.pop("folder", None); summary.append(prev)   # keep finished cases in the summary
             print(f"skip {name} (done)"); continue
         os.makedirs(loop_dir, exist_ok=True); os.makedirs(gated_dir, exist_ok=True)
 
@@ -194,6 +199,7 @@ def main():
                     # ---- one repair with all scanners' findings in the same prompt ----
                     current = llm_repair(current, "checkov" in results, other_findings_blocks(results))
                     llm_calls += 1
+                    time.sleep(a.sleep)
                 else:
                     # ---- chain: each scanner scans the latest version, its findings drive one repair ----
                     steps = []
@@ -205,9 +211,15 @@ def main():
                             continue
                         current = llm_repair(current, s == "checkov", [] if s == "checkov" else blocks_for(res_s, s))
                         llm_calls += 1
+                        time.sleep(a.sleep)
                     trace[-1]["chain_steps"] = steps
         except Exception as e:
-            status = f"error: {type(e).__name__}: {e}"
+            # An API/infrastructure error (rate limit, timeout, ...) is NOT a gate decision:
+            # save nothing for this case, so re-running the same command retries it.
+            print(f"{name} ERROR (not saved, will be retried on the next run): {type(e).__name__}: {str(e)[:200]}")
+            shutil.rmtree(loop_dir, ignore_errors=True); shutil.rmtree(gated_dir, ignore_errors=True)
+            errors_seen += 1
+            continue
 
         final_counts = trace[-1]["findings"] if trace else {}
         no_worse = all(final_counts.get(s, 0) <= first_counts.get(s, 0) for s in (first_counts or {}))
@@ -247,6 +259,8 @@ def main():
         print(f"{name} {rec['resource']['kind']:<12} findings {steps}  {status}  {decision}  ({llm_calls} LLM calls)")
 
     json.dump(summary, open(os.path.join(out_root, "iterative_summary.json"), "w"), indent=2)
+    if errors_seen:
+        print(f"\nNOTE: {errors_seen} case(s) failed with an API error and were not saved. Run the same command again to retry them.")
     if prompts_seen:
         open(os.path.join(out_root, "debug_last_prompt.txt"), "w").write(prompts_seen[-1])
     acc = sum(r["decision"] == "ACCEPT" for r in summary)
