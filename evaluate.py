@@ -156,6 +156,11 @@ def evaluate_case(cdir, chart_root, scanners):
     harms, risky = harm_rules(orig, gen, chart_docs) if paths else ([], [])
     valid = kubeconform_ok(gen_p)
     modified = bool(paths)
+    # YAML size (normalised dump, so formatting alone does not count): a repair that
+    # "passes" by deleting large parts of the file shows up as a big shrink
+    orig_lines = len(yaml.safe_dump(orig, sort_keys=True).splitlines())
+    gen_lines = len(yaml.safe_dump(gen, sort_keys=True).splitlines())
+    size_change = round(100 * (gen_lines - orig_lines) / orig_lines, 1) if orig_lines else 0.0
 
     return dict(
         case=os.path.basename(cdir), kind=res["resource"]["kind"], name=res["resource"]["name"],
@@ -167,6 +172,8 @@ def evaluate_case(cdir, chart_root, scanners):
         new_misconfig=" ".join(new_cats), harmful=bool(harms), harms="; ".join(harms),
         risky_change=bool(risky), risky="; ".join(risky), preserved=not harms,
         changed_paths=len(paths), unnecessary_changes=len(unneeded),
+        orig_lines=orig_lines, gen_lines=gen_lines, size_change_pct=size_change,
+        yaml_shrunk=size_change <= -20,
         unnecessary_examples="; ".join(unneeded[:4]),
         scanner_errors="; ".join(f"{k}: {v}" for k, v in {**err_b, **err_a}.items()),
     )
@@ -192,7 +199,9 @@ def summarise(rows):
             new_misconfig_rate=rate("new_misconfig"),
             unnecessary_change_rate=rate("unnecessary_changes"),
             risky_change_rate=rate("risky_change"),
-            configuration_preservation_rate=rate("preserved")),
+            configuration_preservation_rate=rate("preserved"),
+            yaml_shrunk_20pct_rate=round(sum(bool(r.get("yaml_shrunk")) for r in rows) / n, 3) if n else None,
+            mean_size_change_pct=round(sum(float(r.get("size_change_pct") or 0) for r in rows) / n, 1) if n else None),
         automation=dict(
             automation_coverage=round(sum(r["auto"] for r in rows) / F, 3) if F else None,
             deferral_rate=round(sum(r["deferred"] for r in rows) / F, 3) if F else None,

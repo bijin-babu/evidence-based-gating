@@ -234,6 +234,10 @@ def main():
                       open(os.path.join(d, "iterations.json"), "w"), indent=2)
             json.dump(dict(rec, folder=os.path.basename(os.path.dirname(d))),
                       open(os.path.join(d, "case_result.json"), "w"), indent=2)
+        # save the YAML after every round (round_0 = original), for per-round evaluation
+        rdir = os.path.join(loop_dir, "rounds"); os.makedirs(rdir, exist_ok=True)
+        for t in trace:
+            yaml.safe_dump(t["config"], open(os.path.join(rdir, f"round_{t['iteration']}.yaml"), "w"), sort_keys=False)
         # tell evaluate.py which Checkov findings were automated (all if accepted, none if deferred)
         ck_ids = [f["check_id"] for f in (full._scan([original]).get("results") or {}).get("failed_checks", [])]
         json.dump(dict(auto_check_ids=ck_ids if decision == "ACCEPT" else []),
