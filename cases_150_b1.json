@@ -1,0 +1,302 @@
+[
+ {
+  "dataset_file": "fetch_artifacthub/assets/outline_outline.yaml",
+  "configuration_index": 18,
+  "kind": "Ingress",
+  "case": 1
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/kured_kured.yaml",
+  "configuration_index": 5,
+  "kind": "DaemonSet",
+  "case": 2
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/bitnami_discourse.yaml",
+  "configuration_index": 24,
+  "kind": "StatefulSet",
+  "case": 3
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/elastic_kibana.yaml",
+  "configuration_index": 9,
+  "kind": "Job",
+  "case": 4
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/bitnami_rabbitmq.yaml",
+  "configuration_index": 9,
+  "kind": "StatefulSet",
+  "case": 5
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+  "configuration_index": 86,
+  "kind": "Deployment",
+  "case": 6
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/apache-airflow_airflow.yaml",
+  "configuration_index": 26,
+  "kind": "Deployment",
+  "case": 7
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/hashicorp_consul.yaml",
+  "configuration_index": 69,
+  "kind": "Deployment",
+  "case": 8
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/grafana_mimir-distributed.yaml",
+  "configuration_index": 54,
+  "kind": "Deployment",
+  "case": 9
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/bitnami_drupal.yaml",
+  "configuration_index": 12,
+  "kind": "Deployment",
+  "case": 10
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/hashicorp_consul.yaml",
+  "configuration_index": 68,
+  "kind": "Deployment",
+  "case": 11
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/external-secrets-operator_external-secrets.yaml",
+  "configuration_index": 28,
+  "kind": "Deployment",
+  "case": 12
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/bitnami_keycloak.yaml",
+  "configuration_index": 13,
+  "kind": "StatefulSet",
+  "case": 13
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/node-feature-discovery_node-feature-discovery.yaml",
+  "configuration_index": 13,
+  "kind": "Deployment",
+  "case": 14
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/okteto_okteto.yaml",
+  "configuration_index": 3,
+  "kind": "ServiceAccount",
+  "case": 15
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/okteto_okteto.yaml",
+  "configuration_index": 52,
+  "kind": "Deployment",
+  "case": 16
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/nfs-subdir-external-provisioner_nfs-subdir-external-provisioner.yaml",
+  "configuration_index": 6,
+  "kind": "Deployment",
+  "case": 17
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/prometheus-community_prometheus-cloudwatch-exporter.yaml",
+  "configuration_index": 0,
+  "kind": "ServiceAccount",
+  "case": 18
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/bitnami_fluentd.yaml",
+  "configuration_index": 13,
+  "kind": "StatefulSet",
+  "case": 19
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/bitnami_cassandra.yaml",
+  "configuration_index": 7,
+  "kind": "StatefulSet",
+  "case": 20
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/fairwinds-stable_goldilocks.yaml",
+  "configuration_index": 8,
+  "kind": "Deployment",
+  "case": 21
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/zammad_zammad.yaml",
+  "configuration_index": 35,
+  "kind": "Pod",
+  "case": 22
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/makeplane_plane-ce.yaml",
+  "configuration_index": 15,
+  "kind": "Deployment",
+  "case": 23
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/grafana_lgtm-distributed.yaml",
+  "configuration_index": 78,
+  "kind": "Deployment",
+  "case": 24
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/camunda_camunda-platform.yaml",
+  "configuration_index": 50,
+  "kind": "StatefulSet",
+  "case": 25
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/okteto_okteto.yaml",
+  "configuration_index": 69,
+  "kind": "Ingress",
+  "case": 26
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/smallstep_autocert.yaml",
+  "configuration_index": 27,
+  "kind": "Pod",
+  "case": 27
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/dragonfly_dragonfly.yaml",
+  "configuration_index": 25,
+  "kind": "DaemonSet",
+  "case": 28
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/enapter_keydb.yaml",
+  "configuration_index": 5,
+  "kind": "StatefulSet",
+  "case": 29
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/concourse_concourse.yaml",
+  "configuration_index": 17,
+  "kind": "StatefulSet",
+  "case": 30
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/cockroachdb_cockroachdb.yaml",
+  "configuration_index": 19,
+  "kind": "Job",
+  "case": 31
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/datahub_datahub.yaml",
+  "configuration_index": 9,
+  "kind": "Deployment",
+  "case": 32
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/kubeview_kubeview.yaml",
+  "configuration_index": 5,
+  "kind": "Pod",
+  "case": 33
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/atlassian-data-center_confluence.yaml",
+  "configuration_index": 5,
+  "kind": "Pod",
+  "case": 34
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/outline_outline.yaml",
+  "configuration_index": 16,
+  "kind": "StatefulSet",
+  "case": 35
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/outline_outline.yaml",
+  "configuration_index": 1,
+  "kind": "ServiceAccount",
+  "case": 36
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/makeplane_plane-ce.yaml",
+  "configuration_index": 17,
+  "kind": "Deployment",
+  "case": 37
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/grafana_lgtm-distributed.yaml",
+  "configuration_index": 88,
+  "kind": "Deployment",
+  "case": 38
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/cloudposse_istio.yaml",
+  "configuration_index": 48,
+  "kind": "Deployment",
+  "case": 39
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/grafana_loki-stack.yaml",
+  "configuration_index": 14,
+  "kind": "StatefulSet",
+  "case": 40
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/ygqygq2_nacos.yaml",
+  "configuration_index": 16,
+  "kind": "Pod",
+  "case": 41
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/harbor_harbor.yaml",
+  "configuration_index": 24,
+  "kind": "Deployment",
+  "case": 42
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/harbor_harbor.yaml",
+  "configuration_index": 30,
+  "kind": "Ingress",
+  "case": 43
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/grafana_mimir-distributed.yaml",
+  "configuration_index": 51,
+  "kind": "Deployment",
+  "case": 44
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/ollama-helm_ollama.yaml",
+  "configuration_index": 2,
+  "kind": "Deployment",
+  "case": 45
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/cilium_cilium.yaml",
+  "configuration_index": 16,
+  "kind": "Deployment",
+  "case": 46
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/stackstorm_stackstorm-ha.yaml",
+  "configuration_index": 55,
+  "kind": "Job",
+  "case": 47
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/jaegertracing_jaeger-operator.yaml",
+  "configuration_index": 5,
+  "kind": "Deployment",
+  "case": 48
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/datawire_edge-stack.yaml",
+  "configuration_index": 25,
+  "kind": "Deployment",
+  "case": 49
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/smallstep_autocert.yaml",
+  "configuration_index": 28,
+  "kind": "Pod",
+  "case": 50
+ }
+]
