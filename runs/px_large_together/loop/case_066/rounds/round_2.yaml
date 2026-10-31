@@ -1,0 +1,183 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations: {}
+  labels:
+    app: camunda-platform
+    app.kubernetes.io/component: identity
+    app.kubernetes.io/instance: my-camunda-platform
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: camunda-platform
+    app.kubernetes.io/part-of: camunda-platform
+    app.kubernetes.io/version: 8.5.5
+    helm.sh/chart: camunda-platform-10.4.0
+  name: my-camunda-platform-identity
+  namespace: my-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: camunda-platform
+      app.kubernetes.io/component: identity
+      app.kubernetes.io/instance: my-camunda-platform
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: camunda-platform
+      app.kubernetes.io/part-of: camunda-platform
+  strategy:
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        checksum/config: bfed98ce1419df8da3f7614a9926112c0ef2074be8edb3c3fe7e4cc683e02681
+      labels:
+        app: camunda-platform
+        app.kubernetes.io/component: identity
+        app.kubernetes.io/instance: my-camunda-platform
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: camunda-platform
+        app.kubernetes.io/part-of: camunda-platform
+        app.kubernetes.io/version: 8.5.5
+        helm.sh/chart: camunda-platform-10.4.0
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: KEYCLOAK_SETUP_USER
+          value: admin
+        - name: KEYCLOAK_SETUP_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: admin-password
+              name: my-camunda-platform-keycloak
+        - name: KEYCLOAK_USERS_0_USERNAME
+          value: demo
+        - name: KEYCLOAK_USERS_0_PASSWORD
+          value: demo
+        - name: KEYCLOAK_USERS_0_EMAIL
+          value: demo@example.org
+        - name: KEYCLOAK_USERS_0_FIRST_NAME
+          value: Demo
+        - name: KEYCLOAK_USERS_0_LAST_NAME
+          value: User
+        - name: KEYCLOAK_USERS_0_ROLES_0
+          value: Identity
+        - name: KEYCLOAK_USERS_0_ROLES_1
+          value: Operate
+        - name: KEYCLOAK_USERS_0_ROLES_2
+          value: Tasklist
+        - name: KEYCLOAK_USERS_0_ROLES_3
+          value: Optimize
+        - name: KEYCLOAK_USERS_0_ROLES_4
+          value: Web Modeler
+        - name: KEYCLOAK_USERS_0_ROLES_5
+          value: Console
+        volumeMounts:
+        - mountPath: /tmp
+          name: tmp
+        - mountPath: /app/config/application.yaml
+          name: config
+          subPath: application.yaml
+        - mountPath: /etc/secrets/operate-secret
+          name: operate-secret
+          subPath: operate-secret
+        - mountPath: /etc/secrets/console-secret
+          name: console-secret
+          subPath: console-secret
+        - mountPath: /etc/secrets/tasklist-secret
+          name: tasklist-secret
+          subPath: tasklist-secret
+        - mountPath: /etc/secrets/optimize-secret
+          name: optimize-secret
+          subPath: optimize-secret
+        - mountPath: /etc/secrets/connectors-secret
+          name: connectors-secret
+          subPath: connectors-secret
+        - mountPath: /etc/secrets/zeebe-secret
+          name: zeebe-secret
+          subPath: zeebe-secret
+        - mountPath: /etc/secrets/keycloak-admin-password
+          name: keycloak-admin-password
+          subPath: admin-password
+        image: camunda/identity:8.5.5@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /actuator/health
+            port: metrics
+            scheme: HTTP
+          initialDelaySeconds: 60
+          periodSeconds: 60
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: camunda-platform
+        ports:
+        - containerPort: 8080
+          name: http
+          protocol: TCP
+        - containerPort: 8082
+          name: metrics
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 5
+          httpGet:
+            path: /actuator/health
+            port: metrics
+            scheme: HTTP
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: 2000m
+            memory: 2Gi
+          requests:
+            cpu: 600m
+            memory: 400Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+          seccompProfile:
+            type: RuntimeDefault
+      imagePullSecrets: []
+      initContainers: []
+      securityContext:
+        fsGroup: 1001
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: my-camunda-platform-identity
+      volumes:
+      - emptyDir: {}
+        name: tmp
+      - configMap:
+          name: my-camunda-platform-identity-configuration
+        name: config
+      - name: operate-secret
+        secret:
+          secretName: my-camunda-platform-operate-identity-secret
+      - name: console-secret
+        secret:
+          secretName: my-camunda-platform-console-identity-secret
+      - name: tasklist-secret
+        secret:
+          secretName: my-camunda-platform-tasklist-identity-secret
+      - name: optimize-secret
+        secret:
+          secretName: my-camunda-platform-optimize-identity-secret
+      - name: connectors-secret
+        secret:
+          secretName: my-camunda-platform-connectors-identity-secret
+      - name: zeebe-secret
+        secret:
+          secretName: my-camunda-platform-zeebe-identity-secret
+      - name: keycloak-admin-password
+        secret:
+          secretName: my-camunda-platform-keycloak

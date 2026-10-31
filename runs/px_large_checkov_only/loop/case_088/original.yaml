@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ServiceAccount
+automountServiceAccountToken: true
+metadata:
+  name: my-vpa-updater
+  labels:
+    helm.sh/chart: vpa-4.5.0
+    app.kubernetes.io/name: vpa
+    app.kubernetes.io/instance: my-vpa
+    app.kubernetes.io/version: 1.0.0
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/component: updater

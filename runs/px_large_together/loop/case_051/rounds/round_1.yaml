@@ -1,0 +1,93 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: nats-box
+    app.kubernetes.io/instance: my-nats
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: nats
+    app.kubernetes.io/version: 2.10.20
+    helm.sh/chart: nats-1.2.4
+  name: my-nats-box
+  namespace: my-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: nats-box
+      app.kubernetes.io/instance: my-nats
+      app.kubernetes.io/name: nats
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/component: nats-box
+        app.kubernetes.io/instance: my-nats
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: nats
+        app.kubernetes.io/version: 2.10.20
+        helm.sh/chart: nats-1.2.4
+    spec:
+      enableServiceLinks: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        capabilities:
+          drop:
+          - ALL
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - args:
+        - sh
+        - -ec
+        - trap true INT TERM; sleep infinity & wait
+        command:
+        - sh
+        - -ec
+        - "work_dir=\"$(pwd)\"\nmkdir -p \"$XDG_CONFIG_HOME/nats\"\ncd \"$XDG_CONFIG_HOME/nats\"\
+          \nif ! [ -s context ]; then\n  ln -s /etc/nats-contexts context\nfi\nif\
+          \ ! [ -f context.txt ]; then\n  echo -n \"default\" > context.txt\nfi\n\
+          cd \"$work_dir\"\nexec /entrypoint.sh \"$@\"\n"
+        - --
+        image: natsio/nats-box@sha256:<image-digest>
+        name: nats-box
+        imagePullPolicy: Always
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 1000
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          allowPrivilegeEscalation: false
+        resources:
+          requests:
+            memory: 256Mi
+            cpu: 250m
+          limits:
+            memory: 512Mi
+            cpu: 500m
+        livenessProbe:
+          exec:
+            command:
+            - sh
+            - -c
+            - echo ok
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        readinessProbe:
+          exec:
+            command:
+            - sh
+            - -c
+            - echo ok
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - mountPath: /etc/nats-contexts
+          name: contexts
+      automountServiceAccountToken: false
+      volumes:
+      - name: contexts
+        secret:
+          secretName: my-nats-box-contexts

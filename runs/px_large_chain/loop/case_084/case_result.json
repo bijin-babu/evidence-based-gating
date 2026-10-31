@@ -1,0 +1,37 @@
+{
+  "case": 84,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/opsmx_spinnaker.yaml",
+  "configuration_index": 23,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-spinnaker-redis-master"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 16,
+    "kics": 19,
+    "kubescape": 22
+  },
+  "findings_end": {
+    "checkov": 2,
+    "kics": 7,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 815.8,
+  "folder": "loop"
+}

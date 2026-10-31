@@ -1,0 +1,75 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/instance: my-kwatch
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: kwatch
+    app.kubernetes.io/version: v0.10.0
+    helm.sh/chart: kwatch-0.10.0
+  name: my-kwatch
+  namespace: my-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-kwatch
+      app.kubernetes.io/name: kwatch
+  template:
+    metadata:
+      annotations:
+        checksum/config: f9b295a6f8b143e56c38e4b80e290f32cff26c2e0fde9abf71c90505cde664da
+        seccomp.security.alpha.kubernetes.io/pod: docker/default
+      labels:
+        app.kubernetes.io/instance: my-kwatch
+        app.kubernetes.io/name: kwatch
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: CONFIG_FILE
+          value: /config/config.yaml
+        image: ghcr.io/abahmed/kwatch@sha256:<image-digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        name: kwatch
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        resources:
+          limits:
+            cpu: 100m
+            memory: 128Mi
+          requests:
+            cpu: 50m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsGroup: 10000
+          runAsNonRoot: true
+          runAsUser: 10000
+        volumeMounts:
+        - mountPath: /config
+          name: config-volume
+      restartPolicy: Always
+      securityContext:
+        runAsGroup: 10000
+        runAsNonRoot: true
+        runAsUser: 10000
+      serviceAccountName: my-kwatch
+      volumes:
+      - configMap:
+          name: my-kwatch
+        name: config-volume

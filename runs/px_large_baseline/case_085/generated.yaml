@@ -1,0 +1,86 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/instance: my-victoria-metrics-agent
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: victoria-metrics-agent
+    app.kubernetes.io/version: v1.103.0
+    helm.sh/chart: victoria-metrics-agent-0.12.2
+  name: my-victoria-metrics-agent
+  namespace: monitoring
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-victoria-metrics-agent
+      app.kubernetes.io/name: victoria-metrics-agent
+  template:
+    metadata:
+      annotations:
+        checksum/config: ac17140b779a1591b3d9482e3232c2b98991952ef0ab1d8522a15236c5c7701c
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app.kubernetes.io/instance: my-victoria-metrics-agent
+        app.kubernetes.io/name: victoria-metrics-agent
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsUser: 10001
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - args:
+        - --envflag.enable=true
+        - --envflag.prefix=VM_
+        - --loggerFormat=json
+        - --promscrape.config=/config/scrape.yml
+        - --remoteWrite.tmpDataPath=/tmpData
+        image: victoriametrics/vmagent@sha256:<digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          initialDelaySeconds: 5
+          periodSeconds: 15
+          tcpSocket:
+            port: http
+          timeoutSeconds: 5
+        name: vmagent
+        ports:
+        - containerPort: 8429
+          name: http
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: http
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 15
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsUser: 10001
+          runAsNonRoot: true
+        volumeMounts:
+        - mountPath: /tmpData
+          name: tmpdata
+        - mountPath: /config
+          name: config
+        workingDir: /
+        resources:
+          requests:
+            memory: 256Mi
+            cpu: 100m
+          limits:
+            memory: 512Mi
+            cpu: 200m
+      serviceAccountName: my-victoria-metrics-agent
+      volumes:
+      - emptyDir: {}
+        name: tmpdata
+      - configMap:
+          name: my-victoria-metrics-agent-config
+        name: config

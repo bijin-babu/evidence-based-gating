@@ -1,0 +1,31 @@
+{
+  "case": 96,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+  "configuration_index": 83,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-sentry-snuba-consumer"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 18
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 249.7,
+  "folder": "gated"
+}

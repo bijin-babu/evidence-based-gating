@@ -1,0 +1,37 @@
+{
+  "case": 100,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/stackstorm_stackstorm-ha.yaml",
+  "configuration_index": 45,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-stackstorm-ha-st2client"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 21,
+    "kics": 22,
+    "kubescape": 22
+  },
+  "findings_end": {
+    "checkov": 2,
+    "kics": 5,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 315.5,
+  "folder": "loop"
+}

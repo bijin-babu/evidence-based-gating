@@ -1,0 +1,37 @@
+{
+  "case": 72,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/cowboysysop_vertical-pod-autoscaler.yaml",
+  "configuration_index": 14,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-vertical-pod-autoscaler-admission-controller"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 2,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 12,
+    "kics": 17,
+    "kubescape": 20
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 6,
+    "kubescape": 9
+  },
+  "no_scanner_worse": true,
+  "seconds": 190.0,
+  "folder": "gated"
+}

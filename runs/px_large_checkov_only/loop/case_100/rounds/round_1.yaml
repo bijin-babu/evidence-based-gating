@@ -1,0 +1,181 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: backend
+    app.kubernetes.io/instance: my-stackstorm-ha
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: st2client
+    app.kubernetes.io/part-of: stackstorm
+    app.kubernetes.io/version: '3.8'
+    helm.sh/chart: stackstorm-ha-1.1.0
+  name: my-stackstorm-ha-st2client
+  namespace: custom-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-stackstorm-ha
+      app.kubernetes.io/name: st2client
+  template:
+    metadata:
+      annotations:
+        checksum/auth: ac1f533395c3ae39ec383fdd5999ba9dc6c43786fca3835f2d5df63c21891054
+        checksum/config: 3cf0b3c55d12ae0bae09152a641613a976bc6a09c3df2a0bdc72162fe44d27f8
+        checksum/datastore-key: 64bcf7bb1c494765f699982fb82187f5926ade2d228036efc992e4784edd8583
+        checksum/packs: 37da1ec093c61296d92f089b70584e1a3fe0bc36a43fedf90441e49c439e7c1b
+        checksum/rbac: 01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
+        checksum/ssh: 4b68ae60d45683aaf1deadcfc231824458cb6d84eb4a66c84dccc27f181ef070
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app.kubernetes.io/component: backend
+        app.kubernetes.io/instance: my-stackstorm-ha
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: st2client
+        app.kubernetes.io/part-of: stackstorm
+        app.kubernetes.io/version: '3.8'
+        helm.sh/chart: stackstorm-ha-1.1.0
+    spec:
+      containers:
+      - command:
+        - bash
+        - -ec
+        - while true; do sleep 999; done
+        env:
+        - name: ST2CLIENT
+          value: '1'
+        envFrom:
+        - configMapRef:
+            name: my-stackstorm-ha-st2-urls
+        image: stackstorm/st2actionrunner@sha256:<digest>
+        imagePullPolicy: Always
+        lifecycle:
+          postStart:
+            exec:
+              command:
+              - /bin/bash
+              - /post-start.sh
+        name: st2client
+        resources:
+          requests:
+            cpu: 5m
+            memory: 5Mi
+          limits:
+            cpu: 100m
+            memory: 100Mi
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 1000
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - mountPath: /etc/st2/st2.docker.conf
+          name: st2-config-vol
+          subPath: st2.docker.conf
+        - mountPath: /etc/st2/st2.user.conf
+          name: st2-config-vol
+          subPath: st2.user.conf
+        - mountPath: /root/.st2/
+          name: st2client-config-vol
+        - mountPath: /home/stanley/.ssh-key-vol/
+          name: st2-ssh-key-vol
+        - mountPath: /etc/st2/keys
+          name: st2-encryption-key-vol
+          readOnly: true
+        - mountPath: /opt/stackstorm/configs/
+          name: st2-pack-configs-vol
+          readOnly: false
+        - mountPath: /post-start.sh
+          name: st2-post-start-script-vol
+          subPath: post-start.sh
+        livenessProbe:
+          exec:
+            command:
+            - cat
+            - /tmp/healthy
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        readinessProbe:
+          exec:
+            command:
+            - cat
+            - /tmp/ready
+          initialDelaySeconds: 5
+          periodSeconds: 5
+      initContainers:
+      - command:
+        - sh
+        - -ec
+        - 'cat <<EOT > /root/.st2/config
+
+          [credentials]
+
+          username = ${ST2_AUTH_USERNAME}
+
+          password = ${ST2_AUTH_PASSWORD}
+
+
+          EOT
+
+          '
+        envFrom:
+        - configMapRef:
+            name: my-stackstorm-ha-st2-urls
+        - secretRef:
+            name: my-stackstorm-ha-st2-auth
+        image: stackstorm/st2actionrunner@sha256:<digest>
+        imagePullPolicy: Always
+        name: generate-st2client-config
+        resources:
+          requests:
+            cpu: 5m
+            memory: 5Mi
+          limits:
+            cpu: 100m
+            memory: 100Mi
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 1000
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - mountPath: /root/.st2/
+          name: st2client-config-vol
+      volumes:
+      - name: st2-encryption-key-vol
+        secret:
+          items:
+          - key: datastore_crypto_key
+            path: datastore_key.json
+          secretName: my-stackstorm-ha-st2-datastore-crypto-key
+      - configMap:
+          name: my-stackstorm-ha-st2-config
+        name: st2-config-vol
+      - emptyDir:
+          medium: Memory
+        name: st2client-config-vol
+      - name: st2-ssh-key-vol
+        secret:
+          items:
+          - key: private_key
+            mode: 256
+            path: stanley_rsa
+          secretName: my-stackstorm-ha-st2-ssh
+      - configMap:
+          name: my-stackstorm-ha-st2-pack-configs
+        name: st2-pack-configs-vol
+      - configMap:
+          name: my-stackstorm-ha-st2client-post-start-script
+        name: st2-post-start-script-vol
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault

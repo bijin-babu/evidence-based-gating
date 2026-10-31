@@ -1,0 +1,81 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-vertical-pod-autoscaler-admission-controller
+  labels:
+    helm.sh/chart: vertical-pod-autoscaler-9.9.0
+    app.kubernetes.io/name: vertical-pod-autoscaler
+    app.kubernetes.io/instance: my-vertical-pod-autoscaler
+    app.kubernetes.io/version: 1.2.1
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/component: admission-controller
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: vertical-pod-autoscaler
+      app.kubernetes.io/instance: my-vertical-pod-autoscaler
+      app.kubernetes.io/component: admission-controller
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: vertical-pod-autoscaler
+        app.kubernetes.io/instance: my-vertical-pod-autoscaler
+        app.kubernetes.io/component: admission-controller
+      annotations:
+        checksum/tls-secret: ca9725211c8441f3586abcb415d562db4bcd9425d08d73e47dde8c0b05eaeb46
+    spec:
+      serviceAccountName: my-vertical-pod-autoscaler-admission-controller
+      securityContext:
+        runAsGroup: 65534
+        runAsNonRoot: true
+        runAsUser: 65534
+      containers:
+      - name: admission-controller
+        securityContext: {}
+        image: registry.k8s.io/autoscaling/vpa-admission-controller:1.2.1
+        imagePullPolicy: IfNotPresent
+        args:
+        - --address=:8944
+        - --port=8000
+        - --client-ca-file=/tls-secret/ca.crt
+        - --tls-cert-file=/tls-secret/tls.crt
+        - --tls-private-key=/tls-secret/tls.key
+        - --v=2
+        env:
+        - name: NAMESPACE
+          value: default
+        ports:
+        - name: https
+          containerPort: 8000
+          protocol: TCP
+        - name: http-metrics
+          containerPort: 8944
+          protocol: TCP
+        livenessProbe:
+          httpGet:
+            path: /health-check
+            port: http-metrics
+          initialDelaySeconds: 0
+          periodSeconds: 10
+          timeoutSeconds: 1
+          failureThreshold: 3
+          successThreshold: 1
+        readinessProbe:
+          httpGet:
+            path: /health-check
+            port: http-metrics
+          initialDelaySeconds: 0
+          periodSeconds: 10
+          timeoutSeconds: 1
+          failureThreshold: 3
+          successThreshold: 1
+        resources: {}
+        volumeMounts:
+        - name: tls-secret
+          mountPath: /tls-secret
+          readOnly: true
+      volumes:
+      - name: tls-secret
+        secret:
+          secretName: my-vertical-pod-autoscaler-admission-controller-tls

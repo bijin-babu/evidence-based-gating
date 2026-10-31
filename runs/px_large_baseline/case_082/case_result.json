@@ -1,0 +1,20 @@
+{
+  "case": 82,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/kwatch_kwatch.yaml",
+  "configuration_index": 4,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-kwatch"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 82.0,
+  "initial_failed": 12,
+  "final_failed": 2
+}

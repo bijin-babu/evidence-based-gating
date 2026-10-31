@@ -1,0 +1,20 @@
+{
+  "case": 91,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/okteto_okteto.yaml",
+  "configuration_index": 60,
+  "resource": {
+    "kind": "CronJob",
+    "name": "my-okteto-gc"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 83.9,
+  "initial_failed": 18,
+  "final_failed": 3
+}

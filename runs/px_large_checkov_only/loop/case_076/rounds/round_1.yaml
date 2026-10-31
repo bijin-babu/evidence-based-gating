@@ -1,0 +1,65 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    helm.sh/hook: test
+  labels:
+    app: qdrant
+    app.kubernetes.io/instance: my-qdrant
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: qdrant
+    app.kubernetes.io/version: v1.11.3
+    helm.sh/chart: qdrant-1.11.3
+  name: my-qdrant-test-db-interaction
+  namespace: my-namespace
+spec:
+  containers:
+  - args:
+    - bash
+    - /app/entrypoint.sh
+    image: registry.suse.com/bci/bci-base@sha256:abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
+    name: test-script
+    volumeMounts:
+    - mountPath: /app
+      name: test-script
+    securityContext:
+      runAsNonRoot: true
+      runAsUser: 1000
+      readOnlyRootFilesystem: true
+      capabilities:
+        drop:
+        - ALL
+      allowPrivilegeEscalation: false
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 500m
+        memory: 256Mi
+    readinessProbe:
+      exec:
+        command:
+        - cat
+        - /tmp/healthy
+      initialDelaySeconds: 5
+      periodSeconds: 5
+    livenessProbe:
+      exec:
+        command:
+        - cat
+        - /tmp/alive
+      initialDelaySeconds: 15
+      periodSeconds: 20
+  restartPolicy: Never
+  serviceAccountName: my-qdrant
+  automountServiceAccountToken: false
+  securityContext:
+    runAsUser: 1000
+    runAsNonRoot: true
+    seccompProfile:
+      type: RuntimeDefault
+  volumes:
+  - configMap:
+      name: my-qdrant-test-db-interaction
+    name: test-script

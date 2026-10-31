@@ -1,0 +1,196 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels:
+    app.kubernetes.io/component: zookeeper
+    app.kubernetes.io/instance: my-zookeeper
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: zookeeper
+    app.kubernetes.io/version: 3.9.2
+    helm.sh/chart: zookeeper-13.4.12
+    role: zookeeper
+  name: my-zookeeper
+  namespace: my-namespace
+spec:
+  podManagementPolicy: Parallel
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: zookeeper
+      app.kubernetes.io/instance: my-zookeeper
+      app.kubernetes.io/name: zookeeper
+  serviceName: my-zookeeper-headless
+  template:
+    metadata:
+      annotations: null
+      labels:
+        app.kubernetes.io/component: zookeeper
+        app.kubernetes.io/instance: my-zookeeper
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: zookeeper
+        app.kubernetes.io/version: 3.9.2
+        helm.sh/chart: zookeeper-13.4.12
+    spec:
+      affinity:
+        nodeAffinity: null
+        podAffinity: null
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - podAffinityTerm:
+              labelSelector:
+                matchLabels:
+                  app.kubernetes.io/component: zookeeper
+                  app.kubernetes.io/instance: my-zookeeper
+                  app.kubernetes.io/name: zookeeper
+              topologyKey: kubernetes.io/hostname
+            weight: 1
+      automountServiceAccountToken: false
+      containers:
+      - command:
+        - /scripts/setup.sh
+        env:
+        - name: BITNAMI_DEBUG
+          value: 'false'
+        - name: ZOO_DATA_LOG_DIR
+          value: ''
+        - name: ZOO_PORT_NUMBER
+          value: '2181'
+        - name: ZOO_TICK_TIME
+          value: '2000'
+        - name: ZOO_INIT_LIMIT
+          value: '10'
+        - name: ZOO_SYNC_LIMIT
+          value: '5'
+        - name: ZOO_PRE_ALLOC_SIZE
+          value: '65536'
+        - name: ZOO_SNAPCOUNT
+          value: '100000'
+        - name: ZOO_MAX_CLIENT_CNXNS
+          value: '60'
+        - name: ZOO_4LW_COMMANDS_WHITELIST
+          value: srvr, mntr, ruok
+        - name: ZOO_LISTEN_ALLIPS_ENABLED
+          value: 'no'
+        - name: ZOO_AUTOPURGE_INTERVAL
+          value: '1'
+        - name: ZOO_AUTOPURGE_RETAIN_COUNT
+          value: '10'
+        - name: ZOO_MAX_SESSION_TIMEOUT
+          value: '40000'
+        - name: ZOO_SERVERS
+          value: my-zookeeper-0.my-zookeeper-headless.default.svc.cluster.local:2888:3888::1
+        - name: ZOO_ENABLE_AUTH
+          value: 'no'
+        - name: ZOO_ENABLE_QUORUM_AUTH
+          value: 'no'
+        - name: ZOO_HEAP_SIZE
+          value: '1024'
+        - name: ZOO_LOG_LEVEL
+          value: ERROR
+        - name: ALLOW_ANONYMOUS_LOGIN
+          value: 'yes'
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.name
+        - name: ZOO_ADMIN_SERVER_PORT_NUMBER
+          value: '8080'
+        image: docker.io/bitnami/zookeeper@sha256:d64d3505b0d6450ec4c40216ba64327c1d1b802a18718d7a8b254e1c8cf7844b
+        imagePullPolicy: Always
+        livenessProbe:
+          exec:
+            command:
+            - /bin/bash
+            - -ec
+            - ZOO_HC_TIMEOUT=3 /opt/bitnami/scripts/zookeeper/healthcheck.sh
+          failureThreshold: 6
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 5
+        name: zookeeper
+        ports:
+        - containerPort: 2181
+          name: client
+        - containerPort: 8080
+          name: http-admin
+        readinessProbe:
+          exec:
+            command:
+            - /bin/bash
+            - -ec
+            - ZOO_HC_TIMEOUT=2 /opt/bitnami/scripts/zookeeper/healthcheck.sh
+          failureThreshold: 6
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 5
+        resources:
+          limits:
+            cpu: 375m
+            ephemeral-storage: 2Gi
+            memory: 384Mi
+          requests:
+            cpu: 250m
+            ephemeral-storage: 50Mi
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: true
+          runAsGroup: 1001
+          runAsNonRoot: true
+          runAsUser: 10001
+          seLinuxOptions: {}
+          seccompProfile:
+            type: RuntimeDefault
+        volumeMounts:
+        - mountPath: /tmp
+          name: empty-dir
+          subPath: tmp-dir
+        - mountPath: /opt/bitnami/zookeeper/conf
+          name: empty-dir
+          subPath: app-conf-dir
+        - mountPath: /opt/bitnami/zookeeper/logs
+          name: empty-dir
+          subPath: app-logs-dir
+        - mountPath: /scripts/setup.sh
+          name: scripts
+          subPath: setup.sh
+        - mountPath: /bitnami/zookeeper
+          name: data
+      enableServiceLinks: true
+      initContainers: null
+      securityContext:
+        fsGroup: 1001
+        fsGroupChangePolicy: Always
+        supplementalGroups: []
+        sysctls: []
+        runAsUser: 10001
+      serviceAccountName: my-zookeeper
+      volumes:
+      - emptyDir: {}
+        name: empty-dir
+      - configMap:
+          defaultMode: 493
+          name: my-zookeeper-scripts
+        name: scripts
+  updateStrategy:
+    rollingUpdate: {}
+    type: RollingUpdate
+  volumeClaimTemplates:
+  - apiVersion: v1
+    kind: PersistentVolumeClaim
+    metadata:
+      name: data
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 8Gi

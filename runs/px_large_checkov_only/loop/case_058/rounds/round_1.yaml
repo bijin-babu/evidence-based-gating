@@ -1,0 +1,51 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    helm.sh/hook: test
+  labels:
+    app.kubernetes.io/instance: my-uptime-kuma
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: uptime-kuma
+    app.kubernetes.io/version: 1.23.13
+    helm.sh/chart: uptime-kuma-2.19.4
+  name: my-uptime-kuma-test-connection
+  namespace: custom-namespace
+spec:
+  containers:
+  - args:
+    - my-uptime-kuma:3001
+    command:
+    - wget
+    image: busybox@sha256:<digest>
+    name: wget
+    securityContext:
+      allowPrivilegeEscalation: false
+      runAsNonRoot: true
+      runAsUser: 1000
+      readOnlyRootFilesystem: true
+      capabilities:
+        drop:
+        - ALL
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 200m
+        memory: 256Mi
+    livenessProbe:
+      tcpSocket:
+        port: 3001
+      initialDelaySeconds: 5
+      periodSeconds: 10
+    readinessProbe:
+      tcpSocket:
+        port: 3001
+      initialDelaySeconds: 5
+      periodSeconds: 10
+  securityContext:
+    runAsUser: 1000
+    runAsNonRoot: true
+  restartPolicy: Never
+  automountServiceAccountToken: false

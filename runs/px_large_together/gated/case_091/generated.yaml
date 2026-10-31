@@ -1,0 +1,109 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  labels:
+    app.kubernetes.io/component: gc
+    app.kubernetes.io/instance: my-okteto
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: my-okteto-gc
+    app.kubernetes.io/part-of: okteto
+    helm.sh/chart: okteto-1.24.2
+  name: my-okteto-gc
+  namespace: my-namespace
+spec:
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    metadata:
+      labels:
+        app.kubernetes.io/component: gc
+        app.kubernetes.io/part-of: okteto
+    spec:
+      activeDeadlineSeconds: 3300
+      automountServiceAccountToken: false
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/component: gc
+            app.kubernetes.io/part-of: okteto
+        spec:
+          affinity:
+            nodeAffinity:
+              preferredDuringSchedulingIgnoredDuringExecution:
+              - preference:
+                  matchExpressions:
+                  - key: dev.okteto.com/overloaded
+                    operator: DoesNotExist
+                weight: 50
+          containers:
+          - args:
+            - gc
+            env:
+            - name: OKTETO_INGRESS_INTERNAL_IP
+              valueFrom:
+                secretKeyRef:
+                  key: ingress-internal-ip
+                  name: my-okteto
+            - name: OKTETO_BUILDKIT_INTERNAL_IP
+              valueFrom:
+                secretKeyRef:
+                  key: buildkit-internal-ip
+                  name: my-okteto
+            envFrom:
+            - configMapRef:
+                name: my-okteto
+            - secretRef:
+                name: my-okteto
+            - secretRef:
+                name: okteto-cloud-secret
+                optional: true
+            image: okteto/backend@sha256:<IMAGE_DIGEST>
+            imagePullPolicy: Always
+            name: gc
+            resources:
+              limits:
+                cpu: 500m
+                memory: 512Mi
+              requests:
+                cpu: 200m
+                memory: 256Mi
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop:
+                - ALL
+              readOnlyRootFilesystem: true
+              runAsNonRoot: true
+              runAsUser: 10000
+            volumeMounts:
+            - mountPath: /run/secrets/tls
+              name: tls-certs
+              readOnly: true
+            - mountPath: /run/secrets/okteto-ingress-internal-ip
+              name: ingress-internal-ip-secret
+              readOnly: true
+            - mountPath: /run/secrets/okteto-buildkit-internal-ip
+              name: buildkit-internal-ip-secret
+              readOnly: true
+          nodeSelector: null
+          priorityClassName: null
+          restartPolicy: Never
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10000
+            seccompProfile:
+              type: RuntimeDefault
+          serviceAccountName: my-okteto
+          tolerations: null
+          volumes:
+          - name: tls-certs
+            secret:
+              defaultMode: 420
+              secretName: default-ssl-certificate-selfsigned
+          - name: ingress-internal-ip-secret
+            secret:
+              secretName: my-okteto
+          - name: buildkit-internal-ip-secret
+            secret:
+              secretName: my-okteto
+  schedule: '@hourly'
+  startingDeadlineSeconds: 120

@@ -1,0 +1,88 @@
+[
+  {
+    "iteration": 0,
+    "findings": {
+      "checkov": 15,
+      "kics": 21,
+      "kubescape": 24
+    },
+    "total": 60,
+    "changed": false,
+    "scanner_errors": {},
+    "chain_steps": [
+      {
+        "scanner": "checkov",
+        "findings": 15
+      },
+      {
+        "scanner": "kics",
+        "findings": 9
+      },
+      {
+        "scanner": "kubescape",
+        "findings": 12
+      }
+    ]
+  },
+  {
+    "iteration": 1,
+    "findings": {
+      "checkov": 2,
+      "kics": 9,
+      "kubescape": 12
+    },
+    "total": 23,
+    "changed": true,
+    "scanner_errors": {},
+    "chain_steps": [
+      {
+        "scanner": "checkov",
+        "findings": 2
+      },
+      {
+        "scanner": "kics",
+        "findings": 8
+      },
+      {
+        "scanner": "kubescape",
+        "findings": 11
+      }
+    ]
+  },
+  {
+    "iteration": 2,
+    "findings": {
+      "checkov": 1,
+      "kics": 7,
+      "kubescape": 10
+    },
+    "total": 18,
+    "changed": true,
+    "scanner_errors": {},
+    "chain_steps": [
+      {
+        "scanner": "checkov",
+        "findings": 1
+      },
+      {
+        "scanner": "kics",
+        "findings": 7
+      },
+      {
+        "scanner": "kubescape",
+        "findings": 10
+      }
+    ]
+  },
+  {
+    "iteration": 3,
+    "findings": {
+      "checkov": 1,
+      "kics": 7,
+      "kubescape": 10
+    },
+    "total": 18,
+    "changed": true,
+    "scanner_errors": {}
+  }
+]

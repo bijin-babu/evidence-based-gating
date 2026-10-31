@@ -1,0 +1,20 @@
+{
+  "case": 81,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/k8tz_k8tz.yaml",
+  "configuration_index": 8,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-k8tz-health-test"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 79.6,
+  "initial_failed": 19,
+  "final_failed": 2
+}

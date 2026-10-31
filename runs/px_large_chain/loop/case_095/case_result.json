@@ -1,0 +1,37 @@
+{
+  "case": 95,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/deliveryhero_locust.yaml",
+  "configuration_index": 7,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-locust-worker"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 16,
+    "kics": 21,
+    "kubescape": 24
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 5,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 777.8,
+  "folder": "loop"
+}

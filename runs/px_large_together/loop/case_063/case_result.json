@@ -1,0 +1,37 @@
+{
+  "case": 63,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/grafana_mimir-distributed.yaml",
+  "configuration_index": 50,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-mimir-distributed-overrides-exporter"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 2,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 7,
+    "kics": 10,
+    "kubescape": 15
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 191.9,
+  "folder": "loop"
+}

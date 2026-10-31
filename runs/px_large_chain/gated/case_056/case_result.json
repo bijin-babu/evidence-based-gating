@@ -1,0 +1,37 @@
+{
+  "case": 56,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/grafana_lgtm-distributed.yaml",
+  "configuration_index": 83,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-lgtm-distributed-mimir-nginx"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 8,
+    "kics": 13,
+    "kubescape": 18
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 777.9,
+  "folder": "gated"
+}

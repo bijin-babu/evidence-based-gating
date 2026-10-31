@@ -1,12 +1,42 @@
 [
   {
-    "case": 1,
+    "case": 51,
     "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/outline_outline.yaml",
-    "configuration_index": 18,
+    "dataset_file": "fetch_artifacthub/assets/nats_nats.yaml",
+    "configuration_index": 5,
     "resource": {
-      "kind": "Ingress",
-      "name": "my-outline-minio"
+      "kind": "Deployment",
+      "name": "my-nats-box"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "not_converged",
+    "iterations": 3,
+    "llm_calls": 3,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 20
+    },
+    "findings_end": {
+      "checkov": 1
+    },
+    "no_scanner_worse": true,
+    "seconds": 276.5
+  },
+  {
+    "case": 52,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/onepassword-connect_connect.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Service",
+      "name": "onepassword-connect"
     },
     "feedback": "together",
     "model": "pixtral-large",
@@ -27,16 +57,16 @@
       "checkov": 0
     },
     "no_scanner_worse": true,
-    "seconds": 136.6
+    "seconds": 74.5
   },
   {
-    "case": 2,
+    "case": 53,
     "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/kured_kured.yaml",
-    "configuration_index": 5,
+    "dataset_file": "fetch_artifacthub/assets/backube-helm-charts_volsync.yaml",
+    "configuration_index": 11,
     "resource": {
-      "kind": "DaemonSet",
-      "name": "my-kured"
+      "kind": "Deployment",
+      "name": "my-volsync"
     },
     "feedback": "together",
     "model": "pixtral-large",
@@ -46,57 +76,27 @@
       "checkov"
     ],
     "status": "converged_stable",
-    "iterations": 3,
-    "llm_calls": 3,
+    "iterations": 2,
+    "llm_calls": 2,
     "decision": "ACCEPT",
     "output_unchanged": false,
     "findings_start": {
-      "checkov": 16
+      "checkov": 8
     },
     "findings_end": {
       "checkov": 1
     },
     "no_scanner_worse": true,
-    "seconds": 251.6
+    "seconds": 175.3
   },
   {
-    "case": 3,
+    "case": 54,
     "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/bitnami_discourse.yaml",
-    "configuration_index": 24,
+    "dataset_file": "fetch_artifacthub/assets/hirosystems_stacks-blockchain.yaml",
+    "configuration_index": 0,
     "resource": {
-      "kind": "StatefulSet",
-      "name": "my-discourse-redis-master"
-    },
-    "feedback": "together",
-    "model": "pixtral-large",
-    "temperature": 0.5,
-    "max_iter": 3,
-    "scanners": [
-      "checkov"
-    ],
-    "status": "not_converged",
-    "iterations": 3,
-    "llm_calls": 3,
-    "decision": "DEFER",
-    "output_unchanged": false,
-    "findings_start": {
-      "checkov": 6
-    },
-    "findings_end": {
-      "checkov": 1
-    },
-    "no_scanner_worse": true,
-    "seconds": 284.7
-  },
-  {
-    "case": 4,
-    "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/elastic_kibana.yaml",
-    "configuration_index": 9,
-    "resource": {
-      "kind": "Job",
-      "name": "post-delete-my-kibana-kibana"
+      "kind": "ServiceAccount",
+      "name": "my-stacks-blockchain"
     },
     "feedback": "together",
     "model": "pixtral-large",
@@ -106,27 +106,87 @@
       "checkov"
     ],
     "status": "converged_clean",
-    "iterations": 2,
-    "llm_calls": 2,
+    "iterations": 1,
+    "llm_calls": 1,
     "decision": "ACCEPT",
     "output_unchanged": false,
     "findings_start": {
-      "checkov": 18
+      "checkov": 1
     },
     "findings_end": {
       "checkov": 0
     },
     "no_scanner_worse": true,
-    "seconds": 160.2
+    "seconds": 74.2
   },
   {
-    "case": 5,
+    "case": 55,
     "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/bitnami_rabbitmq.yaml",
-    "configuration_index": 9,
+    "dataset_file": "fetch_artifacthub/assets/metallb_metallb.yaml",
+    "configuration_index": 22,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-metallb-controller"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_stable",
+    "iterations": 2,
+    "llm_calls": 2,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 10
+    },
+    "findings_end": {
+      "checkov": 1
+    },
+    "no_scanner_worse": true,
+    "seconds": 169.0
+  },
+  {
+    "case": 56,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/grafana_lgtm-distributed.yaml",
+    "configuration_index": 83,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-lgtm-distributed-mimir-nginx"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_stable",
+    "iterations": 2,
+    "llm_calls": 2,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 8
+    },
+    "findings_end": {
+      "checkov": 1
+    },
+    "no_scanner_worse": true,
+    "seconds": 172.7
+  },
+  {
+    "case": 57,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/superset_superset.yaml",
+    "configuration_index": 15,
     "resource": {
       "kind": "StatefulSet",
-      "name": "my-rabbitmq"
+      "name": "my-superset-redis-master"
     },
     "feedback": "together",
     "model": "pixtral-large",
@@ -139,6 +199,336 @@
     "iterations": 3,
     "llm_calls": 3,
     "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 15
+    },
+    "findings_end": {
+      "checkov": 2
+    },
+    "no_scanner_worse": true,
+    "seconds": 267.0
+  },
+  {
+    "case": 58,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/uptime-kuma_uptime-kuma.yaml",
+    "configuration_index": 3,
+    "resource": {
+      "kind": "Pod",
+      "name": "my-uptime-kuma-test-connection"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_stable",
+    "iterations": 3,
+    "llm_calls": 3,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 20
+    },
+    "findings_end": {
+      "checkov": 1
+    },
+    "no_scanner_worse": true,
+    "seconds": 230.7
+  },
+  {
+    "case": 59,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/grafana_mimir-distributed.yaml",
+    "configuration_index": 60,
+    "resource": {
+      "kind": "StatefulSet",
+      "name": "my-mimir-distributed-store-gateway-zone-a"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_stable",
+    "iterations": 2,
+    "llm_calls": 2,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 8
+    },
+    "findings_end": {
+      "checkov": 1
+    },
+    "no_scanner_worse": true,
+    "seconds": 184.0
+  },
+  {
+    "case": 60,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/kyverno_kyverno.yaml",
+    "configuration_index": 64,
+    "resource": {
+      "kind": "CronJob",
+      "name": "kyverno-cleanup-cluster-ephemeral-reports"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_clean",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 11
+    },
+    "findings_end": {
+      "checkov": 0
+    },
+    "no_scanner_worse": true,
+    "seconds": 81.1
+  },
+  {
+    "case": 61,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/strimzi_strimzi-kafka-operator.yaml",
+    "configuration_index": 16,
+    "resource": {
+      "kind": "Deployment",
+      "name": "strimzi-cluster-operator"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_stable",
+    "iterations": 2,
+    "llm_calls": 2,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 14
+    },
+    "findings_end": {
+      "checkov": 1
+    },
+    "no_scanner_worse": true,
+    "seconds": 199.2
+  },
+  {
+    "case": 62,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/bitnami_zookeeper.yaml",
+    "configuration_index": 6,
+    "resource": {
+      "kind": "StatefulSet",
+      "name": "my-zookeeper"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_stable",
+    "iterations": 2,
+    "llm_calls": 2,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 5
+    },
+    "findings_end": {
+      "checkov": 1
+    },
+    "no_scanner_worse": true,
+    "seconds": 193.8
+  },
+  {
+    "case": 63,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/grafana_mimir-distributed.yaml",
+    "configuration_index": 50,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-mimir-distributed-overrides-exporter"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_stable",
+    "iterations": 2,
+    "llm_calls": 2,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 7
+    },
+    "findings_end": {
+      "checkov": 1
+    },
+    "no_scanner_worse": true,
+    "seconds": 171.0
+  },
+  {
+    "case": 64,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/redpanda-data_redpanda.yaml",
+    "configuration_index": 31,
+    "resource": {
+      "kind": "Pod",
+      "name": "my-redpanda-test-kafka-nodelete"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "not_converged",
+    "iterations": 3,
+    "llm_calls": 3,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 17
+    },
+    "findings_end": {
+      "checkov": 1
+    },
+    "no_scanner_worse": true,
+    "seconds": 256.4
+  },
+  {
+    "case": 65,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/cloudposse_istio.yaml",
+    "configuration_index": 49,
+    "resource": {
+      "kind": "Deployment",
+      "name": "istio-sidecar-injector"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_stable",
+    "iterations": 3,
+    "llm_calls": 3,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 17
+    },
+    "findings_end": {
+      "checkov": 1
+    },
+    "no_scanner_worse": true,
+    "seconds": 258.5
+  },
+  {
+    "case": 66,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/camunda_camunda-platform.yaml",
+    "configuration_index": 45,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-camunda-platform-identity"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_stable",
+    "iterations": 3,
+    "llm_calls": 3,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 10
+    },
+    "findings_end": {
+      "checkov": 1
+    },
+    "no_scanner_worse": true,
+    "seconds": 308.4
+  },
+  {
+    "case": 67,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/seaweedfs_seaweedfs.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "ServiceAccount",
+      "name": "seaweedfs"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_clean",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1
+    },
+    "findings_end": {
+      "checkov": 0
+    },
+    "no_scanner_worse": true,
+    "seconds": 73.9
+  },
+  {
+    "case": 68,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/ory_kratos.yaml",
+    "configuration_index": 5,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-kratos"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_stable",
+    "iterations": 3,
+    "llm_calls": 3,
+    "decision": "ACCEPT",
     "output_unchanged": false,
     "findings_start": {
       "checkov": 7
@@ -147,16 +537,16 @@
       "checkov": 2
     },
     "no_scanner_worse": true,
-    "seconds": 321.1
+    "seconds": 273.8
   },
   {
-    "case": 6,
+    "case": 69,
     "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
-    "configuration_index": 86,
+    "dataset_file": "fetch_artifacthub/assets/artifact-hub_artifact-hub.yaml",
+    "configuration_index": 14,
     "resource": {
-      "kind": "Deployment",
-      "name": "my-sentry-snuba-generic-metrics-sets-consumer"
+      "kind": "StatefulSet",
+      "name": "my-artifact-hub-postgresql"
     },
     "feedback": "together",
     "model": "pixtral-large",
@@ -169,174 +559,84 @@
     "iterations": 3,
     "llm_calls": 3,
     "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 15
+    },
+    "findings_end": {
+      "checkov": 2
+    },
+    "no_scanner_worse": true,
+    "seconds": 262.4
+  },
+  {
+    "case": 70,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/codecentric_keycloakx.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "ServiceAccount",
+      "name": "my-keycloakx"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_clean",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1
+    },
+    "findings_end": {
+      "checkov": 0
+    },
+    "no_scanner_worse": true,
+    "seconds": 74.7
+  },
+  {
+    "case": 71,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/fluent_fluent-bit.yaml",
+    "configuration_index": 5,
+    "resource": {
+      "kind": "DaemonSet",
+      "name": "my-fluent-bit"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_stable",
+    "iterations": 3,
+    "llm_calls": 3,
+    "decision": "ACCEPT",
     "output_unchanged": false,
     "findings_start": {
       "checkov": 18
     },
     "findings_end": {
-      "checkov": 2
-    },
-    "no_scanner_worse": true,
-    "seconds": 252.3
-  },
-  {
-    "case": 7,
-    "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/apache-airflow_airflow.yaml",
-    "configuration_index": 26,
-    "resource": {
-      "kind": "Deployment",
-      "name": "my-airflow-webserver"
-    },
-    "feedback": "together",
-    "model": "pixtral-large",
-    "temperature": 0.5,
-    "max_iter": 3,
-    "scanners": [
-      "checkov"
-    ],
-    "status": "not_converged",
-    "iterations": 3,
-    "llm_calls": 3,
-    "decision": "DEFER",
-    "output_unchanged": false,
-    "findings_start": {
-      "checkov": 10
-    },
-    "findings_end": {
-      "checkov": 2
-    },
-    "no_scanner_worse": true,
-    "seconds": 316.2
-  },
-  {
-    "case": 8,
-    "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/hashicorp_consul.yaml",
-    "configuration_index": 69,
-    "resource": {
-      "kind": "Deployment",
-      "name": "my-consul-consul-webhook-cert-manager"
-    },
-    "feedback": "together",
-    "model": "pixtral-large",
-    "temperature": 0.5,
-    "max_iter": 3,
-    "scanners": [
-      "checkov"
-    ],
-    "status": "not_converged",
-    "iterations": 3,
-    "llm_calls": 3,
-    "decision": "DEFER",
-    "output_unchanged": false,
-    "findings_start": {
-      "checkov": 10
-    },
-    "findings_end": {
       "checkov": 1
     },
     "no_scanner_worse": true,
-    "seconds": 246.5
+    "seconds": 248.7
   },
   {
-    "case": 9,
+    "case": 72,
     "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/grafana_mimir-distributed.yaml",
-    "configuration_index": 54,
+    "dataset_file": "fetch_artifacthub/assets/cowboysysop_vertical-pod-autoscaler.yaml",
+    "configuration_index": 14,
     "resource": {
       "kind": "Deployment",
-      "name": "my-mimir-distributed-ruler"
-    },
-    "feedback": "together",
-    "model": "pixtral-large",
-    "temperature": 0.5,
-    "max_iter": 3,
-    "scanners": [
-      "checkov"
-    ],
-    "status": "converged_stable",
-    "iterations": 2,
-    "llm_calls": 2,
-    "decision": "ACCEPT",
-    "output_unchanged": false,
-    "findings_start": {
-      "checkov": 8
-    },
-    "findings_end": {
-      "checkov": 1
-    },
-    "no_scanner_worse": true,
-    "seconds": 175.6
-  },
-  {
-    "case": 10,
-    "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/bitnami_drupal.yaml",
-    "configuration_index": 12,
-    "resource": {
-      "kind": "Deployment",
-      "name": "my-drupal"
-    },
-    "feedback": "together",
-    "model": "pixtral-large",
-    "temperature": 0.5,
-    "max_iter": 3,
-    "scanners": [
-      "checkov"
-    ],
-    "status": "not_converged",
-    "iterations": 3,
-    "llm_calls": 3,
-    "decision": "DEFER",
-    "output_unchanged": false,
-    "findings_start": {
-      "checkov": 6
-    },
-    "findings_end": {
-      "checkov": 1
-    },
-    "no_scanner_worse": true,
-    "seconds": 300.9
-  },
-  {
-    "case": 11,
-    "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/hashicorp_consul.yaml",
-    "configuration_index": 68,
-    "resource": {
-      "kind": "Deployment",
-      "name": "my-consul-consul-connect-injector"
-    },
-    "feedback": "together",
-    "model": "pixtral-large",
-    "temperature": 0.5,
-    "max_iter": 3,
-    "scanners": [
-      "checkov"
-    ],
-    "status": "converged_stable",
-    "iterations": 3,
-    "llm_calls": 3,
-    "decision": "ACCEPT",
-    "output_unchanged": false,
-    "findings_start": {
-      "checkov": 8
-    },
-    "findings_end": {
-      "checkov": 1
-    },
-    "no_scanner_worse": true,
-    "seconds": 283.1
-  },
-  {
-    "case": 12,
-    "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/external-secrets-operator_external-secrets.yaml",
-    "configuration_index": 28,
-    "resource": {
-      "kind": "Deployment",
-      "name": "my-external-secrets-cert-controller"
+      "name": "my-vertical-pod-autoscaler-admission-controller"
     },
     "feedback": "together",
     "model": "pixtral-large",
@@ -357,136 +657,16 @@
       "checkov": 1
     },
     "no_scanner_worse": true,
-    "seconds": 167.4
+    "seconds": 172.0
   },
   {
-    "case": 13,
+    "case": 73,
     "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/bitnami_keycloak.yaml",
-    "configuration_index": 13,
+    "dataset_file": "fetch_artifacthub/assets/hpe-storage_hpe-csi-driver.yaml",
+    "configuration_index": 34,
     "resource": {
-      "kind": "StatefulSet",
-      "name": "my-keycloak-postgresql"
-    },
-    "feedback": "together",
-    "model": "pixtral-large",
-    "temperature": 0.5,
-    "max_iter": 3,
-    "scanners": [
-      "checkov"
-    ],
-    "status": "not_converged",
-    "iterations": 3,
-    "llm_calls": 3,
-    "decision": "DEFER",
-    "output_unchanged": false,
-    "findings_start": {
-      "checkov": 6
-    },
-    "findings_end": {
-      "checkov": 2
-    },
-    "no_scanner_worse": true,
-    "seconds": 289.6
-  },
-  {
-    "case": 14,
-    "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/node-feature-discovery_node-feature-discovery.yaml",
-    "configuration_index": 13,
-    "resource": {
-      "kind": "Deployment",
-      "name": "my-node-feature-discovery-gc"
-    },
-    "feedback": "together",
-    "model": "pixtral-large",
-    "temperature": 0.5,
-    "max_iter": 3,
-    "scanners": [
-      "checkov"
-    ],
-    "status": "converged_stable",
-    "iterations": 2,
-    "llm_calls": 2,
-    "decision": "ACCEPT",
-    "output_unchanged": false,
-    "findings_start": {
-      "checkov": 10
-    },
-    "findings_end": {
-      "checkov": 1
-    },
-    "no_scanner_worse": true,
-    "seconds": 162.6
-  },
-  {
-    "case": 15,
-    "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/okteto_okteto.yaml",
-    "configuration_index": 3,
-    "resource": {
-      "kind": "ServiceAccount",
-      "name": "my-okteto-okteto-nginx"
-    },
-    "feedback": "together",
-    "model": "pixtral-large",
-    "temperature": 0.5,
-    "max_iter": 3,
-    "scanners": [
-      "checkov"
-    ],
-    "status": "converged_clean",
-    "iterations": 1,
-    "llm_calls": 1,
-    "decision": "ACCEPT",
-    "output_unchanged": false,
-    "findings_start": {
-      "checkov": 1
-    },
-    "findings_end": {
-      "checkov": 0
-    },
-    "no_scanner_worse": true,
-    "seconds": 74.1
-  },
-  {
-    "case": 16,
-    "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/okteto_okteto.yaml",
-    "configuration_index": 52,
-    "resource": {
-      "kind": "Deployment",
-      "name": "my-okteto-reloader"
-    },
-    "feedback": "together",
-    "model": "pixtral-large",
-    "temperature": 0.5,
-    "max_iter": 3,
-    "scanners": [
-      "checkov"
-    ],
-    "status": "converged_stable",
-    "iterations": 2,
-    "llm_calls": 2,
-    "decision": "ACCEPT",
-    "output_unchanged": false,
-    "findings_start": {
-      "checkov": 13
-    },
-    "findings_end": {
-      "checkov": 1
-    },
-    "no_scanner_worse": true,
-    "seconds": 165.0
-  },
-  {
-    "case": 17,
-    "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/nfs-subdir-external-provisioner_nfs-subdir-external-provisioner.yaml",
-    "configuration_index": 6,
-    "resource": {
-      "kind": "Deployment",
-      "name": "my-nfs-subdir-external-provisioner"
+      "kind": "Job",
+      "name": "my-hpe-csi-driver-pre-install"
     },
     "feedback": "together",
     "model": "pixtral-large",
@@ -507,46 +687,16 @@
       "checkov": 1
     },
     "no_scanner_worse": true,
-    "seconds": 242.7
+    "seconds": 229.5
   },
   {
-    "case": 18,
+    "case": 74,
     "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/prometheus-community_prometheus-cloudwatch-exporter.yaml",
-    "configuration_index": 0,
-    "resource": {
-      "kind": "ServiceAccount",
-      "name": "my-prometheus-cloudwatch-exporter"
-    },
-    "feedback": "together",
-    "model": "pixtral-large",
-    "temperature": 0.5,
-    "max_iter": 3,
-    "scanners": [
-      "checkov"
-    ],
-    "status": "converged_clean",
-    "iterations": 1,
-    "llm_calls": 1,
-    "decision": "ACCEPT",
-    "output_unchanged": false,
-    "findings_start": {
-      "checkov": 1
-    },
-    "findings_end": {
-      "checkov": 0
-    },
-    "no_scanner_worse": true,
-    "seconds": 73.4
-  },
-  {
-    "case": 19,
-    "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/bitnami_fluentd.yaml",
-    "configuration_index": 13,
+    "dataset_file": "fetch_artifacthub/assets/bitnami_mongodb-sharded.yaml",
+    "configuration_index": 16,
     "resource": {
       "kind": "StatefulSet",
-      "name": "my-fluentd"
+      "name": "my-mongodb-sharded-shard0-data"
     },
     "feedback": "together",
     "model": "pixtral-large",
@@ -558,36 +708,6 @@
     "status": "converged_stable",
     "iterations": 3,
     "llm_calls": 3,
-    "decision": "ACCEPT",
-    "output_unchanged": false,
-    "findings_start": {
-      "checkov": 8
-    },
-    "findings_end": {
-      "checkov": 1
-    },
-    "no_scanner_worse": true,
-    "seconds": 278.9
-  },
-  {
-    "case": 20,
-    "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/bitnami_cassandra.yaml",
-    "configuration_index": 7,
-    "resource": {
-      "kind": "StatefulSet",
-      "name": "my-cassandra"
-    },
-    "feedback": "together",
-    "model": "pixtral-large",
-    "temperature": 0.5,
-    "max_iter": 3,
-    "scanners": [
-      "checkov"
-    ],
-    "status": "converged_stable",
-    "iterations": 2,
-    "llm_calls": 2,
     "decision": "ACCEPT",
     "output_unchanged": false,
     "findings_start": {
@@ -597,16 +717,16 @@
       "checkov": 1
     },
     "no_scanner_worse": true,
-    "seconds": 198.4
+    "seconds": 294.9
   },
   {
-    "case": 21,
+    "case": 75,
     "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/fairwinds-stable_goldilocks.yaml",
-    "configuration_index": 8,
+    "dataset_file": "fetch_artifacthub/assets/bitnami_grafana-loki.yaml",
+    "configuration_index": 45,
     "resource": {
-      "kind": "Deployment",
-      "name": "my-goldilocks-dashboard"
+      "kind": "StatefulSet",
+      "name": "my-grafana-loki-memcachedfrontend"
     },
     "feedback": "together",
     "model": "pixtral-large",
@@ -616,267 +736,27 @@
       "checkov"
     ],
     "status": "converged_stable",
-    "iterations": 2,
-    "llm_calls": 2,
+    "iterations": 3,
+    "llm_calls": 3,
     "decision": "ACCEPT",
     "output_unchanged": false,
     "findings_start": {
-      "checkov": 6
+      "checkov": 5
     },
     "findings_end": {
       "checkov": 1
     },
     "no_scanner_worse": true,
-    "seconds": 159.4
+    "seconds": 257.6
   },
   {
-    "case": 22,
+    "case": 76,
     "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/zammad_zammad.yaml",
-    "configuration_index": 35,
+    "dataset_file": "fetch_artifacthub/assets/qdrant_qdrant.yaml",
+    "configuration_index": 6,
     "resource": {
       "kind": "Pod",
-      "name": "my-zammad-test-connection"
-    },
-    "feedback": "together",
-    "model": "pixtral-large",
-    "temperature": 0.5,
-    "max_iter": 3,
-    "scanners": [
-      "checkov"
-    ],
-    "status": "converged_stable",
-    "iterations": 3,
-    "llm_calls": 3,
-    "decision": "ACCEPT",
-    "output_unchanged": false,
-    "findings_start": {
-      "checkov": 20
-    },
-    "findings_end": {
-      "checkov": 1
-    },
-    "no_scanner_worse": true,
-    "seconds": 233.6
-  },
-  {
-    "case": 23,
-    "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/makeplane_plane-ce.yaml",
-    "configuration_index": 15,
-    "resource": {
-      "kind": "Deployment",
-      "name": "my-plane-ce-api-wl"
-    },
-    "feedback": "together",
-    "model": "pixtral-large",
-    "temperature": 0.5,
-    "max_iter": 3,
-    "scanners": [
-      "checkov"
-    ],
-    "status": "converged_stable",
-    "iterations": 3,
-    "llm_calls": 3,
-    "decision": "ACCEPT",
-    "output_unchanged": false,
-    "findings_start": {
-      "checkov": 16
-    },
-    "findings_end": {
-      "checkov": 1
-    },
-    "no_scanner_worse": true,
-    "seconds": 248.0
-  },
-  {
-    "case": 24,
-    "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/grafana_lgtm-distributed.yaml",
-    "configuration_index": 78,
-    "resource": {
-      "kind": "Deployment",
-      "name": "my-lgtm-distributed-loki-gateway"
-    },
-    "feedback": "together",
-    "model": "pixtral-large",
-    "temperature": 0.5,
-    "max_iter": 3,
-    "scanners": [
-      "checkov"
-    ],
-    "status": "converged_stable",
-    "iterations": 2,
-    "llm_calls": 2,
-    "decision": "ACCEPT",
-    "output_unchanged": false,
-    "findings_start": {
-      "checkov": 9
-    },
-    "findings_end": {
-      "checkov": 1
-    },
-    "no_scanner_worse": true,
-    "seconds": 170.3
-  },
-  {
-    "case": 25,
-    "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/camunda_camunda-platform.yaml",
-    "configuration_index": 50,
-    "resource": {
-      "kind": "StatefulSet",
-      "name": "my-camunda-platform-elasticsearch-master"
-    },
-    "feedback": "together",
-    "model": "pixtral-large",
-    "temperature": 0.5,
-    "max_iter": 3,
-    "scanners": [
-      "checkov"
-    ],
-    "status": "converged_stable",
-    "iterations": 3,
-    "llm_calls": 3,
-    "decision": "ACCEPT",
-    "output_unchanged": false,
-    "findings_start": {
-      "checkov": 10
-    },
-    "findings_end": {
-      "checkov": 1
-    },
-    "no_scanner_worse": true,
-    "seconds": 306.5
-  },
-  {
-    "case": 26,
-    "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/okteto_okteto.yaml",
-    "configuration_index": 69,
-    "resource": {
-      "kind": "Ingress",
-      "name": "my-okteto-cluster-endpoint"
-    },
-    "feedback": "together",
-    "model": "pixtral-large",
-    "temperature": 0.5,
-    "max_iter": 3,
-    "scanners": [
-      "checkov"
-    ],
-    "status": "converged_clean",
-    "iterations": 1,
-    "llm_calls": 1,
-    "decision": "ACCEPT",
-    "output_unchanged": false,
-    "findings_start": {
-      "checkov": 1
-    },
-    "findings_end": {
-      "checkov": 0
-    },
-    "no_scanner_worse": true,
-    "seconds": 76.5
-  },
-  {
-    "case": 27,
-    "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/smallstep_autocert.yaml",
-    "configuration_index": 27,
-    "resource": {
-      "kind": "Pod",
-      "name": "my-autocert-step-certificates-test-connection"
-    },
-    "feedback": "together",
-    "model": "pixtral-large",
-    "temperature": 0.5,
-    "max_iter": 3,
-    "scanners": [
-      "checkov"
-    ],
-    "status": "converged_stable",
-    "iterations": 2,
-    "llm_calls": 2,
-    "decision": "ACCEPT",
-    "output_unchanged": false,
-    "findings_start": {
-      "checkov": 20
-    },
-    "findings_end": {
-      "checkov": 1
-    },
-    "no_scanner_worse": true,
-    "seconds": 156.7
-  },
-  {
-    "case": 28,
-    "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/dragonfly_dragonfly.yaml",
-    "configuration_index": 25,
-    "resource": {
-      "kind": "DaemonSet",
-      "name": "my-dragonfly-client"
-    },
-    "feedback": "together",
-    "model": "pixtral-large",
-    "temperature": 0.5,
-    "max_iter": 3,
-    "scanners": [
-      "checkov"
-    ],
-    "status": "converged_stable",
-    "iterations": 3,
-    "llm_calls": 3,
-    "decision": "ACCEPT",
-    "output_unchanged": false,
-    "findings_start": {
-      "checkov": 22
-    },
-    "findings_end": {
-      "checkov": 1
-    },
-    "no_scanner_worse": true,
-    "seconds": 260.3
-  },
-  {
-    "case": 29,
-    "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/enapter_keydb.yaml",
-    "configuration_index": 5,
-    "resource": {
-      "kind": "StatefulSet",
-      "name": "my-keydb"
-    },
-    "feedback": "together",
-    "model": "pixtral-large",
-    "temperature": 0.5,
-    "max_iter": 3,
-    "scanners": [
-      "checkov"
-    ],
-    "status": "converged_stable",
-    "iterations": 3,
-    "llm_calls": 3,
-    "decision": "ACCEPT",
-    "output_unchanged": false,
-    "findings_start": {
-      "checkov": 14
-    },
-    "findings_end": {
-      "checkov": 1
-    },
-    "no_scanner_worse": true,
-    "seconds": 263.6
-  },
-  {
-    "case": 30,
-    "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/concourse_concourse.yaml",
-    "configuration_index": 17,
-    "resource": {
-      "kind": "StatefulSet",
-      "name": "my-concourse-worker"
+      "name": "my-qdrant-test-db-interaction"
     },
     "feedback": "together",
     "model": "pixtral-large",
@@ -891,22 +771,22 @@
     "decision": "DEFER",
     "output_unchanged": false,
     "findings_start": {
-      "checkov": 19
+      "checkov": 20
     },
     "findings_end": {
       "checkov": 1
     },
     "no_scanner_worse": true,
-    "seconds": 292.7
+    "seconds": 235.2
   },
   {
-    "case": 31,
+    "case": 77,
     "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/cockroachdb_cockroachdb.yaml",
-    "configuration_index": 19,
+    "dataset_file": "fetch_artifacthub/assets/grafana_mimir-distributed.yaml",
+    "configuration_index": 65,
     "resource": {
       "kind": "Job",
-      "name": "my-cockroachdb-self-signer-cleaner"
+      "name": "my-mimir-distributed-smoke-test"
     },
     "feedback": "together",
     "model": "pixtral-large",
@@ -916,39 +796,9 @@
       "checkov"
     ],
     "status": "converged_stable",
-    "iterations": 2,
-    "llm_calls": 2,
-    "decision": "ACCEPT",
-    "output_unchanged": false,
-    "findings_start": {
-      "checkov": 11
-    },
-    "findings_end": {
-      "checkov": 1
-    },
-    "no_scanner_worse": true,
-    "seconds": 159.2
-  },
-  {
-    "case": 32,
-    "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/datahub_datahub.yaml",
-    "configuration_index": 9,
-    "resource": {
-      "kind": "Deployment",
-      "name": "my-datahub-datahub-frontend"
-    },
-    "feedback": "together",
-    "model": "pixtral-large",
-    "temperature": 0.5,
-    "max_iter": 3,
-    "scanners": [
-      "checkov"
-    ],
-    "status": "not_converged",
     "iterations": 3,
     "llm_calls": 3,
-    "decision": "DEFER",
+    "decision": "ACCEPT",
     "output_unchanged": false,
     "findings_start": {
       "checkov": 14
@@ -957,166 +807,16 @@
       "checkov": 1
     },
     "no_scanner_worse": true,
-    "seconds": 268.1
+    "seconds": 241.0
   },
   {
-    "case": 33,
+    "case": 78,
     "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/kubeview_kubeview.yaml",
-    "configuration_index": 5,
-    "resource": {
-      "kind": "Pod",
-      "name": "my-kubeview-test-connection"
-    },
-    "feedback": "together",
-    "model": "pixtral-large",
-    "temperature": 0.5,
-    "max_iter": 3,
-    "scanners": [
-      "checkov"
-    ],
-    "status": "converged_stable",
-    "iterations": 3,
-    "llm_calls": 3,
-    "decision": "ACCEPT",
-    "output_unchanged": false,
-    "findings_start": {
-      "checkov": 20
-    },
-    "findings_end": {
-      "checkov": 1
-    },
-    "no_scanner_worse": true,
-    "seconds": 232.4
-  },
-  {
-    "case": 34,
-    "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/atlassian-data-center_confluence.yaml",
-    "configuration_index": 5,
-    "resource": {
-      "kind": "Pod",
-      "name": "my-confluence-application-status-test"
-    },
-    "feedback": "together",
-    "model": "pixtral-large",
-    "temperature": 0.5,
-    "max_iter": 3,
-    "scanners": [
-      "checkov"
-    ],
-    "status": "not_converged",
-    "iterations": 3,
-    "llm_calls": 3,
-    "decision": "DEFER",
-    "output_unchanged": false,
-    "findings_start": {
-      "checkov": 20
-    },
-    "findings_end": {
-      "checkov": 1
-    },
-    "no_scanner_worse": true,
-    "seconds": 238.3
-  },
-  {
-    "case": 35,
-    "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/outline_outline.yaml",
-    "configuration_index": 16,
-    "resource": {
-      "kind": "StatefulSet",
-      "name": "my-outline-postgresql"
-    },
-    "feedback": "together",
-    "model": "pixtral-large",
-    "temperature": 0.5,
-    "max_iter": 3,
-    "scanners": [
-      "checkov"
-    ],
-    "status": "not_converged",
-    "iterations": 3,
-    "llm_calls": 3,
-    "decision": "DEFER",
-    "output_unchanged": false,
-    "findings_start": {
-      "checkov": 13
-    },
-    "findings_end": {
-      "checkov": 2
-    },
-    "no_scanner_worse": true,
-    "seconds": 273.1
-  },
-  {
-    "case": 36,
-    "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/outline_outline.yaml",
-    "configuration_index": 1,
-    "resource": {
-      "kind": "ServiceAccount",
-      "name": "my-outline-redis"
-    },
-    "feedback": "together",
-    "model": "pixtral-large",
-    "temperature": 0.5,
-    "max_iter": 3,
-    "scanners": [
-      "checkov"
-    ],
-    "status": "converged_clean",
-    "iterations": 1,
-    "llm_calls": 1,
-    "decision": "ACCEPT",
-    "output_unchanged": false,
-    "findings_start": {
-      "checkov": 1
-    },
-    "findings_end": {
-      "checkov": 0
-    },
-    "no_scanner_worse": true,
-    "seconds": 73.4
-  },
-  {
-    "case": 37,
-    "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/makeplane_plane-ce.yaml",
-    "configuration_index": 17,
+    "dataset_file": "fetch_artifacthub/assets/linkerd2_linkerd-jaeger.yaml",
+    "configuration_index": 12,
     "resource": {
       "kind": "Deployment",
-      "name": "my-plane-ce-space-wl"
-    },
-    "feedback": "together",
-    "model": "pixtral-large",
-    "temperature": 0.5,
-    "max_iter": 3,
-    "scanners": [
-      "checkov"
-    ],
-    "status": "converged_stable",
-    "iterations": 3,
-    "llm_calls": 3,
-    "decision": "ACCEPT",
-    "output_unchanged": false,
-    "findings_start": {
-      "checkov": 16
-    },
-    "findings_end": {
-      "checkov": 1
-    },
-    "no_scanner_worse": true,
-    "seconds": 236.3
-  },
-  {
-    "case": 38,
-    "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/grafana_lgtm-distributed.yaml",
-    "configuration_index": 88,
-    "resource": {
-      "kind": "Deployment",
-      "name": "my-lgtm-distributed-mimir-ruler"
+      "name": "jaeger"
     },
     "feedback": "together",
     "model": "pixtral-large",
@@ -1131,112 +831,22 @@
     "decision": "ACCEPT",
     "output_unchanged": false,
     "findings_start": {
-      "checkov": 8
-    },
-    "findings_end": {
-      "checkov": 1
-    },
-    "no_scanner_worse": true,
-    "seconds": 180.5
-  },
-  {
-    "case": 39,
-    "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/cloudposse_istio.yaml",
-    "configuration_index": 48,
-    "resource": {
-      "kind": "Deployment",
-      "name": "istio-citadel"
-    },
-    "feedback": "together",
-    "model": "pixtral-large",
-    "temperature": 0.5,
-    "max_iter": 3,
-    "scanners": [
-      "checkov"
-    ],
-    "status": "converged_stable",
-    "iterations": 3,
-    "llm_calls": 3,
-    "decision": "ACCEPT",
-    "output_unchanged": false,
-    "findings_start": {
-      "checkov": 19
-    },
-    "findings_end": {
-      "checkov": 1
-    },
-    "no_scanner_worse": true,
-    "seconds": 247.5
-  },
-  {
-    "case": 40,
-    "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/grafana_loki-stack.yaml",
-    "configuration_index": 14,
-    "resource": {
-      "kind": "StatefulSet",
-      "name": "my-loki-stack"
-    },
-    "feedback": "together",
-    "model": "pixtral-large",
-    "temperature": 0.5,
-    "max_iter": 3,
-    "scanners": [
-      "checkov"
-    ],
-    "status": "converged_stable",
-    "iterations": 3,
-    "llm_calls": 3,
-    "decision": "ACCEPT",
-    "output_unchanged": false,
-    "findings_start": {
       "checkov": 11
     },
     "findings_end": {
       "checkov": 1
     },
     "no_scanner_worse": true,
-    "seconds": 249.7
+    "seconds": 161.2
   },
   {
-    "case": 41,
+    "case": 79,
     "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/ygqygq2_nacos.yaml",
-    "configuration_index": 16,
-    "resource": {
-      "kind": "Pod",
-      "name": "my-nacos-test"
-    },
-    "feedback": "together",
-    "model": "pixtral-large",
-    "temperature": 0.5,
-    "max_iter": 3,
-    "scanners": [
-      "checkov"
-    ],
-    "status": "converged_stable",
-    "iterations": 3,
-    "llm_calls": 3,
-    "decision": "ACCEPT",
-    "output_unchanged": false,
-    "findings_start": {
-      "checkov": 20
-    },
-    "findings_end": {
-      "checkov": 1
-    },
-    "no_scanner_worse": true,
-    "seconds": 233.8
-  },
-  {
-    "case": 42,
-    "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/harbor_harbor.yaml",
+    "dataset_file": "fetch_artifacthub/assets/apache-airflow_airflow.yaml",
     "configuration_index": 24,
     "resource": {
       "kind": "Deployment",
-      "name": "my-harbor-jobservice"
+      "name": "my-airflow-scheduler"
     },
     "feedback": "together",
     "model": "pixtral-large",
@@ -1251,22 +861,22 @@
     "decision": "ACCEPT",
     "output_unchanged": false,
     "findings_start": {
-      "checkov": 10
+      "checkov": 12
     },
     "findings_end": {
       "checkov": 2
     },
     "no_scanner_worse": true,
-    "seconds": 263.4
+    "seconds": 334.2
   },
   {
-    "case": 43,
+    "case": 80,
     "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/harbor_harbor.yaml",
-    "configuration_index": 30,
+    "dataset_file": "fetch_artifacthub/assets/grafana_lgtm-distributed.yaml",
+    "configuration_index": 12,
     "resource": {
-      "kind": "Ingress",
-      "name": "my-harbor-ingress"
+      "kind": "ServiceAccount",
+      "name": "my-lgtm-distributed-loki"
     },
     "feedback": "together",
     "model": "pixtral-large",
@@ -1287,16 +897,16 @@
       "checkov": 0
     },
     "no_scanner_worse": true,
-    "seconds": 81.4
+    "seconds": 74.2
   },
   {
-    "case": 44,
+    "case": 81,
     "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/grafana_mimir-distributed.yaml",
-    "configuration_index": 51,
+    "dataset_file": "fetch_artifacthub/assets/k8tz_k8tz.yaml",
+    "configuration_index": 8,
     "resource": {
-      "kind": "Deployment",
-      "name": "my-mimir-distributed-querier"
+      "kind": "Pod",
+      "name": "my-k8tz-health-test"
     },
     "feedback": "together",
     "model": "pixtral-large",
@@ -1306,27 +916,87 @@
       "checkov"
     ],
     "status": "converged_stable",
-    "iterations": 2,
-    "llm_calls": 2,
+    "iterations": 3,
+    "llm_calls": 3,
     "decision": "ACCEPT",
     "output_unchanged": false,
     "findings_start": {
-      "checkov": 8
+      "checkov": 19
     },
     "findings_end": {
       "checkov": 1
     },
     "no_scanner_worse": true,
-    "seconds": 179.1
+    "seconds": 232.3
   },
   {
-    "case": 45,
+    "case": 82,
     "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/ollama-helm_ollama.yaml",
-    "configuration_index": 2,
+    "dataset_file": "fetch_artifacthub/assets/kwatch_kwatch.yaml",
+    "configuration_index": 4,
     "resource": {
       "kind": "Deployment",
-      "name": "my-ollama"
+      "name": "my-kwatch"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_stable",
+    "iterations": 3,
+    "llm_calls": 3,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 12
+    },
+    "findings_end": {
+      "checkov": 1
+    },
+    "no_scanner_worse": true,
+    "seconds": 239.8
+  },
+  {
+    "case": 83,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/bitnami_spring-cloud-dataflow.yaml",
+    "configuration_index": 32,
+    "resource": {
+      "kind": "StatefulSet",
+      "name": "my-spring-cloud-dataflow-rabbitmq"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "not_converged",
+    "iterations": 3,
+    "llm_calls": 3,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 7
+    },
+    "findings_end": {
+      "checkov": 1
+    },
+    "no_scanner_worse": true,
+    "seconds": 323.9
+  },
+  {
+    "case": 84,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/opsmx_spinnaker.yaml",
+    "configuration_index": 23,
+    "resource": {
+      "kind": "StatefulSet",
+      "name": "my-spinnaker-redis-master"
     },
     "feedback": "together",
     "model": "pixtral-large",
@@ -1347,16 +1017,16 @@
       "checkov": 1
     },
     "no_scanner_worse": true,
-    "seconds": 241.5
+    "seconds": 272.3
   },
   {
-    "case": 46,
+    "case": 85,
     "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/cilium_cilium.yaml",
-    "configuration_index": 16,
+    "dataset_file": "fetch_artifacthub/assets/victoriametrics_victoria-metrics-agent.yaml",
+    "configuration_index": 4,
     "resource": {
       "kind": "Deployment",
-      "name": "cilium-operator"
+      "name": "my-victoria-metrics-agent"
     },
     "feedback": "together",
     "model": "pixtral-large",
@@ -1371,22 +1041,22 @@
     "decision": "ACCEPT",
     "output_unchanged": false,
     "findings_start": {
-      "checkov": 18
+      "checkov": 16
     },
     "findings_end": {
       "checkov": 1
     },
     "no_scanner_worse": true,
-    "seconds": 258.8
+    "seconds": 245.3
   },
   {
-    "case": 47,
+    "case": 86,
     "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/stackstorm_stackstorm-ha.yaml",
-    "configuration_index": 55,
+    "dataset_file": "fetch_artifacthub/assets/akhq_akhq.yaml",
+    "configuration_index": 3,
     "resource": {
-      "kind": "Job",
-      "name": "my-stackstorm-ha-job-st2-apikey-load"
+      "kind": "Deployment",
+      "name": "my-akhq"
     },
     "feedback": "together",
     "model": "pixtral-large",
@@ -1401,22 +1071,22 @@
     "decision": "DEFER",
     "output_unchanged": false,
     "findings_start": {
-      "checkov": 19
+      "checkov": 15
     },
     "findings_end": {
-      "checkov": 2
+      "checkov": 1
     },
     "no_scanner_worse": true,
-    "seconds": 283.3
+    "seconds": 241.9
   },
   {
-    "case": 48,
+    "case": 87,
     "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/jaegertracing_jaeger-operator.yaml",
-    "configuration_index": 5,
+    "dataset_file": "fetch_artifacthub/assets/cluster-autoscaler_cluster-autoscaler.yaml",
+    "configuration_index": 1,
     "resource": {
-      "kind": "Deployment",
-      "name": "my-jaeger-operator"
+      "kind": "ServiceAccount",
+      "name": "my-cluster-autoscaler-aws-cluster-autoscaler"
     },
     "feedback": "together",
     "model": "pixtral-large",
@@ -1425,28 +1095,58 @@
     "scanners": [
       "checkov"
     ],
-    "status": "converged_stable",
-    "iterations": 2,
-    "llm_calls": 2,
+    "status": "converged_clean",
+    "iterations": 1,
+    "llm_calls": 1,
     "decision": "ACCEPT",
     "output_unchanged": false,
     "findings_start": {
-      "checkov": 18
-    },
-    "findings_end": {
       "checkov": 1
     },
+    "findings_end": {
+      "checkov": 0
+    },
     "no_scanner_worse": true,
-    "seconds": 165.8
+    "seconds": 74.0
   },
   {
-    "case": 49,
+    "case": 88,
     "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/datawire_edge-stack.yaml",
-    "configuration_index": 25,
+    "dataset_file": "fetch_artifacthub/assets/fairwinds-stable_vpa.yaml",
+    "configuration_index": 2,
     "resource": {
-      "kind": "Deployment",
-      "name": "my-edge-stack"
+      "kind": "ServiceAccount",
+      "name": "my-vpa-updater"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_clean",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1
+    },
+    "findings_end": {
+      "checkov": 0
+    },
+    "no_scanner_worse": true,
+    "seconds": 81.5
+  },
+  {
+    "case": 89,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+    "configuration_index": 60,
+    "resource": {
+      "kind": "StatefulSet",
+      "name": "my-sentry-sentry-redis-master"
     },
     "feedback": "together",
     "model": "pixtral-large",
@@ -1467,16 +1167,76 @@
       "checkov": 1
     },
     "no_scanner_worse": true,
-    "seconds": 281.1
+    "seconds": 280.3
   },
   {
-    "case": 50,
+    "case": 90,
     "condition": "iterative",
-    "dataset_file": "fetch_artifacthub/assets/smallstep_autocert.yaml",
-    "configuration_index": 28,
+    "dataset_file": "fetch_artifacthub/assets/graviteeio_apim3.yaml",
+    "configuration_index": 20,
     "resource": {
-      "kind": "Pod",
-      "name": "my-autocert-test-connection"
+      "kind": "Ingress",
+      "name": "my-apim3-api-portal"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_clean",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 2
+    },
+    "findings_end": {
+      "checkov": 0
+    },
+    "no_scanner_worse": true,
+    "seconds": 75.4
+  },
+  {
+    "case": 91,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/okteto_okteto.yaml",
+    "configuration_index": 60,
+    "resource": {
+      "kind": "CronJob",
+      "name": "my-okteto-gc"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_clean",
+    "iterations": 2,
+    "llm_calls": 2,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 18
+    },
+    "findings_end": {
+      "checkov": 0
+    },
+    "no_scanner_worse": true,
+    "seconds": 165.6
+  },
+  {
+    "case": 92,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+    "configuration_index": 79,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-sentry-subscription-consumer-events"
     },
     "feedback": "together",
     "model": "pixtral-large",
@@ -1491,12 +1251,252 @@
     "decision": "ACCEPT",
     "output_unchanged": false,
     "findings_start": {
-      "checkov": 20
+      "checkov": 18
     },
     "findings_end": {
       "checkov": 1
     },
     "no_scanner_worse": true,
-    "seconds": 232.9
+    "seconds": 258.9
+  },
+  {
+    "case": 93,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/deliveryhero_locust.yaml",
+    "configuration_index": 6,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-locust-master"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_stable",
+    "iterations": 3,
+    "llm_calls": 3,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 15
+    },
+    "findings_end": {
+      "checkov": 1
+    },
+    "no_scanner_worse": true,
+    "seconds": 263.2
+  },
+  {
+    "case": 94,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+    "configuration_index": 66,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-sentry-relay"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "not_converged",
+    "iterations": 3,
+    "llm_calls": 3,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 16
+    },
+    "findings_end": {
+      "checkov": 1
+    },
+    "no_scanner_worse": true,
+    "seconds": 260.0
+  },
+  {
+    "case": 95,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/deliveryhero_locust.yaml",
+    "configuration_index": 7,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-locust-worker"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_stable",
+    "iterations": 3,
+    "llm_calls": 3,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 16
+    },
+    "findings_end": {
+      "checkov": 1
+    },
+    "no_scanner_worse": true,
+    "seconds": 260.5
+  },
+  {
+    "case": 96,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+    "configuration_index": 83,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-sentry-snuba-consumer"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_stable",
+    "iterations": 3,
+    "llm_calls": 3,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 18
+    },
+    "findings_end": {
+      "checkov": 1
+    },
+    "no_scanner_worse": true,
+    "seconds": 249.7
+  },
+  {
+    "case": 97,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/jaegertracing_jaeger.yaml",
+    "configuration_index": 9,
+    "resource": {
+      "kind": "DaemonSet",
+      "name": "my-jaeger-agent"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_stable",
+    "iterations": 3,
+    "llm_calls": 3,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 14
+    },
+    "findings_end": {
+      "checkov": 1
+    },
+    "no_scanner_worse": true,
+    "seconds": 240.7
+  },
+  {
+    "case": 98,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/k8gb_k8gb.yaml",
+    "configuration_index": 13,
+    "resource": {
+      "kind": "Deployment",
+      "name": "k8gb"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_stable",
+    "iterations": 2,
+    "llm_calls": 2,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 12
+    },
+    "findings_end": {
+      "checkov": 1
+    },
+    "no_scanner_worse": true,
+    "seconds": 165.3
+  },
+  {
+    "case": 99,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/datawire_ambassador.yaml",
+    "configuration_index": 20,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-ambassador-redis"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_stable",
+    "iterations": 3,
+    "llm_calls": 3,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 18
+    },
+    "findings_end": {
+      "checkov": 1
+    },
+    "no_scanner_worse": true,
+    "seconds": 232.4
+  },
+  {
+    "case": 100,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/stackstorm_stackstorm-ha.yaml",
+    "configuration_index": 45,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-stackstorm-ha-st2client"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov"
+    ],
+    "status": "converged_stable",
+    "iterations": 3,
+    "llm_calls": 3,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 21
+    },
+    "findings_end": {
+      "checkov": 2
+    },
+    "no_scanner_worse": true,
+    "seconds": 293.9
   }
 ]

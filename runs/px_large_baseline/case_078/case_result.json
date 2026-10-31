@@ -1,0 +1,20 @@
+{
+  "case": 78,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/linkerd2_linkerd-jaeger.yaml",
+  "configuration_index": 12,
+  "resource": {
+    "kind": "Deployment",
+    "name": "jaeger"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 82.4,
+  "initial_failed": 11,
+  "final_failed": 1
+}

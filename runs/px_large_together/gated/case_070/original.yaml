@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: my-keycloakx
+  namespace: default
+  labels:
+    helm.sh/chart: keycloakx-2.5.1
+    app.kubernetes.io/name: keycloakx
+    app.kubernetes.io/instance: my-keycloakx
+    app.kubernetes.io/version: 25.0.0
+    app.kubernetes.io/managed-by: Helm
+imagePullSecrets: []
+automountServiceAccountToken: true

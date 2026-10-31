@@ -1,0 +1,131 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    helm.sh/hook: post-install,post-upgrade
+    helm.sh/hook-weight: '25'
+    meta.helm.sh/release-name: my-sentry
+    meta.helm.sh/release-namespace: my-namespace
+  labels:
+    app: my-sentry
+    app.kubernetes.io/managed-by: Helm
+    chart: sentry-25.7.0
+    heritage: Helm
+    release: my-sentry
+  name: my-sentry-relay
+  namespace: my-namespace
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: my-sentry
+      release: my-sentry
+      role: relay
+  template:
+    metadata:
+      annotations:
+        checksum/config.yaml: 3ea47406d7e6264babb4664d6016221d4409a6e110d5c923c37befec27d9d8ae
+        checksum/relay: 8074a66c015a8309dc9bdef7524b89bb223749847663f454012dba4e7ed06cc3
+      labels:
+        app: my-sentry
+        release: my-sentry
+        role: relay
+    spec:
+      affinity: null
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: RELAY_PORT
+          value: '3000'
+        image: getsentry/relay@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        livenessProbe:
+          failureThreshold: 5
+          httpGet:
+            path: /api/relay/healthcheck/live/
+            port: 3000
+            scheme: HTTP
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 2
+        name: sentry-relay
+        ports:
+        - containerPort: 3000
+        readinessProbe:
+          failureThreshold: 5
+          httpGet:
+            path: /api/relay/healthcheck/ready/
+            port: 3000
+            scheme: HTTP
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 2
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 1001
+        volumeMounts:
+        - mountPath: /work/.relay
+          name: credentials
+        - mountPath: /work/.relay/config.yml
+          name: config
+          readOnly: true
+          subPath: config.yml
+      initContainers:
+      - args:
+        - credentials
+        - generate
+        env:
+        - name: RELAY_PORT
+          value: '3000'
+        image: getsentry/relay@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        name: sentry-relay-init
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 1001
+        volumeMounts:
+        - mountPath: /work/.relay
+          name: credentials
+        - mountPath: /work/.relay/config.yml
+          name: config
+          readOnly: true
+          subPath: config.yml
+      volumes:
+      - configMap:
+          defaultMode: 420
+          name: my-sentry-relay
+        name: config
+      - emptyDir: {}
+        name: credentials
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+        seccompProfile:
+          type: RuntimeDefault

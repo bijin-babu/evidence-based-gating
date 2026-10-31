@@ -1,0 +1,20 @@
+{
+  "case": 55,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/metallb_metallb.yaml",
+  "configuration_index": 22,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-metallb-controller"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 84.5,
+  "initial_failed": 10,
+  "final_failed": 1
+}

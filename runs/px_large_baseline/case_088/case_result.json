@@ -1,0 +1,20 @@
+{
+  "case": 88,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/fairwinds-stable_vpa.yaml",
+  "configuration_index": 2,
+  "resource": {
+    "kind": "ServiceAccount",
+    "name": "my-vpa-updater"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": true,
+  "status": "completed",
+  "seconds": 74.1,
+  "initial_failed": 1,
+  "final_failed": 0
+}

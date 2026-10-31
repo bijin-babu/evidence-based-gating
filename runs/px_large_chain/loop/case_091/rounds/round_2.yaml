@@ -1,0 +1,117 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  labels:
+    app.kubernetes.io/component: gc
+    app.kubernetes.io/instance: my-okteto
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: my-okteto-gc
+    app.kubernetes.io/part-of: okteto
+    helm.sh/chart: okteto-1.24.2
+  name: my-okteto-gc
+  namespace: custom-namespace
+spec:
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    metadata:
+      labels:
+        app.kubernetes.io/component: gc
+        app.kubernetes.io/part-of: okteto
+    spec:
+      activeDeadlineSeconds: 3300
+      automountServiceAccountToken: false
+      template:
+        metadata:
+          annotations:
+            container.apparmor.security.beta.kubernetes.io/gc: runtime/default
+            seccomp.security.alpha.kubernetes.io/pod: runtime/default
+          labels:
+            app.kubernetes.io/component: gc
+            app.kubernetes.io/part-of: okteto
+        spec:
+          affinity:
+            nodeAffinity:
+              preferredDuringSchedulingIgnoredDuringExecution:
+              - preference:
+                  matchExpressions:
+                  - key: dev.okteto.com/overloaded
+                    operator: DoesNotExist
+                weight: 50
+          containers:
+          - args:
+            - gc
+            env:
+            - name: OKTETO_INGRESS_INTERNAL_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+            - name: OKTETO_BUILDKIT_INTERNAL_IP
+              valueFrom:
+                fieldRef:
+                  fieldPath: spec.nodeName
+            envFrom:
+            - configMapRef:
+                name: my-okteto
+            image: okteto/backend@sha256:<image-digest>
+            imagePullPolicy: Always
+            name: gc
+            resources:
+              limits:
+                cpu: 200m
+                memory: 256Mi
+              requests:
+                cpu: 100m
+                memory: 128Mi
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop:
+                - ALL
+              readOnlyRootFilesystem: true
+            volumeMounts:
+            - mountPath: /run/secrets/tls
+              name: tls-certs
+              readOnly: true
+            - mountPath: /etc/secrets/my-okteto
+              name: my-okteto-secret
+              readOnly: true
+            - mountPath: /etc/secrets/okteto-cloud-secret
+              name: okteto-cloud-secret
+              readOnly: true
+            livenessProbe:
+              httpGet:
+                path: /healthz
+                port: 8080
+              initialDelaySeconds: 3
+              periodSeconds: 3
+            readinessProbe:
+              httpGet:
+                path: /ready
+                port: 8080
+              initialDelaySeconds: 3
+              periodSeconds: 3
+          nodeSelector: null
+          priorityClassName: null
+          restartPolicy: Never
+          securityContext:
+            apparmorProfile: runtime/default
+            runAsNonRoot: true
+            runAsUser: 10001
+            seccompProfile:
+              type: RuntimeDefault
+          serviceAccountName: my-okteto
+          tolerations: null
+          volumes:
+          - name: tls-certs
+            secret:
+              defaultMode: 420
+              secretName: default-ssl-certificate-selfsigned
+          - name: my-okteto-secret
+            secret:
+              secretName: my-okteto
+          - name: okteto-cloud-secret
+            secret:
+              optional: true
+              secretName: okteto-cloud-secret
+  schedule: '@hourly'
+  startingDeadlineSeconds: 120

@@ -1,0 +1,29 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my-qdrant-test-db-interaction
+  labels:
+    helm.sh/chart: qdrant-1.11.3
+    app: qdrant
+    app.kubernetes.io/name: qdrant
+    app.kubernetes.io/instance: my-qdrant
+    app.kubernetes.io/version: v1.11.3
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+    helm.sh/hook: test
+spec:
+  containers:
+  - name: test-script
+    image: registry.suse.com/bci/bci-base:latest
+    args:
+    - bash
+    - /app/entrypoint.sh
+    volumeMounts:
+    - mountPath: /app
+      name: test-script
+  volumes:
+  - name: test-script
+    configMap:
+      name: my-qdrant-test-db-interaction
+  restartPolicy: Never
+  serviceAccountName: my-qdrant

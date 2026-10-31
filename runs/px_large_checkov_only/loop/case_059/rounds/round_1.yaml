@@ -1,0 +1,149 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  annotations:
+    rollout-max-unavailable: '50'
+  labels:
+    app.kubernetes.io/component: store-gateway
+    app.kubernetes.io/instance: my-mimir-distributed
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: mimir
+    app.kubernetes.io/part-of: memberlist
+    app.kubernetes.io/version: 2.13.0
+    helm.sh/chart: mimir-distributed-5.4.1
+    name: store-gateway-zone-a
+    rollout-group: store-gateway
+    zone: zone-a
+  name: my-mimir-distributed-store-gateway-zone-a
+  namespace: my-namespace
+spec:
+  podManagementPolicy: OrderedReady
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: store-gateway
+      app.kubernetes.io/instance: my-mimir-distributed
+      app.kubernetes.io/name: mimir
+      rollout-group: store-gateway
+      zone: zone-a
+  serviceName: my-mimir-distributed-store-gateway-headless
+  template:
+    metadata:
+      annotations:
+        checksum/config: 308b143a911048507e9f00e8a6a3a16d58c4c961d6c487b78ce14bc47acbefb7
+      labels:
+        app.kubernetes.io/component: store-gateway
+        app.kubernetes.io/instance: my-mimir-distributed
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: mimir
+        app.kubernetes.io/part-of: memberlist
+        app.kubernetes.io/version: 2.13.0
+        helm.sh/chart: mimir-distributed-5.4.1
+        name: store-gateway-zone-a
+        rollout-group: store-gateway
+        zone: zone-a
+      namespace: my-namespace
+    spec:
+      containers:
+      - args:
+        - -target=store-gateway
+        - -config.expand-env=true
+        - -config.file=/etc/mimir/mimir.yaml
+        - -store-gateway.sharding-ring.instance-availability-zone=zone-a
+        env:
+        - name: GOMAXPROCS
+          value: '5'
+        - name: GOMEMLIMIT
+          value: '536870912'
+        - name: JAEGER_REPORTER_MAX_QUEUE_SIZE
+          value: '1000'
+        image: grafana/mimir@sha256:<image-digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: http-metrics
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        name: store-gateway
+        ports:
+        - containerPort: 8080
+          name: http-metrics
+          protocol: TCP
+        - containerPort: 9095
+          name: grpc
+          protocol: TCP
+        - containerPort: 7946
+          name: memberlist
+          protocol: TCP
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: http-metrics
+          initialDelaySeconds: 60
+        resources:
+          requests:
+            cpu: 100m
+            memory: 512Mi
+          limits:
+            cpu: 500m
+            memory: 1Gi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        volumeMounts:
+        - mountPath: /etc/mimir
+          name: config
+        - mountPath: /var/mimir
+          name: runtime-config
+        - mountPath: /data
+          name: storage
+        - mountPath: /active-query-tracker
+          name: active-queries
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: my-mimir-distributed
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 120
+      topologySpreadConstraints:
+      - labelSelector:
+          matchLabels:
+            app.kubernetes.io/component: store-gateway
+            app.kubernetes.io/instance: my-mimir-distributed
+            app.kubernetes.io/name: mimir
+        maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: ScheduleAnyway
+      volumes:
+      - configMap:
+          items:
+          - key: mimir.yaml
+            path: mimir.yaml
+          name: my-mimir-distributed-config
+        name: config
+      - configMap:
+          name: my-mimir-distributed-runtime
+        name: runtime-config
+      - emptyDir: {}
+        name: active-queries
+  updateStrategy:
+    type: OnDelete
+  volumeClaimTemplates:
+  - apiVersion: v1
+    kind: PersistentVolumeClaim
+    metadata:
+      name: storage
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 2Gi

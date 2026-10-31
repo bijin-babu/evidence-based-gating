@@ -1,0 +1,20 @@
+{
+  "case": 53,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/backube-helm-charts_volsync.yaml",
+  "configuration_index": 11,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-volsync"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 89.7,
+  "initial_failed": 8,
+  "final_failed": 1
+}

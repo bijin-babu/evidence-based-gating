@@ -1,0 +1,20 @@
+{
+  "case": 71,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/fluent_fluent-bit.yaml",
+  "configuration_index": 5,
+  "resource": {
+    "kind": "DaemonSet",
+    "name": "my-fluent-bit"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 84.2,
+  "initial_failed": 18,
+  "final_failed": 1
+}

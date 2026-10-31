@@ -1,0 +1,97 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/instance: my-k8gb
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: k8gb
+    app.kubernetes.io/version: v0.13.0
+    helm.sh/chart: k8gb-v0.13.0
+  name: k8gb
+  namespace: k8gb-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      name: k8gb
+  template:
+    metadata:
+      annotations:
+        kubectl.kubernetes.io/default-container: k8gb
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        name: k8gb
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsUser: 10000
+      containers:
+      - env:
+        - name: WATCH_NAMESPACE
+          value: ''
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: OPERATOR_NAME
+          value: k8gb
+        - name: CLUSTER_GEO_TAG
+          value: eu
+        - name: EXT_GSLB_CLUSTERS_GEO_TAGS
+          value: us
+        - name: EDGE_DNS_ZONE
+          value: example.com
+        - name: EDGE_DNS_SERVERS
+          value: 1.1.1.1
+        - name: DNS_ZONE
+          value: cloud.example.com
+        - name: RECONCILE_REQUEUE_SECONDS
+          value: '30'
+        - name: LOG_FORMAT
+          value: simple
+        - name: LOG_LEVEL
+          value: info
+        - name: NO_COLOR
+          value: 'true'
+        - name: SPLIT_BRAIN_CHECK
+          value: 'false'
+        - name: METRICS_ADDRESS
+          value: 0.0.0.0:8080
+        image: docker.io/absaoss/k8gb@sha256:<image-digest>
+        imagePullPolicy: Always
+        name: k8gb
+        ports:
+        - containerPort: 8080
+          name: metrics
+        resources:
+          limits:
+            cpu: 500m
+            memory: 128Mi
+          requests:
+            cpu: 100m
+            memory: 32Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+          capabilities:
+            drop:
+            - ALL
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 15
+          periodSeconds: 20
+      serviceAccountName: k8gb

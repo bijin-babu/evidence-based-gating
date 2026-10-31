@@ -1,0 +1,20 @@
+{
+  "case": 84,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/opsmx_spinnaker.yaml",
+  "configuration_index": 23,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-spinnaker-redis-master"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 62.7,
+  "initial_failed": 16,
+  "final_failed": 3
+}

@@ -1,0 +1,20 @@
+{
+  "case": 67,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/seaweedfs_seaweedfs.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "ServiceAccount",
+    "name": "seaweedfs"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": true,
+  "status": "completed",
+  "seconds": 43.6,
+  "initial_failed": 1,
+  "final_failed": 0
+}

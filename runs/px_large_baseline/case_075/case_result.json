@@ -1,0 +1,20 @@
+{
+  "case": 75,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/bitnami_grafana-loki.yaml",
+  "configuration_index": 45,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-grafana-loki-memcachedfrontend"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 56.5,
+  "initial_failed": 5,
+  "final_failed": 1
+}

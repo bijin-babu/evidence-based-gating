@@ -1,0 +1,20 @@
+{
+  "case": 83,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/bitnami_spring-cloud-dataflow.yaml",
+  "configuration_index": 32,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-spring-cloud-dataflow-rabbitmq"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 106.4,
+  "initial_failed": 7,
+  "final_failed": 2
+}

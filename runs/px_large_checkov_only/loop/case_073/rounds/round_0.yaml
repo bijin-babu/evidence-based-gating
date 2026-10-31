@@ -1,0 +1,31 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: my-hpe-csi-driver-pre-install
+  labels:
+    app.kubernetes.io/name: my-hpe-csi-driver
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  template:
+    metadata:
+      name: my-hpe-csi-driver-pre-install
+      labels:
+        app.kubernetes.io/name: my-hpe-csi-driver
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: pre-install
+        image: quay.io/hpestorage/csi-driver:v2.5.0
+        imagePullPolicy: IfNotPresent
+        command:
+        - /bin/sh
+        - -c
+        args:
+        - 'echo "Validating Secret..."
+
+
+          echo "Validation successful."
+
+          '

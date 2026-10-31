@@ -1,0 +1,37 @@
+{
+  "case": 62,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/bitnami_zookeeper.yaml",
+  "configuration_index": 6,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-zookeeper"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 5,
+    "kics": 10,
+    "kubescape": 7
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 5,
+    "kubescape": 6
+  },
+  "no_scanner_worse": true,
+  "seconds": 864.3,
+  "folder": "loop"
+}

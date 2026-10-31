@@ -1,0 +1,95 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-lgtm-distributed-mimir-nginx
+  labels:
+    helm.sh/chart: mimir-5.3.0
+    app.kubernetes.io/name: mimir
+    app.kubernetes.io/instance: my-lgtm-distributed
+    app.kubernetes.io/component: nginx
+    app.kubernetes.io/version: 2.12.0
+    app.kubernetes.io/managed-by: Helm
+  annotations: {}
+  namespace: default
+spec:
+  replicas: 1
+  strategy:
+    rollingUpdate:
+      maxSurge: 15%
+      maxUnavailable: 0
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: mimir
+      app.kubernetes.io/instance: my-lgtm-distributed
+      app.kubernetes.io/component: nginx
+  template:
+    metadata:
+      annotations:
+        checksum/config: a5ab318cff96aae23a6140bfb515a1a6278cfe6d9f49a0b265e6318e735c0c58
+      labels:
+        helm.sh/chart: mimir-5.3.0
+        app.kubernetes.io/name: mimir
+        app.kubernetes.io/instance: my-lgtm-distributed
+        app.kubernetes.io/version: 2.12.0
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/component: nginx
+      namespace: default
+    spec:
+      serviceAccountName: my-lgtm-distributed-mimir
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 30
+      containers:
+      - name: nginx
+        image: docker.io/nginxinc/nginx-unprivileged:1.25-alpine
+        imagePullPolicy: IfNotPresent
+        ports:
+        - name: http-metric
+          containerPort: 8080
+          protocol: TCP
+        env: null
+        envFrom: null
+        readinessProbe:
+          httpGet:
+            path: /
+            port: http-metric
+          initialDelaySeconds: 15
+          timeoutSeconds: 1
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        volumeMounts:
+        - name: config
+          mountPath: /etc/nginx/nginx.conf
+          subPath: nginx.conf
+        - name: tmp
+          mountPath: /tmp
+        - name: docker-entrypoint-d-override
+          mountPath: /docker-entrypoint.d
+        resources: {}
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: ScheduleAnyway
+        labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: mimir
+            app.kubernetes.io/instance: my-lgtm-distributed
+            app.kubernetes.io/component: nginx
+      volumes:
+      - name: config
+        configMap:
+          name: my-lgtm-distributed-mimir-nginx
+      - name: tmp
+        emptyDir: {}
+      - name: docker-entrypoint-d-override
+        emptyDir: {}

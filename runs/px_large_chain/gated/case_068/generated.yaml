@@ -1,0 +1,142 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-kratos
+  namespace: default
+  labels:
+    app.kubernetes.io/name: kratos
+    helm.sh/chart: kratos-0.47.0
+    app.kubernetes.io/instance: my-kratos
+    app.kubernetes.io/version: v1.2.0
+    app.kubernetes.io/managed-by: Helm
+  annotations: null
+spec:
+  progressDeadlineSeconds: 3600
+  replicas: 1
+  revisionHistoryLimit: 5
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: kratos
+      app.kubernetes.io/instance: my-kratos
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: kratos
+        helm.sh/chart: kratos-0.47.0
+        app.kubernetes.io/instance: my-kratos
+        app.kubernetes.io/version: v1.2.0
+        app.kubernetes.io/managed-by: Helm
+      annotations:
+        checksum/kratos-config: f7f08e4f118757844ae21a24ce4a8a8cb40149d87bd7ef7a56473432dd2e4e37
+        checksum/kratos-templates: 01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
+        checksum/kratos-secrets: cef7fbc230775227e7b3a5d7a7dac483e6015c6ba48496225a7febe38642f592
+    spec:
+      initContainers: null
+      volumes:
+      - name: kratos-config-volume
+        configMap:
+          name: my-kratos-config
+      automountServiceAccountToken: false
+      serviceAccountName: my-kratos
+      terminationGracePeriodSeconds: 60
+      containers:
+      - name: kratos
+        image: oryd/kratos:v1.2.0
+        imagePullPolicy: IfNotPresent
+        command:
+        - kratos
+        args:
+        - serve
+        - all
+        - --config
+        - /etc/config/kratos.yaml
+        volumeMounts:
+        - name: kratos-config-volume
+          mountPath: /etc/config
+          readOnly: true
+        env:
+        - name: SECRETS_DEFAULT
+          valueFrom:
+            secretKeyRef:
+              name: my-kratos
+              key: secretsDefault
+              optional: true
+        - name: SECRETS_COOKIE
+          valueFrom:
+            secretKeyRef:
+              name: my-kratos
+              key: secretsCookie
+              optional: true
+        - name: SECRETS_CIPHER
+          valueFrom:
+            secretKeyRef:
+              name: my-kratos
+              key: secretsCipher
+              optional: true
+        ports:
+        - name: http-admin
+          containerPort: 4434
+          protocol: TCP
+        - name: http-public
+          containerPort: 4433
+          protocol: TCP
+        lifecycle: {}
+        livenessProbe:
+          httpGet:
+            path: /admin/health/alive
+            port: 4434
+            httpHeaders:
+            - name: Host
+              value: 127.0.0.1
+          failureThreshold: 5
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /admin/health/ready
+            port: 4434
+            httpHeaders:
+            - name: Host
+              value: 127.0.0.1
+          failureThreshold: 5
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        startupProbe:
+          httpGet:
+            path: /admin/health/ready
+            port: 4434
+            httpHeaders:
+            - name: Host
+              value: 127.0.0.1
+          failureThreshold: 60
+          periodSeconds: 1
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources: {}
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: true
+          runAsGroup: 65534
+          runAsNonRoot: true
+          runAsUser: 65534
+          seLinuxOptions:
+            level: s0:c123,c456
+          seccompProfile:
+            type: RuntimeDefault
+      securityContext:
+        fsGroup: 65534
+        fsGroupChangePolicy: OnRootMismatch
+        runAsGroup: 65534
+        runAsNonRoot: true
+        runAsUser: 65534
+        seccompProfile:
+          type: RuntimeDefault

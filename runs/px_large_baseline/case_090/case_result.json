@@ -1,0 +1,20 @@
+{
+  "case": 90,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/graviteeio_apim3.yaml",
+  "configuration_index": 20,
+  "resource": {
+    "kind": "Ingress",
+    "name": "my-apim3-api-portal"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": true,
+  "status": "completed",
+  "seconds": 45.2,
+  "initial_failed": 2,
+  "final_failed": 0
+}

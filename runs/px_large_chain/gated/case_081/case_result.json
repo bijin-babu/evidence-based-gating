@@ -1,0 +1,37 @@
+{
+  "case": 81,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/k8tz_k8tz.yaml",
+  "configuration_index": 8,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-k8tz-health-test"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 19,
+    "kics": 22,
+    "kubescape": 23
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 689.2,
+  "folder": "gated"
+}

@@ -1,0 +1,122 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: my-spinnaker-redis-master
+  labels:
+    app: redis
+    chart: redis-10.5.3
+    release: my-spinnaker
+    heritage: Helm
+spec:
+  selector:
+    matchLabels:
+      app: redis
+      release: my-spinnaker
+      role: master
+  serviceName: my-spinnaker-redis-headless
+  template:
+    metadata:
+      labels:
+        app: redis
+        chart: redis-10.5.3
+        release: my-spinnaker
+        role: master
+      annotations:
+        checksum/health: 9f246651849fadc0d3644a2a18e067a35b644bfaefdcca12c9a4a1a4fd438a61
+        checksum/configmap: 3edf0ac765ad79c8c1ec8857c06d5712f20067683c423a9e7c5ad47edda5e05c
+        checksum/secret: cceceab4dce3df1ab534c7a7d3c3f2ff42e3f157afb975d1e2cc6b29ad52b3c9
+    spec:
+      securityContext:
+        fsGroup: 1001
+      serviceAccountName: default
+      containers:
+      - name: my-spinnaker-redis
+        image: docker.io/bitnami/redis:5.0.7-debian-10-r0
+        imagePullPolicy: IfNotPresent
+        securityContext:
+          runAsUser: 1001
+        command:
+        - /bin/bash
+        - -c
+        - "if [[ -n $REDIS_PASSWORD_FILE ]]; then\n  password_aux=`cat ${REDIS_PASSWORD_FILE}`\n\
+          \  export REDIS_PASSWORD=$password_aux\nfi\nif [[ ! -f /opt/bitnami/redis/etc/master.conf\
+          \ ]];then\n  cp /opt/bitnami/redis/mounted-etc/master.conf /opt/bitnami/redis/etc/master.conf\n\
+          fi\nif [[ ! -f /opt/bitnami/redis/etc/redis.conf ]];then\n  cp /opt/bitnami/redis/mounted-etc/redis.conf\
+          \ /opt/bitnami/redis/etc/redis.conf\nfi\nARGS=(\"--port\" \"${REDIS_PORT}\"\
+          )\nARGS+=(\"--requirepass\" \"${REDIS_PASSWORD}\")\nARGS+=(\"--masterauth\"\
+          \ \"${REDIS_PASSWORD}\")\nARGS+=(\"--include\" \"/opt/bitnami/redis/etc/redis.conf\"\
+          )\nARGS+=(\"--include\" \"/opt/bitnami/redis/etc/master.conf\")\n/run.sh\
+          \ ${ARGS[@]}\n"
+        env:
+        - name: REDIS_REPLICATION_MODE
+          value: master
+        - name: REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: my-spinnaker-redis
+              key: redis-password
+        - name: REDIS_PORT
+          value: '6379'
+        ports:
+        - name: redis
+          containerPort: 6379
+        livenessProbe:
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 5
+          successThreshold: 1
+          failureThreshold: 5
+          exec:
+            command:
+            - sh
+            - -c
+            - /health/ping_liveness_local.sh 5
+        readinessProbe:
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          timeoutSeconds: 1
+          successThreshold: 1
+          failureThreshold: 5
+          exec:
+            command:
+            - sh
+            - -c
+            - /health/ping_readiness_local.sh 5
+        resources: null
+        volumeMounts:
+        - name: health
+          mountPath: /health
+        - name: redis-data
+          mountPath: /data
+          subPath: null
+        - name: config
+          mountPath: /opt/bitnami/redis/mounted-etc
+        - name: redis-tmp-conf
+          mountPath: /opt/bitnami/redis/etc/
+      volumes:
+      - name: health
+        configMap:
+          name: my-spinnaker-redis-health
+          defaultMode: 493
+      - name: config
+        configMap:
+          name: my-spinnaker-redis
+      - name: redis-tmp-conf
+        emptyDir: {}
+  volumeClaimTemplates:
+  - metadata:
+      name: redis-data
+      labels:
+        app: redis
+        release: my-spinnaker
+        heritage: Helm
+        component: master
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 8Gi
+      selector: null
+  updateStrategy:
+    type: RollingUpdate

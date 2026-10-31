@@ -1,0 +1,20 @@
+{
+  "case": 95,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/deliveryhero_locust.yaml",
+  "configuration_index": 7,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-locust-worker"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 60.7,
+  "initial_failed": 16,
+  "final_failed": 2
+}

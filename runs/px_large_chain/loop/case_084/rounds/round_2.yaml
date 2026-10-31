@@ -1,0 +1,144 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels:
+    app: redis
+    chart: redis-10.5.3
+    heritage: Helm
+    release: my-spinnaker
+  name: my-spinnaker-redis-master
+  namespace: my-namespace
+spec:
+  selector:
+    matchLabels:
+      app: redis
+      release: my-spinnaker
+      role: master
+  serviceName: my-spinnaker-redis-headless
+  template:
+    metadata:
+      annotations:
+        checksum/configmap: 3edf0ac765ad79c8c1ec8857c06d5712f20067683c423a9e7c5ad47edda5e05c
+        checksum/health: 9f246651849fadc0d3644a2a18e067a35b644bfaefdcca12c9a4a1a4fd438a61
+        checksum/secret: cceceab4dce3df1ab534c7a7d3c3f2ff42e3f157afb975d1e2cc6b29ad52b3c9
+        seccomp.security.alpha.kubernetes.io/pod: docker/default
+      labels:
+        app: redis
+        chart: redis-10.5.3
+        release: my-spinnaker
+        role: master
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - command:
+        - /bin/bash
+        - -c
+        - "if [[ -n $REDIS_PASSWORD_FILE ]]; then\n  password_aux=`cat ${REDIS_PASSWORD_FILE}`\n\
+          \  export REDIS_PASSWORD=$password_aux\nfi\nif [[ ! -f /opt/bitnami/redis/etc/master.conf\
+          \ ]];then\n  cp /opt/bitnami/redis/mounted-etc/master.conf /opt/bitnami/redis/etc/master.conf\n\
+          fi\nif [[ ! -f /opt/bitnami/redis/etc/redis.conf ]];then\n  cp /opt/bitnami/redis/mounted-etc/redis.conf\
+          \ /opt/bitnami/redis/etc/redis.conf\nfi\nARGS=(\"--port\" \"${REDIS_PORT}\"\
+          )\nARGS+=(\"--requirepass\" \"${REDIS_PASSWORD}\")\nARGS+=(\"--masterauth\"\
+          \ \"${REDIS_PASSWORD}\")\nARGS+=(\"--include\" \"/opt/bitnami/redis/etc/redis.conf\"\
+          )\nARGS+=(\"--include\" \"/opt/bitnami/redis/etc/master.conf\")\n/run.sh\
+          \ ${ARGS[@]}\n"
+        env:
+        - name: REDIS_REPLICATION_MODE
+          value: master
+        - name: REDIS_PASSWORD_FILE
+          valueFrom:
+            secretKeyRef:
+              key: redis-password
+              name: my-spinnaker-redis
+        - name: REDIS_PORT
+          value: '6379'
+        image: docker.io/bitnami/redis@sha256:abc123def456
+        imagePullPolicy: Always
+        livenessProbe:
+          exec:
+            command:
+            - sh
+            - -c
+            - /health/ping_liveness_local.sh 5
+          failureThreshold: 5
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 5
+        name: my-spinnaker-redis
+        ports:
+        - containerPort: 6379
+          name: redis
+        readinessProbe:
+          exec:
+            command:
+            - sh
+            - -c
+            - /health/ping_readiness_local.sh 5
+          failureThreshold: 5
+          initialDelaySeconds: 5
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 100m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+        volumeMounts:
+        - mountPath: /health
+          name: health
+        - mountPath: /data
+          name: redis-data
+          subPath: null
+        - mountPath: /opt/bitnami/redis/mounted-etc
+          name: config
+        - mountPath: /opt/bitnami/redis/etc/
+          name: redis-tmp-conf
+        - mountPath: /etc/redis-password
+          name: redis-password
+          readOnly: true
+      securityContext:
+        fsGroup: 1001
+        runAsNonRoot: true
+        runAsUser: 10000
+      serviceAccountName: default
+      volumes:
+      - configMap:
+          defaultMode: 493
+          name: my-spinnaker-redis-health
+        name: health
+      - configMap:
+          name: my-spinnaker-redis
+        name: config
+      - emptyDir: {}
+        name: redis-tmp-conf
+      - name: redis-password
+        secret:
+          secretName: my-spinnaker-redis
+  updateStrategy:
+    type: RollingUpdate
+  volumeClaimTemplates:
+  - metadata:
+      labels:
+        app: redis
+        component: master
+        heritage: Helm
+        release: my-spinnaker
+      name: redis-data
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 8Gi

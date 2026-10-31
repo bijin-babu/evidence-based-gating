@@ -1,0 +1,20 @@
+{
+  "case": 61,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/strimzi_strimzi-kafka-operator.yaml",
+  "configuration_index": 16,
+  "resource": {
+    "kind": "Deployment",
+    "name": "strimzi-cluster-operator"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 99.5,
+  "initial_failed": 14,
+  "final_failed": 4
+}

@@ -1,0 +1,122 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/instance: my-volsync
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: volsync
+    app.kubernetes.io/version: 0.10.0
+    control-plane: my-volsync-controller
+    helm.sh/chart: volsync-0.10.0
+  name: my-volsync
+  namespace: my-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-volsync
+      app.kubernetes.io/name: volsync
+      control-plane: my-volsync-controller
+  template:
+    metadata:
+      annotations:
+        kubectl.kubernetes.io/default-container: manager
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app.kubernetes.io/instance: my-volsync
+        app.kubernetes.io/name: volsync
+        control-plane: my-volsync-controller
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - --secure-listen-address=0.0.0.0:8443
+        - --upstream=http://127.0.0.1:8080/
+        - --logtostderr=true
+        - --tls-min-version=VersionTLS12
+        - --v=0
+        image: quay.io/brancz/kube-rbac-proxy@sha256:<image-digest>
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8081
+          initialDelaySeconds: 15
+          periodSeconds: 20
+        name: kube-rbac-proxy
+        ports:
+        - containerPort: 8443
+          name: https
+          protocol: TCP
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: 8081
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        resources:
+          limits:
+            cpu: 500m
+            memory: 128Mi
+          requests:
+            cpu: 5m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+      - args:
+        - --health-probe-bind-address=:8081
+        - --metrics-bind-address=127.0.0.1:8080
+        - --leader-elect
+        - --rclone-container-image=quay.io/backube/volsync@sha256:<image-digest>
+        - --restic-container-image=quay.io/backube/volsync@sha256:<image-digest>
+        - --rsync-container-image=quay.io/backube/volsync@sha256:<image-digest>
+        - --rsync-tls-container-image=quay.io/backube/volsync@sha256:<image-digest>
+        - --syncthing-container-image=quay.io/backube/volsync@sha256:<image-digest>
+        - --scc-name=volsync-privileged-mover
+        command:
+        - /manager
+        image: quay.io/backube/volsync@sha256:<image-digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8081
+          initialDelaySeconds: 15
+          periodSeconds: 20
+        name: manager
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: 8081
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        resources:
+          limits:
+            cpu: 1000m
+            memory: 1Gi
+          requests:
+            cpu: 100m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        volumeMounts:
+        - mountPath: /tmp
+          name: tempdir
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: my-volsync
+      terminationGracePeriodSeconds: 10
+      volumes:
+      - emptyDir:
+          medium: Memory
+        name: tempdir
