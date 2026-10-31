@@ -1,0 +1,57 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  namespace: default
+  name: my-plane-ce-api-wl
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.name: default-my-plane-ce-api
+  template:
+    metadata:
+      namespace: default
+      labels:
+        app.name: default-my-plane-ce-api
+      annotations:
+        timestamp: 2024-09-16 17:41:30.383637693 +0930 ACST m=+1.340254066
+    spec:
+      containers:
+      - name: my-plane-ce-api
+        imagePullPolicy: IfNotPresent
+        image: makeplane/plane-backend:stable
+        stdin: true
+        tty: true
+        resources:
+          requests:
+            memory: 50Mi
+            cpu: 50m
+          limits:
+            memory: 1000Mi
+            cpu: 500m
+        command:
+        - ./bin/docker-entrypoint-api.sh
+        envFrom:
+        - configMapRef:
+            name: my-plane-ce-app-vars
+            optional: false
+        - secretRef:
+            name: my-plane-ce-app-secrets
+            optional: false
+        - configMapRef:
+            name: my-plane-ce-doc-store-vars
+            optional: false
+        - secretRef:
+            name: my-plane-ce-doc-store-secrets
+            optional: false
+        readinessProbe:
+          failureThreshold: 30
+          httpGet:
+            path: /
+            port: 8000
+            scheme: HTTP
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+      serviceAccount: my-plane-ce-srv-account
+      serviceAccountName: my-plane-ce-srv-account

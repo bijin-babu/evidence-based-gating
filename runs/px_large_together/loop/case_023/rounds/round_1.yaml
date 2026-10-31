@@ -1,0 +1,81 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-plane-ce-api-wl
+  namespace: my-custom-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.name: default-my-plane-ce-api
+  template:
+    metadata:
+      annotations:
+        timestamp: 2024-09-16 17:41:30.383637693 +0930 ACST m=+1.340254066
+        seccomp.security.alpha.kubernetes.io/pod: docker/default
+      labels:
+        app.name: default-my-plane-ce-api
+      namespace: my-custom-namespace
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - command:
+        - ./bin/docker-entrypoint-api.sh
+        envFrom:
+        - configMapRef:
+            name: my-plane-ce-app-vars
+            optional: false
+        - secretRef:
+            name: my-plane-ce-app-secrets
+            optional: false
+        - configMapRef:
+            name: my-plane-ce-doc-store-vars
+            optional: false
+        - secretRef:
+            name: my-plane-ce-doc-store-secrets
+            optional: false
+        image: makeplane/plane-backend@sha256:<image-digest>
+        imagePullPolicy: Always
+        name: my-plane-ce-api
+        readinessProbe:
+          failureThreshold: 30
+          httpGet:
+            path: /
+            port: 8000
+            scheme: HTTP
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: 500m
+            memory: 1000Mi
+          requests:
+            cpu: 50m
+            memory: 50Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+        stdin: true
+        tty: true
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 8000
+            scheme: HTTP
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+      serviceAccount: my-plane-ce-srv-account
+      serviceAccountName: my-plane-ce-srv-account

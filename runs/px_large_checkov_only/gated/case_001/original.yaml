@@ -1,0 +1,23 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: my-outline-minio
+  namespace: default
+  labels:
+    app.kubernetes.io/name: minio
+    helm.sh/chart: minio-7.2.0
+    app.kubernetes.io/instance: my-outline
+    app.kubernetes.io/managed-by: Helm
+  annotations: null
+spec:
+  rules:
+  - host: data.outline.yourdomain.tld
+    http:
+      paths:
+      - path: /
+        pathType: ImplementationSpecific
+        backend:
+          service:
+            name: my-outline-minio
+            port:
+              name: minio

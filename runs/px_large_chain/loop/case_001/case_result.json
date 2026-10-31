@@ -1,0 +1,37 @@
+{
+  "case": 1,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/outline_outline.yaml",
+  "configuration_index": 18,
+  "resource": {
+    "kind": "Ingress",
+    "name": "my-outline-minio"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 5,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 1,
+    "kics": 2,
+    "kubescape": 2
+  },
+  "findings_end": {
+    "checkov": 0,
+    "kics": 1,
+    "kubescape": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 372.4,
+  "folder": "loop"
+}

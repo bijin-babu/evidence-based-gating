@@ -1,0 +1,68 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  annotations:
+    helm.sh/hook: post-delete
+    helm.sh/hook-delete-policy: hook-succeeded
+  labels:
+    app: kibana
+    heritage: Helm
+    release: my-kibana
+  name: post-delete-my-kibana-kibana
+  namespace: my-namespace
+spec:
+  backoffLimit: 3
+  template:
+    metadata:
+      annotations:
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - args:
+        - /usr/share/kibana/helm-scripts/manage-es-token.js
+        - clean
+        command:
+        - /usr/share/kibana/node/bin/node
+        env:
+        - name: ELASTICSEARCH_SSL_CERTIFICATEAUTHORITIES
+          value: /usr/share/kibana/config/certs/ca.crt
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 1000
+        image: docker.elastic.co/kibana/kibana@sha256:<image-digest>
+        imagePullPolicy: Always
+        name: clean-kibana-token
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        volumeMounts:
+        - mountPath: /usr/share/kibana/config/certs
+          name: elasticsearch-certs
+          readOnly: true
+        - mountPath: /usr/share/kibana/helm-scripts
+          name: kibana-helm-scripts
+      restartPolicy: Never
+      serviceAccount: post-delete-my-kibana-kibana
+      volumes:
+      - name: elasticsearch-certs
+        secret:
+          secretName: elasticsearch-master-certs
+      - name: kibana-helm-scripts
+        configMap:
+          defaultMode: 493
+          name: my-kibana-kibana-helm-scripts

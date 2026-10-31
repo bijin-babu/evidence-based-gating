@@ -1,0 +1,37 @@
+{
+  "case": 27,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/smallstep_autocert.yaml",
+  "configuration_index": 27,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-autocert-step-certificates-test-connection"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 20,
+    "kics": 23,
+    "kubescape": 24
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 5,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 701.9,
+  "folder": "loop"
+}

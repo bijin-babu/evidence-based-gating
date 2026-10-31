@@ -1,0 +1,85 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: consul
+    chart: consul-helm
+    component: webhook-cert-manager
+    heritage: Helm
+    release: my-consul
+  name: my-consul-consul-webhook-cert-manager
+  namespace: custom-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: consul
+      chart: consul-helm
+      component: webhook-cert-manager
+      heritage: Helm
+      release: my-consul
+  template:
+    metadata:
+      annotations:
+        consul.hashicorp.com/config-checksum: 6ddc01133c88a42b45de5cda18f2524378e7b23ee2c5a8cd0f0eb97ecb42e1ae
+        consul.hashicorp.com/connect-inject: 'false'
+        consul.hashicorp.com/mesh-inject: 'false'
+      labels:
+        app: consul
+        chart: consul-helm
+        component: webhook-cert-manager
+        heritage: Helm
+        release: my-consul
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsUser: 10000
+        runAsNonRoot: true
+      containers:
+      - command:
+        - /bin/sh
+        - -ec
+        - "exec consul-k8s-control-plane webhook-cert-manager \\\n  -log-level=info\
+          \ \\\n  -log-json=false \\\n  -config-file=/bootstrap/config/webhook-config.json\
+          \ \\\n  -deployment-name=my-consul-consul-webhook-cert-manager \\\n  -deployment-namespace=default\n"
+        image: hashicorp/consul-k8s-control-plane@sha256:<image-digest>
+        imagePullPolicy: Always
+        name: webhook-cert-manager
+        resources:
+          limits:
+            cpu: 100m
+            memory: 50Mi
+          requests:
+            cpu: 100m
+            memory: 50Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 1000
+          seccompProfile:
+            type: RuntimeDefault
+        volumeMounts:
+        - mountPath: /bootstrap/config
+          name: config
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 15
+          periodSeconds: 20
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 20
+      serviceAccountName: my-consul-consul-webhook-cert-manager
+      terminationGracePeriodSeconds: 10
+      volumes:
+      - configMap:
+          name: my-consul-consul-webhook-cert-manager-config
+        name: config

@@ -1,0 +1,37 @@
+{
+  "case": 7,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/apache-airflow_airflow.yaml",
+  "configuration_index": 26,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-airflow-webserver"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 10,
+    "kics": 15,
+    "kubescape": 22
+  },
+  "findings_end": {
+    "checkov": 2,
+    "kics": 6,
+    "kubescape": 9
+  },
+  "no_scanner_worse": true,
+  "seconds": 355.3,
+  "folder": "loop"
+}

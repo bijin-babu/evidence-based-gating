@@ -1,0 +1,72 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/instance: my-plane-ce-space-wl
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: default-my-plane-ce-space
+    app.kubernetes.io/version: 1.0.0
+  name: my-plane-ce-space-wl
+  namespace: custom-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: default-my-plane-ce-space
+  template:
+    metadata:
+      annotations:
+        container.apparmor.security.beta.kubernetes.io/my-plane-ce-space: runtime/default
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app.kubernetes.io/instance: my-plane-ce-space-wl
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: default-my-plane-ce-space
+        app.kubernetes.io/version: 1.0.0
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - space/server.js
+        - space
+        command:
+        - node
+        image: makeplane/plane-space@sha256:<image-digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 3
+        name: my-plane-ce-space
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 3
+        resources:
+          limits:
+            cpu: 500m
+            memory: 1000Mi
+          requests:
+            cpu: 50m
+            memory: 50Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+        stdin: true
+        tty: true
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+        sysctls:
+        - name: net.core.somaxconn
+          value: '1024'
+      serviceAccountName: my-plane-ce-srv-account

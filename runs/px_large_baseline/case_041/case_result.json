@@ -1,0 +1,20 @@
+{
+  "case": 41,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/ygqygq2_nacos.yaml",
+  "configuration_index": 16,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-nacos-test"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 80.6,
+  "initial_failed": 20,
+  "final_failed": 3
+}

@@ -1,0 +1,37 @@
+{
+  "case": 47,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/stackstorm_stackstorm-ha.yaml",
+  "configuration_index": 55,
+  "resource": {
+    "kind": "Job",
+    "name": "my-stackstorm-ha-job-st2-apikey-load"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 19,
+    "kics": 20,
+    "kubescape": 24
+  },
+  "findings_end": {
+    "checkov": 2,
+    "kics": 5,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 852.4,
+  "folder": "loop"
+}

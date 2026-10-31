@@ -1,0 +1,57 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    helm.sh/hook: test-success
+  labels:
+    app.kubernetes.io/instance: my-kubeview
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: kubeview
+    app.kubernetes.io/version: 0.1.31
+    helm.sh/chart: kubeview-0.1.31
+  name: my-kubeview-test-connection
+  namespace: my-namespace
+spec:
+  containers:
+  - args:
+    - my-kubeview:80
+    command:
+    - wget
+    image: busybox@sha256:e9fe3783c2d5776f011710812223c58b8f26d33b1b0c57d517dfce9f4f4422ad
+    name: wget
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      runAsUser: 10001
+    resources:
+      limits:
+        cpu: 500m
+        memory: 512Mi
+      requests:
+        cpu: 250m
+        memory: 256Mi
+    livenessProbe:
+      exec:
+        command:
+        - cat
+        - /tmp/healthy
+      initialDelaySeconds: 5
+      periodSeconds: 5
+    readinessProbe:
+      exec:
+        command:
+        - cat
+        - /tmp/healthy
+      initialDelaySeconds: 5
+      periodSeconds: 5
+  restartPolicy: Never
+  securityContext:
+    runAsUser: 10001
+    runAsNonRoot: true
+    seccompProfile:
+      type: RuntimeDefault
+  automountServiceAccountToken: false

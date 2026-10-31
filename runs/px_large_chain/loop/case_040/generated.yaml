@@ -1,0 +1,115 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  annotations:
+    container.apparmor.security.beta.kubernetes.io/loki: runtime/default
+    seccomp.security.alpha.kubernetes.io/pod: runtime/default
+  labels:
+    app: loki
+    app.kubernetes.io/component: logging
+    app.kubernetes.io/instance: my-loki-stack
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: loki
+    app.kubernetes.io/part-of: loki-stack
+    app.kubernetes.io/version: 2.16.0
+    chart: loki-2.16.0
+    heritage: Helm
+    release: my-loki-stack
+  name: my-loki-stack
+  namespace: monitoring
+spec:
+  podManagementPolicy: OrderedReady
+  replicas: 1
+  selector:
+    matchLabels:
+      app: loki
+      release: my-loki-stack
+  serviceName: my-loki-stack-headless
+  template:
+    metadata:
+      annotations:
+        checksum/config: 846ca23f5375f90c4a81a247e8520e0f803feaa29f5055c2d5e846f6e170abab
+        prometheus.io/port: http-metrics
+        prometheus.io/scrape: 'true'
+      labels:
+        app: loki
+        app.kubernetes.io/component: logging
+        app.kubernetes.io/instance: my-loki-stack
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: loki
+        app.kubernetes.io/part-of: loki-stack
+        app.kubernetes.io/version: 2.16.0
+        release: my-loki-stack
+    spec:
+      affinity: {}
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - -config.file=/etc/loki/loki.yaml
+        env: null
+        image: grafana/loki@sha256:a3d9c2c2dca361a9f2d021a19d689121b5b3c589b944d3b96f42d69c5b8b13b4
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /ready
+            port: http-metrics
+          initialDelaySeconds: 45
+        name: loki
+        ports:
+        - containerPort: 3100
+          name: http-metrics
+          protocol: TCP
+        - containerPort: 9095
+          name: grpc
+          protocol: TCP
+        - containerPort: 7946
+          name: memberlist-port
+          protocol: TCP
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: http-metrics
+          initialDelaySeconds: 45
+        resources:
+          limits:
+            cpu: 500m
+            memory: 1Gi
+          requests:
+            cpu: 100m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        volumeMounts:
+        - mountPath: /tmp
+          name: tmp
+        - mountPath: /etc/loki
+          name: config
+        - mountPath: /data
+          name: storage
+          subPath: null
+      initContainers: []
+      nodeSelector: {}
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: my-loki-stack
+      terminationGracePeriodSeconds: 4800
+      tolerations: []
+      volumes:
+      - emptyDir: {}
+        name: tmp
+      - name: config
+        secret:
+          secretName: my-loki-stack
+      - emptyDir: {}
+        name: storage
+  updateStrategy:
+    type: RollingUpdate

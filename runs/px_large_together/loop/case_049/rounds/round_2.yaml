@@ -1,0 +1,160 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/instance: my-edge-stack
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: edge-stack
+    app.kubernetes.io/part-of: my-edge-stack
+    helm.sh/chart: emissary-ingress-8.10.0-dev.0.20240626224556-5f7ac3008006
+    product: aes
+  name: my-edge-stack
+  namespace: my-namespace
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-edge-stack
+      app.kubernetes.io/name: edge-stack
+  strategy:
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        checksum/config: 01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app.kubernetes.io/instance: my-edge-stack
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: edge-stack
+        app.kubernetes.io/part-of: my-edge-stack
+        helm.sh/chart: emissary-ingress-8.10.0-dev.0.20240626224556-5f7ac3008006
+        product: aes
+        profile: main
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: AMBASSADOR_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: AGENT_CONFIG_RESOURCE_NAME
+          value: my-edge-stack-agent-cloud-token
+        - name: REDIS_URL
+          value: my-edge-stack-redis:6379
+        image: docker.io/datawire/aes@sha256:<image-digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          failureThreshold: 5
+          httpGet:
+            path: /ambassador/v0/check_alive
+            port: admin
+          initialDelaySeconds: 60
+          periodSeconds: 10
+        name: emissary-ingress
+        ports:
+        - containerPort: 8080
+          name: http
+        - containerPort: 8443
+          name: https
+        - containerPort: 8877
+          name: admin
+        readinessProbe:
+          failureThreshold: 5
+          httpGet:
+            path: /ambassador/v0/check_ready
+            port: admin
+          initialDelaySeconds: 60
+          periodSeconds: 10
+        resources:
+          limits:
+            cpu: 1000m
+            memory: 600Mi
+          requests:
+            cpu: 200m
+            memory: 300Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsUser: 10001
+        volumeMounts:
+        - mountPath: /tmp/ambassador-pod-info
+          name: ambassador-pod-info
+          readOnly: true
+      dnsPolicy: ClusterFirst
+      hostNetwork: false
+      imagePullSecrets: []
+      initContainers:
+      - args:
+        - "deployment_name=\"emissary-apiext\"\ndeployment_namespace=\"emissary-system\"\
+          \nwhile true; do\n  echo \"checking if deployment/$deployment_name in namespace:\
+          \ $deployment_namespace exists.\"\n  if kubectl get deployment \"$deployment_name\"\
+          \ -n $deployment_namespace > /dev/null 2>&1; then\n    echo \"$deployment_name.$deployment_namespace\
+          \ exists.\"\n    echo \"checking if $deployment_name.$deployment_namespace\
+          \ is fully available...\"\n    kubectl wait --for=condition=available deployment/\"\
+          $deployment_name\" -n $deployment_namespace --timeout=5m\n    if [ $? -eq\
+          \ 0 ]; then\n      echo \"$deployment_name.$deployment_namespace is available\"\
+          \n      while true; do\n      desired_replicas=$(kubectl get deployment\
+          \ $deployment_name -n $deployment_namespace -o jsonpath='{.spec.replicas}')\n\
+          \      current_replicas=$(kubectl get deployment $deployment_name -n $deployment_namespace\
+          \ -o jsonpath='{.status.replicas}')\n      if [[ $current_replicas != $desired_replicas\
+          \ ]]; then\n        echo \"$deployment_name.$deployment_namespace is in\
+          \ the process of restarting. Have: $current_replicas, want $desired_replicas\"\
+          \n        sleep 3\n      else\n        echo \"$deployment_name.$deployment_namespace\
+          \ is fully ready and not currently restarting. Have: $current_replicas,\
+          \ want $desired_replicas\"\n        break\n      fi\n      done\n      break\n\
+          \    else\n      echo \"$deployment_name.$deployment_namespace did not become\
+          \ available within the timeout\"\n    fi\n  else\n    echo \"$deployment_name.$deployment_namespace\
+          \ does not exist yet. Waiting...\"\n    sleep 3\n  fi\ndone\n"
+        command:
+        - /bin/sh
+        - -c
+        image: istio/kubectl:1.5.10@sha256:<image-digest>
+        imagePullPolicy: Always
+        name: wait-for-apiext
+        resources:
+          limits:
+            cpu: 100m
+            memory: 100Mi
+          requests:
+            cpu: 50m
+            memory: 50Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsUser: 10001
+      securityContext:
+        runAsUser: 10001
+      serviceAccountName: my-edge-stack
+      volumes:
+      - downwardAPI:
+          items:
+          - fieldRef:
+              fieldPath: metadata.labels
+            path: labels
+        name: ambassador-pod-info
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: app.kubernetes.io/instance
+                operator: In
+                values:
+                - my-edge-stack
+            topologyKey: kubernetes.io/hostname
+  topologySpreadConstraints:
+  - maxSkew: 1
+    topologyKey: topology.kubernetes.io/zone
+    whenUnsatisfiable: ScheduleAnyway
+    labelSelector:
+      matchLabels:
+        app.kubernetes.io/instance: my-edge-stack

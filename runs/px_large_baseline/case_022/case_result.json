@@ -1,0 +1,20 @@
+{
+  "case": 22,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/zammad_zammad.yaml",
+  "configuration_index": 35,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-zammad-test-connection"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 80.3,
+  "initial_failed": 20,
+  "final_failed": 2
+}

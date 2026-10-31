@@ -1,0 +1,20 @@
+{
+  "case": 17,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/nfs-subdir-external-provisioner_nfs-subdir-external-provisioner.yaml",
+  "configuration_index": 6,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-nfs-subdir-external-provisioner"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 83.8,
+  "initial_failed": 18,
+  "final_failed": 2
+}

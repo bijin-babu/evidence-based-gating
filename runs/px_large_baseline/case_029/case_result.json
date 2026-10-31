@@ -1,0 +1,20 @@
+{
+  "case": 29,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/enapter_keydb.yaml",
+  "configuration_index": 5,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-keydb"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 62.3,
+  "initial_failed": 14,
+  "final_failed": 3
+}

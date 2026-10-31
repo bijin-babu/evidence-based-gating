@@ -1,0 +1,141 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: consul
+    chart: consul-helm
+    component: connect-injector
+    heritage: Helm
+    release: my-consul
+  name: my-consul-consul-connect-injector
+  namespace: non-default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: consul
+      chart: consul-helm
+      component: connect-injector
+      release: my-consul
+  template:
+    metadata:
+      annotations:
+        consul.hashicorp.com/connect-inject: 'false'
+        consul.hashicorp.com/mesh-inject: 'false'
+      labels:
+        app: consul
+        chart: consul-helm
+        component: connect-injector
+        release: my-consul
+    spec:
+      securityContext:
+        runAsUser: 10000
+        runAsNonRoot: true
+        runAsGroup: 10000
+        fsGroup: 10000
+      containers:
+      - command:
+        - /bin/sh
+        - -ec
+        - "exec consul-k8s-control-plane inject-connect \\\n  -log-level=info \\\n\
+          \  -log-json=false \\\n  -default-inject=false \\\n  -consul-image=\"hashicorp/consul:1.19.2@sha256:<digest>\"\
+          \ \\\n  -consul-dataplane-image=\"hashicorp/consul-dataplane:1.5.3@sha256:<digest>\"\
+          \ \\\n  -consul-k8s-image=\"hashicorp/consul-k8s-control-plane:1.5.3@sha256:<digest>\"\
+          \ \\\n  -release-name=\"my-consul\" \\\n  -release-namespace=\"non-default\"\
+          \ \\\n  -resource-prefix=my-consul-consul \\\n  -listen=:8080 \\\n  -default-enable-transparent-proxy=true\
+          \ \\\n  -enable-cni=false \\\n  -transparent-proxy-default-overwrite-probes=true\
+          \ \\\n  -enable-consul-dns=true \\\n  -default-enable-metrics=false \\\n\
+          \  -enable-gateway-metrics=true  \\\n  -default-enable-metrics-merging=false\
+          \  \\\n  -default-merged-metrics-port=20100 \\\n  -default-prometheus-scrape-port=20200\
+          \ \\\n  -default-prometheus-scrape-path=\"/metrics\" \\\n  -allow-k8s-namespace=\"\
+          *\" \\\n  -tls-cert-dir=/etc/connect-injector/certs \\\n  -default-envoy-proxy-concurrency=2\
+          \ \\\n  -default-enable-sidecar-proxy-lifecycle=true \\\n  -default-enable-sidecar-proxy-lifecycle-shutdown-drain-listeners=true\
+          \ \\\n  -default-sidecar-proxy-lifecycle-shutdown-grace-period-seconds=30\
+          \ \\\n  -default-sidecar-proxy-lifecycle-startup-grace-period-seconds=0\
+          \ \\\n  -default-sidecar-proxy-lifecycle-graceful-port=20600 \\\n  -default-sidecar-proxy-lifecycle-graceful-shutdown-path=\"\
+          /graceful_shutdown\" \\\n  -default-sidecar-proxy-lifecycle-graceful-startup-path=\"\
+          /graceful_startup\" \\\n  -default-sidecar-proxy-startup-failure-seconds=0\
+          \ \\\n  -default-sidecar-proxy-liveness-failure-seconds=0 \\\n  -init-container-memory-limit=150Mi\
+          \ \\\n  -init-container-memory-request=25Mi \\\n  -init-container-cpu-request=50m\
+          \ \\\n  -enable-telemetry-collector=false  \\\n"
+        env:
+        - name: NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: CONSUL_ADDRESSES
+          value: my-consul-consul-server.non-default.svc
+        - name: CONSUL_GRPC_PORT
+          value: '8502'
+        - name: CONSUL_HTTP_PORT
+          value: '8500'
+        - name: CONSUL_DATACENTER
+          value: dc1
+        - name: CONSUL_API_TIMEOUT
+          value: 5s
+        image: hashicorp/consul-k8s-control-plane:1.5.3@sha256:<digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          failureThreshold: 2
+          httpGet:
+            path: /readyz/ready
+            port: 9445
+            scheme: HTTP
+          initialDelaySeconds: 1
+          successThreshold: 1
+          timeoutSeconds: 5
+        name: sidecar-injector
+        ports:
+        - containerPort: 8080
+          name: webhook-server
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 2
+          httpGet:
+            path: /readyz/ready
+            port: 9445
+            scheme: HTTP
+          initialDelaySeconds: 2
+          successThreshold: 1
+          timeoutSeconds: 5
+        resources:
+          limits:
+            cpu: 50m
+            memory: 200Mi
+          requests:
+            cpu: 50m
+            memory: 200Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+          seccompProfile:
+            type: RuntimeDefault
+        startupProbe:
+          failureThreshold: 15
+          httpGet:
+            path: /readyz/ready
+            port: 9445
+            scheme: HTTP
+          initialDelaySeconds: 30
+          periodSeconds: 2
+          timeoutSeconds: 5
+        volumeMounts:
+        - mountPath: /etc/connect-injector/certs
+          name: certs
+          readOnly: true
+      serviceAccountName: my-consul-consul-connect-injector
+      automountServiceAccountToken: false
+      volumes:
+      - name: certs
+        secret:
+          defaultMode: 420
+          secretName: my-consul-consul-connect-inject-webhook-cert

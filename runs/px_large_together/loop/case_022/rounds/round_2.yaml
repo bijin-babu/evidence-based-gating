@@ -1,0 +1,56 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    seccomp.security.alpha.kubernetes.io/pod: runtime/default
+  labels:
+    app.kubernetes.io/instance: my-zammad
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: zammad
+    app.kubernetes.io/version: 6.3.1-156
+    helm.sh/chart: zammad-12.4.0
+  name: my-zammad-test-connection
+  namespace: my-namespace
+spec:
+  automountServiceAccountToken: false
+  containers:
+  - args:
+    - my-zammad-nginx:8080
+    command:
+    - wget
+    image: busybox@sha256:e988f3d45e68d3580e7b2bc02d0d82d4f26c23d9b3a6a34f85067f0a3b6d00b8
+    livenessProbe:
+      httpGet:
+        path: /
+        port: 8080
+      initialDelaySeconds: 5
+      periodSeconds: 10
+    name: wget
+    readinessProbe:
+      httpGet:
+        path: /
+        port: 8080
+      initialDelaySeconds: 5
+      periodSeconds: 10
+    resources:
+      limits:
+        cpu: 500m
+        memory: 512Mi
+      requests:
+        cpu: 250m
+        memory: 256Mi
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      runAsUser: 10001
+  restartPolicy: Never
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    seccompProfile:
+      type: RuntimeDefault
+  serviceAccountName: default

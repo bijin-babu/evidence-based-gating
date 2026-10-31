@@ -1,0 +1,20 @@
+{
+  "case": 30,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/concourse_concourse.yaml",
+  "configuration_index": 17,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-concourse-worker"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 70.8,
+  "initial_failed": 19,
+  "final_failed": 6
+}

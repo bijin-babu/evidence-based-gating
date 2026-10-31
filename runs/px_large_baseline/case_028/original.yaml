@@ -1,0 +1,98 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: my-dragonfly-client
+  namespace: default
+  labels:
+    app: my-dragonfly
+    chart: dragonfly-1.2.11
+    release: my-dragonfly
+    heritage: Helm
+    component: client
+  annotations: null
+spec:
+  selector:
+    matchLabels:
+      app: my-dragonfly
+      component: client
+      release: my-dragonfly
+  template:
+    metadata:
+      labels:
+        app: my-dragonfly
+        component: client
+        release: my-dragonfly
+      annotations:
+        checksum/config: 61263fdb32df3a747546f6e7aede2f597d4728d947b98411f1ff203167e2bcaf
+    spec:
+      hostNetwork: true
+      dnsPolicy: ClusterFirstWithHostNet
+      hostPID: true
+      hostIPC: true
+      initContainers:
+      - name: wait-for-scheduler
+        image: docker.io/busybox:latest
+        imagePullPolicy: IfNotPresent
+        command:
+        - sh
+        - -c
+        - until nslookup my-dragonfly-scheduler.default.svc.cluster.local && nc -vz
+          my-dragonfly-scheduler.default.svc.cluster.local 8002; do echo waiting for
+          scheduler; sleep 2; done;
+      containers:
+      - name: client
+        image: docker.io/dragonflyoss/client:v0.1.107
+        imagePullPolicy: IfNotPresent
+        args:
+        - --log-level=info
+        - --verbose
+        resources:
+          limits:
+            cpu: '2'
+            memory: 4Gi
+          requests:
+            cpu: '0'
+            memory: '0'
+        env: null
+        ports:
+        - containerPort: 4000
+          protocol: TCP
+        - containerPort: 4003
+          protocol: TCP
+        - containerPort: 4002
+          protocol: TCP
+        - containerPort: 4004
+          protocol: TCP
+        readinessProbe:
+          exec:
+            command:
+            - /bin/grpc_health_probe
+            - -addr=unix:///var/run/dragonfly/dfdaemon.sock
+          initialDelaySeconds: 5
+          periodSeconds: 30
+          timeoutSeconds: 5
+        livenessProbe:
+          exec:
+            command:
+            - /bin/grpc_health_probe
+            - -addr=unix:///var/run/dragonfly/dfdaemon.sock
+          initialDelaySeconds: 15
+          periodSeconds: 30
+          timeoutSeconds: 5
+        volumeMounts:
+        - name: config
+          mountPath: /etc/dragonfly
+        - mountPath: /var/lib/dragonfly/
+          name: storage
+        - mountPath: /var/log/dragonfly/dfdaemon/
+          name: logs
+      volumes:
+      - name: config
+        configMap:
+          name: my-dragonfly-client
+      - hostPath:
+          path: /var/lib/dragonfly/
+          type: DirectoryOrCreate
+        name: storage
+      - emptyDir: {}
+        name: logs

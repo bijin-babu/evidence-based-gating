@@ -1,0 +1,119 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: harbor
+    app.kubernetes.io/component: jobservice
+    app.kubernetes.io/instance: my-harbor
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: harbor
+    app.kubernetes.io/part-of: harbor
+    app.kubernetes.io/version: 2.11.1
+    chart: harbor
+    component: jobservice
+    heritage: Helm
+    release: my-harbor
+  name: my-harbor-jobservice
+  namespace: custom-namespace
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: harbor
+      component: jobservice
+      release: my-harbor
+  strategy:
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        checksum/configmap: 84b8b844eb6f0f80d173b435b1709af6c1ae7847f040a6adf6543405e0de3e95
+        checksum/configmap-env: a8f573e01cf41aa7e2a2a9fa5338c9f0964c63eb4b4982f43a4f2e7b8b22693c
+        checksum/secret: 39ef1613a1903a11876cd796d354a319009083d15ec4f05336896b4457a27c05
+        checksum/secret-core: 523209454f05bcffa6fa9b3f7e86d773aeb80b9d643f05d22aea7ac1a1299b59
+      labels:
+        app: harbor
+        app.kubernetes.io/component: jobservice
+        app.kubernetes.io/instance: my-harbor
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: harbor
+        app.kubernetes.io/part-of: harbor
+        app.kubernetes.io/version: 2.11.1
+        chart: harbor
+        component: jobservice
+        heritage: Helm
+        release: my-harbor
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: CORE_SECRET_FILE
+          value: /etc/jobservice/core-secret
+        envFrom:
+        - configMapRef:
+            name: my-harbor-jobservice-env
+        - secretRef:
+            name: my-harbor-jobservice
+        image: goharbor/harbor-jobservice@sha256:abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /api/v1/stats
+            port: 8080
+            scheme: HTTP
+          initialDelaySeconds: 300
+          periodSeconds: 10
+        name: jobservice
+        ports:
+        - containerPort: 8080
+        readinessProbe:
+          httpGet:
+            path: /api/v1/stats
+            port: 8080
+            scheme: HTTP
+          initialDelaySeconds: 20
+          periodSeconds: 10
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          seccompProfile:
+            type: RuntimeDefault
+        volumeMounts:
+        - mountPath: /etc/jobservice/config.yml
+          name: jobservice-config
+          subPath: config.yml
+        - mountPath: /etc/jobservice/core-secret
+          name: core-secret
+          subPath: secret
+        - mountPath: /var/log/jobs
+          name: job-logs
+          subPath: null
+      securityContext:
+        fsGroup: 10000
+        runAsUser: 10000
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 120
+      volumes:
+      - configMap:
+          name: my-harbor-jobservice
+        name: jobservice-config
+      - name: core-secret
+        secret:
+          secretName: my-harbor-core
+      - name: job-logs
+        persistentVolumeClaim:
+          claimName: my-harbor-jobservice

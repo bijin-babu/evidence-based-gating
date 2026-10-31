@@ -1,0 +1,20 @@
+{
+  "case": 12,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/external-secrets-operator_external-secrets.yaml",
+  "configuration_index": 28,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-external-secrets-cert-controller"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 54.8,
+  "initial_failed": 12,
+  "final_failed": 1
+}

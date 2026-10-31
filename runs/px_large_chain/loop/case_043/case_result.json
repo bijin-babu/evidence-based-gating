@@ -1,0 +1,37 @@
+{
+  "case": 43,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/harbor_harbor.yaml",
+  "configuration_index": 30,
+  "resource": {
+    "kind": "Ingress",
+    "name": "my-harbor-ingress"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 5,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 1,
+    "kics": 1,
+    "kubescape": 1
+  },
+  "findings_end": {
+    "checkov": 0,
+    "kics": 1,
+    "kubescape": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 389.6,
+  "folder": "loop"
+}

@@ -1,0 +1,31 @@
+{
+  "case": 14,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/node-feature-discovery_node-feature-discovery.yaml",
+  "configuration_index": 13,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-node-feature-discovery-gc"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 2,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 10
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 162.6,
+  "folder": "loop"
+}

@@ -1,0 +1,37 @@
+{
+  "case": 30,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/concourse_concourse.yaml",
+  "configuration_index": 17,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-concourse-worker"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 19,
+    "kics": 23,
+    "kubescape": 22
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 8,
+    "kubescape": 10
+  },
+  "no_scanner_worse": true,
+  "seconds": 322.0,
+  "folder": "loop"
+}

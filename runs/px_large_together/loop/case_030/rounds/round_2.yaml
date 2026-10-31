@@ -1,0 +1,194 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels:
+    app: my-concourse-worker
+    chart: concourse-17.3.1
+    heritage: Helm
+    release: my-concourse
+  name: my-concourse-worker
+  namespace: my-namespace
+spec:
+  podManagementPolicy: Parallel
+  replicas: 2
+  selector:
+    matchLabels:
+      app: my-concourse-worker
+      release: my-concourse
+  serviceName: my-concourse-worker
+  template:
+    metadata:
+      annotations:
+        checksum/secrets: 1708fb0fec40ca61bad918eecf154c41685313c65f18fa0666ce5197d12c6e67
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app: my-concourse-worker
+        release: my-concourse
+    spec:
+      securityContext:
+        runAsUser: 10000
+        runAsNonRoot: true
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - podAffinityTerm:
+              labelSelector:
+                matchLabels:
+                  app: my-concourse-worker
+                  release: my-concourse
+              topologyKey: kubernetes.io/hostname
+            weight: 100
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - worker
+        env:
+        - name: CONCOURSE_SWEEP_INTERVAL
+          value: 30s
+        - name: CONCOURSE_CONNECTION_DRAIN_TIMEOUT
+          value: 1h
+        - name: CONCOURSE_HEALTHCHECK_BIND_IP
+          value: 0.0.0.0
+        - name: CONCOURSE_HEALTHCHECK_BIND_PORT
+          value: '8888'
+        - name: CONCOURSE_HEALTHCHECK_TIMEOUT
+          value: 5s
+        - name: CONCOURSE_DEBUG_BIND_IP
+          value: 127.0.0.1
+        - name: CONCOURSE_DEBUG_BIND_PORT
+          value: '7776'
+        - name: CONCOURSE_WORK_DIR
+          value: /concourse-work-dir
+        - name: CONCOURSE_BIND_IP
+          value: 127.0.0.1
+        - name: CONCOURSE_BIND_PORT
+          value: '7777'
+        - name: CONCOURSE_LOG_LEVEL
+          value: info
+        - name: CONCOURSE_TSA_HOST
+          value: my-concourse-web-worker-gateway:2222
+        - name: CONCOURSE_TSA_PUBLIC_KEY
+          value: /concourse-keys/host_key.pub
+        - name: CONCOURSE_TSA_WORKER_PRIVATE_KEY
+          value: /concourse-keys/worker_key
+        - name: CONCOURSE_BAGGAGECLAIM_LOG_LEVEL
+          value: info
+        - name: CONCOURSE_BAGGAGECLAIM_BIND_IP
+          value: 127.0.0.1
+        - name: CONCOURSE_BAGGAGECLAIM_BIND_PORT
+          value: '7788'
+        - name: CONCOURSE_BAGGAGECLAIM_DEBUG_BIND_IP
+          value: 127.0.0.1
+        - name: CONCOURSE_BAGGAGECLAIM_DEBUG_BIND_PORT
+          value: '7787'
+        - name: CONCOURSE_BAGGAGECLAIM_BTRFS_BIN
+          value: btrfs
+        - name: CONCOURSE_BAGGAGECLAIM_MKFS_BIN
+          value: mkfs.btrfs
+        - name: CONCOURSE_VOLUME_SWEEPER_MAX_IN_FLIGHT
+          value: '5'
+        - name: CONCOURSE_CONTAINER_SWEEPER_MAX_IN_FLIGHT
+          value: '5'
+        image: concourse/concourse@sha256:<image-digest>
+        imagePullPolicy: Always
+        lifecycle:
+          preStop:
+            exec:
+              command:
+              - /bin/bash
+              - /pre-stop-hook.sh
+        livenessProbe:
+          failureThreshold: 5
+          httpGet:
+            path: /
+            port: worker-hc
+          initialDelaySeconds: 10
+          periodSeconds: 15
+          timeoutSeconds: 3
+        name: my-concourse-worker
+        ports:
+        - containerPort: 8888
+          name: worker-hc
+        resources:
+          limits:
+            cpu: 500m
+            memory: 1Gi
+          requests:
+            cpu: 100m
+            memory: 512Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+            - NET_RAW
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+        volumeMounts:
+        - mountPath: /concourse-keys
+          name: concourse-keys
+          readOnly: true
+        - mountPath: /concourse-work-dir
+          name: concourse-work-dir
+        - mountPath: /pre-stop-hook.sh
+          name: pre-stop-hook
+          subPath: pre-stop-hook.sh
+      initContainers:
+      - args:
+        - -ce
+        - "for v in $((btrfs subvolume list --sort=-ogen \"/concourse-work-dir\" ||\
+          \ true) | awk '{print $9}'); do\n  (btrfs subvolume show \"/concourse-work-dir/$v\"\
+          \ && btrfs subvolume delete \"/concourse-work-dir/$v\") || true\ndone\n\
+          rm -rf \"/concourse-work-dir/*\""
+        command:
+        - /bin/bash
+        image: concourse/concourse@sha256:<image-digest>
+        imagePullPolicy: Always
+        name: my-concourse-worker-init-rm
+        resources:
+          limits:
+            cpu: 100m
+            memory: 256Mi
+          requests:
+            cpu: 100m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+            - NET_RAW
+          privileged: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+        volumeMounts:
+        - mountPath: /concourse-work-dir
+          name: concourse-work-dir
+      serviceAccountName: my-concourse-worker
+      terminationGracePeriodSeconds: 60
+      volumes:
+      - configMap:
+          name: my-concourse-worker
+        name: pre-stop-hook
+      - name: concourse-keys
+        secret:
+          defaultMode: 256
+          items:
+          - key: host-key-pub
+            path: host_key.pub
+          - key: worker-key
+            path: worker_key
+          secretName: my-concourse-worker
+  updateStrategy:
+    type: RollingUpdate
+  volumeClaimTemplates:
+  - metadata:
+      name: concourse-work-dir
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 20Gi

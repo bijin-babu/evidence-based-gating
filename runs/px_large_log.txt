@@ -1,0 +1,215 @@
+Project environment ready: scanners=checkov,kics,kubescape
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_001: {'kind': 'Ingress', 'name': 'my-outline-minio'} status=completed failed 1 -> 0
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_002: {'kind': 'DaemonSet', 'name': 'my-kured'} status=completed failed 16 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_003: {'kind': 'StatefulSet', 'name': 'my-discourse-redis-master'} status=completed failed 6 -> 1
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_004: {'kind': 'Job', 'name': 'post-delete-my-kibana-kibana'} status=completed failed 18 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_005: {'kind': 'StatefulSet', 'name': 'my-rabbitmq'} status=completed failed 7 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_006: {'kind': 'Deployment', 'name': 'my-sentry-snuba-generic-metrics-sets-consumer'} status=completed failed 18 -> 3
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_007: {'kind': 'Deployment', 'name': 'my-airflow-webserver'} status=completed failed 10 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_008: {'kind': 'Deployment', 'name': 'my-consul-consul-webhook-cert-manager'} status=completed failed 10 -> 1
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_009: {'kind': 'Deployment', 'name': 'my-mimir-distributed-ruler'} status=completed failed 8 -> 1
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_010: {'kind': 'Deployment', 'name': 'my-drupal'} status=completed failed 6 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_011: {'kind': 'Deployment', 'name': 'my-consul-consul-connect-injector'} status=completed failed 8 -> 1
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_012: {'kind': 'Deployment', 'name': 'my-external-secrets-cert-controller'} status=completed failed 12 -> 1
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_013: {'kind': 'StatefulSet', 'name': 'my-keycloak-postgresql'} status=completed failed 6 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_014: {'kind': 'Deployment', 'name': 'my-node-feature-discovery-gc'} status=completed failed 10 -> 1
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_015: {'kind': 'ServiceAccount', 'name': 'my-okteto-okteto-nginx'} status=completed failed 1 -> 0
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_016: {'kind': 'Deployment', 'name': 'my-okteto-reloader'} status=completed failed 13 -> 1
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_017: {'kind': 'Deployment', 'name': 'my-nfs-subdir-external-provisioner'} status=completed failed 18 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_018: {'kind': 'ServiceAccount', 'name': 'my-prometheus-cloudwatch-exporter'} status=completed failed 1 -> 0
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_019: {'kind': 'StatefulSet', 'name': 'my-fluentd'} status=completed failed 8 -> 1
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_020: {'kind': 'StatefulSet', 'name': 'my-cassandra'} status=completed failed 6 -> 1
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_021: {'kind': 'Deployment', 'name': 'my-goldilocks-dashboard'} status=completed failed 6 -> 1
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_022: {'kind': 'Pod', 'name': 'my-zammad-test-connection'} status=completed failed 20 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_023: {'kind': 'Deployment', 'name': 'my-plane-ce-api-wl'} status=completed failed 16 -> 4
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_024: {'kind': 'Deployment', 'name': 'my-lgtm-distributed-loki-gateway'} status=completed failed 9 -> 1
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_025: {'kind': 'StatefulSet', 'name': 'my-camunda-platform-elasticsearch-master'} status=completed failed 10 -> 1
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_026: {'kind': 'Ingress', 'name': 'my-okteto-cluster-endpoint'} status=completed failed 1 -> 0
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_027: {'kind': 'Pod', 'name': 'my-autocert-step-certificates-test-connection'} status=completed failed 20 -> 5
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_028: {'kind': 'DaemonSet', 'name': 'my-dragonfly-client'} status=completed failed 22 -> 4
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_029: {'kind': 'StatefulSet', 'name': 'my-keydb'} status=completed failed 14 -> 3
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_030: {'kind': 'StatefulSet', 'name': 'my-concourse-worker'} status=completed failed 19 -> 6
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_031: {'kind': 'Job', 'name': 'my-cockroachdb-self-signer-cleaner'} status=completed failed 11 -> 1
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_032: {'kind': 'Deployment', 'name': 'my-datahub-datahub-frontend'} status=completed failed 14 -> 3
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_033: {'kind': 'Pod', 'name': 'my-kubeview-test-connection'} status=completed failed 20 -> 3
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_034: {'kind': 'Pod', 'name': 'my-confluence-application-status-test'} status=completed failed 20 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_035: {'kind': 'StatefulSet', 'name': 'my-outline-postgresql'} status=completed failed 13 -> 3
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_036: {'kind': 'ServiceAccount', 'name': 'my-outline-redis'} status=completed failed 1 -> 0
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_037: {'kind': 'Deployment', 'name': 'my-plane-ce-space-wl'} status=completed failed 16 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_038: {'kind': 'Deployment', 'name': 'my-lgtm-distributed-mimir-ruler'} status=completed failed 8 -> 1
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_039: {'kind': 'Deployment', 'name': 'istio-citadel'} status=completed failed 19 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_040: {'kind': 'StatefulSet', 'name': 'my-loki-stack'} status=completed failed 11 -> 3
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_041: {'kind': 'Pod', 'name': 'my-nacos-test'} status=completed failed 20 -> 3
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_042: {'kind': 'Deployment', 'name': 'my-harbor-jobservice'} status=completed failed 10 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_043: {'kind': 'Ingress', 'name': 'my-harbor-ingress'} status=completed failed 1 -> 0
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_044: {'kind': 'Deployment', 'name': 'my-mimir-distributed-querier'} status=completed failed 8 -> 1
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_045: {'kind': 'Deployment', 'name': 'my-ollama'} status=completed failed 16 -> 1
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_046: {'kind': 'Deployment', 'name': 'cilium-operator'} status=completed failed 18 -> 3
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_047: {'kind': 'Job', 'name': 'my-stackstorm-ha-job-st2-apikey-load'} status=completed failed 19 -> 14
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_048: {'kind': 'Deployment', 'name': 'my-jaeger-operator'} status=completed failed 18 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_049: {'kind': 'Deployment', 'name': 'my-edge-stack'} status=completed failed 15 -> 5
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_050: {'kind': 'Pod', 'name': 'my-autocert-test-connection'} status=completed failed 20 -> 2
+scanners: ['checkov'] | feedback: together
+case_001 Ingress      findings 1 -> 0  converged_clean  ACCEPT  (1 LLM calls)
+case_002 DaemonSet    findings 16 -> 5 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_003 StatefulSet  findings 6 -> 1 -> 2 -> 1  not_converged  DEFER  (3 LLM calls)
+case_004 Job          findings 18 -> 1 -> 0  converged_clean  ACCEPT  (2 LLM calls)
+case_005 StatefulSet  findings 7 -> 2 -> 2 -> 2  not_converged  DEFER  (3 LLM calls)
+case_006 Deployment   findings 18 -> 3 -> 2 -> 2  not_converged  DEFER  (3 LLM calls)
+case_007 Deployment   findings 10 -> 2 -> 2 -> 2  not_converged  DEFER  (3 LLM calls)
+case_008 Deployment   findings 10 -> 2 -> 1 -> 1  not_converged  DEFER  (3 LLM calls)
+case_009 Deployment   findings 8 -> 1 -> 1  converged_stable  ACCEPT  (2 LLM calls)
+case_010 Deployment   findings 6 -> 2 -> 2 -> 1  not_converged  DEFER  (3 LLM calls)
+case_011 Deployment   findings 8 -> 1 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_012 Deployment   findings 12 -> 1 -> 1  converged_stable  ACCEPT  (2 LLM calls)
+case_013 StatefulSet  findings 6 -> 2 -> 2 -> 2  not_converged  DEFER  (3 LLM calls)
+case_014 Deployment   findings 10 -> 1 -> 1  converged_stable  ACCEPT  (2 LLM calls)
+case_015 ServiceAccount findings 1 -> 0  converged_clean  ACCEPT  (1 LLM calls)
+case_016 Deployment   findings 13 -> 1 -> 1  converged_stable  ACCEPT  (2 LLM calls)
+case_017 Deployment   findings 18 -> 2 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_018 ServiceAccount findings 1 -> 0  converged_clean  ACCEPT  (1 LLM calls)
+case_019 StatefulSet  findings 8 -> 2 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_020 StatefulSet  findings 6 -> 1 -> 1  converged_stable  ACCEPT  (2 LLM calls)
+case_021 Deployment   findings 6 -> 1 -> 1  converged_stable  ACCEPT  (2 LLM calls)
+case_022 Pod          findings 20 -> 2 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_023 Deployment   findings 16 -> 2 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_024 Deployment   findings 9 -> 1 -> 1  converged_stable  ACCEPT  (2 LLM calls)
+case_025 StatefulSet  findings 10 -> 2 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_026 Ingress      findings 1 -> 0  converged_clean  ACCEPT  (1 LLM calls)
+case_027 Pod          findings 20 -> 1 -> 1  converged_stable  ACCEPT  (2 LLM calls)
+case_028 DaemonSet    findings 22 -> 5 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_029 StatefulSet  findings 14 -> 2 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_030 StatefulSet  findings 19 -> 7 -> 1 -> 1  not_converged  DEFER  (3 LLM calls)
+case_031 Job          findings 11 -> 1 -> 1  converged_stable  ACCEPT  (2 LLM calls)
+case_032 Deployment   findings 14 -> 2 -> 2 -> 1  not_converged  DEFER  (3 LLM calls)
+case_033 Pod          findings 20 -> 2 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_034 Pod          findings 20 -> 3 -> 1 -> 1  not_converged  DEFER  (3 LLM calls)
+case_035 StatefulSet  findings 13 -> 2 -> 2 -> 2  not_converged  DEFER  (3 LLM calls)
+case_036 ServiceAccount findings 1 -> 0  converged_clean  ACCEPT  (1 LLM calls)
+case_037 Deployment   findings 16 -> 2 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_038 Deployment   findings 8 -> 1 -> 1  converged_stable  ACCEPT  (2 LLM calls)
+case_039 Deployment   findings 19 -> 2 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_040 StatefulSet  findings 11 -> 2 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_041 Pod          findings 20 -> 2 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_042 Deployment   findings 10 -> 2 -> 2 -> 2  converged_stable  ACCEPT  (3 LLM calls)
+case_043 Ingress      findings 1 -> 0  converged_clean  ACCEPT  (1 LLM calls)
+case_044 Deployment   findings 8 -> 1 -> 1  converged_stable  ACCEPT  (2 LLM calls)
+case_045 Deployment   findings 16 -> 2 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_046 Deployment   findings 18 -> 2 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_047 Job          findings 19 -> 9 -> 6 -> 2  not_converged  DEFER  (3 LLM calls)
+case_048 Deployment   findings 18 -> 1 -> 1  converged_stable  ACCEPT  (2 LLM calls)
+case_049 Deployment   findings 15 -> 6 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_050 Pod          findings 20 -> 2 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+
+38/50 accepted, 12 deferred; mean iterations 2.5
+scanners: ['checkov', 'kics', 'kubescape'] | feedback: together
+case_001 Ingress      findings 5 -> 2 -> 2 -> 2  converged_stable  ACCEPT  (3 LLM calls)
+case_002 DaemonSet    findings 62 -> 18 -> 16 -> 16  not_converged  DEFER  (3 LLM calls)
+case_003 StatefulSet  findings 28 -> 16 -> 16  converged_stable  ACCEPT  (2 LLM calls)
+case_004 Job          findings 64 -> 20 -> 18 -> 18  not_converged  DEFER  (3 LLM calls)
+case_005 StatefulSet  findings 32 -> 19 -> 19 -> 16  not_converged  DEFER  (3 LLM calls)
+case_006 Deployment   findings 62 -> 14 -> 12 -> 12  converged_stable  ACCEPT  (3 LLM calls)
+case_007 Deployment   findings 47 -> 17 -> 17 -> 17  not_converged  DEFER  (3 LLM calls)
+case_008 Deployment   findings 34 -> 14 -> 12 -> 12  converged_stable  ACCEPT  (3 LLM calls)
+case_009 Deployment   findings 34 -> 12 -> 12  converged_stable  ACCEPT  (2 LLM calls)
+case_010 Deployment   findings 25 -> 16 -> 16 -> 16  not_converged  DEFER  (3 LLM calls)
+case_011 Deployment   findings 28 -> 14 -> 12 -> 12  not_converged  DEFER  (3 LLM calls)
+case_012 Deployment   findings 44 -> 13 -> 13 -> 13  converged_stable  ACCEPT  (3 LLM calls)
+case_013 StatefulSet  findings 26 -> 17 -> 16 -> 16  not_converged  DEFER  (3 LLM calls)
+case_014 Deployment   findings 40 -> 13 -> 13 -> 12  not_converged  DEFER  (3 LLM calls)
+case_015 ServiceAccount findings 3 -> 1 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_016 Deployment   findings 48 -> 12 -> 12  converged_stable  ACCEPT  (2 LLM calls)
+case_017 Deployment   findings 63 -> 16 -> 14 -> 14  not_converged  DEFER  (3 LLM calls)
+case_018 ServiceAccount findings 3 -> 1 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_019 StatefulSet  findings 32 -> 18 -> 15 -> 17  not_converged  DEFER  (3 LLM calls)
+case_020 StatefulSet  findings 27 -> 18 -> 15 -> 15  not_converged  DEFER  (3 LLM calls)
+case_021 Deployment   findings 31 -> 14 -> 13 -> 13  converged_stable  ACCEPT  (3 LLM calls)
+case_022 Pod          findings 66 -> 14 -> 13 -> 13  not_converged  DEFER  (3 LLM calls)
+case_023 Deployment   findings 52 -> 17 -> 17 -> 14  not_converged  DEFER  (3 LLM calls)
+case_024 Deployment   findings 41 -> 12 -> 12 -> 12  converged_stable  ACCEPT  (3 LLM calls)
+case_025 StatefulSet  findings 39 -> 15 -> 13 -> 13  not_converged  DEFER  (3 LLM calls)
+case_026 Ingress      findings 3 -> 2 -> 2 -> 2  not_converged  DEFER  (3 LLM calls)
+case_027 Pod          findings 67 -> 16 -> 13 -> 13  not_converged  DEFER  (3 LLM calls)
+case_028 DaemonSet    findings 68 -> 23 -> 19 -> 15  not_converged  DEFER  (3 LLM calls)
+case_029 StatefulSet  findings 56 -> 17 -> 15 -> 15  not_converged  DEFER  (3 LLM calls)
+case_030 StatefulSet  findings 64 -> 32 -> 22 -> 19  not_converged  DEFER  (3 LLM calls)
+case_031 Job          findings 45 -> 14 -> 14 -> 14  converged_stable  ACCEPT  (3 LLM calls)
+case_032 Deployment   findings 49 -> 19 -> 16 -> 41  not_converged  DEFER  (3 LLM calls)
+case_033 Pod          findings 66 -> 14 -> 13 -> 13  not_converged  DEFER  (3 LLM calls)
+case_034 Pod          findings 66 -> 16 -> 14 -> 13  not_converged  DEFER  (3 LLM calls)
+case_035 StatefulSet  findings 50 -> 18 -> 14 -> 14  not_converged  DEFER  (3 LLM calls)
+case_036 ServiceAccount findings 3 -> 1 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_037 Deployment   findings 52 -> 16 -> 14 -> 13  not_converged  DEFER  (3 LLM calls)
+case_038 Deployment   findings 34 -> 12 -> 12  converged_stable  ACCEPT  (2 LLM calls)
+case_039 Deployment   findings 41 -> 20 -> 17 -> 17  converged_stable  DEFER  (3 LLM calls)
+case_040 StatefulSet  findings 48 -> 17 -> 13 -> 13  converged_stable  ACCEPT  (3 LLM calls)
+case_041 Pod          findings 67 -> 22 -> 13 -> 12  not_converged  DEFER  (3 LLM calls)
+case_042 Deployment   findings 39 -> 15 -> 15 -> 15  not_converged  DEFER  (3 LLM calls)
+case_043 Ingress      findings 3 -> 2 -> 2 -> 2  converged_stable  ACCEPT  (3 LLM calls)
+case_044 Deployment   findings 35 -> 13 -> 13  converged_stable  ACCEPT  (2 LLM calls)
+case_045 Deployment   findings 57 -> 16 -> 14 -> 14  not_converged  DEFER  (3 LLM calls)
+case_046 Deployment   findings 61 -> 20 -> 17 -> 16  not_converged  DEFER  (3 LLM calls)
+case_047 Job          findings 63 -> 35 -> 21 -> 21  converged_stable  ACCEPT  (3 LLM calls)
+case_048 Deployment   findings 64 -> 15 -> 13 -> 13  converged_stable  ACCEPT  (3 LLM calls)
+case_049 Deployment   findings 49 -> 18 -> 17 -> 17  converged_stable  ACCEPT  (3 LLM calls)
+case_050 Pod          findings 66 -> 16 -> 13 -> 13  not_converged  DEFER  (3 LLM calls)
+
+20/50 accepted, 30 deferred; mean iterations 2.9
+scanners: ['checkov', 'kics', 'kubescape'] | feedback: chain
+case_001 Ingress      findings 5 -> 2 -> 2  converged_stable  ACCEPT  (5 LLM calls)
+case_002 DaemonSet    findings 62 -> 18 -> 16 -> 16  converged_stable  ACCEPT  (9 LLM calls)
+case_003 StatefulSet  findings 28 -> 19 -> 16 -> 16  converged_stable  ACCEPT  (9 LLM calls)
+case_004 Job          findings 64 -> 18 -> 15 -> 15  converged_stable  ACCEPT  (8 LLM calls)
+case_005 StatefulSet  findings 32 -> 19 -> 19 -> 19  not_converged  DEFER  (9 LLM calls)
+case_006 Deployment   findings 62 -> 13 -> 11 -> 11  converged_stable  ACCEPT  (9 LLM calls)
+case_007 Deployment   findings 47 -> 20 -> 20 -> 17  not_converged  DEFER  (9 LLM calls)
+case_008 Deployment   findings 34 -> 12 -> 12  converged_stable  ACCEPT  (6 LLM calls)
+case_009 Deployment   findings 34 -> 11 -> 11  converged_stable  ACCEPT  (6 LLM calls)
+case_010 Deployment   findings 25 -> 13 -> 13 -> 13  converged_stable  ACCEPT  (9 LLM calls)
+case_011 Deployment   findings 28 -> 12 -> 12  converged_stable  ACCEPT  (6 LLM calls)
+case_012 Deployment   findings 44 -> 13 -> 15 -> 13  not_converged  DEFER  (9 LLM calls)
+case_013 StatefulSet  findings 26 -> 13 -> 13 -> 13  converged_stable  ACCEPT  (9 LLM calls)
+case_014 Deployment   findings 40 -> 12 -> 12  converged_stable  ACCEPT  (6 LLM calls)
+case_015 ServiceAccount findings 3 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_016 Deployment   findings 48 -> 12 -> 12 -> 12  not_converged  DEFER  (9 LLM calls)
+case_017 Deployment   findings 63 -> 17 -> 16 -> 14  not_converged  DEFER  (9 LLM calls)
+case_018 ServiceAccount findings 3 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_019 StatefulSet  findings 32 -> 17 -> 17  converged_stable  ACCEPT  (6 LLM calls)
+case_020 StatefulSet  findings 27 -> 19 -> 15 -> 15  not_converged  DEFER  (9 LLM calls)
+case_021 Deployment   findings 31 -> 13 -> 13 -> 13  not_converged  DEFER  (9 LLM calls)
+case_022 Pod          findings 66 -> 17 -> 13 -> 13  converged_stable  ACCEPT  (9 LLM calls)
+case_023 Deployment   findings 52 -> 16 -> 13 -> 14  not_converged  DEFER  (9 LLM calls)
+case_024 Deployment   findings 41 -> 12 -> 12  converged_stable  ACCEPT  (6 LLM calls)
+case_025 StatefulSet  findings 39 -> 15 -> 13 -> 13  not_converged  DEFER  (9 LLM calls)
+case_026 Ingress      findings 3 -> 2 -> 2  converged_stable  ACCEPT  (5 LLM calls)
+case_027 Pod          findings 67 -> 15 -> 13 -> 14  not_converged  DEFER  (9 LLM calls)
+<class 'yaml.scanner.ScannerError'>: mapping values are not allowed here
+  in "<unicode string>", line 127, column 29:
+                        emptyDir: {}
+                                ^
+case_028 DaemonSet    findings 68 -> 24 -> 15 -> 12  not_converged  DEFER  (9 LLM calls)
+case_029 StatefulSet  findings 56 -> 17 -> 15 -> 14  not_converged  DEFER  (9 LLM calls)
+case_030 StatefulSet  findings 64 -> 27 -> 16 -> 16  not_converged  DEFER  (9 LLM calls)
+case_031 Job          findings 45 -> 12 -> 12 -> 12  not_converged  DEFER  (9 LLM calls)
+case_032 Deployment   findings 49 -> 15 -> 12 -> 12  not_converged  DEFER  (9 LLM calls)
+case_033 Pod          findings 66 -> 13 -> 14 -> 14  not_converged  DEFER  (9 LLM calls)
+case_034 Pod          findings 66 -> 13 -> 13 -> 13  not_converged  DEFER  (9 LLM calls)
+case_035 StatefulSet  findings 50 -> 24 -> 19 -> 18  not_converged  DEFER  (9 LLM calls)
+case_036 ServiceAccount findings 3 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_037 Deployment   findings 52 -> 13 -> 13 -> 12  not_converged  DEFER  (9 LLM calls)
+case_038 Deployment   findings 34 -> 12 -> 12  converged_stable  ACCEPT  (6 LLM calls)
+case_039 Deployment   findings 41 -> 14 -> 11 -> 11  converged_stable  DEFER  (9 LLM calls)
+case_040 StatefulSet  findings 48 -> 13 -> 12 -> 12  converged_stable  ACCEPT  (9 LLM calls)
+case_041 Pod          findings 67 -> 17 -> 12 -> 14  not_converged  DEFER  (9 LLM calls)
+case_042 Deployment   findings 39 -> 15 -> 18 -> 15  not_converged  DEFER  (9 LLM calls)
+case_043 Ingress      findings 3 -> 2 -> 2  converged_stable  ACCEPT  (5 LLM calls)
+case_044 Deployment   findings 35 -> 13 -> 13  converged_stable  ACCEPT  (6 LLM calls)
+case_045 Deployment   findings 57 -> 17 -> 15 -> 15  not_converged  DEFER  (9 LLM calls)
+case_046 Deployment   findings 61 -> 15 -> 13 -> 13  converged_stable  ACCEPT  (9 LLM calls)
+case_047 Job          findings 63 -> 29 -> 19 -> 15  not_converged  DEFER  (9 LLM calls)
+case_048 Deployment   findings 64 -> 15 -> 13 -> 12  not_converged  DEFER  (9 LLM calls)
+case_049 Deployment   findings 49 -> 25 -> 14 -> 14  converged_stable  ACCEPT  (9 LLM calls)
+case_050 Pod          findings 66 -> 13 -> 14 -> 13  not_converged  DEFER  (9 LLM calls)
+
+24/50 accepted, 26 deferred; mean iterations 2.7
+BATCH 1 FINISHED Sat Oct 31 03:13:40 UTC 2026

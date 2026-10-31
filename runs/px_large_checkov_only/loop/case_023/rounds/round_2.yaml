@@ -1,0 +1,91 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-plane-ce-api-wl
+  namespace: custom-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.name: default-my-plane-ce-api
+  template:
+    metadata:
+      annotations:
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+        timestamp: 2024-09-16 17:41:30.383637693 +0930 ACST m=+1.340254066
+      labels:
+        app.name: default-my-plane-ce-api
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - command:
+        - ./bin/docker-entrypoint-api.sh
+        envFrom:
+        - configMapRef:
+            name: my-plane-ce-app-vars
+            optional: false
+        - configMapRef:
+            name: my-plane-ce-doc-store-vars
+            optional: false
+        env:
+        - name: MY_PLANE_CE_APP_SECRETS
+          value: /etc/secrets/my-plane-ce-app-secrets
+        - name: MY_PLANE_CE_DOC_STORE_SECRETS
+          value: /etc/secrets/my-plane-ce-doc-store-secrets
+        volumeMounts:
+        - name: my-plane-ce-app-secrets
+          mountPath: /etc/secrets/my-plane-ce-app-secrets
+          readOnly: true
+        - name: my-plane-ce-doc-store-secrets
+          mountPath: /etc/secrets/my-plane-ce-doc-store-secrets
+          readOnly: true
+        image: makeplane/plane-backend@sha256:<digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 8000
+            scheme: HTTP
+          initialDelaySeconds: 10
+          periodSeconds: 10
+        name: my-plane-ce-api
+        readinessProbe:
+          failureThreshold: 30
+          httpGet:
+            path: /
+            port: 8000
+            scheme: HTTP
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: 500m
+            memory: 1000Mi
+          requests:
+            cpu: 50m
+            memory: 50Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+        stdin: true
+        tty: true
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccount: my-plane-ce-srv-account
+      serviceAccountName: my-plane-ce-srv-account
+      volumes:
+      - name: my-plane-ce-app-secrets
+        secret:
+          secretName: my-plane-ce-app-secrets
+      - name: my-plane-ce-doc-store-secrets
+        secret:
+          secretName: my-plane-ce-doc-store-secrets

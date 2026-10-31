@@ -1,0 +1,37 @@
+{
+  "case": 49,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/datawire_edge-stack.yaml",
+  "configuration_index": 25,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-edge-stack"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 15,
+    "kics": 20,
+    "kubescape": 14
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 6,
+    "kubescape": 10
+  },
+  "no_scanner_worse": true,
+  "seconds": 309.5,
+  "folder": "loop"
+}

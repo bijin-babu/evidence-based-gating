@@ -1,0 +1,37 @@
+{
+  "case": 20,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/bitnami_cassandra.yaml",
+  "configuration_index": 7,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-cassandra"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 6,
+    "kics": 11,
+    "kubescape": 10
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 6,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 879.2,
+  "folder": "gated"
+}

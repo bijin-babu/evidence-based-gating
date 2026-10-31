@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  labels:
+    app.kubernetes.io/component: controller
+    app.kubernetes.io/instance: my-okteto
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: okteto-nginx
+    app.kubernetes.io/part-of: okteto-nginx
+    app.kubernetes.io/version: 1.11.2
+    helm.sh/chart: okteto-nginx-4.11.2
+  name: my-okteto-okteto-nginx
+  namespace: my-namespace
+automountServiceAccountToken: false

@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my-zammad-test-connection
+  labels:
+    helm.sh/chart: zammad-12.4.0
+    app.kubernetes.io/name: zammad
+    app.kubernetes.io/instance: my-zammad
+    app.kubernetes.io/version: 6.3.1-156
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+    helm.sh/hook: test
+spec:
+  containers:
+  - name: wget
+    image: busybox
+    command:
+    - wget
+    args:
+    - my-zammad-nginx:8080
+  restartPolicy: Never

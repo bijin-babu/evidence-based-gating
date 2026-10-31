@@ -1,0 +1,87 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  annotations:
+    helm.sh/hook: post-delete
+    helm.sh/hook-delete-policy: hook-succeeded
+  labels:
+    app: kibana
+    app.kubernetes.io/instance: my-kibana
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: kibana
+    app.kubernetes.io/version: 7.x.x
+    heritage: Helm
+    release: my-kibana
+  name: post-delete-my-kibana-kibana
+  namespace: my-namespace
+spec:
+  backoffLimit: 3
+  template:
+    metadata:
+      annotations:
+        container.apparmor.security.beta.kubernetes.io/clean-kibana-token: runtime/default
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - /usr/share/kibana/helm-scripts/manage-es-token.js
+        - clean
+        command:
+        - /usr/share/kibana/node/bin/node
+        env:
+        - name: ELASTICSEARCH_SSL_CERTIFICATEAUTHORITIES
+          value: /usr/share/kibana/config/certs/ca.crt
+        image: docker.elastic.co/kibana/kibana@sha256:<image-digest>
+        imagePullPolicy: Always
+        name: clean-kibana-token
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 200m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 65532
+        volumeMounts:
+        - mountPath: /usr/share/kibana/config/certs
+          name: elasticsearch-certs
+          readOnly: true
+        - mountPath: /usr/share/kibana/helm-scripts
+          name: kibana-helm-scripts
+        - mountPath: /usr/share/kibana/config/secrets
+          name: elasticsearch-credentials
+          readOnly: true
+        - mountPath: /usr/share/kibana/config/secrets/username
+          name: elasticsearch-credentials
+          readOnly: true
+          subPath: username
+        - mountPath: /usr/share/kibana/config/secrets/password
+          name: elasticsearch-credentials
+          readOnly: true
+          subPath: password
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: post-delete-my-kibana-kibana
+      volumes:
+      - name: elasticsearch-certs
+        secret:
+          secretName: elasticsearch-master-certs
+      - name: kibana-helm-scripts
+        configMap:
+          defaultMode: 493
+          name: my-kibana-kibana-helm-scripts
+      - name: elasticsearch-credentials
+        secret:
+          secretName: elasticsearch-master-credentials

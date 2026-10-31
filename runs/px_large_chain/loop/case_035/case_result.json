@@ -1,0 +1,37 @@
+{
+  "case": 35,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/outline_outline.yaml",
+  "configuration_index": 16,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-outline-postgresql"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 13,
+    "kics": 19,
+    "kubescape": 18
+  },
+  "findings_end": {
+    "checkov": 2,
+    "kics": 8,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 824.9,
+  "folder": "loop"
+}

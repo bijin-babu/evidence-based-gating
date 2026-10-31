@@ -1,0 +1,20 @@
+{
+  "case": 9,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/grafana_mimir-distributed.yaml",
+  "configuration_index": 54,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-mimir-distributed-ruler"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 87.6,
+  "initial_failed": 8,
+  "final_failed": 1
+}

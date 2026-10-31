@@ -1,0 +1,167 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: my-fluentd
+  namespace: default
+  labels:
+    app.kubernetes.io/instance: my-fluentd
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: fluentd
+    app.kubernetes.io/version: 1.17.1
+    helm.sh/chart: fluentd-6.5.12
+    app.kubernetes.io/component: aggregator
+    app: aggregator
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-fluentd
+      app.kubernetes.io/name: fluentd
+      app.kubernetes.io/component: aggregator
+  serviceName: my-fluentd-headless
+  podManagementPolicy: null
+  replicas: 1
+  updateStrategy:
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: my-fluentd
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: fluentd
+        app.kubernetes.io/version: 1.17.1
+        helm.sh/chart: fluentd-6.5.12
+        app.kubernetes.io/component: aggregator
+        app: aggregator
+      annotations:
+        checksum/config: 6b154ad85d3b9c4cca469330ea42241e539d59e2c2b7aff86f72189861570861
+    spec:
+      automountServiceAccountToken: false
+      serviceAccountName: my-fluentd-aggregator
+      securityContext:
+        fsGroup: 1001
+        fsGroupChangePolicy: Always
+        supplementalGroups: []
+        sysctls: []
+      affinity:
+        podAffinity: null
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - podAffinityTerm:
+              labelSelector:
+                matchLabels:
+                  app.kubernetes.io/instance: my-fluentd
+                  app.kubernetes.io/name: fluentd
+                  app.kubernetes.io/component: aggregator
+              topologyKey: kubernetes.io/hostname
+            weight: 1
+        nodeAffinity: null
+      initContainers:
+      - name: tmp-dir-permissions
+        image: docker.io/bitnami/fluentd:1.17.1-debian-12-r0
+        imagePullPolicy: IfNotPresent
+        command:
+        - sh
+        - -c
+        args:
+        - '#!/bin/sh
+
+          chmod o-rwx /tmp'
+        resources:
+          limits:
+            cpu: 150m
+            ephemeral-storage: 2Gi
+            memory: 192Mi
+          requests:
+            cpu: 100m
+            ephemeral-storage: 50Mi
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          runAsUser: 0
+        volumeMounts:
+        - name: empty-dir
+          mountPath: /tmp
+          subPath: tmp-dir
+      terminationGracePeriodSeconds: 30
+      containers:
+      - name: fluentd
+        image: docker.io/bitnami/fluentd:1.17.1-debian-12-r0
+        imagePullPolicy: IfNotPresent
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: true
+          runAsGroup: 1001
+          runAsUser: 1001
+          seLinuxOptions: {}
+          seccompProfile:
+            type: RuntimeDefault
+        env:
+        - name: BITNAMI_DEBUG
+          value: 'false'
+        - name: FLUENTD_CONF
+          value: fluentd.conf
+        - name: FLUENTD_OPT
+          value: ''
+        envFrom: null
+        resources:
+          limits:
+            cpu: 150m
+            ephemeral-storage: 2Gi
+            memory: 192Mi
+          requests:
+            cpu: 100m
+            ephemeral-storage: 50Mi
+            memory: 128Mi
+        ports:
+        - name: tcp
+          containerPort: 24224
+          protocol: TCP
+        - containerPort: 9880
+          name: http
+          protocol: TCP
+        startupProbe:
+          httpGet:
+            path: /fluentd.healthcheck?json=%7B%22ping%22%3A+%22pong%22%7D
+            port: http
+          initialDelaySeconds: 60
+          periodSeconds: 10
+          timeoutSeconds: 5
+          successThreshold: 1
+          failureThreshold: 6
+        livenessProbe:
+          tcpSocket:
+            port: http
+          initialDelaySeconds: 60
+          periodSeconds: 10
+          timeoutSeconds: 5
+          successThreshold: 1
+          failureThreshold: 6
+        readinessProbe:
+          httpGet:
+            path: /fluentd.healthcheck?json=%7B%22ping%22%3A+%22pong%22%7D
+            port: http
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          timeoutSeconds: 5
+          successThreshold: 1
+          failureThreshold: 6
+        volumeMounts:
+        - name: fluentd-config
+          mountPath: /opt/bitnami/fluentd/conf
+        - name: buffer
+          mountPath: /opt/bitnami/fluentd/logs/buffers
+        - name: empty-dir
+          mountPath: /tmp
+          subPath: tmp-dir
+      volumes:
+      - name: empty-dir
+        emptyDir: {}
+      - name: fluentd-config
+        configMap:
+          name: my-fluentd-aggregator-cm
+      - name: buffer
+        emptyDir: {}

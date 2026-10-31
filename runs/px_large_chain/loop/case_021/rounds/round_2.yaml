@@ -1,0 +1,84 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: dashboard
+    app.kubernetes.io/instance: my-goldilocks
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: goldilocks
+    helm.sh/chart: goldilocks-9.0.0
+  name: my-goldilocks-dashboard
+  namespace: my-namespace
+spec:
+  replicas: 2
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: dashboard
+      app.kubernetes.io/instance: my-goldilocks
+      app.kubernetes.io/name: goldilocks
+  template:
+    metadata:
+      annotations:
+        container.apparmor.security.beta.kubernetes.io/goldilocks: runtime/default
+      labels:
+        app.kubernetes.io/component: dashboard
+        app.kubernetes.io/instance: my-goldilocks
+        app.kubernetes.io/name: goldilocks
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - command:
+        - /goldilocks
+        - dashboard
+        - --exclude-containers=linkerd-proxy,istio-proxy
+        - -v2
+        image: us-docker.pkg.dev/fairwinds-ops/oss/goldilocks@sha256:<digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: http
+        name: goldilocks
+        ports:
+        - containerPort: 8080
+          name: http
+          protocol: TCP
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: http
+        resources:
+          limits:
+            cpu: 50m
+            memory: 512Mi
+          requests:
+            cpu: 25m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10324
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10324
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: my-goldilocks-dashboard
+      networkPolicy:
+        podSelector:
+          matchLabels:
+            app.kubernetes.io/component: dashboard
+            app.kubernetes.io/instance: my-goldilocks
+            app.kubernetes.io/name: goldilocks
+        policyTypes:
+        - Ingress
+        - Egress
+        ingress:
+        - from: []
+        egress:
+        - to: []

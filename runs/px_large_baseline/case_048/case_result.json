@@ -1,0 +1,20 @@
+{
+  "case": 48,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/jaegertracing_jaeger-operator.yaml",
+  "configuration_index": 5,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-jaeger-operator"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 52.7,
+  "initial_failed": 18,
+  "final_failed": 2
+}

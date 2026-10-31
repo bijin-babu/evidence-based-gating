@@ -1,0 +1,225 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels:
+    app: master
+    app.kubernetes.io/component: master
+    app.kubernetes.io/instance: my-camunda-platform
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: elasticsearch
+    app.kubernetes.io/version: 8.13.2
+    helm.sh/chart: elasticsearch-20.0.4
+  name: my-camunda-platform-elasticsearch-master
+  namespace: my-namespace
+spec:
+  podManagementPolicy: Parallel
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: master
+      app.kubernetes.io/instance: my-camunda-platform
+      app.kubernetes.io/name: elasticsearch
+  serviceName: my-camunda-platform-elasticsearch-master-hl
+  template:
+    metadata:
+      annotations: null
+      labels:
+        app: master
+        app.kubernetes.io/component: master
+        app.kubernetes.io/instance: my-camunda-platform
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: elasticsearch
+        app.kubernetes.io/version: 8.13.2
+        helm.sh/chart: elasticsearch-20.0.4
+    spec:
+      affinity:
+        nodeAffinity: null
+        podAffinity: null
+        podAntiAffinity: null
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: BITNAMI_DEBUG
+          value: 'false'
+        - name: MY_POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: ELASTICSEARCH_IS_DEDICATED_NODE
+          value: 'no'
+        - name: ELASTICSEARCH_NODE_ROLES
+          value: master
+        - name: ELASTICSEARCH_TRANSPORT_PORT_NUMBER
+          value: '9300'
+        - name: ELASTICSEARCH_HTTP_PORT_NUMBER
+          value: '9200'
+        - name: ELASTICSEARCH_CLUSTER_NAME
+          value: elastic
+        - name: ELASTICSEARCH_CLUSTER_HOSTS
+          value: my-camunda-platform-elasticsearch-master-hl.default.svc.cluster.local
+        - name: ELASTICSEARCH_TOTAL_NODES
+          value: '2'
+        - name: ELASTICSEARCH_CLUSTER_MASTER_HOSTS
+          value: my-camunda-platform-elasticsearch-master-0 my-camunda-platform-elasticsearch-master-1
+        - name: ELASTICSEARCH_MINIMUM_MASTER_NODES
+          value: '2'
+        - name: ELASTICSEARCH_ADVERTISED_HOSTNAME
+          value: $(MY_POD_NAME).my-camunda-platform-elasticsearch-master-hl.default.svc.cluster.local
+        - name: ELASTICSEARCH_HEAP_SIZE
+          value: 1024m
+        - name: ELASTICSEARCH_ENABLE_REST_TLS
+          value: 'false'
+        image: docker.io/bitnami/elasticsearch:8.12.2@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        livenessProbe:
+          failureThreshold: 5
+          initialDelaySeconds: 180
+          periodSeconds: 10
+          successThreshold: 1
+          tcpSocket:
+            port: rest-api
+          timeoutSeconds: 5
+        name: elasticsearch
+        ports:
+        - containerPort: 9200
+          name: rest-api
+        - containerPort: 9300
+          name: transport
+        readinessProbe:
+          exec:
+            command:
+            - /opt/bitnami/scripts/elasticsearch/healthcheck.sh
+          failureThreshold: 5
+          initialDelaySeconds: 90
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 5
+        resources:
+          limits:
+            cpu: 2
+            memory: 2Gi
+          requests:
+            cpu: 1
+            memory: 2Gi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: true
+          runAsGroup: 1001
+          runAsNonRoot: true
+          runAsUser: 10001
+          seLinuxOptions: {}
+          seccompProfile:
+            type: RuntimeDefault
+        volumeMounts:
+        - mountPath: /tmp
+          name: empty-dir
+          subPath: tmp-dir
+        - mountPath: /opt/bitnami/elasticsearch/config
+          name: empty-dir
+          subPath: app-conf-dir
+        - mountPath: /opt/bitnami/elasticsearch/tmp
+          name: empty-dir
+          subPath: app-tmp-dir
+        - mountPath: /opt/bitnami/elasticsearch/logs
+          name: empty-dir
+          subPath: app-logs-dir
+        - mountPath: /opt/bitnami/elasticsearch/plugins
+          name: empty-dir
+          subPath: app-plugins-dir
+        - mountPath: /bitnami/elasticsearch/data
+          name: data
+      initContainers:
+      - command:
+        - /bin/bash
+        - -ec
+        - "CURRENT=`sysctl -n vm.max_map_count`;\nDESIRED=\"262144\";\nif [ \"$DESIRED\"\
+          \ -gt \"$CURRENT\" ]; then\n    sysctl -w vm.max_map_count=262144;\nfi;\n\
+          CURRENT=`sysctl -n fs.file-max`;\nDESIRED=\"65536\";\nif [ \"$DESIRED\"\
+          \ -gt \"$CURRENT\" ]; then\n    sysctl -w fs.file-max=65536;\nfi;\n"
+        image: docker.io/bitnami/os-shell:12-debian-12-r18@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        name: sysctl
+        resources:
+          limits:
+            cpu: 150m
+            ephemeral-storage: 2Gi
+            memory: 192Mi
+          requests:
+            cpu: 100m
+            ephemeral-storage: 50Mi
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: true
+          runAsGroup: 1001
+          runAsNonRoot: true
+          runAsUser: 10001
+          seLinuxOptions: {}
+          seccompProfile:
+            type: RuntimeDefault
+      - args:
+        - -ec
+        - "#!/bin/bash\n\n. /opt/bitnami/scripts/libfs.sh\n. /opt/bitnami/scripts/elasticsearch-env.sh\n\
+          \nif ! is_dir_empty \"$DB_DEFAULT_PLUGINS_DIR\"; then\n    cp -nr \"$DB_DEFAULT_PLUGINS_DIR\"\
+          /* /plugins\nfi\n"
+        command:
+        - /bin/bash
+        image: docker.io/bitnami/elasticsearch:8.12.2@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        name: copy-default-plugins
+        resources:
+          limits:
+            cpu: 2
+            memory: 2Gi
+          requests:
+            cpu: 1
+            memory: 2Gi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: true
+          runAsGroup: 1001
+          runAsNonRoot: true
+          runAsUser: 10001
+          seLinuxOptions: {}
+          seccompProfile:
+            type: RuntimeDefault
+        volumeMounts:
+        - mountPath: /tmp
+          name: empty-dir
+          subPath: tmp-dir
+        - mountPath: /plugins
+          name: empty-dir
+          subPath: app-plugins-dir
+      securityContext:
+        fsGroup: 1001
+        fsGroupChangePolicy: Always
+        supplementalGroups: []
+        sysctls: []
+        runAsUser: 10001
+      serviceAccountName: my-camunda-platform-elasticsearch-master
+      volumes:
+      - emptyDir: {}
+        name: empty-dir
+  updateStrategy:
+    type: RollingUpdate
+  volumeClaimTemplates:
+  - metadata:
+      name: data
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 64Gi
