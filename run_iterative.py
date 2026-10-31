@@ -149,7 +149,16 @@ def main():
     summary = []
     errors_seen = 0
 
+    llm_times = []   # seconds spent waiting for the model, per call (excludes scanners and --sleep)
+
     def llm_repair(doc, use_checkov, extra_blocks):
+        t_call = time.perf_counter()
+        try:
+            return _llm_repair(doc, use_checkov, extra_blocks)
+        finally:
+            llm_times.append(round(time.perf_counter() - t_call, 1))
+
+    def _llm_repair(doc, use_checkov, extra_blocks):
         """One LLMSecConfig repair call. use_checkov: include Checkov findings with their
         policy code and docs; extra_blocks: other scanners' findings to add to the prompt."""
         if a.fake_llm == "simulate":
@@ -178,6 +187,7 @@ def main():
         original = list(yaml.safe_load_all(open(c["dataset_file"])))[c["configuration_index"]]
         current = original
         trace, llm_calls, status = [], 0, None
+        llm_times.clear()
         t0 = time.time()
         first_counts = None
         try:
@@ -235,7 +245,8 @@ def main():
                    feedback=a.feedback, model="fake" if a.fake_llm else a.model, temperature=a.temperature, max_iter=a.max_iter,
                    scanners=scanners, status=status, iterations=len(trace) - 1, llm_calls=llm_calls,
                    decision=decision, output_unchanged=unchanged, findings_start=first_counts, findings_end=final_counts,
-                   no_scanner_worse=no_worse, seconds=round(time.time() - t0, 1))
+                   no_scanner_worse=no_worse, seconds=round(time.time() - t0, 1),
+                   llm_seconds=list(llm_times), llm_seconds_total=round(sum(llm_times), 1))
 
         for d, out_doc in ((loop_dir, current), (gated_dir, current if decision == "ACCEPT" else original)):
             yaml.safe_dump(original, open(os.path.join(d, "original.yaml"), "w"), sort_keys=False)
