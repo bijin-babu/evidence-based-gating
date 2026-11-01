@@ -1,0 +1,43 @@
+{
+  "case": 5,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/grafana_grafana.yaml",
+  "configuration_index": 8,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-grafana"
+  },
+  "feedback": "together",
+  "model": "ministral-3:14b",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 12,
+    "kics": 16,
+    "kubescape": 19
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 6,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 2283.2,
+  "llm_seconds": [
+    1265.8,
+    456.5,
+    542.4
+  ],
+  "llm_seconds_total": 2264.7,
+  "folder": "loop"
+}

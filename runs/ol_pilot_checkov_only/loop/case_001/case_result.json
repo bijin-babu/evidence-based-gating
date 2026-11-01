@@ -1,0 +1,35 @@
+{
+  "case": 1,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/cert-manager_cert-manager.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "ServiceAccount",
+    "name": "my-cert-manager-cainjector"
+  },
+  "feedback": "together",
+  "model": "ministral-3:14b",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_clean",
+  "iterations": 1,
+  "llm_calls": 1,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 1
+  },
+  "findings_end": {
+    "checkov": 0
+  },
+  "no_scanner_worse": true,
+  "seconds": 145.1,
+  "llm_seconds": [
+    138.4
+  ],
+  "llm_seconds_total": 138.4,
+  "folder": "loop"
+}

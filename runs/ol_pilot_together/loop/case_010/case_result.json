@@ -1,0 +1,43 @@
+{
+  "case": 10,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/jenkinsci_jenkins.yaml",
+  "configuration_index": 11,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-jenkins"
+  },
+  "feedback": "together",
+  "model": "ministral-3:14b",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 13,
+    "kics": 19,
+    "kubescape": 22
+  },
+  "findings_end": {
+    "checkov": 2,
+    "kics": 6,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 4544.0,
+  "llm_seconds": [
+    2461.7,
+    1189.9,
+    871.8
+  ],
+  "llm_seconds_total": 4523.4,
+  "folder": "loop"
+}

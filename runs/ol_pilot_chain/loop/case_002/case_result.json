@@ -1,0 +1,43 @@
+{
+  "case": 2,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/ingress-nginx_ingress-nginx.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "ServiceAccount",
+    "name": "my-ingress-nginx"
+  },
+  "feedback": "chain",
+  "model": "ministral-3:14b",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 1,
+    "kics": 2,
+    "kubescape": 0
+  },
+  "findings_end": {
+    "checkov": 0,
+    "kics": 1,
+    "kubescape": 0
+  },
+  "no_scanner_worse": true,
+  "seconds": 241.8,
+  "llm_seconds": [
+    98.1,
+    63.6,
+    67.2
+  ],
+  "llm_seconds_total": 228.9,
+  "folder": "loop"
+}
