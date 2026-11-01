@@ -1,0 +1,74 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: dask
+    chart: dask-2024.1.1
+    component: scheduler
+    heritage: Helm
+    release: my-dask
+  name: my-dask-scheduler
+  namespace: my-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dask
+      component: scheduler
+      release: my-dask
+  strategy:
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+        container.apparmor.security.beta.kubernetes.io/my-dask-scheduler: runtime/default
+      labels:
+        app: dask
+        component: scheduler
+        release: my-dask
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - dask-scheduler
+        - --port=8786
+        - --dashboard-address=:8787
+        image: ghcr.io/dask/dask@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8786
+          initialDelaySeconds: 15
+          periodSeconds: 20
+        name: my-dask-scheduler
+        ports:
+        - containerPort: 8786
+        - containerPort: 8787
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8786
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 100m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10000
+        seccompProfile:
+          type: RuntimeDefault

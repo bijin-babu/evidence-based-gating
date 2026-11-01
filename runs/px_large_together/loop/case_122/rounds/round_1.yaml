@@ -1,0 +1,73 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/instance: my-telegraf
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: telegraf
+    helm.sh/chart: telegraf-1.8.53
+  name: my-telegraf
+  namespace: telegraf-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-telegraf
+      app.kubernetes.io/name: telegraf
+  template:
+    metadata:
+      annotations:
+        checksum/config: 735e86ba5e2a2d25ef826dddd0c5f15eb51c7f3b0b8f7f88e33d03f6501964ba
+      labels:
+        app.kubernetes.io/instance: my-telegraf
+        app.kubernetes.io/name: telegraf
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - env:
+        - name: HOSTNAME
+          value: telegraf-polling-service
+        image: docker.io/library/telegraf:1.31-alpine@sha256:abcdef1234567890
+        imagePullPolicy: Always
+        name: telegraf
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 1000
+          capabilities:
+            drop:
+            - ALL
+            - NET_RAW
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        volumeMounts:
+        - mountPath: /etc/telegraf
+          name: config
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 9273
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 9273
+          initialDelaySeconds: 5
+          periodSeconds: 10
+      serviceAccountName: my-telegraf
+      volumes:
+      - configMap:
+          name: my-telegraf
+        name: config

@@ -1,0 +1,80 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: rbac-manager
+    app.kubernetes.io/instance: my-rbac-manager
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: rbac-manager
+    app.kubernetes.io/version: 1.21.0
+    chart: rbac-manager-1.21.0
+    heritage: Helm
+    release: my-rbac-manager
+  name: my-rbac-manager
+  namespace: my-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rbac-manager
+      release: my-rbac-manager
+  template:
+    metadata:
+      annotations:
+        container.apparmor.security.beta.kubernetes.io/rbac-manager: runtime/default
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app: rbac-manager
+        app.kubernetes.io/instance: my-rbac-manager
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: rbac-manager
+        app.kubernetes.io/version: 1.21.0
+        release: my-rbac-manager
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - command:
+        - /rbac-manager
+        image: quay.io/reactiveops/rbac-manager@sha256:<image_digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /metrics
+            port: 8042
+            scheme: HTTP
+        name: rbac-manager
+        ports:
+        - containerPort: 8042
+          name: http-metrics
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /metrics
+            port: 8042
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 3
+          timeoutSeconds: 3
+        resources:
+          limits:
+            cpu: 100m
+            memory: 128Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+      securityContext:
+        runAsUser: 10000
+        seccompProfile:
+          type: RuntimeDefault
+        runAsNonRoot: true
+      serviceAccountName: my-rbac-manager

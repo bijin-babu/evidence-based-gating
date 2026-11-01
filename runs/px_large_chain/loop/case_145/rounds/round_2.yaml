@@ -1,0 +1,103 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    container.apparmor.security.beta.kubernetes.io/ndm-operator: runtime/default
+  labels:
+    app: openebs
+    chart: openebs-3.10.0
+    component: ndm-operator
+    heritage: Helm
+    name: ndm-operator
+    openebs.io/component-name: ndm-operator
+    openebs.io/version: 3.10.0
+    release: my-openebs
+    app.kubernetes.io/name: openebs
+    app.kubernetes.io/instance: my-openebs
+    app.kubernetes.io/version: 3.10.0
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/component: ndm-operator
+  name: my-openebs-ndm-operator
+  namespace: openebs
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: openebs
+      release: my-openebs
+  strategy:
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app: openebs
+        component: ndm-operator
+        name: ndm-operator
+        openebs.io/component-name: ndm-operator
+        openebs.io/version: 3.10.0
+        release: my-openebs
+        app.kubernetes.io/name: openebs
+        app.kubernetes.io/instance: my-openebs
+        app.kubernetes.io/version: 3.10.0
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/component: ndm-operator
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: WATCH_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: SERVICE_ACCOUNT
+          valueFrom:
+            fieldRef:
+              fieldPath: spec.serviceAccountName
+        - name: OPERATOR_NAME
+          value: node-disk-operator
+        - name: CLEANUP_JOB_IMAGE
+          value: openebs/linux-utils@sha256:<digest>
+        image: openebs/node-disk-operator@sha256:<digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8585
+          initialDelaySeconds: 15
+          periodSeconds: 20
+        name: my-openebs-ndm-operator
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: 8585
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        resources:
+          limits:
+            cpu: 500m
+            memory: 1Gi
+          requests:
+            cpu: 250m
+            memory: 500Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seLinuxOptions:
+          level: s0
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: my-openebs

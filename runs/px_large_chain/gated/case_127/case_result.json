@@ -1,0 +1,37 @@
+{
+  "case": 127,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/gitea_gitea.yaml",
+  "configuration_index": 27,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-gitea-postgresql-ha-postgresql"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 6,
+    "kics": 12,
+    "kubescape": 9
+  },
+  "findings_end": {
+    "checkov": 2,
+    "kics": 8,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 1020.7,
+  "folder": "gated"
+}

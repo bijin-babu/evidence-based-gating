@@ -1,0 +1,20 @@
+{
+  "case": 143,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/stackstorm_stackstorm-ha.yaml",
+  "configuration_index": 37,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-stackstorm-ha-st2rulesengine"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 90.2,
+  "initial_failed": 20,
+  "final_failed": 11
+}

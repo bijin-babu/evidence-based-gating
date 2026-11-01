@@ -1,0 +1,37 @@
+{
+  "case": 125,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/ananace-charts_lemmy.yaml",
+  "configuration_index": 13,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-lemmy-pictrs"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 15,
+    "kics": 19,
+    "kubescape": 23
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 832.5,
+  "folder": "gated"
+}

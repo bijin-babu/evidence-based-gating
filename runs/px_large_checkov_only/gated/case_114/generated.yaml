@@ -1,0 +1,72 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    helm.sh/hook: test
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded,hook-failed
+    helm.sh/hook-weight: '1'
+  name: grafana-agent-test-probe
+  namespace: test-namespace
+spec:
+  automountServiceAccountToken: false
+  containers:
+  - args:
+    - grafana-agent-test-operated:8080/-/healthy
+    command:
+    - wget
+    image: docker.io/library/busybox@sha256:e9881e4264915d31c7b869ab67a38d4d1d3c0f7b6004591de09b2180bfb3106c
+    livenessProbe:
+      httpGet:
+        path: /healthz
+        port: 8080
+      initialDelaySeconds: 3
+      periodSeconds: 3
+    name: busybox
+    readinessProbe:
+      httpGet:
+        path: /healthz
+        port: 8080
+      initialDelaySeconds: 3
+      periodSeconds: 3
+    resources:
+      limits:
+        cpu: 500m
+        memory: 128Mi
+      requests:
+        cpu: 250m
+        memory: 64Mi
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      runAsUser: 10000
+  initContainers:
+  - command:
+    - sleep
+    - '60'
+    image: docker.io/library/busybox@sha256:e9881e4264915d31c7b869ab67a38d4d1d3c0f7b6004591de09b2180bfb3106c
+    name: sleep
+    resources:
+      limits:
+        cpu: 100m
+        memory: 64Mi
+      requests:
+        cpu: 50m
+        memory: 32Mi
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      runAsUser: 10000
+  restartPolicy: Never
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10000
+    seccompProfile:
+      type: RuntimeDefault

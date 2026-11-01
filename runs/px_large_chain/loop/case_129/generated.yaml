@@ -1,0 +1,82 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    helm.sh/hook: test
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+  labels:
+    app.kubernetes.io/component: shared-home-permissions-test
+    app.kubernetes.io/instance: my-jira
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: jira
+    app.kubernetes.io/part-of: my-jira
+    app.kubernetes.io/version: 9.12.13
+    helm.sh/chart: jira-1.21.3
+  name: my-jira-shared-home-permissions-test
+  namespace: my-namespace
+spec:
+  automountServiceAccountToken: false
+  containers:
+  - command:
+    - /bin/sh
+    - -ec
+    - 'ls -ld /shared-home
+
+      echo "Creating temporary file in shared home as user $(id -u):$(id -g)"
+
+      touch /shared-home/permissions-test
+
+      ls -l /shared-home/permissions-test
+
+      rm /shared-home/permissions-test
+
+      '
+    image: debian:stable-slim@sha256:<digest>
+    imagePullPolicy: IfNotPresent
+    livenessProbe:
+      exec:
+        command:
+        - cat
+        - /tmp/healthy
+      initialDelaySeconds: 5
+      periodSeconds: 5
+    name: test
+    readinessProbe:
+      exec:
+        command:
+        - cat
+        - /tmp/ready
+      initialDelaySeconds: 5
+      periodSeconds: 5
+    resources:
+      limits:
+        cpu: 200m
+        memory: 256Mi
+      requests:
+        cpu: 100m
+        memory: 128Mi
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsGroup: 2001
+      runAsNonRoot: true
+      runAsUser: 10001
+    volumeMounts:
+    - mountPath: /shared-home
+      name: shared-home
+  restartPolicy: Never
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    seccompProfile:
+      type: RuntimeDefault
+    sysctls:
+    - name: kernel.msgmax
+      value: '65536'
+  serviceAccountName: default
+  volumes:
+  - emptyDir: {}
+    name: shared-home

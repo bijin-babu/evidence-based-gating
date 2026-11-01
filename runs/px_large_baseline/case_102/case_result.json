@@ -1,0 +1,20 @@
+{
+  "case": 102,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/k8sgpt_k8sgpt-operator.yaml",
+  "configuration_index": 14,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-k8sgpt-operator-controller-manager"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 60.6,
+  "initial_failed": 10,
+  "final_failed": 1
+}

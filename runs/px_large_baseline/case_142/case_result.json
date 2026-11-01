@@ -1,0 +1,20 @@
+{
+  "case": 142,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/elastic_apm-server.yaml",
+  "configuration_index": 5,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-apm-server-apm-server"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 83.3,
+  "initial_failed": 12,
+  "final_failed": 3
+}

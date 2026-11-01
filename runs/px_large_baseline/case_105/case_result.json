@@ -1,0 +1,20 @@
+{
+  "case": 105,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/bitnami_grafana-loki.yaml",
+  "configuration_index": 39,
+  "resource": {
+    "kind": "DaemonSet",
+    "name": "my-grafana-loki-promtail"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 91.5,
+  "initial_failed": 7,
+  "final_failed": 2
+}

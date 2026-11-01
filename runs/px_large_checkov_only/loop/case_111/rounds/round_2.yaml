@@ -1,0 +1,86 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  annotations:
+    helm.sh/hook: post-install,post-upgrade
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+  labels:
+    app.kubernetes.io/component: telemetry
+    app.kubernetes.io/instance: my-okteto
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: my-okteto-telemetry-post-install
+    app.kubernetes.io/part-of: okteto
+    helm.sh/chart: okteto-1.24.2
+  name: my-okteto-telemetry-post-install
+  namespace: my-namespace
+spec:
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/component: telemetry
+        app.kubernetes.io/instance: my-okteto
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/part-of: okteto
+    spec:
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - preference:
+              matchExpressions:
+              - key: dev.okteto.com/overloaded
+                operator: DoesNotExist
+            weight: 50
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - telemetry
+        env:
+        - name: MY_SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              key: my-secret-key
+              name: my-okteto
+        - name: CLOUD_SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              key: cloud-secret-key
+              name: okteto-cloud-secret
+              optional: true
+        envFrom:
+        - configMapRef:
+            name: my-okteto
+        volumeMounts:
+        - name: my-okteto-secret-volume
+          mountPath: /etc/secrets
+          readOnly: true
+        image: okteto/backend@sha256:<image-digest>
+        imagePullPolicy: Always
+        name: telemetry
+        resources:
+          limits:
+            cpu: 50m
+            memory: 200Mi
+          requests:
+            cpu: 10m
+            memory: 100Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+      nodeSelector: null
+      priorityClassName: null
+      restartPolicy: Never
+      securityContext:
+        runAsUser: 10000
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: my-okteto
+      tolerations: null
+      volumes:
+      - name: my-okteto-secret-volume
+        secret:
+          secretName: my-okteto

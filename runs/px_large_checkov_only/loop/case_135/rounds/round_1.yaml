@@ -1,0 +1,79 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    seccomp.security.alpha.kubernetes.io/pod: runtime/default
+  labels:
+    app: my-gateway
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: my-gateway
+    app.kubernetes.io/version: 1.23.1
+    helm.sh/chart: gateway-1.23.1
+    istio: my-gateway
+  name: my-gateway
+  namespace: my-namespace
+spec:
+  selector:
+    matchLabels:
+      app: my-gateway
+      istio: my-gateway
+  template:
+    metadata:
+      annotations:
+        inject.istio.io/templates: gateway
+        prometheus.io/path: /stats/prometheus
+        prometheus.io/port: '15020'
+        prometheus.io/scrape: 'true'
+        sidecar.istio.io/inject: 'true'
+      labels:
+        app: my-gateway
+        app.kubernetes.io/name: my-gateway
+        app.kubernetes.io/version: 1.23.1
+        istio: my-gateway
+        sidecar.istio.io/inject: 'true'
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - env: null
+        image: my-registry/my-image:1.23.1@sha256:abcdef1234567890
+        name: istio-proxy
+        ports:
+        - containerPort: 15090
+          name: http-envoy-prom
+          protocol: TCP
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 15090
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 15090
+          initialDelaySeconds: 15
+          periodSeconds: 20
+        resources:
+          limits:
+            cpu: 2000m
+            memory: 1024Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: true
+          runAsGroup: 10001
+          runAsNonRoot: true
+          runAsUser: 10001
+      securityContext:
+        runAsUser: 10001
+        sysctls:
+        - name: net.ipv4.ip_unprivileged_port_start
+          value: '0'
+      serviceAccountName: my-gateway
+      terminationGracePeriodSeconds: 30

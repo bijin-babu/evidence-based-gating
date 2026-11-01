@@ -1,0 +1,88 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/instance: my-emissary-ingress
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: my-emissary-ingress-agent
+    app.kubernetes.io/part-of: my-emissary-ingress
+    helm.sh/chart: emissary-ingress-8.9.1
+    product: aes
+  name: my-emissary-ingress-agent
+  namespace: emissary
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-emissary-ingress
+      app.kubernetes.io/name: my-emissary-ingress-agent
+  template:
+    metadata:
+      annotations:
+        container.apparmor.security.beta.kubernetes.io/agent: runtime/default
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app.kubernetes.io/instance: my-emissary-ingress
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: my-emissary-ingress-agent
+        app.kubernetes.io/part-of: my-emissary-ingress
+        helm.sh/chart: emissary-ingress-8.9.1
+        product: aes
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: AGENT_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: AGENT_CONFIG_RESOURCE_NAME
+          value: my-emissary-ingress-agent-cloud-token
+        - name: RPC_CONNECTION_ADDRESS
+          value: https://app.getambassador.io/
+        - name: AES_SNAPSHOT_URL
+          value: http://my-emissary-ingress-admin.default:8005/snapshot-external
+        - name: AES_REPORT_DIAGNOSTICS_TO_CLOUD
+          value: 'true'
+        - name: AES_DIAGNOSTICS_URL
+          value: http://my-emissary-ingress-admin.default:8877/ambassador/v0/diag/?json=true
+        image: docker.io/ambassador/ambassador-agent@sha256:<digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 3
+        name: agent
+        ports:
+        - containerPort: 8080
+          name: http
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 3
+        resources:
+          limits:
+            cpu: 200m
+            memory: 256Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10000
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: my-emissary-ingress-agent

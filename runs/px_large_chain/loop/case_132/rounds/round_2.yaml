@@ -1,0 +1,58 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  annotations:
+    helm.sh/hook: pre-delete
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded,hook-failed
+    helm.sh/hook-weight: '100'
+  labels:
+    app.kubernetes.io/component: hooks
+    app.kubernetes.io/instance: my-kyverno
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: my-kyverno
+    app.kubernetes.io/version: 3.2.6
+    helm.sh/chart: kyverno-3.2.6
+  name: my-kyverno-scale-to-zero
+  namespace: kyverno
+spec:
+  backoffLimit: 2
+  template:
+    metadata:
+      labels:
+        app: kubectl
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - command:
+        - /bin/bash
+        - -c
+        - 'set -euo pipefail
+
+          kubectl scale -n kyverno deployment -l app.kubernetes.io/part-of=my-kyverno
+          --replicas=0
+
+          sleep 30
+
+          kubectl delete validatingwebhookconfiguration -l webhook.kyverno.io/managed-by=kyverno
+
+          kubectl delete mutatingwebhookconfiguration -l webhook.kyverno.io/managed-by=kyverno
+
+          '
+      image: bitnami/kubectl:1.28.5@sha256:<digest>
+      imagePullPolicy: Always
+      name: kubectl
+      resources:
+        limits:
+          cpu: 200m
+          memory: 256Mi
+        requests:
+          cpu: 100m
+          memory: 128Mi
+      securityContext:
+        runAsGroup: 65534
+        runAsNonRoot: true
+        runAsUser: 65534
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: kyverno-admission-controller
+      restartPolicy: Never

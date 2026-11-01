@@ -1,0 +1,69 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: dask
+    chart: dask-2024.1.1
+    component: scheduler
+    heritage: Helm
+    release: my-dask
+  name: my-dask-scheduler
+  namespace: my-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: dask
+      component: scheduler
+      release: my-dask
+  strategy:
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app: dask
+        component: scheduler
+        release: my-dask
+    spec:
+      securityContext:
+        runAsUser: 1000
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - dask-scheduler
+        - --port=8786
+        - --dashboard-address=:8787
+        image: ghcr.io/dask/dask@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        name: my-dask-scheduler
+        ports:
+        - containerPort: 8786
+        - containerPort: 8787
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            memory: 256Mi
+            cpu: 500m
+          limits:
+            memory: 512Mi
+            cpu: '1'
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8786
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8786
+          initialDelaySeconds: 30
+          periodSeconds: 10

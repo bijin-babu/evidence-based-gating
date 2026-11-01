@@ -1,0 +1,54 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: my-okteto-telemetry-post-install
+  labels:
+    app.kubernetes.io/component: telemetry
+    app.kubernetes.io/part-of: okteto
+    app.kubernetes.io/name: my-okteto-telemetry-post-install
+    helm.sh/chart: okteto-1.24.2
+    app.kubernetes.io/instance: my-okteto
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+    helm.sh/hook: post-install,post-upgrade
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+spec:
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/component: telemetry
+        app.kubernetes.io/part-of: okteto
+        app.kubernetes.io/instance: my-okteto
+        app.kubernetes.io/managed-by: Helm
+    spec:
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - preference:
+              matchExpressions:
+              - key: dev.okteto.com/overloaded
+                operator: DoesNotExist
+            weight: 50
+      serviceAccountName: my-okteto
+      priorityClassName: null
+      tolerations: null
+      nodeSelector: null
+      restartPolicy: Never
+      containers:
+      - name: telemetry
+        image: okteto/backend:143246320
+        imagePullPolicy: IfNotPresent
+        args:
+        - telemetry
+        envFrom:
+        - configMapRef:
+            name: my-okteto
+        - secretRef:
+            name: my-okteto
+        - secretRef:
+            name: okteto-cloud-secret
+            optional: true
+        resources:
+          requests:
+            cpu: 10m
+            memory: 100Mi

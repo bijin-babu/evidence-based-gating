@@ -1,0 +1,62 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    container.apparmor.security.beta.kubernetes.io/wget: runtime/default
+    helm.sh/hook: test-success
+    seccomp.security.alpha.kubernetes.io/pod: docker/default
+  labels:
+    app.kubernetes.io/component: query-service
+    app.kubernetes.io/instance: my-signoz
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: signoz
+    app.kubernetes.io/part-of: signoz
+    app.kubernetes.io/version: 0.54.0
+    helm.sh/chart: signoz-0.52.0
+  name: my-signoz-query-service-test-connection
+  namespace: my-namespace
+spec:
+  automountServiceAccountToken: false
+  containers:
+  - args:
+    - http://my-signoz-query-service:8080/api/v1/health?live=1
+    command:
+    - wget
+    image: docker.io/busybox@sha256:abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
+    livenessProbe:
+      httpGet:
+        path: /healthz
+        port: 8080
+      initialDelaySeconds: 3
+      periodSeconds: 3
+    name: wget
+    readinessProbe:
+      httpGet:
+        path: /healthz
+        port: 8080
+      initialDelaySeconds: 3
+      periodSeconds: 3
+    resources:
+      limits:
+        cpu: 100m
+        memory: 128Mi
+      requests:
+        cpu: 50m
+        memory: 64Mi
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      runAsUser: 10000
+  restartPolicy: Never
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10000
+    seLinuxOptions:
+      level: s0
+    seccompProfile:
+      type: RuntimeDefault
+  serviceAccountName: default

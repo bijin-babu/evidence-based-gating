@@ -1,0 +1,105 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  annotations:
+    container.apparmor.security.beta.kubernetes.io/db-migrator: runtime/default
+  labels:
+    app: db-migrator
+    version: v1
+    app.kubernetes.io/name: db-migrator
+    app.kubernetes.io/version: v1
+  name: db-migrator-install
+  namespace: my-namespace
+spec:
+  template:
+    metadata:
+      labels:
+        app: db-migrator
+        version: v1
+        app.kubernetes.io/name: db-migrator
+        app.kubernetes.io/version: v1
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - command:
+        - ./migrate.sh
+        env:
+        - name: TERN_CONF
+          value: /home/db-migrator/.cfg/tern.conf
+        image: artifacthub/db-migrator@sha256:<digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          exec:
+            command:
+            - cat
+            - /tmp/healthy
+          initialDelaySeconds: 15
+          periodSeconds: 20
+        name: db-migrator
+        readinessProbe:
+          exec:
+            command:
+            - cat
+            - /tmp/ready
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        resources:
+          limits:
+            cpu: 200m
+            memory: 256Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+        volumeMounts:
+        - mountPath: /home/db-migrator/.cfg
+          name: db-migrator-config
+          readOnly: true
+      initContainers:
+      - command:
+        - sh
+        - -c
+        - until pg_isready; do echo waiting for database; sleep 2; done;
+        env:
+        - name: PGHOST
+          value: my-artifact-hub-postgresql.default
+        - name: PGPORT
+          value: '5432'
+        - name: PGUSER
+          value: postgres
+        image: docker.io/artifacthub/postgres:13.0@sha256:<digest>
+        imagePullPolicy: Always
+        name: check-db-ready
+        resources:
+          limits:
+            cpu: 100m
+            memory: 128Mi
+          requests:
+            cpu: 50m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      volumes:
+      - name: db-migrator-config
+        secret:
+          secretName: db-migrator-config
+  ttlSecondsAfterFinished: 86400

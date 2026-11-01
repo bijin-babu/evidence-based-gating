@@ -1,0 +1,158 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: my-graylog
+  labels:
+    helm.sh/chart: graylog-2.3.9
+    app.kubernetes.io/name: graylog
+    app.kubernetes.io/instance: my-graylog
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/version: 5.2.6
+spec:
+  serviceName: my-graylog
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: graylog
+      app.kubernetes.io/instance: my-graylog
+      app.kubernetes.io/managed-by: Helm
+  updateStrategy:
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        helm.sh/chart: graylog-2.3.9
+        app.kubernetes.io/name: graylog
+        app.kubernetes.io/instance: my-graylog
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/version: 5.2.6
+      annotations: null
+    spec:
+      serviceAccountName: my-graylog
+      securityContext:
+        fsGroup: 1100
+        fsGroupChangePolicy: Always
+      initContainers:
+      - name: setup
+        image: alpine
+        imagePullPolicy: IfNotPresent
+        command:
+        - /bin/sh
+        - -c
+        - 'rm -rf /usr/share/graylog/data/journal/lost+found
+
+          GRAYLOG_HOME=/usr/share/graylog
+
+          chown -R 1100:1100 ${GRAYLOG_HOME}/data/
+
+          '
+        securityContext:
+          runAsUser: 0
+        env: null
+        volumeMounts:
+        - name: journal
+          mountPath: /usr/share/graylog/data/journal
+      containers:
+      - name: graylog-server
+        image: graylog/graylog:5.2.6
+        imagePullPolicy: IfNotPresent
+        command:
+        - /entrypoint.sh
+        env:
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: GRAYLOG_SERVER_JAVA_OPTS
+          value: -Dlog4j2.formatMsgNoLookups=true -Djdk.tls.acknowledgeCloseNotify=true
+            -XX:+UnlockExperimentalVMOptions -XX:-OmitStackTraceInFastThrow -XX:+UseG1GC
+            -server -Xms16g -Xmx16g
+        - name: GRAYLOG_PASSWORD_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: my-graylog
+              key: graylog-password-secret
+        - name: GRAYLOG_ROOT_PASSWORD_SHA2
+          valueFrom:
+            secretKeyRef:
+              name: my-graylog
+              key: graylog-password-sha2
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: false
+          runAsGroup: 1100
+          runAsNonRoot: true
+          runAsUser: 1100
+          seccompProfile:
+            type: RuntimeDefault
+        ports:
+        - containerPort: 9000
+          name: graylog
+        resources:
+          limits:
+            cpu: '1'
+          requests:
+            cpu: 200m
+            memory: 512Mi
+        startupProbe:
+          httpGet:
+            path: /api/system/lbstatus
+            port: 9000
+          periodSeconds: 60
+          failureThreshold: 3
+          successThreshold: 1
+          timeoutSeconds: 5
+        livenessProbe:
+          httpGet:
+            path: /api/system/lbstatus
+            port: 9000
+          initialDelaySeconds: 0
+          periodSeconds: 30
+          failureThreshold: 3
+          successThreshold: 1
+          timeoutSeconds: 5
+        readinessProbe:
+          httpGet:
+            path: /api/system/lbstatus
+            port: 9000
+          initialDelaySeconds: 0
+          periodSeconds: 10
+          failureThreshold: 3
+          successThreshold: 1
+          timeoutSeconds: 5
+        volumeMounts:
+        - name: journal
+          mountPath: /usr/share/graylog/data/journal
+        - name: config
+          mountPath: /usr/share/graylog/config
+        - name: entrypoint
+          mountPath: /entrypoint.sh
+          subPath: entrypoint.sh
+      terminationGracePeriodSeconds: 120
+      volumes:
+      - name: config
+        configMap:
+          name: my-graylog
+          items:
+          - key: graylog.conf
+            path: graylog.conf
+            mode: 292
+          - key: log4j2.xml
+            path: log4j2.xml
+            mode: 292
+      - name: entrypoint
+        configMap:
+          name: my-graylog
+          items:
+          - key: entrypoint.sh
+            path: entrypoint.sh
+            mode: 365
+  volumeClaimTemplates:
+  - metadata:
+      name: journal
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 20Gi

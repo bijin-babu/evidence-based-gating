@@ -1,0 +1,20 @@
+{
+  "case": 130,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/secret-store-csi-driver_secrets-store-csi-driver.yaml",
+  "configuration_index": 17,
+  "resource": {
+    "kind": "Job",
+    "name": "secrets-store-csi-driver-keep-crds"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 81.5,
+  "initial_failed": 18,
+  "final_failed": 2
+}

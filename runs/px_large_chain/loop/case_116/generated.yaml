@@ -1,0 +1,105 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    container.apparmor.security.beta.kubernetes.io/metabase: runtime/default
+  labels:
+    app: metabase
+    app.kubernetes.io/instance: my-metabase
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: metabase
+    app.kubernetes.io/version: 2.16.7
+    chart: metabase-2.16.7
+    heritage: Helm
+    release: my-metabase
+  name: my-metabase
+  namespace: custom-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: metabase
+  template:
+    metadata:
+      annotations:
+        checksum/config: 50b9ccbc5093b62d73a531fd7f071a37fb516db5e9caa609fa7cf0e688092cab
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app: metabase
+        app.kubernetes.io/instance: my-metabase
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: metabase
+        app.kubernetes.io/version: 2.16.7
+        release: my-metabase
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: MB_JETTY_HOST
+          value: 0.0.0.0
+        - name: MB_JETTY_PORT
+          value: '3000'
+        - name: MB_DB_TYPE
+          value: h2
+        - name: MB_PASSWORD_COMPLEXITY
+          value: normal
+        - name: MB_PASSWORD_LENGTH
+          value: '6'
+        - name: JAVA_TIMEZONE
+          value: UTC
+        - name: MB_EMOJI_IN_LOGS
+          value: 'true'
+        - name: MB_COLORIZE_LOGS
+          value: 'true'
+        image: metabase/metabase@sha256:<image-digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          failureThreshold: 6
+          httpGet:
+            path: /api/health
+            port: 3000
+          initialDelaySeconds: 120
+          timeoutSeconds: 30
+        name: metabase
+        ports:
+        - containerPort: 3000
+        readinessProbe:
+          httpGet:
+            path: /api/health
+            port: 3000
+          initialDelaySeconds: 30
+          periodSeconds: 5
+          timeoutSeconds: 3
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: default
+      volumes: null
+      networkPolicy:
+        ingress:
+        - from:
+          - podSelector:
+              matchLabels:
+                app: metabase
+        egress:
+        - to:
+          - podSelector:
+              matchLabels:
+                app: metabase

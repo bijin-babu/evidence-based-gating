@@ -1,0 +1,29 @@
+[
+  {
+    "iteration": 0,
+    "findings": {
+      "checkov": 9
+    },
+    "total": 9,
+    "changed": false,
+    "scanner_errors": {}
+  },
+  {
+    "iteration": 1,
+    "findings": {
+      "checkov": 2
+    },
+    "total": 2,
+    "changed": true,
+    "scanner_errors": {}
+  },
+  {
+    "iteration": 2,
+    "findings": {
+      "checkov": 2
+    },
+    "total": 2,
+    "changed": false,
+    "scanner_errors": {}
+  }
+]

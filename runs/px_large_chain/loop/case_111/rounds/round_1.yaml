@@ -1,0 +1,98 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  annotations:
+    helm.sh/hook: post-install,post-upgrade
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+  labels:
+    app.kubernetes.io/component: telemetry
+    app.kubernetes.io/instance: my-okteto
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: my-okteto-telemetry-post-install
+    app.kubernetes.io/part-of: okteto
+    helm.sh/chart: okteto-1.24.2
+  name: my-okteto-telemetry-post-install
+  namespace: my-namespace
+spec:
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/component: telemetry
+        app.kubernetes.io/instance: my-okteto
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/part-of: okteto
+    spec:
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - preference:
+              matchExpressions:
+              - key: dev.okteto.com/overloaded
+                operator: DoesNotExist
+            weight: 50
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - telemetry
+        envFrom:
+        - configMapRef:
+            name: my-okteto
+        - secretRef:
+            name: okteto-cloud-secret
+            optional: true
+        - secretRef:
+            name: my-okteto
+        image: okteto/backend@sha256:<digest>
+        imagePullPolicy: Always
+        name: telemetry
+        resources:
+          limits:
+            cpu: 50m
+            memory: 200Mi
+          requests:
+            cpu: 10m
+            memory: 100Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        volumeMounts:
+        - name: okteto-cloud-secret-volume
+          mountPath: /etc/secrets
+          readOnly: true
+        - name: my-okteto-secret-volume
+          mountPath: /etc/my-okteto-secrets
+          readOnly: true
+      nodeSelector: null
+      priorityClassName: null
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10000
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: my-okteto
+      tolerations: null
+      volumes:
+      - name: okteto-cloud-secret-volume
+        secret:
+          secretName: okteto-cloud-secret
+      - name: my-okteto-secret-volume
+        secret:
+          secretName: my-okteto

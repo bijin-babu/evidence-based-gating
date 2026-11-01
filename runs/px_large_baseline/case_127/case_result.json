@@ -1,0 +1,20 @@
+{
+  "case": 127,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/gitea_gitea.yaml",
+  "configuration_index": 27,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-gitea-postgresql-ha-postgresql"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 112.0,
+  "initial_failed": 6,
+  "final_failed": 1
+}

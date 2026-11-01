@@ -1,0 +1,120 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: my-zabbix-zabbix-web
+    app.kubernetes.io/instance: my-zabbix-zabbix-web
+    app.kubernetes.io/managed-by: Helm-zabbix-web
+    app.kubernetes.io/name: zabbix-web
+    helm.sh/chart: zabbix-3.1.3
+  name: my-zabbix-zabbix-web
+  namespace: my-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: my-zabbix-zabbix-web
+  template:
+    metadata:
+      annotations:
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app: my-zabbix-zabbix-web
+        app.kubernetes.io/instance: my-zabbix-zabbix-web
+        app.kubernetes.io/managed-by: Helm-zabbix-web
+        app.kubernetes.io/name: zabbix-web
+        helm.sh/chart: zabbix-3.1.3
+    spec:
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - podAffinityTerm:
+              labelSelector:
+                matchLabels:
+                  app.kubernetes.io/instance: my-zabbix-zabbix-web
+              topologyKey: kubernetes.io/hostname
+            weight: 1
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: DB_SERVER_HOST
+          value: my-zabbix-postgresql
+        - name: DB_SERVER_PORT
+          value: '5432'
+        - name: POSTGRES_USER
+          valueFile:
+            secret:
+              items:
+              - key: user
+                path: user
+              secretName: zabbixdb-pguser-zabbix
+        - name: POSTGRES_PASSWORD
+          valueFile:
+            secret:
+              items:
+              - key: password
+                path: password
+              secretName: zabbixdb-pguser-zabbix
+        - name: POSTGRES_DB
+          valueFile:
+            secret:
+              items:
+              - key: dbname
+                path: dbname
+              optional: true
+              secretName: zabbixdb-pguser-zabbix
+        image: zabbix/zabbix-web-nginx-pgsql@sha256:abc123def456
+        imagePullPolicy: Always
+        livenessProbe:
+          failureThreshold: 6
+          httpGet:
+            path: /
+            port: zabbix-web
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 5
+        name: zabbix-web
+        ports:
+        - containerPort: 8080
+          name: zabbix-web
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 6
+          httpGet:
+            path: /
+            port: zabbix-web
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 5
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+        volumeMounts:
+        - mountPath: /etc/secrets
+          name: secret-volume
+          readOnly: true
+      imagePullSecrets:
+      - name: my-image-pull-secret
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10000
+        seccompProfile:
+          type: RuntimeDefault
+      volumes:
+      - name: secret-volume
+        secret:
+          secretName: zabbixdb-pguser-zabbix

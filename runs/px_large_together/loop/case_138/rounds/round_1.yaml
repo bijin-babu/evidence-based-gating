@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-plane-ce-admin-wl
+  namespace: custom-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.name: default-my-plane-ce-admin
+  template:
+    metadata:
+      annotations:
+        timestamp: 2024-09-16 17:41:30.383650233 +0930 ACST m=+1.340266606
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app.name: default-my-plane-ce-admin
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        fsGroup: 2000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - args:
+        - admin/server.js
+        - admin
+        command:
+        - node
+        image: makeplane/plane-admin@sha256:<image-digest>
+        imagePullPolicy: Always
+        name: my-plane-ce-admin
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 1000
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+          allowPrivilegeEscalation: false
+        resources:
+          limits:
+            cpu: 500m
+            memory: 1000Mi
+          requests:
+            cpu: 50m
+            memory: 50Mi
+        stdin: true
+        tty: true
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 3
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 3
+      serviceAccountName: my-plane-ce-srv-account
+      automountServiceAccountToken: false

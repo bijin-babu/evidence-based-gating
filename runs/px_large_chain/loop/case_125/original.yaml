@@ -1,0 +1,83 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-lemmy-pictrs
+  labels:
+    helm.sh/chart: lemmy-0.5.8
+    app.kubernetes.io/name: lemmy
+    app.kubernetes.io/instance: my-lemmy
+    app.kubernetes.io/version: 0.19.5
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/component: pictrs
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: lemmy
+      app.kubernetes.io/instance: my-lemmy
+      app.kubernetes.io/component: pictrs
+  template:
+    metadata:
+      annotations:
+        checksum/config: e8f4b58277ded1f72aa7e45d2248a4bbd9580b3d7a5966aa2f17ad1b3756ca18
+      labels:
+        app.kubernetes.io/name: lemmy
+        app.kubernetes.io/instance: my-lemmy
+        app.kubernetes.io/component: pictrs
+    spec:
+      serviceAccountName: default
+      securityContext: {}
+      containers:
+      - name: pictrs
+        securityContext: {}
+        image: asonix/pictrs:0.4.0-beta.19
+        imagePullPolicy: IfNotPresent
+        env:
+        - name: PICTRS__API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: my-lemmy
+              key: pictrs_apikey
+        - name: PICTRS__MEDIA__GIF__MAX_AREA
+          value: '65536'
+        - name: PICTRS__MEDIA__GIF__MAX_FRAME_COUNT
+          value: '400'
+        - name: PICTRS__MEDIA__GIF__MAX_HEIGHT
+          value: '256'
+        - name: PICTRS__MEDIA__GIF__MAX_WIDTH
+          value: '256'
+        - name: PICTRS__MEDIA__VIDEO_CODEC
+          value: vp9
+        envFrom:
+        - secretRef:
+            name: my-lemmy-pictrs
+        ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+        startupProbe:
+          httpGet:
+            path: /healthz
+            port: http
+        volumeMounts:
+        - name: data
+          mountPath: /mnt/database
+          subPath: database
+        - name: data
+          mountPath: /mnt/media
+          subPath: media
+        resources: {}
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: my-lemmy-pictrs

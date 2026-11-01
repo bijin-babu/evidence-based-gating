@@ -1,0 +1,193 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels:
+    app.kubernetes.io/instance: my-graylog
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: graylog
+    app.kubernetes.io/version: 5.2.6
+    helm.sh/chart: graylog-2.3.9
+  name: my-graylog
+  namespace: graylog-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-graylog
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: graylog
+  serviceName: my-graylog
+  template:
+    metadata:
+      annotations: null
+      labels:
+        app.kubernetes.io/instance: my-graylog
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: graylog
+        app.kubernetes.io/version: 5.2.6
+        helm.sh/chart: graylog-2.3.9
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - command:
+        - /entrypoint.sh
+        env:
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: GRAYLOG_SERVER_JAVA_OPTS
+          value: -Dlog4j2.formatMsgNoLookups=true -Djdk.tls.acknowledgeCloseNotify=true
+            -XX:+UnlockExperimentalVMOptions -XX:-OmitStackTraceInFastThrow -XX:+UseG1GC
+            -server -Xms16g -Xmx16g
+        - name: GRAYLOG_PASSWORD_SECRET
+          valueFrom:
+            secretKeyRef:
+              key: graylog-password-secret
+              name: my-graylog
+        - name: GRAYLOG_ROOT_PASSWORD_SHA2
+          valueFrom:
+            secretKeyRef:
+              key: graylog-password-sha2
+              name: my-graylog
+        image: graylog/graylog@sha256:<image-digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /api/system/lbstatus
+            port: 9000
+          initialDelaySeconds: 0
+          periodSeconds: 30
+          successThreshold: 1
+          timeoutSeconds: 5
+        name: graylog-server
+        ports:
+        - containerPort: 9000
+          name: graylog
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /api/system/lbstatus
+            port: 9000
+          initialDelaySeconds: 0
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 5
+        resources:
+          limits:
+            cpu: '1'
+            memory: 16Gi
+          requests:
+            cpu: 200m
+            memory: 512Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+            - NET_RAW
+          readOnlyRootFilesystem: true
+          runAsGroup: 1100
+          runAsNonRoot: true
+          runAsUser: 10000
+          seccompProfile:
+            type: Localhost
+            localhostProfile: profiles/default.json
+        startupProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /api/system/lbstatus
+            port: 9000
+          periodSeconds: 60
+          successThreshold: 1
+          timeoutSeconds: 5
+        volumeMounts:
+        - mountPath: /usr/share/graylog/data/journal
+          name: journal
+        - mountPath: /usr/share/graylog/config
+          name: config
+        - mountPath: /entrypoint.sh
+          name: entrypoint
+          subPath: entrypoint.sh
+          readOnly: true
+      initContainers:
+      - command:
+        - /bin/sh
+        - -c
+        - 'rm -rf /usr/share/graylog/data/journal/lost+found
+
+          GRAYLOG_HOME=/usr/share/graylog
+
+          chown -R 1100:1100 ${GRAYLOG_HOME}/data/
+
+          '
+        env: null
+        image: alpine@sha256:<image-digest>
+        imagePullPolicy: Always
+        name: setup
+        resources:
+          limits:
+            cpu: 100m
+            memory: 128Mi
+          requests:
+            cpu: 50m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+            - NET_RAW
+          readOnlyRootFilesystem: true
+          runAsUser: 1100
+        volumeMounts:
+        - mountPath: /usr/share/graylog/data/journal
+          name: journal
+      securityContext:
+        fsGroup: 1100
+        fsGroupChangePolicy: Always
+        runAsUser: 10000
+      serviceAccountName: my-graylog
+      terminationGracePeriodSeconds: 120
+      volumes:
+      - configMap:
+          items:
+          - key: graylog.conf
+            mode: 292
+            path: graylog.conf
+          - key: log4j2.xml
+            mode: 292
+            path: log4j2.xml
+          name: my-graylog
+        name: config
+      - configMap:
+          items:
+          - key: entrypoint.sh
+            mode: 365
+            path: entrypoint.sh
+          name: my-graylog
+        name: entrypoint
+      - name: graylog-password-secret
+        secret:
+          secretName: my-graylog
+          items:
+          - key: graylog-password-secret
+            path: graylog-password-secret
+      - name: graylog-password-sha2
+        secret:
+          secretName: my-graylog
+          items:
+          - key: graylog-password-sha2
+            path: graylog-password-sha2
+  updateStrategy:
+    type: RollingUpdate
+  volumeClaimTemplates:
+  - metadata:
+      name: journal
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 20Gi

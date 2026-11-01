@@ -1,0 +1,174 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: controller-manager
+    app.kubernetes.io/instance: my-chaos-mesh
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: chaos-mesh
+    app.kubernetes.io/part-of: chaos-mesh
+    app.kubernetes.io/version: 2.6.4
+    helm.sh/chart: chaos-mesh-2.6.4
+  name: chaos-controller-manager
+  namespace: chaos-mesh
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: controller-manager
+      app.kubernetes.io/instance: my-chaos-mesh
+      app.kubernetes.io/name: chaos-mesh
+  template:
+    metadata:
+      annotations:
+        rollme: Kwj9I
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app.kubernetes.io/component: controller-manager
+        app.kubernetes.io/instance: my-chaos-mesh
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: chaos-mesh
+        app.kubernetes.io/part-of: chaos-mesh
+        app.kubernetes.io/version: 2.6.4
+        helm.sh/chart: chaos-mesh-2.6.4
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - command:
+        - /usr/local/bin/chaos-controller-manager
+        env:
+        - name: METRICS_PORT
+          value: '10080'
+        - name: WEBHOOK_PORT
+          value: '10250'
+        - name: NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: TEMPLATE_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: ALLOW_HOST_NETWORK_TESTING
+          value: 'false'
+        - name: TARGET_NAMESPACE
+          value: chaos-mesh
+        - name: CLUSTER_SCOPED
+          value: 'true'
+        - name: TZ
+          value: UTC
+        - name: CHAOS_DAEMON_SERVICE_PORT
+          value: '31767'
+        - name: BPFKI_PORT
+          value: '50051'
+        - name: ENABLED_CONTROLLERS
+          value: '*'
+        - name: ENABLED_WEBHOOKS
+          value: '*'
+        - name: TEMPLATE_LABELS
+          value: app.kubernetes.io/component:template
+        - name: CONFIGMAP_LABELS
+          value: app.kubernetes.io/component:webhook
+        - name: ENABLE_FILTER_NAMESPACE
+          value: 'false'
+        - name: PPROF_ADDR
+          value: :10081
+        - name: CTRL_ADDR
+          value: :10082
+        - name: CHAOS_DNS_SERVICE_NAME
+          value: chaos-mesh-dns-server
+        - name: CHAOS_DNS_SERVICE_PORT
+          value: '9288'
+        - name: SECURITY_MODE
+          value: 'true'
+        - name: CHAOSD_SECURITY_MODE
+          value: 'true'
+        - name: CHAOS_DAEMON_CLIENT_CERT
+          value: /etc/chaos-daemon/cert/tls.crt
+        - name: CHAOS_DAEMON_CLIENT_KEY
+          value: /etc/chaos-daemon/cert/tls.key
+        - name: CHAOS_MESH_CA_CERT
+          value: /etc/chaos-daemon/cert/ca.crt
+        - name: QPS
+          value: '30'
+        - name: BURST
+          value: '50'
+        - name: CHAOSD_CA_CERT
+          value: /etc/chaosd/cert/ca.crt
+        - name: CHAOSD_CLIENT_CERT
+          value: /etc/chaosd/cert/tls.crt
+        - name: CHAOSD_CLIENT_KEY
+          value: /etc/chaosd/cert/tls.key
+        - name: POD_FAILURE_PAUSE_IMAGE
+          value: gcr.io/google-containers/pause:latest
+        - name: ENABLE_LEADER_ELECTION
+          value: 'true'
+        - name: LEADER_ELECT_LEASE_DURATION
+          value: 15s
+        - name: LEADER_ELECT_RENEW_DEADLINE
+          value: 10s
+        - name: LEADER_ELECT_RETRY_PERIOD
+          value: 2s
+        image: ghcr.io/chaos-mesh/chaos-mesh@sha256:<DIGEST>
+        imagePullPolicy: Always
+        name: chaos-mesh
+        ports:
+        - containerPort: 10250
+          name: webhook
+        - containerPort: 10080
+          name: http
+        - containerPort: 10081
+          name: pprof
+        - containerPort: 10082
+          name: ctrl
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 10080
+          initialDelaySeconds: 10
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 10080
+          initialDelaySeconds: 10
+          periodSeconds: 10
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 25m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+        volumeMounts:
+        - mountPath: /etc/webhook/certs
+          name: webhook-certs
+          readOnly: true
+        - mountPath: /etc/chaos-daemon/cert
+          name: chaos-daemon-client-cert
+          readOnly: true
+        - mountPath: /etc/chaosd/cert
+          name: chaosd-client-cert
+          readOnly: true
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+      serviceAccountName: chaos-controller-manager
+      volumes:
+      - name: webhook-certs
+        secret:
+          secretName: chaos-mesh-webhook-certs
+      - name: chaos-daemon-client-cert
+        secret:
+          secretName: chaos-mesh-daemon-client-certs
+      - name: chaosd-client-cert
+        secret:
+          secretName: chaos-mesh-chaosd-client-certs

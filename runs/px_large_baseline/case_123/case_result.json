@@ -1,0 +1,20 @@
+{
+  "case": 123,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/uptime-kuma_uptime-kuma.yaml",
+  "configuration_index": 2,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-uptime-kuma"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 81.8,
+  "initial_failed": 13,
+  "final_failed": 2
+}

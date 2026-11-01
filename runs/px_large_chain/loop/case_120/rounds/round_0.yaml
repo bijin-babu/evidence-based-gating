@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my-prometheus-mongodb-exporter-test-connection
+  labels:
+    helm.sh/chart: prometheus-mongodb-exporter-3.6.0
+    app.kubernetes.io/name: prometheus-mongodb-exporter
+    app.kubernetes.io/instance: my-prometheus-mongodb-exporter
+    app.kubernetes.io/version: 0.40.0
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+    helm.sh/hook: test-success
+spec:
+  containers:
+  - name: wget
+    image: busybox
+    command:
+    - wget
+    args:
+    - -qO-
+    - my-prometheus-mongodb-exporter:9216/metrics
+  restartPolicy: Never

@@ -1,0 +1,74 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  annotations:
+    helm.sh/hook: pre-upgrade
+    helm.sh/hook-delete-policy: hook-succeeded,before-hook-creation
+    helm.sh/hook-weight: '99'
+    seccomp.security.alpha.kubernetes.io/pod: runtime/default
+  labels:
+    app.kubernetes.io/component: controller-manager
+    app.kubernetes.io/instance: my-vault-secrets-operator
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: vault-secrets-operator
+    app.kubernetes.io/version: 0.8.1
+    helm.sh/chart: vault-secrets-operator-0.8.1
+  name: upgrade-crds-my-vault-secrets-operator
+  namespace: my-namespace
+spec:
+  backoffLimit: 5
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/component: controller-manager
+        app.kubernetes.io/instance: my-vault-secrets-operator
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: vault-secrets-operator
+        app.kubernetes.io/version: 0.8.1
+        helm.sh/chart: vault-secrets-operator-0.8.1
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - command:
+        - /scripts/upgrade-crds
+        env:
+        - name: VSO_UPGRADE_CRDS_TIMEOUT
+          value: 30s
+        image: hashicorp/vault-secrets-operator@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        name: pre-upgrade-crds
+        resources:
+          limits:
+            cpu: 500m
+            memory: 128Mi
+          requests:
+            cpu: 10m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsUser: 10001
+        livenessProbe:
+          exec:
+            command:
+            - cat
+            - /tmp/healthy
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        readinessProbe:
+          exec:
+            command:
+            - cat
+            - /tmp/ready
+          initialDelaySeconds: 5
+          periodSeconds: 5
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: my-vault-secrets-operator-upgrade-crds

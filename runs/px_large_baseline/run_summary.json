@@ -1,12 +1,12 @@
 [
   {
-    "case": 51,
+    "case": 101,
     "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/nats_nats.yaml",
-    "configuration_index": 5,
+    "dataset_file": "fetch_artifacthub/assets/grafana_lgtm-distributed.yaml",
+    "configuration_index": 91,
     "resource": {
       "kind": "Deployment",
-      "name": "my-nats-box"
+      "name": "my-lgtm-distributed-tempo-querier"
     },
     "model": "pixtral-large",
     "mode": "all",
@@ -15,98 +15,18 @@
     "step": 0,
     "passed_targeted": false,
     "status": "completed",
-    "seconds": 25.0,
-    "initial_failed": 20,
-    "final_failed": 2
-  },
-  {
-    "case": 52,
-    "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/onepassword-connect_connect.yaml",
-    "configuration_index": 0,
-    "resource": {
-      "kind": "Service",
-      "name": "onepassword-connect"
-    },
-    "model": "pixtral-large",
-    "mode": "all",
-    "temperature": 0.5,
-    "retry": 1,
-    "step": 0,
-    "passed_targeted": true,
-    "status": "completed",
-    "seconds": 75.0,
-    "initial_failed": 1,
-    "final_failed": 0
-  },
-  {
-    "case": 53,
-    "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/backube-helm-charts_volsync.yaml",
-    "configuration_index": 11,
-    "resource": {
-      "kind": "Deployment",
-      "name": "my-volsync"
-    },
-    "model": "pixtral-large",
-    "mode": "all",
-    "temperature": 0.5,
-    "retry": 1,
-    "step": 0,
-    "passed_targeted": false,
-    "status": "completed",
-    "seconds": 89.7,
-    "initial_failed": 8,
-    "final_failed": 1
-  },
-  {
-    "case": 54,
-    "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/hirosystems_stacks-blockchain.yaml",
-    "configuration_index": 0,
-    "resource": {
-      "kind": "ServiceAccount",
-      "name": "my-stacks-blockchain"
-    },
-    "model": "pixtral-large",
-    "mode": "all",
-    "temperature": 0.5,
-    "retry": 1,
-    "step": 0,
-    "passed_targeted": true,
-    "status": "completed",
-    "seconds": 43.8,
-    "initial_failed": 1,
-    "final_failed": 0
-  },
-  {
-    "case": 55,
-    "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/metallb_metallb.yaml",
-    "configuration_index": 22,
-    "resource": {
-      "kind": "Deployment",
-      "name": "my-metallb-controller"
-    },
-    "model": "pixtral-large",
-    "mode": "all",
-    "temperature": 0.5,
-    "retry": 1,
-    "step": 0,
-    "passed_targeted": false,
-    "status": "completed",
-    "seconds": 84.5,
+    "seconds": 30.9,
     "initial_failed": 10,
     "final_failed": 1
   },
   {
-    "case": 56,
+    "case": 102,
     "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/grafana_lgtm-distributed.yaml",
-    "configuration_index": 83,
+    "dataset_file": "fetch_artifacthub/assets/k8sgpt_k8sgpt-operator.yaml",
+    "configuration_index": 14,
     "resource": {
       "kind": "Deployment",
-      "name": "my-lgtm-distributed-mimir-nginx"
+      "name": "my-k8sgpt-operator-controller-manager"
     },
     "model": "pixtral-large",
     "mode": "all",
@@ -115,18 +35,18 @@
     "step": 0,
     "passed_targeted": false,
     "status": "completed",
-    "seconds": 87.0,
-    "initial_failed": 8,
+    "seconds": 60.6,
+    "initial_failed": 10,
     "final_failed": 1
   },
   {
-    "case": 57,
+    "case": 103,
     "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/superset_superset.yaml",
-    "configuration_index": 15,
+    "dataset_file": "fetch_artifacthub/assets/grafana_mimir-distributed.yaml",
+    "configuration_index": 46,
     "resource": {
-      "kind": "StatefulSet",
-      "name": "my-superset-redis-master"
+      "kind": "Deployment",
+      "name": "my-mimir-distributed-minio"
     },
     "model": "pixtral-large",
     "mode": "all",
@@ -135,18 +55,18 @@
     "step": 0,
     "passed_targeted": false,
     "status": "completed",
-    "seconds": 92.7,
-    "initial_failed": 15,
+    "seconds": 57.6,
+    "initial_failed": 17,
     "final_failed": 2
   },
   {
-    "case": 58,
+    "case": 104,
     "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/uptime-kuma_uptime-kuma.yaml",
-    "configuration_index": 3,
+    "dataset_file": "fetch_artifacthub/assets/artifact-hub_artifact-hub.yaml",
+    "configuration_index": 15,
     "resource": {
-      "kind": "Pod",
-      "name": "my-uptime-kuma-test-connection"
+      "kind": "Job",
+      "name": "db-migrator-install"
     },
     "model": "pixtral-large",
     "mode": "all",
@@ -155,18 +75,18 @@
     "step": 0,
     "passed_targeted": false,
     "status": "completed",
-    "seconds": 48.6,
-    "initial_failed": 20,
-    "final_failed": 1
+    "seconds": 51.0,
+    "initial_failed": 18,
+    "final_failed": 7
   },
   {
-    "case": 59,
+    "case": 105,
     "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/grafana_mimir-distributed.yaml",
-    "configuration_index": 60,
+    "dataset_file": "fetch_artifacthub/assets/bitnami_grafana-loki.yaml",
+    "configuration_index": 39,
     "resource": {
-      "kind": "StatefulSet",
-      "name": "my-mimir-distributed-store-gateway-zone-a"
+      "kind": "DaemonSet",
+      "name": "my-grafana-loki-promtail"
     },
     "model": "pixtral-large",
     "mode": "all",
@@ -175,38 +95,78 @@
     "step": 0,
     "passed_targeted": false,
     "status": "completed",
-    "seconds": 91.4,
+    "seconds": 91.5,
+    "initial_failed": 7,
+    "final_failed": 2
+  },
+  {
+    "case": 106,
+    "condition": "baseline",
+    "dataset_file": "fetch_artifacthub/assets/cetic_zabbix.yaml",
+    "configuration_index": 7,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-zabbix-zabbix-web"
+    },
+    "model": "pixtral-large",
+    "mode": "all",
+    "temperature": 0.5,
+    "retry": 1,
+    "step": 0,
+    "passed_targeted": false,
+    "status": "completed",
+    "seconds": 56.8,
+    "initial_failed": 17,
+    "final_failed": 5
+  },
+  {
+    "case": 107,
+    "condition": "baseline",
+    "dataset_file": "fetch_artifacthub/assets/atlassian-data-center_confluence.yaml",
+    "configuration_index": 6,
+    "resource": {
+      "kind": "Pod",
+      "name": "my-confluence-shared-home-permissions-test"
+    },
+    "model": "pixtral-large",
+    "mode": "all",
+    "temperature": 0.5,
+    "retry": 1,
+    "step": 0,
+    "passed_targeted": false,
+    "status": "completed",
+    "seconds": 82.0,
+    "initial_failed": 18,
+    "final_failed": 2
+  },
+  {
+    "case": 108,
+    "condition": "baseline",
+    "dataset_file": "fetch_artifacthub/assets/grafana_mimir-distributed.yaml",
+    "configuration_index": 59,
+    "resource": {
+      "kind": "StatefulSet",
+      "name": "my-mimir-distributed-ingester-zone-c"
+    },
+    "model": "pixtral-large",
+    "mode": "all",
+    "temperature": 0.5,
+    "retry": 1,
+    "step": 0,
+    "passed_targeted": false,
+    "status": "completed",
+    "seconds": 91.1,
     "initial_failed": 8,
     "final_failed": 1
   },
   {
-    "case": 60,
+    "case": 109,
     "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/kyverno_kyverno.yaml",
-    "configuration_index": 64,
-    "resource": {
-      "kind": "CronJob",
-      "name": "kyverno-cleanup-cluster-ephemeral-reports"
-    },
-    "model": "pixtral-large",
-    "mode": "all",
-    "temperature": 0.5,
-    "retry": 1,
-    "step": 0,
-    "passed_targeted": true,
-    "status": "completed",
-    "seconds": 50.8,
-    "initial_failed": 11,
-    "final_failed": 0
-  },
-  {
-    "case": 61,
-    "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/strimzi_strimzi-kafka-operator.yaml",
-    "configuration_index": 16,
+    "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+    "configuration_index": 95,
     "resource": {
       "kind": "Deployment",
-      "name": "strimzi-cluster-operator"
+      "name": "my-sentry-snuba-subscription-consumer-events"
     },
     "model": "pixtral-large",
     "mode": "all",
@@ -215,18 +175,18 @@
     "step": 0,
     "passed_targeted": false,
     "status": "completed",
-    "seconds": 99.5,
-    "initial_failed": 14,
-    "final_failed": 4
+    "seconds": 56.7,
+    "initial_failed": 18,
+    "final_failed": 3
   },
   {
-    "case": 62,
+    "case": 110,
     "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/bitnami_zookeeper.yaml",
-    "configuration_index": 6,
+    "dataset_file": "fetch_artifacthub/assets/ingress-nginx_ingress-nginx.yaml",
+    "configuration_index": 18,
     "resource": {
-      "kind": "StatefulSet",
-      "name": "my-zookeeper"
+      "kind": "Job",
+      "name": "my-ingress-nginx-admission-patch"
     },
     "model": "pixtral-large",
     "mode": "all",
@@ -235,18 +195,18 @@
     "step": 0,
     "passed_targeted": false,
     "status": "completed",
-    "seconds": 67.3,
-    "initial_failed": 5,
+    "seconds": 83.1,
+    "initial_failed": 8,
     "final_failed": 1
   },
   {
-    "case": 63,
+    "case": 111,
     "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/grafana_mimir-distributed.yaml",
-    "configuration_index": 50,
+    "dataset_file": "fetch_artifacthub/assets/okteto_okteto.yaml",
+    "configuration_index": 75,
     "resource": {
-      "kind": "Deployment",
-      "name": "my-mimir-distributed-overrides-exporter"
+      "kind": "Job",
+      "name": "my-okteto-telemetry-post-install"
     },
     "model": "pixtral-large",
     "mode": "all",
@@ -255,18 +215,38 @@
     "step": 0,
     "passed_targeted": false,
     "status": "completed",
-    "seconds": 56.3,
-    "initial_failed": 7,
-    "final_failed": 1
+    "seconds": 82.1,
+    "initial_failed": 17,
+    "final_failed": 3
   },
   {
-    "case": 64,
+    "case": 112,
     "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/redpanda-data_redpanda.yaml",
-    "configuration_index": 31,
+    "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+    "configuration_index": 87,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-sentry-snuba-group-attributes-consumer"
+    },
+    "model": "pixtral-large",
+    "mode": "all",
+    "temperature": 0.5,
+    "retry": 1,
+    "step": 0,
+    "passed_targeted": false,
+    "status": "completed",
+    "seconds": 85.9,
+    "initial_failed": 18,
+    "final_failed": 3
+  },
+  {
+    "case": 113,
+    "condition": "baseline",
+    "dataset_file": "fetch_artifacthub/assets/podinfo_podinfo.yaml",
+    "configuration_index": 3,
     "resource": {
       "kind": "Pod",
-      "name": "my-redpanda-test-kafka-nodelete"
+      "name": "my-podinfo-jwt-test-3yas5"
     },
     "model": "pixtral-large",
     "mode": "all",
@@ -275,18 +255,78 @@
     "step": 0,
     "passed_targeted": false,
     "status": "completed",
-    "seconds": 84.8,
-    "initial_failed": 17,
-    "final_failed": 19
+    "seconds": 81.2,
+    "initial_failed": 20,
+    "final_failed": 2
   },
   {
-    "case": 65,
+    "case": 114,
     "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/cloudposse_istio.yaml",
-    "configuration_index": 49,
+    "dataset_file": "fetch_artifacthub/assets/grafana_grafana-agent-operator.yaml",
+    "configuration_index": 7,
+    "resource": {
+      "kind": "Pod",
+      "name": "grafana-agent-test-probe"
+    },
+    "model": "pixtral-large",
+    "mode": "all",
+    "temperature": 0.5,
+    "retry": 1,
+    "step": 0,
+    "passed_targeted": false,
+    "status": "completed",
+    "seconds": 80.9,
+    "initial_failed": 20,
+    "final_failed": 7
+  },
+  {
+    "case": 115,
+    "condition": "baseline",
+    "dataset_file": "fetch_artifacthub/assets/fission-charts_fission-all.yaml",
+    "configuration_index": 57,
     "resource": {
       "kind": "Deployment",
-      "name": "istio-sidecar-injector"
+      "name": "buildermgr"
+    },
+    "model": "pixtral-large",
+    "mode": "all",
+    "temperature": 0.5,
+    "retry": 1,
+    "step": 0,
+    "passed_targeted": false,
+    "status": "completed",
+    "seconds": 86.2,
+    "initial_failed": 15,
+    "final_failed": 1
+  },
+  {
+    "case": 116,
+    "condition": "baseline",
+    "dataset_file": "fetch_artifacthub/assets/pmint93_metabase.yaml",
+    "configuration_index": 2,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-metabase"
+    },
+    "model": "pixtral-large",
+    "mode": "all",
+    "temperature": 0.5,
+    "retry": 1,
+    "step": 0,
+    "passed_targeted": false,
+    "status": "completed",
+    "seconds": 82.4,
+    "initial_failed": 16,
+    "final_failed": 2
+  },
+  {
+    "case": 117,
+    "condition": "baseline",
+    "dataset_file": "fetch_artifacthub/assets/elastic_filebeat.yaml",
+    "configuration_index": 6,
+    "resource": {
+      "kind": "DaemonSet",
+      "name": "my-filebeat-filebeat"
     },
     "model": "pixtral-large",
     "mode": "all",
@@ -296,137 +336,17 @@
     "passed_targeted": false,
     "status": "completed",
     "seconds": 88.1,
-    "initial_failed": 17,
-    "final_failed": 1
-  },
-  {
-    "case": 66,
-    "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/camunda_camunda-platform.yaml",
-    "configuration_index": 45,
-    "resource": {
-      "kind": "Deployment",
-      "name": "my-camunda-platform-identity"
-    },
-    "model": "pixtral-large",
-    "mode": "all",
-    "temperature": 0.5,
-    "retry": 1,
-    "step": 0,
-    "passed_targeted": false,
-    "status": "completed",
-    "seconds": 70.4,
-    "initial_failed": 10,
-    "final_failed": 2
-  },
-  {
-    "case": 67,
-    "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/seaweedfs_seaweedfs.yaml",
-    "configuration_index": 0,
-    "resource": {
-      "kind": "ServiceAccount",
-      "name": "seaweedfs"
-    },
-    "model": "pixtral-large",
-    "mode": "all",
-    "temperature": 0.5,
-    "retry": 1,
-    "step": 0,
-    "passed_targeted": true,
-    "status": "completed",
-    "seconds": 43.6,
-    "initial_failed": 1,
-    "final_failed": 0
-  },
-  {
-    "case": 68,
-    "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/ory_kratos.yaml",
-    "configuration_index": 5,
-    "resource": {
-      "kind": "Deployment",
-      "name": "my-kratos"
-    },
-    "model": "pixtral-large",
-    "mode": "all",
-    "temperature": 0.5,
-    "retry": 1,
-    "step": 0,
-    "passed_targeted": false,
-    "status": "completed",
-    "seconds": 93.1,
-    "initial_failed": 7,
-    "final_failed": 2
-  },
-  {
-    "case": 69,
-    "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/artifact-hub_artifact-hub.yaml",
-    "configuration_index": 14,
-    "resource": {
-      "kind": "StatefulSet",
-      "name": "my-artifact-hub-postgresql"
-    },
-    "model": "pixtral-large",
-    "mode": "all",
-    "temperature": 0.5,
-    "retry": 1,
-    "step": 0,
-    "passed_targeted": false,
-    "status": "completed",
-    "seconds": 62.0,
     "initial_failed": 15,
-    "final_failed": 3
+    "final_failed": 6
   },
   {
-    "case": 70,
+    "case": 118,
     "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/codecentric_keycloakx.yaml",
-    "configuration_index": 0,
-    "resource": {
-      "kind": "ServiceAccount",
-      "name": "my-keycloakx"
-    },
-    "model": "pixtral-large",
-    "mode": "all",
-    "temperature": 0.5,
-    "retry": 1,
-    "step": 0,
-    "passed_targeted": false,
-    "status": "completed",
-    "seconds": 44.1,
-    "initial_failed": 1,
-    "final_failed": 1
-  },
-  {
-    "case": 71,
-    "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/fluent_fluent-bit.yaml",
-    "configuration_index": 5,
-    "resource": {
-      "kind": "DaemonSet",
-      "name": "my-fluent-bit"
-    },
-    "model": "pixtral-large",
-    "mode": "all",
-    "temperature": 0.5,
-    "retry": 1,
-    "step": 0,
-    "passed_targeted": false,
-    "status": "completed",
-    "seconds": 84.2,
-    "initial_failed": 18,
-    "final_failed": 1
-  },
-  {
-    "case": 72,
-    "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/cowboysysop_vertical-pod-autoscaler.yaml",
-    "configuration_index": 14,
+    "dataset_file": "fetch_artifacthub/assets/chaos-mesh_chaos-mesh.yaml",
+    "configuration_index": 31,
     "resource": {
       "kind": "Deployment",
-      "name": "my-vertical-pod-autoscaler-admission-controller"
+      "name": "chaos-controller-manager"
     },
     "model": "pixtral-large",
     "mode": "all",
@@ -435,18 +355,18 @@
     "step": 0,
     "passed_targeted": false,
     "status": "completed",
-    "seconds": 86.8,
-    "initial_failed": 12,
-    "final_failed": 1
+    "seconds": 64.3,
+    "initial_failed": 17,
+    "final_failed": 5
   },
   {
-    "case": 73,
+    "case": 119,
     "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/hpe-storage_hpe-csi-driver.yaml",
-    "configuration_index": 34,
+    "dataset_file": "fetch_artifacthub/assets/fairwinds-stable_vpa.yaml",
+    "configuration_index": 39,
     "resource": {
       "kind": "Job",
-      "name": "my-hpe-csi-driver-pre-install"
+      "name": "my-vpa-admission-certgen-patch"
     },
     "model": "pixtral-large",
     "mode": "all",
@@ -455,58 +375,18 @@
     "step": 0,
     "passed_targeted": false,
     "status": "completed",
-    "seconds": 78.9,
-    "initial_failed": 18,
+    "seconds": 51.1,
+    "initial_failed": 16,
     "final_failed": 2
   },
   {
-    "case": 74,
+    "case": 120,
     "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/bitnami_mongodb-sharded.yaml",
-    "configuration_index": 16,
-    "resource": {
-      "kind": "StatefulSet",
-      "name": "my-mongodb-sharded-shard0-data"
-    },
-    "model": "pixtral-large",
-    "mode": "all",
-    "temperature": 0.5,
-    "retry": 1,
-    "step": 0,
-    "passed_targeted": false,
-    "status": "completed",
-    "seconds": 102.4,
-    "initial_failed": 6,
-    "final_failed": 2
-  },
-  {
-    "case": 75,
-    "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/bitnami_grafana-loki.yaml",
-    "configuration_index": 45,
-    "resource": {
-      "kind": "StatefulSet",
-      "name": "my-grafana-loki-memcachedfrontend"
-    },
-    "model": "pixtral-large",
-    "mode": "all",
-    "temperature": 0.5,
-    "retry": 1,
-    "step": 0,
-    "passed_targeted": false,
-    "status": "completed",
-    "seconds": 56.5,
-    "initial_failed": 5,
-    "final_failed": 1
-  },
-  {
-    "case": 76,
-    "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/qdrant_qdrant.yaml",
-    "configuration_index": 6,
+    "dataset_file": "fetch_artifacthub/assets/prometheus-community_prometheus-mongodb-exporter.yaml",
+    "configuration_index": 4,
     "resource": {
       "kind": "Pod",
-      "name": "my-qdrant-test-db-interaction"
+      "name": "my-prometheus-mongodb-exporter-test-connection"
     },
     "model": "pixtral-large",
     "mode": "all",
@@ -520,13 +400,13 @@
     "final_failed": 2
   },
   {
-    "case": 77,
+    "case": 121,
     "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/grafana_mimir-distributed.yaml",
-    "configuration_index": 65,
+    "dataset_file": "fetch_artifacthub/assets/prometheus-community_alertmanager.yaml",
+    "configuration_index": 4,
     "resource": {
-      "kind": "Job",
-      "name": "my-mimir-distributed-smoke-test"
+      "kind": "StatefulSet",
+      "name": "my-alertmanager"
     },
     "model": "pixtral-large",
     "mode": "all",
@@ -535,318 +415,18 @@
     "step": 0,
     "passed_targeted": false,
     "status": "completed",
-    "seconds": 82.1,
-    "initial_failed": 14,
-    "final_failed": 2
-  },
-  {
-    "case": 78,
-    "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/linkerd2_linkerd-jaeger.yaml",
-    "configuration_index": 12,
-    "resource": {
-      "kind": "Deployment",
-      "name": "jaeger"
-    },
-    "model": "pixtral-large",
-    "mode": "all",
-    "temperature": 0.5,
-    "retry": 1,
-    "step": 0,
-    "passed_targeted": false,
-    "status": "completed",
-    "seconds": 82.4,
-    "initial_failed": 11,
+    "seconds": 83.2,
+    "initial_failed": 12,
     "final_failed": 1
   },
   {
-    "case": 79,
+    "case": 122,
     "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/apache-airflow_airflow.yaml",
-    "configuration_index": 24,
-    "resource": {
-      "kind": "Deployment",
-      "name": "my-airflow-scheduler"
-    },
-    "model": "pixtral-large",
-    "mode": "all",
-    "temperature": 0.5,
-    "retry": 1,
-    "step": 0,
-    "passed_targeted": false,
-    "status": "completed",
-    "seconds": 113.0,
-    "initial_failed": 12,
-    "final_failed": 4
-  },
-  {
-    "case": 80,
-    "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/grafana_lgtm-distributed.yaml",
-    "configuration_index": 12,
-    "resource": {
-      "kind": "ServiceAccount",
-      "name": "my-lgtm-distributed-loki"
-    },
-    "model": "pixtral-large",
-    "mode": "all",
-    "temperature": 0.5,
-    "retry": 1,
-    "step": 0,
-    "passed_targeted": true,
-    "status": "completed",
-    "seconds": 44.0,
-    "initial_failed": 1,
-    "final_failed": 0
-  },
-  {
-    "case": 81,
-    "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/k8tz_k8tz.yaml",
-    "configuration_index": 8,
-    "resource": {
-      "kind": "Pod",
-      "name": "my-k8tz-health-test"
-    },
-    "model": "pixtral-large",
-    "mode": "all",
-    "temperature": 0.5,
-    "retry": 1,
-    "step": 0,
-    "passed_targeted": false,
-    "status": "completed",
-    "seconds": 79.6,
-    "initial_failed": 19,
-    "final_failed": 2
-  },
-  {
-    "case": 82,
-    "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/kwatch_kwatch.yaml",
-    "configuration_index": 4,
-    "resource": {
-      "kind": "Deployment",
-      "name": "my-kwatch"
-    },
-    "model": "pixtral-large",
-    "mode": "all",
-    "temperature": 0.5,
-    "retry": 1,
-    "step": 0,
-    "passed_targeted": false,
-    "status": "completed",
-    "seconds": 82.0,
-    "initial_failed": 12,
-    "final_failed": 2
-  },
-  {
-    "case": 83,
-    "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/bitnami_spring-cloud-dataflow.yaml",
-    "configuration_index": 32,
-    "resource": {
-      "kind": "StatefulSet",
-      "name": "my-spring-cloud-dataflow-rabbitmq"
-    },
-    "model": "pixtral-large",
-    "mode": "all",
-    "temperature": 0.5,
-    "retry": 1,
-    "step": 0,
-    "passed_targeted": false,
-    "status": "completed",
-    "seconds": 106.4,
-    "initial_failed": 7,
-    "final_failed": 2
-  },
-  {
-    "case": 84,
-    "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/opsmx_spinnaker.yaml",
-    "configuration_index": 23,
-    "resource": {
-      "kind": "StatefulSet",
-      "name": "my-spinnaker-redis-master"
-    },
-    "model": "pixtral-large",
-    "mode": "all",
-    "temperature": 0.5,
-    "retry": 1,
-    "step": 0,
-    "passed_targeted": false,
-    "status": "completed",
-    "seconds": 62.7,
-    "initial_failed": 16,
-    "final_failed": 3
-  },
-  {
-    "case": 85,
-    "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/victoriametrics_victoria-metrics-agent.yaml",
-    "configuration_index": 4,
-    "resource": {
-      "kind": "Deployment",
-      "name": "my-victoria-metrics-agent"
-    },
-    "model": "pixtral-large",
-    "mode": "all",
-    "temperature": 0.5,
-    "retry": 1,
-    "step": 0,
-    "passed_targeted": false,
-    "status": "completed",
-    "seconds": 52.9,
-    "initial_failed": 16,
-    "final_failed": 1
-  },
-  {
-    "case": 86,
-    "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/akhq_akhq.yaml",
-    "configuration_index": 3,
-    "resource": {
-      "kind": "Deployment",
-      "name": "my-akhq"
-    },
-    "model": "pixtral-large",
-    "mode": "all",
-    "temperature": 0.5,
-    "retry": 1,
-    "step": 0,
-    "passed_targeted": false,
-    "status": "completed",
-    "seconds": 83.0,
-    "initial_failed": 15,
-    "final_failed": 2
-  },
-  {
-    "case": 87,
-    "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/cluster-autoscaler_cluster-autoscaler.yaml",
-    "configuration_index": 1,
-    "resource": {
-      "kind": "ServiceAccount",
-      "name": "my-cluster-autoscaler-aws-cluster-autoscaler"
-    },
-    "model": "pixtral-large",
-    "mode": "all",
-    "temperature": 0.5,
-    "retry": 1,
-    "step": 0,
-    "passed_targeted": true,
-    "status": "completed",
-    "seconds": 73.9,
-    "initial_failed": 1,
-    "final_failed": 0
-  },
-  {
-    "case": 88,
-    "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/fairwinds-stable_vpa.yaml",
-    "configuration_index": 2,
-    "resource": {
-      "kind": "ServiceAccount",
-      "name": "my-vpa-updater"
-    },
-    "model": "pixtral-large",
-    "mode": "all",
-    "temperature": 0.5,
-    "retry": 1,
-    "step": 0,
-    "passed_targeted": true,
-    "status": "completed",
-    "seconds": 74.1,
-    "initial_failed": 1,
-    "final_failed": 0
-  },
-  {
-    "case": 89,
-    "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
-    "configuration_index": 60,
-    "resource": {
-      "kind": "StatefulSet",
-      "name": "my-sentry-sentry-redis-master"
-    },
-    "model": "pixtral-large",
-    "mode": "all",
-    "temperature": 0.5,
-    "retry": 1,
-    "step": 0,
-    "passed_targeted": false,
-    "status": "completed",
-    "seconds": 95.0,
-    "initial_failed": 15,
-    "final_failed": 3
-  },
-  {
-    "case": 90,
-    "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/graviteeio_apim3.yaml",
-    "configuration_index": 20,
-    "resource": {
-      "kind": "Ingress",
-      "name": "my-apim3-api-portal"
-    },
-    "model": "pixtral-large",
-    "mode": "all",
-    "temperature": 0.5,
-    "retry": 1,
-    "step": 0,
-    "passed_targeted": true,
-    "status": "completed",
-    "seconds": 45.2,
-    "initial_failed": 2,
-    "final_failed": 0
-  },
-  {
-    "case": 91,
-    "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/okteto_okteto.yaml",
-    "configuration_index": 60,
-    "resource": {
-      "kind": "CronJob",
-      "name": "my-okteto-gc"
-    },
-    "model": "pixtral-large",
-    "mode": "all",
-    "temperature": 0.5,
-    "retry": 1,
-    "step": 0,
-    "passed_targeted": false,
-    "status": "completed",
-    "seconds": 83.9,
-    "initial_failed": 18,
-    "final_failed": 3
-  },
-  {
-    "case": 92,
-    "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
-    "configuration_index": 79,
-    "resource": {
-      "kind": "Deployment",
-      "name": "my-sentry-subscription-consumer-events"
-    },
-    "model": "pixtral-large",
-    "mode": "all",
-    "temperature": 0.5,
-    "retry": 1,
-    "step": 0,
-    "passed_targeted": false,
-    "status": "completed",
-    "seconds": 88.3,
-    "initial_failed": 18,
-    "final_failed": 5
-  },
-  {
-    "case": 93,
-    "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/deliveryhero_locust.yaml",
+    "dataset_file": "fetch_artifacthub/assets/influxdata_telegraf.yaml",
     "configuration_index": 6,
     "resource": {
       "kind": "Deployment",
-      "name": "my-locust-master"
+      "name": "my-telegraf"
     },
     "model": "pixtral-large",
     "mode": "all",
@@ -855,78 +435,18 @@
     "step": 0,
     "passed_targeted": false,
     "status": "completed",
-    "seconds": 58.2,
-    "initial_failed": 15,
-    "final_failed": 2
-  },
-  {
-    "case": 94,
-    "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
-    "configuration_index": 66,
-    "resource": {
-      "kind": "Deployment",
-      "name": "my-sentry-relay"
-    },
-    "model": "pixtral-large",
-    "mode": "all",
-    "temperature": 0.5,
-    "retry": 1,
-    "step": 0,
-    "passed_targeted": false,
-    "status": "completed",
-    "seconds": 58.9,
-    "initial_failed": 16,
-    "final_failed": 2
-  },
-  {
-    "case": 95,
-    "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/deliveryhero_locust.yaml",
-    "configuration_index": 7,
-    "resource": {
-      "kind": "Deployment",
-      "name": "my-locust-worker"
-    },
-    "model": "pixtral-large",
-    "mode": "all",
-    "temperature": 0.5,
-    "retry": 1,
-    "step": 0,
-    "passed_targeted": false,
-    "status": "completed",
-    "seconds": 60.7,
-    "initial_failed": 16,
-    "final_failed": 2
-  },
-  {
-    "case": 96,
-    "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
-    "configuration_index": 83,
-    "resource": {
-      "kind": "Deployment",
-      "name": "my-sentry-snuba-consumer"
-    },
-    "model": "pixtral-large",
-    "mode": "all",
-    "temperature": 0.5,
-    "retry": 1,
-    "step": 0,
-    "passed_targeted": false,
-    "status": "completed",
-    "seconds": 54.9,
+    "seconds": 81.4,
     "initial_failed": 18,
     "final_failed": 2
   },
   {
-    "case": 97,
+    "case": 123,
     "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/jaegertracing_jaeger.yaml",
-    "configuration_index": 9,
+    "dataset_file": "fetch_artifacthub/assets/uptime-kuma_uptime-kuma.yaml",
+    "configuration_index": 2,
     "resource": {
-      "kind": "DaemonSet",
-      "name": "my-jaeger-agent"
+      "kind": "Deployment",
+      "name": "my-uptime-kuma"
     },
     "model": "pixtral-large",
     "mode": "all",
@@ -935,18 +455,38 @@
     "step": 0,
     "passed_targeted": false,
     "status": "completed",
-    "seconds": 82.4,
-    "initial_failed": 14,
+    "seconds": 81.8,
+    "initial_failed": 13,
+    "final_failed": 2
+  },
+  {
+    "case": 124,
+    "condition": "baseline",
+    "dataset_file": "fetch_artifacthub/assets/grafana_mimir-distributed.yaml",
+    "configuration_index": 49,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-mimir-distributed-nginx"
+    },
+    "model": "pixtral-large",
+    "mode": "all",
+    "temperature": 0.5,
+    "retry": 1,
+    "step": 0,
+    "passed_targeted": false,
+    "status": "completed",
+    "seconds": 87.0,
+    "initial_failed": 8,
     "final_failed": 1
   },
   {
-    "case": 98,
+    "case": 125,
     "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/k8gb_k8gb.yaml",
+    "dataset_file": "fetch_artifacthub/assets/ananace-charts_lemmy.yaml",
     "configuration_index": 13,
     "resource": {
       "kind": "Deployment",
-      "name": "k8gb"
+      "name": "my-lemmy-pictrs"
     },
     "model": "pixtral-large",
     "mode": "all",
@@ -955,18 +495,78 @@
     "step": 0,
     "passed_targeted": false,
     "status": "completed",
-    "seconds": 84.3,
-    "initial_failed": 12,
+    "seconds": 84.9,
+    "initial_failed": 15,
+    "final_failed": 3
+  },
+  {
+    "case": 126,
+    "condition": "baseline",
+    "dataset_file": "fetch_artifacthub/assets/argo_argo-cd.yaml",
+    "configuration_index": 2,
+    "resource": {
+      "kind": "ServiceAccount",
+      "name": "argocd-notifications-controller"
+    },
+    "model": "pixtral-large",
+    "mode": "all",
+    "temperature": 0.5,
+    "retry": 1,
+    "step": 0,
+    "passed_targeted": true,
+    "status": "completed",
+    "seconds": 74.5,
+    "initial_failed": 1,
+    "final_failed": 0
+  },
+  {
+    "case": 127,
+    "condition": "baseline",
+    "dataset_file": "fetch_artifacthub/assets/gitea_gitea.yaml",
+    "configuration_index": 27,
+    "resource": {
+      "kind": "StatefulSet",
+      "name": "my-gitea-postgresql-ha-postgresql"
+    },
+    "model": "pixtral-large",
+    "mode": "all",
+    "temperature": 0.5,
+    "retry": 1,
+    "step": 0,
+    "passed_targeted": false,
+    "status": "completed",
+    "seconds": 112.0,
+    "initial_failed": 6,
     "final_failed": 1
   },
   {
-    "case": 99,
+    "case": 128,
     "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/datawire_ambassador.yaml",
-    "configuration_index": 20,
+    "dataset_file": "fetch_artifacthub/assets/cert-manager_cert-manager.yaml",
+    "configuration_index": 45,
     "resource": {
-      "kind": "Deployment",
-      "name": "my-ambassador-redis"
+      "kind": "ServiceAccount",
+      "name": "my-cert-manager-startupapicheck"
+    },
+    "model": "pixtral-large",
+    "mode": "all",
+    "temperature": 0.5,
+    "retry": 1,
+    "step": 0,
+    "passed_targeted": true,
+    "status": "completed",
+    "seconds": 44.8,
+    "initial_failed": 1,
+    "final_failed": 0
+  },
+  {
+    "case": 129,
+    "condition": "baseline",
+    "dataset_file": "fetch_artifacthub/assets/atlassian-data-center_jira.yaml",
+    "configuration_index": 6,
+    "resource": {
+      "kind": "Pod",
+      "name": "my-jira-shared-home-permissions-test"
     },
     "model": "pixtral-large",
     "mode": "all",
@@ -975,18 +575,18 @@
     "step": 0,
     "passed_targeted": false,
     "status": "completed",
-    "seconds": 80.2,
+    "seconds": 80.4,
     "initial_failed": 18,
     "final_failed": 2
   },
   {
-    "case": 100,
+    "case": 130,
     "condition": "baseline",
-    "dataset_file": "fetch_artifacthub/assets/stackstorm_stackstorm-ha.yaml",
-    "configuration_index": 45,
+    "dataset_file": "fetch_artifacthub/assets/secret-store-csi-driver_secrets-store-csi-driver.yaml",
+    "configuration_index": 17,
     "resource": {
-      "kind": "Deployment",
-      "name": "my-stackstorm-ha-st2client"
+      "kind": "Job",
+      "name": "secrets-store-csi-driver-keep-crds"
     },
     "model": "pixtral-large",
     "mode": "all",
@@ -995,8 +595,408 @@
     "step": 0,
     "passed_targeted": false,
     "status": "completed",
-    "seconds": 100.1,
-    "initial_failed": 21,
-    "final_failed": 5
+    "seconds": 81.5,
+    "initial_failed": 18,
+    "final_failed": 2
+  },
+  {
+    "case": 131,
+    "condition": "baseline",
+    "dataset_file": "fetch_artifacthub/assets/k8s-dashboard_kubernetes-dashboard.yaml",
+    "configuration_index": 23,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-kubernetes-dashboard-web"
+    },
+    "model": "pixtral-large",
+    "mode": "all",
+    "temperature": 0.5,
+    "retry": 1,
+    "step": 0,
+    "passed_targeted": false,
+    "status": "completed",
+    "seconds": 84.4,
+    "initial_failed": 9,
+    "final_failed": 2
+  },
+  {
+    "case": 132,
+    "condition": "baseline",
+    "dataset_file": "fetch_artifacthub/assets/kyverno_kyverno.yaml",
+    "configuration_index": 83,
+    "resource": {
+      "kind": "Job",
+      "name": "my-kyverno-scale-to-zero"
+    },
+    "model": "pixtral-large",
+    "mode": "all",
+    "temperature": 0.5,
+    "retry": 1,
+    "step": 0,
+    "passed_targeted": false,
+    "status": "completed",
+    "seconds": 82.3,
+    "initial_failed": 9,
+    "final_failed": 1
+  },
+  {
+    "case": 133,
+    "condition": "baseline",
+    "dataset_file": "fetch_artifacthub/assets/datawire_emissary-ingress.yaml",
+    "configuration_index": 21,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-emissary-ingress-agent"
+    },
+    "model": "pixtral-large",
+    "mode": "all",
+    "temperature": 0.5,
+    "retry": 1,
+    "step": 0,
+    "passed_targeted": false,
+    "status": "completed",
+    "seconds": 85.7,
+    "initial_failed": 20,
+    "final_failed": 2
+  },
+  {
+    "case": 134,
+    "condition": "baseline",
+    "dataset_file": "fetch_artifacthub/assets/smallstep_step-certificates.yaml",
+    "configuration_index": 18,
+    "resource": {
+      "kind": "Pod",
+      "name": "my-step-certificates-test-connection"
+    },
+    "model": "pixtral-large",
+    "mode": "all",
+    "temperature": 0.5,
+    "retry": 1,
+    "step": 0,
+    "passed_targeted": false,
+    "status": "completed",
+    "seconds": 79.4,
+    "initial_failed": 20,
+    "final_failed": 2
+  },
+  {
+    "case": 135,
+    "condition": "baseline",
+    "dataset_file": "fetch_artifacthub/assets/istio-official_gateway.yaml",
+    "configuration_index": 4,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-gateway"
+    },
+    "model": "pixtral-large",
+    "mode": "all",
+    "temperature": 0.5,
+    "retry": 1,
+    "step": 0,
+    "passed_targeted": false,
+    "status": "completed",
+    "seconds": 82.6,
+    "initial_failed": 9,
+    "final_failed": 2
+  },
+  {
+    "case": 136,
+    "condition": "baseline",
+    "dataset_file": "fetch_artifacthub/assets/redpanda-data_redpanda.yaml",
+    "configuration_index": 34,
+    "resource": {
+      "kind": "Pod",
+      "name": "my-redpanda-test-nodeport-tls"
+    },
+    "model": "pixtral-large",
+    "mode": "all",
+    "temperature": 0.5,
+    "retry": 1,
+    "step": 0,
+    "passed_targeted": false,
+    "status": "completed",
+    "seconds": 87.3,
+    "initial_failed": 17,
+    "final_failed": 1
+  },
+  {
+    "case": 137,
+    "condition": "baseline",
+    "dataset_file": "fetch_artifacthub/assets/ygqygq2_nacos.yaml",
+    "configuration_index": 13,
+    "resource": {
+      "kind": "StatefulSet",
+      "name": "my-nacos-mysql-secondary"
+    },
+    "model": "pixtral-large",
+    "mode": "all",
+    "temperature": 0.5,
+    "retry": 1,
+    "step": 0,
+    "passed_targeted": false,
+    "status": "completed",
+    "seconds": 64.9,
+    "initial_failed": 15,
+    "final_failed": 3
+  },
+  {
+    "case": 138,
+    "condition": "baseline",
+    "dataset_file": "fetch_artifacthub/assets/makeplane_plane-ce.yaml",
+    "configuration_index": 14,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-plane-ce-admin-wl"
+    },
+    "model": "pixtral-large",
+    "mode": "all",
+    "temperature": 0.5,
+    "retry": 1,
+    "step": 0,
+    "passed_targeted": false,
+    "status": "completed",
+    "seconds": 50.0,
+    "initial_failed": 16,
+    "final_failed": 2
+  },
+  {
+    "case": 139,
+    "condition": "baseline",
+    "dataset_file": "fetch_artifacthub/assets/signoz_signoz.yaml",
+    "configuration_index": 45,
+    "resource": {
+      "kind": "Pod",
+      "name": "my-signoz-query-service-test-connection"
+    },
+    "model": "pixtral-large",
+    "mode": "all",
+    "temperature": 0.5,
+    "retry": 1,
+    "step": 0,
+    "passed_targeted": false,
+    "status": "completed",
+    "seconds": 80.3,
+    "initial_failed": 20,
+    "final_failed": 3
+  },
+  {
+    "case": 140,
+    "condition": "baseline",
+    "dataset_file": "fetch_artifacthub/assets/okteto_okteto.yaml",
+    "configuration_index": 54,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-okteto-defaultbackend"
+    },
+    "model": "pixtral-large",
+    "mode": "all",
+    "temperature": 0.5,
+    "retry": 1,
+    "step": 0,
+    "passed_targeted": false,
+    "status": "completed",
+    "seconds": 88.7,
+    "initial_failed": 10,
+    "final_failed": 2
+  },
+  {
+    "case": 141,
+    "condition": "baseline",
+    "dataset_file": "fetch_artifacthub/assets/artifact-hub_artifact-hub.yaml",
+    "configuration_index": 18,
+    "resource": {
+      "kind": "Ingress",
+      "name": "hub"
+    },
+    "model": "pixtral-large",
+    "mode": "all",
+    "temperature": 0.5,
+    "retry": 1,
+    "step": 0,
+    "passed_targeted": true,
+    "status": "completed",
+    "seconds": 44.1,
+    "initial_failed": 1,
+    "final_failed": 0
+  },
+  {
+    "case": 142,
+    "condition": "baseline",
+    "dataset_file": "fetch_artifacthub/assets/elastic_apm-server.yaml",
+    "configuration_index": 5,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-apm-server-apm-server"
+    },
+    "model": "pixtral-large",
+    "mode": "all",
+    "temperature": 0.5,
+    "retry": 1,
+    "step": 0,
+    "passed_targeted": false,
+    "status": "completed",
+    "seconds": 83.3,
+    "initial_failed": 12,
+    "final_failed": 3
+  },
+  {
+    "case": 143,
+    "condition": "baseline",
+    "dataset_file": "fetch_artifacthub/assets/stackstorm_stackstorm-ha.yaml",
+    "configuration_index": 37,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-stackstorm-ha-st2rulesengine"
+    },
+    "model": "pixtral-large",
+    "mode": "all",
+    "temperature": 0.5,
+    "retry": 1,
+    "step": 0,
+    "passed_targeted": false,
+    "status": "completed",
+    "seconds": 90.2,
+    "initial_failed": 20,
+    "final_failed": 11
+  },
+  {
+    "case": 144,
+    "condition": "baseline",
+    "dataset_file": "fetch_artifacthub/assets/datahub_datahub.yaml",
+    "configuration_index": 14,
+    "resource": {
+      "kind": "Job",
+      "name": "my-datahub-system-update"
+    },
+    "model": "pixtral-large",
+    "mode": "all",
+    "temperature": 0.5,
+    "retry": 1,
+    "step": 0,
+    "passed_targeted": false,
+    "status": "completed",
+    "seconds": 65.7,
+    "initial_failed": 12,
+    "final_failed": 2
+  },
+  {
+    "case": 145,
+    "condition": "baseline",
+    "dataset_file": "fetch_artifacthub/assets/openebs_openebs.yaml",
+    "configuration_index": 8,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-openebs-ndm-operator"
+    },
+    "model": "pixtral-large",
+    "mode": "all",
+    "temperature": 0.5,
+    "retry": 1,
+    "step": 0,
+    "passed_targeted": false,
+    "status": "completed",
+    "seconds": 53.0,
+    "initial_failed": 18,
+    "final_failed": 2
+  },
+  {
+    "case": 146,
+    "condition": "baseline",
+    "dataset_file": "fetch_artifacthub/assets/kong-z_graylog.yaml",
+    "configuration_index": 20,
+    "resource": {
+      "kind": "StatefulSet",
+      "name": "my-graylog"
+    },
+    "model": "pixtral-large",
+    "mode": "all",
+    "temperature": 0.5,
+    "retry": 1,
+    "step": 0,
+    "passed_targeted": false,
+    "status": "completed",
+    "seconds": 91.2,
+    "initial_failed": 16,
+    "final_failed": 6
+  },
+  {
+    "case": 147,
+    "condition": "baseline",
+    "dataset_file": "fetch_artifacthub/assets/fairwinds-stable_rbac-manager.yaml",
+    "configuration_index": 4,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-rbac-manager"
+    },
+    "model": "pixtral-large",
+    "mode": "all",
+    "temperature": 0.5,
+    "retry": 1,
+    "step": 0,
+    "passed_targeted": false,
+    "status": "completed",
+    "seconds": 49.6,
+    "initial_failed": 6,
+    "final_failed": 1
+  },
+  {
+    "case": 148,
+    "condition": "baseline",
+    "dataset_file": "fetch_artifacthub/assets/dask_dask.yaml",
+    "configuration_index": 7,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-dask-scheduler"
+    },
+    "model": "pixtral-large",
+    "mode": "all",
+    "temperature": 0.5,
+    "retry": 1,
+    "step": 0,
+    "passed_targeted": false,
+    "status": "completed",
+    "seconds": 80.0,
+    "initial_failed": 20,
+    "final_failed": 2
+  },
+  {
+    "case": 149,
+    "condition": "baseline",
+    "dataset_file": "fetch_artifacthub/assets/hashicorp_vault-secrets-operator.yaml",
+    "configuration_index": 34,
+    "resource": {
+      "kind": "Job",
+      "name": "upgrade-crds-my-vault-secrets-operator"
+    },
+    "model": "pixtral-large",
+    "mode": "all",
+    "temperature": 0.5,
+    "retry": 1,
+    "step": 0,
+    "passed_targeted": false,
+    "status": "completed",
+    "seconds": 79.7,
+    "initial_failed": 10,
+    "final_failed": 2
+  },
+  {
+    "case": 150,
+    "condition": "baseline",
+    "dataset_file": "fetch_artifacthub/assets/kubeshark-helm-charts_kubeshark.yaml",
+    "configuration_index": 16,
+    "resource": {
+      "kind": "DaemonSet",
+      "name": "kubeshark-worker-daemon-set"
+    },
+    "model": "pixtral-large",
+    "mode": "all",
+    "temperature": 0.5,
+    "retry": 1,
+    "step": 0,
+    "passed_targeted": false,
+    "status": "completed",
+    "seconds": 99.2,
+    "initial_failed": 15,
+    "final_failed": 4
   }
 ]

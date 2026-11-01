@@ -539,3 +539,349 @@ skip case_100 (done)
 
 21/50 accepted, 29 deferred; mean iterations 2.8
 BATCH 2 FINISHED Sat Oct 31 22:16:14 UTC 2026
+To https://github.com/bijin-babu/evidence-based-gating.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to 'https://github.com/bijin-babu/evidence-based-gating.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_101: {'kind': 'Deployment', 'name': 'my-lgtm-distributed-tempo-querier'} status=completed failed 10 -> 1
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_102: {'kind': 'Deployment', 'name': 'my-k8sgpt-operator-controller-manager'} status=completed failed 10 -> 1
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_103: {'kind': 'Deployment', 'name': 'my-mimir-distributed-minio'} status=completed failed 17 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_104: {'kind': 'Job', 'name': 'db-migrator-install'} status=completed failed 18 -> 7
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_105: {'kind': 'DaemonSet', 'name': 'my-grafana-loki-promtail'} status=completed failed 7 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_106: {'kind': 'Deployment', 'name': 'my-zabbix-zabbix-web'} status=completed failed 17 -> 5
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_107: {'kind': 'Pod', 'name': 'my-confluence-shared-home-permissions-test'} status=completed failed 18 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_108: {'kind': 'StatefulSet', 'name': 'my-mimir-distributed-ingester-zone-c'} status=completed failed 8 -> 1
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_109: {'kind': 'Deployment', 'name': 'my-sentry-snuba-subscription-consumer-events'} status=completed failed 18 -> 3
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_110: {'kind': 'Job', 'name': 'my-ingress-nginx-admission-patch'} status=completed failed 8 -> 1
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_111: {'kind': 'Job', 'name': 'my-okteto-telemetry-post-install'} status=completed failed 17 -> 3
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_112: {'kind': 'Deployment', 'name': 'my-sentry-snuba-group-attributes-consumer'} status=completed failed 18 -> 3
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_113: {'kind': 'Pod', 'name': 'my-podinfo-jwt-test-3yas5'} status=completed failed 20 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_114: {'kind': 'Pod', 'name': 'grafana-agent-test-probe'} status=completed failed 20 -> 7
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_115: {'kind': 'Deployment', 'name': 'buildermgr'} status=completed failed 15 -> 1
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_116: {'kind': 'Deployment', 'name': 'my-metabase'} status=completed failed 16 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_117: {'kind': 'DaemonSet', 'name': 'my-filebeat-filebeat'} status=completed failed 15 -> 6
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_118: {'kind': 'Deployment', 'name': 'chaos-controller-manager'} status=completed failed 17 -> 5
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_119: {'kind': 'Job', 'name': 'my-vpa-admission-certgen-patch'} status=completed failed 16 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_120: {'kind': 'Pod', 'name': 'my-prometheus-mongodb-exporter-test-connection'} status=completed failed 20 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_121: {'kind': 'StatefulSet', 'name': 'my-alertmanager'} status=completed failed 12 -> 1
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_122: {'kind': 'Deployment', 'name': 'my-telegraf'} status=completed failed 18 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_123: {'kind': 'Deployment', 'name': 'my-uptime-kuma'} status=completed failed 13 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_124: {'kind': 'Deployment', 'name': 'my-mimir-distributed-nginx'} status=completed failed 8 -> 1
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_125: {'kind': 'Deployment', 'name': 'my-lemmy-pictrs'} status=completed failed 15 -> 3
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_126: {'kind': 'ServiceAccount', 'name': 'argocd-notifications-controller'} status=completed failed 1 -> 0
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_127: {'kind': 'StatefulSet', 'name': 'my-gitea-postgresql-ha-postgresql'} status=completed failed 6 -> 1
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_128: {'kind': 'ServiceAccount', 'name': 'my-cert-manager-startupapicheck'} status=completed failed 1 -> 0
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_129: {'kind': 'Pod', 'name': 'my-jira-shared-home-permissions-test'} status=completed failed 18 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_130: {'kind': 'Job', 'name': 'secrets-store-csi-driver-keep-crds'} status=completed failed 18 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_131: {'kind': 'Deployment', 'name': 'my-kubernetes-dashboard-web'} status=completed failed 9 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_132: {'kind': 'Job', 'name': 'my-kyverno-scale-to-zero'} status=completed failed 9 -> 1
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_133: {'kind': 'Deployment', 'name': 'my-emissary-ingress-agent'} status=completed failed 20 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_134: {'kind': 'Pod', 'name': 'my-step-certificates-test-connection'} status=completed failed 20 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_135: {'kind': 'Deployment', 'name': 'my-gateway'} status=completed failed 9 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_136: {'kind': 'Pod', 'name': 'my-redpanda-test-nodeport-tls'} status=completed failed 17 -> 1
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_137: {'kind': 'StatefulSet', 'name': 'my-nacos-mysql-secondary'} status=completed failed 15 -> 3
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_138: {'kind': 'Deployment', 'name': 'my-plane-ce-admin-wl'} status=completed failed 16 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_139: {'kind': 'Pod', 'name': 'my-signoz-query-service-test-connection'} status=completed failed 20 -> 3
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_140: {'kind': 'Deployment', 'name': 'my-okteto-defaultbackend'} status=completed failed 10 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_141: {'kind': 'Ingress', 'name': 'hub'} status=completed failed 1 -> 0
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_142: {'kind': 'Deployment', 'name': 'my-apm-server-apm-server'} status=completed failed 12 -> 3
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_143: {'kind': 'Deployment', 'name': 'my-stackstorm-ha-st2rulesengine'} status=completed failed 20 -> 11
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_144: {'kind': 'Job', 'name': 'my-datahub-system-update'} status=completed failed 12 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_145: {'kind': 'Deployment', 'name': 'my-openebs-ndm-operator'} status=completed failed 18 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_146: {'kind': 'StatefulSet', 'name': 'my-graylog'} status=completed failed 16 -> 6
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_147: {'kind': 'Deployment', 'name': 'my-rbac-manager'} status=completed failed 6 -> 1
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_148: {'kind': 'Deployment', 'name': 'my-dask-scheduler'} status=completed failed 20 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_149: {'kind': 'Job', 'name': 'upgrade-crds-my-vault-secrets-operator'} status=completed failed 10 -> 2
+/home/ubuntu/research/gate_kit/runs/px_large_baseline/case_150: {'kind': 'DaemonSet', 'name': 'kubeshark-worker-daemon-set'} status=completed failed 15 -> 4
+scanners: ['checkov'] | feedback: together
+case_101 Deployment   findings 10 -> 1 -> 1  converged_stable  ACCEPT  (2 LLM calls)
+case_102 Deployment   findings 10 -> 1 -> 1  converged_stable  ACCEPT  (2 LLM calls)
+case_103 Deployment   findings 17 -> 2 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_104 Job          findings 18 -> 8 -> 0  converged_clean  ACCEPT  (2 LLM calls)
+case_105 DaemonSet    findings 7 -> 2 -> 1 -> 1  not_converged  DEFER  (3 LLM calls)
+case_106 Deployment   findings 17 -> 2 -> 1 -> 2  not_converged  DEFER  (3 LLM calls)
+<class 'yaml.scanner.ScannerError'>: mapping values are not allowed here
+  in "<unicode string>", line 73, column 12:
+        volumes:
+               ^
+case_107 Pod          findings 18 -> 2 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_108 StatefulSet  findings 8 -> 1 -> 1  converged_stable  ACCEPT  (2 LLM calls)
+case_109 Deployment   findings 18 -> 3 -> 2 -> 1  not_converged  DEFER  (3 LLM calls)
+case_110 Job          findings 8 -> 1 -> 1  converged_stable  ACCEPT  (2 LLM calls)
+case_111 Job          findings 17 -> 3 -> 2 -> 2  not_converged  DEFER  (3 LLM calls)
+case_112 Deployment   findings 18 -> 2 -> 2 -> 2  not_converged  DEFER  (3 LLM calls)
+case_113 Pod          findings 20 -> 1 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_114 Pod          findings 20 -> 6 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_115 Deployment   findings 15 -> 1 -> 1  converged_stable  ACCEPT  (2 LLM calls)
+case_116 Deployment   findings 16 -> 2 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_117 DaemonSet    findings 15 -> 3 -> 2 -> 1  not_converged  DEFER  (3 LLM calls)
+case_118 Deployment   findings 17 -> 3 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_119 Job          findings 16 -> 3 -> 1 -> 1  not_converged  DEFER  (3 LLM calls)
+case_120 Pod          findings 20 -> 1 -> 1  converged_stable  ACCEPT  (2 LLM calls)
+case_121 StatefulSet  findings 12 -> 1 -> 1  converged_stable  ACCEPT  (2 LLM calls)
+case_122 Deployment   findings 18 -> 2 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_123 Deployment   findings 13 -> 3 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_124 Deployment   findings 8 -> 1 -> 1  converged_stable  ACCEPT  (2 LLM calls)
+<class 'yaml.parser.ParserError'>: while parsing a block mapping
+  in "<unicode string>", line 34, column 17:
+                -   env:
+                    ^
+expected <block end>, but found '-'
+  in "<unicode string>", line 40, column 17:
+                    -   name: PICTRS__MEDIA__GIF__MA ... 
+                    ^
+<class 'yaml.parser.ParserError'>: while parsing a block mapping
+  in "<unicode string>", line 34, column 17:
+                -   env:
+                    ^
+expected <block end>, but found '-'
+  in "<unicode string>", line 40, column 17:
+                    -   name: PICTRS__MEDIA__GIF__MA ... 
+                    ^
+case_125 Deployment   findings 15 -> 3 -> 2 -> 2  not_converged  DEFER  (3 LLM calls)
+case_126 ServiceAccount findings 1 -> 0  converged_clean  ACCEPT  (1 LLM calls)
+case_127 StatefulSet  findings 6 -> 2 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_128 ServiceAccount findings 1 -> 0  converged_clean  ACCEPT  (1 LLM calls)
+case_129 Pod          findings 18 -> 2 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_130 Job          findings 18 -> 2 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_131 Deployment   findings 9 -> 2 -> 2  converged_stable  ACCEPT  (2 LLM calls)
+case_132 Job          findings 9 -> 1 -> 1  converged_stable  ACCEPT  (2 LLM calls)
+case_133 Deployment   findings 20 -> 4 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_134 Pod          findings 20 -> 2 -> 1 -> 1  not_converged  DEFER  (3 LLM calls)
+case_135 Deployment   findings 9 -> 2 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_136 Pod          findings 17 -> 1 -> 1  converged_stable  ACCEPT  (2 LLM calls)
+case_137 StatefulSet  findings 15 -> 3 -> 2 -> 1  not_converged  DEFER  (3 LLM calls)
+case_138 Deployment   findings 16 -> 1 -> 1  converged_stable  ACCEPT  (2 LLM calls)
+case_139 Pod          findings 20 -> 2 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_140 Deployment   findings 10 -> 2 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_141 Ingress      findings 1 -> 0  converged_clean  ACCEPT  (1 LLM calls)
+case_142 Deployment   findings 12 -> 3 -> 3 -> 2  not_converged  DEFER  (3 LLM calls)
+case_143 Deployment   findings 20 -> 11 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_144 Job          findings 12 -> 1 -> 1 -> 0  converged_clean  ACCEPT  (3 LLM calls)
+case_145 Deployment   findings 18 -> 2 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_146 StatefulSet  findings 16 -> 6 -> 3 -> 3  not_converged  DEFER  (3 LLM calls)
+case_147 Deployment   findings 6 -> 1 -> 1  converged_stable  ACCEPT  (2 LLM calls)
+case_148 Deployment   findings 20 -> 2 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_149 Job          findings 10 -> 2 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_150 DaemonSet    findings 15 -> 3 -> 3 -> 2  not_converged  DEFER  (3 LLM calls)
+
+37/50 accepted, 13 deferred; mean iterations 2.6
+scanners: ['checkov', 'kics', 'kubescape'] | feedback: together
+case_101 Deployment   findings 45 -> 15 -> 15  converged_stable  ACCEPT  (2 LLM calls)
+case_102 Deployment   findings 38 -> 19 -> 16 -> 16  converged_stable  ACCEPT  (3 LLM calls)
+case_103 Deployment   findings 58 -> 15 -> 12 -> 12  not_converged  DEFER  (3 LLM calls)
+case_104 Job          findings 62 -> 24 -> 14 -> 12  not_converged  DEFER  (3 LLM calls)
+case_105 DaemonSet    findings 32 -> 15 -> 15 -> 14  not_converged  DEFER  (3 LLM calls)
+case_106 Deployment   findings 57 -> 16 -> 14 -> 15  not_converged  DEFER  (3 LLM calls)
+case_107 Pod          findings 62 -> 13 -> 12 -> 12  not_converged  DEFER  (3 LLM calls)
+case_108 StatefulSet  findings 36 -> 14 -> 14 -> 14  not_converged  DEFER  (3 LLM calls)
+case_109 Deployment   findings 62 -> 19 -> 15 -> 12  not_converged  DEFER  (3 LLM calls)
+case_110 Job          findings 37 -> 13 -> 11 -> 11  not_converged  DEFER  (3 LLM calls)
+case_111 Job          findings 58 -> 20 -> 18 -> 15  not_converged  DEFER  (3 LLM calls)
+case_112 Deployment   findings 62 -> 17 -> 12 -> 12  not_converged  DEFER  (3 LLM calls)
+case_113 Pod          findings 66 -> 20 -> 16 -> 13  not_converged  DEFER  (3 LLM calls)
+case_114 Pod          findings 67 -> 25 -> 14 -> 13  not_converged  DEFER  (3 LLM calls)
+case_115 Deployment   findings 57 -> 13 -> 13  converged_stable  ACCEPT  (2 LLM calls)
+case_116 Deployment   findings 60 -> 16 -> 14 -> 14  converged_stable  ACCEPT  (3 LLM calls)
+case_117 DaemonSet    findings 52 -> 26 -> 20 -> 23  not_converged  DEFER  (3 LLM calls)
+case_118 Deployment   findings 60 -> 20 -> 18 -> 17  not_converged  DEFER  (3 LLM calls)
+case_119 Job          findings 58 -> 17 -> 15 -> 13  not_converged  DEFER  (3 LLM calls)
+case_120 Pod          findings 66 -> 20 -> 13 -> 13  converged_stable  ACCEPT  (3 LLM calls)
+case_121 StatefulSet  findings 52 -> 14 -> 14 -> 14  converged_stable  ACCEPT  (3 LLM calls)
+case_122 Deployment   findings 63 -> 15 -> 13 -> 13  not_converged  DEFER  (3 LLM calls)
+case_123 Deployment   findings 50 -> 15 -> 12 -> 12  not_converged  DEFER  (3 LLM calls)
+case_124 Deployment   findings 39 -> 12 -> 12 -> 12  converged_stable  ACCEPT  (3 LLM calls)
+case_125 Deployment   findings 57 -> 21 -> 19 -> 16  not_converged  DEFER  (3 LLM calls)
+case_126 ServiceAccount findings 3 -> 1 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_127 StatefulSet  findings 27 -> 18 -> 15 -> 15  not_converged  DEFER  (3 LLM calls)
+case_128 ServiceAccount findings 3 -> 1 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_129 Pod          findings 62 -> 18 -> 15 -> 12  not_converged  DEFER  (3 LLM calls)
+case_130 Job          findings 62 -> 18 -> 16 -> 16  converged_stable  ACCEPT  (3 LLM calls)
+case_131 Deployment   findings 32 -> 14 -> 14  converged_stable  ACCEPT  (2 LLM calls)
+case_132 Job          findings 40 -> 14 -> 14 -> 14  not_converged  DEFER  (3 LLM calls)
+case_133 Deployment   findings 66 -> 15 -> 13 -> 5  not_converged  DEFER  (3 LLM calls)
+case_134 Pod          findings 67 -> 16 -> 13 -> 23  not_converged  DEFER  (3 LLM calls)
+case_135 Deployment   findings 34 -> 15 -> 11 -> 11  converged_stable  ACCEPT  (3 LLM calls)
+case_136 Pod          findings 61 -> 13 -> 13 -> 12  not_converged  DEFER  (3 LLM calls)
+case_137 StatefulSet  findings 56 -> 17 -> 14 -> 14  converged_stable  ACCEPT  (3 LLM calls)
+case_138 Deployment   findings 52 -> 16 -> 14 -> 13  not_converged  DEFER  (3 LLM calls)
+case_139 Pod          findings 66 -> 20 -> 16 -> 13  not_converged  DEFER  (3 LLM calls)
+case_140 Deployment   findings 45 -> 22 -> 17 -> 17  not_converged  DEFER  (3 LLM calls)
+case_141 Ingress      findings 4 -> 2 -> 2 -> 2  not_converged  DEFER  (3 LLM calls)
+case_142 Deployment   findings 42 -> 18 -> 18 -> 18  not_converged  DEFER  (3 LLM calls)
+case_143 Deployment   findings 63 -> 33 -> 16 -> 16  converged_stable  ACCEPT  (3 LLM calls)
+<class 'yaml.scanner.ScannerError'>: mapping values are not allowed here
+  in "<unicode string>", line 43, column 22:
+                valueFrom:
+                         ^
+<class 'yaml.scanner.ScannerError'>: mapping values are not allowed here
+  in "<unicode string>", line 43, column 22:
+                valueFrom:
+                         ^
+<class 'yaml.scanner.ScannerError'>: mapping values are not allowed here
+  in "<unicode string>", line 48, column 22:
+                valueFrom:
+                         ^
+case_144 ERROR (not saved, will be retried on the next run): Exception: Failed to get fixed config from LLM
+case_145 Deployment   findings 60 -> 15 -> 13 -> 13  not_converged  DEFER  (3 LLM calls)
+case_146 StatefulSet  findings 55 -> 35 -> 22 -> 23  not_converged  DEFER  (3 LLM calls)
+case_147 Deployment   findings 27 -> 16 -> 16 -> 16  converged_stable  ACCEPT  (3 LLM calls)
+case_148 Deployment   findings 64 -> 14 -> 12 -> 11  not_converged  DEFER  (3 LLM calls)
+case_149 Job          findings 40 -> 20 -> 16 -> 16  converged_stable  ACCEPT  (3 LLM calls)
+case_150 DaemonSet    findings 56 -> 35 -> 23 -> 20  not_converged  DEFER  (3 LLM calls)
+
+NOTE: 1 case(s) failed with an API error and were not saved. Run the same command again to retry them.
+
+16/49 accepted, 33 deferred; mean iterations 2.9
+waiting 1h (quota) Sun Nov  1 06:38:57 UTC 2026
+scanners: ['checkov', 'kics', 'kubescape'] | feedback: together
+skip case_101 (done)
+skip case_102 (done)
+skip case_103 (done)
+skip case_104 (done)
+skip case_105 (done)
+skip case_106 (done)
+skip case_107 (done)
+skip case_108 (done)
+skip case_109 (done)
+skip case_110 (done)
+skip case_111 (done)
+skip case_112 (done)
+skip case_113 (done)
+skip case_114 (done)
+skip case_115 (done)
+skip case_116 (done)
+skip case_117 (done)
+skip case_118 (done)
+skip case_119 (done)
+skip case_120 (done)
+skip case_121 (done)
+skip case_122 (done)
+skip case_123 (done)
+skip case_124 (done)
+skip case_125 (done)
+skip case_126 (done)
+skip case_127 (done)
+skip case_128 (done)
+skip case_129 (done)
+skip case_130 (done)
+skip case_131 (done)
+skip case_132 (done)
+skip case_133 (done)
+skip case_134 (done)
+skip case_135 (done)
+skip case_136 (done)
+skip case_137 (done)
+skip case_138 (done)
+skip case_139 (done)
+skip case_140 (done)
+skip case_141 (done)
+skip case_142 (done)
+skip case_143 (done)
+<class 'yaml.scanner.ScannerError'>: mapping values are not allowed here
+  in "<unicode string>", line 43, column 22:
+                valueFrom:
+                         ^
+case_144 Job          findings 45 -> 20 -> 17 -> 17  not_converged  DEFER  (3 LLM calls)
+skip case_145 (done)
+skip case_146 (done)
+skip case_147 (done)
+skip case_148 (done)
+skip case_149 (done)
+skip case_150 (done)
+
+16/50 accepted, 34 deferred; mean iterations 2.9
+scanners: ['checkov', 'kics', 'kubescape'] | feedback: chain
+case_101 Deployment   findings 45 -> 15 -> 14 -> 12  not_converged  DEFER  (9 LLM calls)
+case_102 Deployment   findings 38 -> 13 -> 13 -> 13  not_converged  DEFER  (9 LLM calls)
+case_103 Deployment   findings 58 -> 20 -> 13 -> 10  not_converged  DEFER  (9 LLM calls)
+case_104 Job          findings 62 -> 20 -> 11 -> 11  converged_stable  ACCEPT  (9 LLM calls)
+case_105 DaemonSet    findings 32 -> 17 -> 14 -> 11  not_converged  DEFER  (9 LLM calls)
+case_106 Deployment   findings 57 -> 16 -> 14 -> 11  not_converged  DEFER  (9 LLM calls)
+case_107 Pod          findings 62 -> 15 -> 13 -> 13  not_converged  DEFER  (9 LLM calls)
+case_108 StatefulSet  findings 36 -> 14 -> 14 -> 14  converged_stable  ACCEPT  (9 LLM calls)
+case_109 Deployment   findings 62 -> 16 -> 15 -> 12  not_converged  DEFER  (9 LLM calls)
+case_110 Job          findings 37 -> 11 -> 10 -> 10  not_converged  DEFER  (9 LLM calls)
+case_111 Job          findings 58 -> 16 -> 13 -> 13  converged_stable  ACCEPT  (9 LLM calls)
+case_112 Deployment   findings 62 -> 16 -> 14 -> 11  not_converged  DEFER  (9 LLM calls)
+case_113 Pod          findings 66 -> 15 -> 13 -> 13  converged_stable  ACCEPT  (9 LLM calls)
+case_114 Pod          findings 67 -> 23 -> 12 -> 13  not_converged  DEFER  (9 LLM calls)
+case_115 Deployment   findings 57 -> 12 -> 11 -> 11  converged_stable  ACCEPT  (9 LLM calls)
+case_116 Deployment   findings 60 -> 15 -> 13 -> 13  not_converged  DEFER  (9 LLM calls)
+<class 'yaml.scanner.ScannerError'>: mapping values are not allowed here
+  in "<unicode string>", line 115, column 25:
+                        name: varrundockersock
+                            ^
+case_117 DaemonSet    findings 52 -> 21 -> 20 -> 20  not_converged  DEFER  (9 LLM calls)
+case_118 Deployment   findings 60 -> 20 -> 13 -> 13  converged_stable  ACCEPT  (9 LLM calls)
+case_119 Job          findings 58 -> 14 -> 13 -> 12  not_converged  DEFER  (9 LLM calls)
+case_120 Pod          findings 66 -> 20 -> 12 -> 12  not_converged  DEFER  (9 LLM calls)
+case_121 StatefulSet  findings 52 -> 17 -> 14 -> 14  converged_stable  ACCEPT  (9 LLM calls)
+case_122 Deployment   findings 63 -> 15 -> 13 -> 12  not_converged  DEFER  (9 LLM calls)
+case_123 Deployment   findings 50 -> 12 -> 12 -> 12  not_converged  DEFER  (9 LLM calls)
+case_124 Deployment   findings 39 -> 12 -> 11 -> 11  not_converged  DEFER  (9 LLM calls)
+<class 'yaml.parser.ParserError'>: while parsing a block mapping
+  in "<unicode string>", line 37, column 17:
+                -   env:
+                    ^
+expected <block end>, but found '-'
+  in "<unicode string>", line 43, column 17:
+                    -   name: PICTRS__MEDIA__GIF__MA ... 
+                    ^
+case_125 Deployment   findings 57 -> 18 -> 15 -> 12  not_converged  DEFER  (9 LLM calls)
+case_126 ServiceAccount findings 3 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_127 StatefulSet  findings 27 -> 18 -> 18 -> 18  converged_stable  ACCEPT  (9 LLM calls)
+case_128 ServiceAccount findings 3 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_129 Pod          findings 62 -> 14 -> 13 -> 13  converged_stable  ACCEPT  (9 LLM calls)
+case_130 Job          findings 62 -> 12 -> 12 -> 12  not_converged  DEFER  (9 LLM calls)
+case_131 Deployment   findings 32 -> 14 -> 14 -> 11  not_converged  DEFER  (9 LLM calls)
+<class 'yaml.parser.ParserError'>: while parsing a block mapping
+  in "<unicode string>", line 24, column 13:
+                automountServiceAccountToken: false
+                ^
+expected <block end>, but found '-'
+  in "<unicode string>", line 42, column 13:
+                -   imagePullPolicy: Always
+                ^
+case_132 Job          findings 40 -> 15 -> 22 -> 21  not_converged  DEFER  (9 LLM calls)
+<class 'yaml.scanner.ScannerError'>: while scanning a simple key
+  in "<unicode string>", line 93, column 5:
+        +     - Ingress
+        ^
+could not find expected ':'
+  in "<unicode string>", line 94, column 5:
+        +     - Egress
+        ^
+case_133 Deployment   findings 66 -> 13 -> 12 -> 12  converged_stable  ACCEPT  (9 LLM calls)
+case_134 Pod          findings 67 -> 15 -> 13 -> 13  not_converged  DEFER  (9 LLM calls)
+case_135 Deployment   findings 34 -> 11 -> 11 -> 11  not_converged  DEFER  (9 LLM calls)
+case_136 Pod          findings 61 -> 13 -> 13 -> 12  not_converged  DEFER  (9 LLM calls)
+case_137 StatefulSet  findings 56 -> 19 -> 17 -> 17  not_converged  DEFER  (9 LLM calls)
+case_138 Deployment   findings 52 -> 13 -> 12 -> 12  converged_stable  ACCEPT  (9 LLM calls)
+case_139 Pod          findings 66 -> 13 -> 12 -> 12  converged_stable  ACCEPT  (9 LLM calls)
+case_140 Deployment   findings 45 -> 16 -> 14 -> 14  converged_stable  ACCEPT  (9 LLM calls)
+case_141 Ingress      findings 4 -> 2 -> 2 -> 2  converged_stable  ACCEPT  (7 LLM calls)
+case_142 Deployment   findings 42 -> 16 -> 10 -> 10  not_converged  DEFER  (9 LLM calls)
+case_143 Deployment   findings 63 -> 32 -> 13 -> 13  not_converged  DEFER  (9 LLM calls)
+case_144 Job          findings 45 -> 17 -> 11 -> 11  not_converged  DEFER  (8 LLM calls)
+case_145 Deployment   findings 60 -> 15 -> 12 -> 12  not_converged  DEFER  (9 LLM calls)
+case_146 StatefulSet  findings 55 -> 34 -> 24 -> 21  not_converged  DEFER  (9 LLM calls)
+case_147 Deployment   findings 27 -> 11 -> 11 -> 11  not_converged  DEFER  (9 LLM calls)
+<class 'yaml.parser.ParserError'>: while parsing a block mapping
+  in "<unicode string>", line 36, column 13:
+                automountServiceAccountToken: false
+                ^
+expected <block end>, but found '-'
+  in "<unicode string>", line 85, column 13:
+                - name: apparmor-profile-loader
+                ^
+case_148 Deployment   findings 64 -> 14 -> 12 -> 12  not_converged  DEFER  (9 LLM calls)
+case_149 Job          findings 40 -> 13 -> 13 -> 13  not_converged  DEFER  (9 LLM calls)
+case_150 DaemonSet    findings 56 -> 20 -> 18 -> 18  converged_stable  ACCEPT  (9 LLM calls)
+
+17/50 accepted, 33 deferred; mean iterations 3.0
+BATCH 3 FINISHED Sun Nov  1 18:21:11 UTC 2026

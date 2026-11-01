@@ -1,0 +1,137 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  labels:
+    app.kubernetes.io/component: promtail
+    app.kubernetes.io/instance: my-grafana-loki
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: grafana-loki
+    app.kubernetes.io/part-of: grafana-loki
+    app.kubernetes.io/version: 3.1.1
+    helm.sh/chart: grafana-loki-4.6.15
+  name: my-grafana-loki-promtail
+  namespace: loki-system
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: promtail
+      app.kubernetes.io/instance: my-grafana-loki
+      app.kubernetes.io/name: grafana-loki
+      app.kubernetes.io/part-of: grafana-loki
+  template:
+    metadata:
+      annotations:
+        checksum/config: 2dbfd7b51cb725154a33be138929f9aa3b132755bd8acf8053e25b201e122518
+      labels:
+        app.kubernetes.io/component: promtail
+        app.kubernetes.io/instance: my-grafana-loki
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: grafana-loki
+        app.kubernetes.io/part-of: grafana-loki
+        app.kubernetes.io/version: 3.1.1
+        helm.sh/chart: grafana-loki-4.6.15
+    spec:
+      affinity:
+        nodeAffinity: null
+        podAffinity: null
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - podAffinityTerm:
+              labelSelector:
+                matchLabels:
+                  app.kubernetes.io/component: promtail
+                  app.kubernetes.io/instance: my-grafana-loki
+                  app.kubernetes.io/name: grafana-loki
+              topologyKey: kubernetes.io/hostname
+            weight: 1
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - -config.file=/bitnami/promtail/conf/promtail.yaml
+        env:
+        - name: HOSTNAME
+          valueFrom:
+            fieldRef:
+              fieldPath: spec.nodeName
+        envFrom: null
+        image: docker.io/bitnami/promtail@sha256:abc123def456ghi789jkl012mnop345qrst678uvwx90yz
+        imagePullPolicy: Always
+        livenessProbe:
+          failureThreshold: 3
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          tcpSocket:
+            port: http
+          timeoutSeconds: 1
+        name: promtail
+        ports:
+        - containerPort: 8080
+          name: http
+        - containerPort: 9095
+          name: grpc
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /ready
+            port: http
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: 150m
+            ephemeral-storage: 2Gi
+            memory: 192Mi
+          requests:
+            cpu: 100m
+            ephemeral-storage: 50Mi
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: true
+          runAsGroup: 1000
+          runAsNonRoot: true
+          runAsUser: 10000
+          seLinuxOptions: {}
+          seccompProfile:
+            type: RuntimeDefault
+        volumeMounts:
+        - mountPath: /tmp
+          name: empty-dir
+          subPath: tmp-dir
+        - mountPath: /bitnami/promtail/conf/promtail.yaml
+          name: loki-config
+          subPath: promtail.yaml
+        - mountPath: /run/promtail
+          name: run
+          readOnly: true
+      enableServiceLinks: true
+      initContainers: null
+      securityContext:
+        fsGroup: 1000
+        fsGroupChangePolicy: Always
+        runAsUser: 10000
+        supplementalGroups: []
+        sysctls: []
+      serviceAccountName: my-grafana-loki-promtail
+      volumes:
+      - emptyDir: {}
+        name: empty-dir
+      - name: loki-config
+        secret:
+          secretName: my-grafana-loki-promtail
+      - hostPath:
+          path: /run/promtail
+          type: DirectoryOrCreate
+        name: run
+  updateStrategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+    type: RollingUpdate

@@ -1,0 +1,74 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    helm.sh/hook: test
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+  labels:
+    app.kubernetes.io/instance: my-confluence
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: confluence
+    app.kubernetes.io/version: 8.5.15
+    helm.sh/chart: confluence-1.21.3
+  name: my-confluence-shared-home-permissions-test
+  namespace: my-namespace
+spec:
+  automountServiceAccountToken: false
+  containers:
+  - command:
+    - /bin/sh
+    - -ec
+    - 'ls -ld /shared-home
+
+      echo "Creating temporary file in shared home as user $(id -u):$(id -g)"
+
+      touch /shared-home/permissions-test
+
+      ls -l /shared-home/permissions-test
+
+      rm /shared-home/permissions-test
+
+      '
+    image: debian@sha256:<IMAGE_DIGEST>
+    imagePullPolicy: Always
+    name: test
+    securityContext:
+      runAsGroup: 2002
+      runAsUser: 2002
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      allowPrivilegeEscalation: false
+    volumeMounts:
+    - mountPath: /shared-home
+      name: shared-home
+    resources:
+      requests:
+        memory: 64Mi
+        cpu: 250m
+      limits:
+        memory: 128Mi
+        cpu: 500m
+    readinessProbe:
+      exec:
+        command:
+        - cat
+        - /tmp/healthy
+      initialDelaySeconds: 5
+      periodSeconds: 10
+    livenessProbe:
+      exec:
+        command:
+        - cat
+        - /tmp/healthy
+      initialDelaySeconds: 15
+      periodSeconds: 20
+  restartPolicy: Never
+  volumes:
+  - emptyDir: {}
+    name: shared-home
+  securityContext:
+    runAsUser: 10001
+    seccompProfile:
+      type: RuntimeDefault

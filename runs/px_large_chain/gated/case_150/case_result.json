@@ -1,0 +1,37 @@
+{
+  "case": 150,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/kubeshark-helm-charts_kubeshark.yaml",
+  "configuration_index": 16,
+  "resource": {
+    "kind": "DaemonSet",
+    "name": "kubeshark-worker-daemon-set"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 15,
+    "kics": 20,
+    "kubescape": 21
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 8,
+    "kubescape": 9
+  },
+  "no_scanner_worse": true,
+  "seconds": 868.7,
+  "folder": "gated"
+}
