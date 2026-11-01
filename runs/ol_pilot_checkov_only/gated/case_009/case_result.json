@@ -1,0 +1,37 @@
+{
+  "case": 9,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/metrics-server_metrics-server.yaml",
+  "configuration_index": 7,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-metrics-server"
+  },
+  "feedback": "together",
+  "model": "ministral-3:14b",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 9
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 1478.1,
+  "llm_seconds": [
+    964.3,
+    280.0,
+    220.3
+  ],
+  "llm_seconds_total": 1464.6,
+  "folder": "gated"
+}

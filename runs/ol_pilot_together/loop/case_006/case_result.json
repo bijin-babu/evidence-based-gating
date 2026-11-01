@@ -1,0 +1,43 @@
+{
+  "case": 6,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/bitnami_postgresql.yaml",
+  "configuration_index": 6,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-postgresql"
+  },
+  "feedback": "together",
+  "model": "ministral-3:14b",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 6,
+    "kics": 12,
+    "kubescape": 8
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 7,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 2444.0,
+  "llm_seconds": [
+    1060.8,
+    563.0,
+    803.6
+  ],
+  "llm_seconds_total": 2427.4,
+  "folder": "loop"
+}

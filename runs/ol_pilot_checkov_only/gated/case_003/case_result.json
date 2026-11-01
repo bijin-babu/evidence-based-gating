@@ -1,0 +1,35 @@
+{
+  "case": 3,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/argo_argo-cd.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "ServiceAccount",
+    "name": "argocd-application-controller"
+  },
+  "feedback": "together",
+  "model": "ministral-3:14b",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_clean",
+  "iterations": 1,
+  "llm_calls": 1,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 1
+  },
+  "findings_end": {
+    "checkov": 0
+  },
+  "no_scanner_worse": true,
+  "seconds": 113.0,
+  "llm_seconds": [
+    107.6
+  ],
+  "llm_seconds_total": 107.6,
+  "folder": "gated"
+}

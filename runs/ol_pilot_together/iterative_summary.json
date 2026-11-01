@@ -1,0 +1,422 @@
+[
+  {
+    "case": 1,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/cert-manager_cert-manager.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "ServiceAccount",
+      "name": "my-cert-manager-cainjector"
+    },
+    "feedback": "together",
+    "model": "ministral-3:14b",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 3,
+    "llm_calls": 3,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 2,
+      "kubescape": 0
+    },
+    "findings_end": {
+      "checkov": 0,
+      "kics": 1,
+      "kubescape": 0
+    },
+    "no_scanner_worse": true,
+    "seconds": 264.4,
+    "llm_seconds": [
+      117.9,
+      63.3,
+      65.6
+    ],
+    "llm_seconds_total": 246.8
+  },
+  {
+    "case": 2,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/ingress-nginx_ingress-nginx.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "ServiceAccount",
+      "name": "my-ingress-nginx"
+    },
+    "feedback": "together",
+    "model": "ministral-3:14b",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 3,
+    "llm_calls": 3,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 2,
+      "kubescape": 0
+    },
+    "findings_end": {
+      "checkov": 0,
+      "kics": 1,
+      "kubescape": 0
+    },
+    "no_scanner_worse": true,
+    "seconds": 272.1,
+    "llm_seconds": [
+      106.1,
+      63.5,
+      68.2
+    ],
+    "llm_seconds_total": 237.8
+  },
+  {
+    "case": 3,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/argo_argo-cd.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "ServiceAccount",
+      "name": "argocd-application-controller"
+    },
+    "feedback": "together",
+    "model": "ministral-3:14b",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 3,
+    "llm_calls": 3,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 2,
+      "kubescape": 0
+    },
+    "findings_end": {
+      "checkov": 0,
+      "kics": 1,
+      "kubescape": 0
+    },
+    "no_scanner_worse": true,
+    "seconds": 296.1,
+    "llm_seconds": [
+      108.7,
+      71.3,
+      101.4
+    ],
+    "llm_seconds_total": 281.4
+  },
+  {
+    "case": 4,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/prometheus-community_prometheus.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "ServiceAccount",
+      "name": "my-prometheus-alertmanager"
+    },
+    "feedback": "together",
+    "model": "ministral-3:14b",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 3,
+    "llm_calls": 3,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 2,
+      "kubescape": 0
+    },
+    "findings_end": {
+      "checkov": 0,
+      "kics": 1,
+      "kubescape": 0
+    },
+    "no_scanner_worse": true,
+    "seconds": 237.2,
+    "llm_seconds": [
+      101.8,
+      62.1,
+      55.7
+    ],
+    "llm_seconds_total": 219.6
+  },
+  {
+    "case": 5,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/grafana_grafana.yaml",
+    "configuration_index": 8,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-grafana"
+    },
+    "feedback": "together",
+    "model": "ministral-3:14b",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 3,
+    "llm_calls": 3,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 12,
+      "kics": 16,
+      "kubescape": 19
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 6,
+      "kubescape": 7
+    },
+    "no_scanner_worse": true,
+    "seconds": 2283.2,
+    "llm_seconds": [
+      1265.8,
+      456.5,
+      542.4
+    ],
+    "llm_seconds_total": 2264.7
+  },
+  {
+    "case": 6,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/bitnami_postgresql.yaml",
+    "configuration_index": 6,
+    "resource": {
+      "kind": "StatefulSet",
+      "name": "my-postgresql"
+    },
+    "feedback": "together",
+    "model": "ministral-3:14b",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 3,
+    "llm_calls": 3,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 6,
+      "kics": 12,
+      "kubescape": 8
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 7,
+      "kubescape": 7
+    },
+    "no_scanner_worse": true,
+    "seconds": 2444.0,
+    "llm_seconds": [
+      1060.8,
+      563.0,
+      803.6
+    ],
+    "llm_seconds_total": 2427.4
+  },
+  {
+    "case": 7,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/k8s-dashboard_kubernetes-dashboard.yaml",
+    "configuration_index": 13,
+    "resource": {
+      "kind": "Service",
+      "name": "my-kubernetes-dashboard-kong-manager"
+    },
+    "feedback": "together",
+    "model": "ministral-3:14b",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 3,
+    "llm_calls": 3,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 1
+    },
+    "findings_end": {
+      "checkov": 0,
+      "kics": 2,
+      "kubescape": 1
+    },
+    "no_scanner_worse": true,
+    "seconds": 372.6,
+    "llm_seconds": [
+      152.8,
+      88.3,
+      116.6
+    ],
+    "llm_seconds_total": 357.7
+  },
+  {
+    "case": 8,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/traefik_traefik.yaml",
+    "configuration_index": 4,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-traefik"
+    },
+    "feedback": "together",
+    "model": "ministral-3:14b",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 3,
+    "llm_calls": 3,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 10,
+      "kics": 11,
+      "kubescape": 19
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 7
+    },
+    "no_scanner_worse": true,
+    "seconds": 2400.6,
+    "llm_seconds": [
+      1139.8,
+      509.5,
+      732.5
+    ],
+    "llm_seconds_total": 2381.8
+  },
+  {
+    "case": 9,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/metrics-server_metrics-server.yaml",
+    "configuration_index": 7,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-metrics-server"
+    },
+    "feedback": "together",
+    "model": "ministral-3:14b",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 3,
+    "llm_calls": 3,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 9,
+      "kics": 11,
+      "kubescape": 15
+    },
+    "findings_end": {
+      "checkov": 2,
+      "kics": 5,
+      "kubescape": 10
+    },
+    "no_scanner_worse": true,
+    "seconds": 1531.8,
+    "llm_seconds": [
+      846.3,
+      307.6,
+      359.4
+    ],
+    "llm_seconds_total": 1513.3
+  },
+  {
+    "case": 10,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/jenkinsci_jenkins.yaml",
+    "configuration_index": 11,
+    "resource": {
+      "kind": "StatefulSet",
+      "name": "my-jenkins"
+    },
+    "feedback": "together",
+    "model": "ministral-3:14b",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 3,
+    "llm_calls": 3,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 13,
+      "kics": 19,
+      "kubescape": 22
+    },
+    "findings_end": {
+      "checkov": 2,
+      "kics": 6,
+      "kubescape": 8
+    },
+    "no_scanner_worse": true,
+    "seconds": 4544.0,
+    "llm_seconds": [
+      2461.7,
+      1189.9,
+      871.8
+    ],
+    "llm_seconds_total": 4523.4
+  }
+]

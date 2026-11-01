@@ -1,0 +1,20 @@
+{
+  "case": 8,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/traefik_traefik.yaml",
+  "configuration_index": 4,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-traefik"
+  },
+  "model": "ministral-3:14b",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 976.5,
+  "initial_failed": 10,
+  "final_failed": 1
+}

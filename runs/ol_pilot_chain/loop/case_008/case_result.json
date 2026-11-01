@@ -1,0 +1,49 @@
+{
+  "case": 8,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/traefik_traefik.yaml",
+  "configuration_index": 4,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-traefik"
+  },
+  "feedback": "chain",
+  "model": "ministral-3:14b",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 10,
+    "kics": 11,
+    "kubescape": 19
+  },
+  "findings_end": {
+    "checkov": 3,
+    "kics": 6,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 5468.2,
+  "llm_seconds": [
+    930.9,
+    357.9,
+    955.3,
+    745.1,
+    611.5,
+    342.7,
+    459.5,
+    342.4,
+    697.5
+  ],
+  "llm_seconds_total": 5442.8,
+  "folder": "loop"
+}

@@ -1,0 +1,22 @@
+apiVersion: v1
+kind: Service
+metadata:
+  labels:
+    app.kubernetes.io/instance: my-kubernetes-dashboard
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: kong-manager
+    app.kubernetes.io/version: '3.6'
+    helm.sh/chart: kong-2.38.0
+  name: kong-manager
+  namespace: kong
+spec:
+  ports:
+  - name: kong-manager
+    port: 8002
+    protocol: TCP
+    targetPort: 8002
+  selector:
+    app.kubernetes.io/component: kong-manager
+    app.kubernetes.io/instance: my-kubernetes-dashboard
+    app.kubernetes.io/name: kong
+  type: ClusterIP

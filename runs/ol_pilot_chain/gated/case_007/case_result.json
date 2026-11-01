@@ -1,0 +1,47 @@
+{
+  "case": 7,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/k8s-dashboard_kubernetes-dashboard.yaml",
+  "configuration_index": 13,
+  "resource": {
+    "kind": "Service",
+    "name": "my-kubernetes-dashboard-kong-manager"
+  },
+  "feedback": "chain",
+  "model": "ministral-3:14b",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 7,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 1
+  },
+  "findings_end": {
+    "checkov": 0,
+    "kics": 2,
+    "kubescape": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 607.1,
+  "llm_seconds": [
+    119.0,
+    77.1,
+    102.1,
+    62.2,
+    63.6,
+    73.9,
+    90.5
+  ],
+  "llm_seconds_total": 588.4,
+  "folder": "gated"
+}
