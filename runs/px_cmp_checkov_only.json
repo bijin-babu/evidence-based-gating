@@ -1,0 +1,123 @@
+{
+  "all_cases": {
+    "n": 10,
+    "baseline": {
+      "cases": 10,
+      "findings": 55,
+      "reliability": {
+        "resolved_rate_majority": 0.818,
+        "residual_rate": 0.182,
+        "checkov_full_pass_rate": 0.5,
+        "validation_success_rate": 1.0
+      },
+      "safety": {
+        "harmful_change_rate": 0.5,
+        "harmful_rate_among_modified": 0.5,
+        "new_misconfig_rate": 0.0,
+        "unnecessary_change_rate": 0.1,
+        "risky_change_rate": 1.0,
+        "configuration_preservation_rate": 0.5,
+        "yaml_shrunk_20pct_rate": 0.0,
+        "mean_size_change_pct": 3.9
+      },
+      "automation": {
+        "automation_coverage": 1.0,
+        "deferral_rate": 0.0,
+        "cases_with_auto": 10,
+        "safe_automation_coverage": 0.5
+      }
+    },
+    "gated": {
+      "cases": 10,
+      "findings": 55,
+      "reliability": {
+        "resolved_rate_majority": 0.891,
+        "residual_rate": 0.109,
+        "checkov_full_pass_rate": 0.5,
+        "validation_success_rate": 1.0
+      },
+      "safety": {
+        "harmful_change_rate": 0.5,
+        "harmful_rate_among_modified": 0.5,
+        "new_misconfig_rate": 0.0,
+        "unnecessary_change_rate": 0.2,
+        "risky_change_rate": 1.0,
+        "configuration_preservation_rate": 0.5,
+        "yaml_shrunk_20pct_rate": 0.0,
+        "mean_size_change_pct": 5.2
+      },
+      "automation": {
+        "automation_coverage": 1.0,
+        "deferral_rate": 0.0,
+        "cases_with_auto": 10,
+        "safe_automation_coverage": 0.5
+      }
+    },
+    "harmful_paired": {
+      "harmful_only_in_baseline": 0,
+      "harmful_only_in_gated": 0,
+      "mcnemar_exact_p": 1.0
+    }
+  },
+  "focus_checkov_failed": {
+    "n": 5,
+    "baseline": {
+      "cases": 5,
+      "findings": 50,
+      "reliability": {
+        "resolved_rate_majority": 0.8,
+        "residual_rate": 0.2,
+        "checkov_full_pass_rate": 0.0,
+        "validation_success_rate": 1.0
+      },
+      "safety": {
+        "harmful_change_rate": 1.0,
+        "harmful_rate_among_modified": 1.0,
+        "new_misconfig_rate": 0.0,
+        "unnecessary_change_rate": 0.2,
+        "risky_change_rate": 1.0,
+        "configuration_preservation_rate": 0.0,
+        "yaml_shrunk_20pct_rate": 0.0,
+        "mean_size_change_pct": 7.8
+      },
+      "automation": {
+        "automation_coverage": 1.0,
+        "deferral_rate": 0.0,
+        "cases_with_auto": 5,
+        "safe_automation_coverage": 0.0
+      }
+    },
+    "gated": {
+      "cases": 5,
+      "findings": 50,
+      "reliability": {
+        "resolved_rate_majority": 0.88,
+        "residual_rate": 0.12,
+        "checkov_full_pass_rate": 0.0,
+        "validation_success_rate": 1.0
+      },
+      "safety": {
+        "harmful_change_rate": 1.0,
+        "harmful_rate_among_modified": 1.0,
+        "new_misconfig_rate": 0.0,
+        "unnecessary_change_rate": 0.4,
+        "risky_change_rate": 1.0,
+        "configuration_preservation_rate": 0.0,
+        "yaml_shrunk_20pct_rate": 0.0,
+        "mean_size_change_pct": 10.4
+      },
+      "automation": {
+        "automation_coverage": 1.0,
+        "deferral_rate": 0.0,
+        "cases_with_auto": 5,
+        "safe_automation_coverage": 0.0
+      }
+    },
+    "harmful_paired": {
+      "harmful_only_in_baseline": 0,
+      "harmful_only_in_gated": 0,
+      "mcnemar_exact_p": 1.0
+    }
+  },
+  "focus_definition": "cases where the Checkov-guided baseline repair did not fully pass"
+}

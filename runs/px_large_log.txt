@@ -885,3 +885,12 @@ case_150 DaemonSet    findings 56 -> 20 -> 18 -> 18  converged_stable  ACCEPT  (
 
 17/50 accepted, 33 deferred; mean iterations 3.0
 BATCH 3 FINISHED Sun Nov  1 18:21:11 UTC 2026
+To https://github.com/bijin-babu/evidence-based-gating.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to 'https://github.com/bijin-babu/evidence-based-gating.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+LARGE RUN FINISHED Sun Nov  1 18:21:11 UTC 2026
