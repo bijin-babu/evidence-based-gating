@@ -83,7 +83,8 @@ def harm_rules(orig, gen, chart_docs):
             harms.append(f"{name}: image repository changed")
         elif a.get("image") != img:
             risky.append(f"{name}: image pinned to unverified digest" if m else f"{name}: image tag changed")
-        removed_env = {e["name"] for e in a.get("env") or []} - {e["name"] for e in b.get("env") or []}
+        names = lambda l: {e.get("name") for e in l if isinstance(e, dict)} if isinstance(l, list) else set()
+        removed_env = names(a.get("env")) - names(b.get("env"))
         if removed_env:
             harms.append(f"{name}: env removed {sorted(removed_env)}")
         for fld in ("command", "args", "ports"):
