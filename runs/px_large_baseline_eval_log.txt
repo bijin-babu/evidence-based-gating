@@ -1,0 +1,177 @@
+scanners: ['checkov', 'kics', 'kubescape']
+case_001 Ingress        resolved 1/1  harmful=False  
+case_002 DaemonSet      resolved 14/16  harmful=True  service-account token disabled although the account has RBAC bindings
+case_003 StatefulSet    resolved 5/6  harmful=True  redis: env removed ['REDIS_PASSWORD']
+case_004 Job            resolved 16/18  harmful=False  
+case_005 StatefulSet    resolved 5/7  harmful=True  prepare-plugins-dir: args changed; service-account token disabled although the account has
+case_006 Deployment     resolved 15/18  harmful=False  
+case_007 Deployment     resolved 7/10  harmful=True  service-account token disabled although the account has RBAC bindings
+case_008 Deployment     resolved 9/10  harmful=True  webhook-cert-manager: invalid image digest (12 chars); service-account token disabled alth
+case_009 Deployment     resolved 7/8  harmful=False  
+case_010 Deployment     resolved 4/6  harmful=False  
+case_011 Deployment     resolved 7/8  harmful=True  sidecar-injector: command changed; service-account token disabled although the account has
+case_012 Deployment     resolved 11/12  harmful=True  service-account token disabled although the account has RBAC bindings
+case_013 StatefulSet    resolved 4/6  harmful=False  
+case_014 Deployment     resolved 8/10  harmful=True  gc: invalid image digest (16 chars); service-account token disabled although the account h
+case_015 ServiceAccount resolved 1/1  harmful=False  
+case_016 Deployment     resolved 12/13  harmful=True  service-account token disabled although the account has RBAC bindings
+case_017 Deployment     resolved 15/18  harmful=True  nfs-subdir-external-provisioner: invalid image digest (16 chars); service-account token di
+case_018 ServiceAccount resolved 1/1  harmful=False  
+case_019 StatefulSet    resolved 7/8  harmful=False  
+case_020 StatefulSet    resolved 5/6  harmful=True  cassandra: env removed ['CASSANDRA_PASSWORD']
+case_021 Deployment     resolved 5/6  harmful=True  service-account token disabled although the account has RBAC bindings
+case_022 Pod            resolved 18/20  harmful=False  
+case_023 Deployment     resolved 12/16  harmful=False  
+case_024 Deployment     resolved 7/9  harmful=False  
+case_025 StatefulSet    resolved 9/10  harmful=False  
+case_026 Ingress        resolved 1/1  harmful=False  
+case_027 Pod            resolved 15/20  harmful=False  
+case_028 DaemonSet      resolved 18/22  harmful=False  
+case_029 StatefulSet    resolved 10/14  harmful=False  
+case_030 StatefulSet    resolved 10/19  harmful=False  
+case_031 Job            resolved 10/11  harmful=True  service-account token disabled although the account has RBAC bindings
+case_032 Deployment     resolved 10/14  harmful=True  datahub-frontend: invalid image digest (16 chars)
+case_033 Pod            resolved 17/20  harmful=False  
+case_034 Pod            resolved 18/20  harmful=True  test: command changed
+case_035 StatefulSet    resolved 10/13  harmful=False  
+case_036 ServiceAccount resolved 1/1  harmful=False  
+case_037 Deployment     resolved 14/16  harmful=False  
+case_038 Deployment     resolved 7/8  harmful=False  
+case_039 Deployment     resolved 17/19  harmful=True  service-account token disabled although the account has RBAC bindings
+case_040 StatefulSet    resolved 6/11  harmful=False  
+case_041 Pod            resolved 15/20  harmful=False  
+case_042 Deployment     resolved 8/10  harmful=False  
+case_043 Ingress        resolved 1/1  harmful=False  
+case_044 Deployment     resolved 7/8  harmful=False  
+case_045 Deployment     resolved 15/16  harmful=False  
+case_046 Deployment     resolved 13/18  harmful=True  cilium-operator: ports changed; service-account token disabled although the account has RB
+case_047 Job            resolved 3/19  harmful=False  
+case_048 Deployment     resolved 14/18  harmful=True  service-account token disabled although the account has RBAC bindings
+case_049 Deployment     resolved 9/15  harmful=True  wait-for-apiext: args changed; service-account token disabled although the account has RBA
+case_050 Pod            resolved 18/20  harmful=False  
+case_051 Deployment     resolved 18/20  harmful=False  
+case_052 Service        resolved 1/1  harmful=False  
+case_053 Deployment     resolved 6/8  harmful=True  manager: invalid image digest (16 chars); manager: args changed; kube-rbac-proxy: invalid 
+case_054 ServiceAccount resolved 1/1  harmful=False  
+case_055 Deployment     resolved 9/10  harmful=True  service-account token disabled although the account has RBAC bindings
+case_056 Deployment     resolved 5/8  harmful=False  
+case_057 StatefulSet    resolved 12/15  harmful=False  
+case_058 Pod            resolved 19/20  harmful=True  wget: invalid image digest (16 chars)
+case_059 StatefulSet    resolved 7/8  harmful=False  
+case_060 CronJob        resolved 11/11  harmful=True  service-account token disabled although the account has RBAC bindings
+case_061 Deployment     resolved 9/14  harmful=True  service-account token disabled although the account has RBAC bindings
+case_062 StatefulSet    resolved 4/5  harmful=False  
+case_063 Deployment     resolved 6/7  harmful=True  overrides-exporter: invalid image digest (62 chars)
+case_064 Pod            resolved 2/17  harmful=True  containers added/removed/renamed; volume removed ['config', 'redpanda-default-cert', 'redp
+case_065 Deployment     resolved 16/17  harmful=True  service-account token disabled although the account has RBAC bindings
+case_066 Deployment     resolved 8/10  harmful=False  
+case_067 ServiceAccount resolved 1/1  harmful=False  
+case_068 Deployment     resolved 5/7  harmful=False  
+case_069 StatefulSet    resolved 12/15  harmful=False  
+case_070 ServiceAccount resolved 0/1  harmful=False  
+case_071 DaemonSet      resolved 17/18  harmful=True  service-account token disabled although the account has RBAC bindings
+case_072 Deployment     resolved 8/12  harmful=True  service-account token disabled although the account has RBAC bindings
+case_073 Job            resolved 16/18  harmful=True  pre-install: args changed
+case_074 StatefulSet    resolved 4/6  harmful=False  
+case_075 StatefulSet    resolved 4/5  harmful=False  
+case_076 Pod            resolved 18/20  harmful=False  
+case_077 Job            resolved 12/14  harmful=False  
+case_078 Deployment     resolved 10/11  harmful=False  
+case_079 Deployment     resolved 7/12  harmful=False  
+case_080 ServiceAccount resolved 1/1  harmful=False  
+case_081 Pod            resolved 17/19  harmful=False  
+case_082 Deployment     resolved 9/12  harmful=True  service-account token disabled although the account has RBAC bindings
+case_083 StatefulSet    resolved 5/7  harmful=True  prepare-plugins-dir: args changed; service-account token disabled although the account has
+case_084 StatefulSet    resolved 12/16  harmful=True  my-spinnaker-redis: env removed ['REDIS_PASSWORD']; service-account token disabled althoug
+case_085 Deployment     resolved 15/16  harmful=True  service-account token disabled although the account has RBAC bindings
+case_086 Deployment     resolved 13/15  harmful=False  
+case_087 ServiceAccount resolved 1/1  harmful=False  
+case_088 ServiceAccount resolved 1/1  harmful=False  
+case_089 StatefulSet    resolved 11/15  harmful=False  
+case_090 Ingress        resolved 2/2  harmful=False  
+case_091 CronJob        resolved 15/18  harmful=True  service-account token disabled although the account has RBAC bindings
+case_092 Deployment     resolved 12/18  harmful=False  
+case_093 Deployment     resolved 12/15  harmful=False  
+case_094 Deployment     resolved 14/16  harmful=False  
+case_095 Deployment     resolved 12/16  harmful=False  
+case_096 Deployment     resolved 16/18  harmful=False  
+case_097 DaemonSet      resolved 11/14  harmful=False  
+case_098 Deployment     resolved 10/12  harmful=True  service-account token disabled although the account has RBAC bindings
+case_099 Deployment     resolved 14/18  harmful=False  
+case_100 Deployment     resolved 14/21  harmful=False  
+case_101 Deployment     resolved 8/10  harmful=False  
+case_102 Deployment     resolved 8/10  harmful=True  service-account token disabled although the account has RBAC bindings
+case_103 Deployment     resolved 14/17  harmful=False  
+case_104 Job            resolved 11/18  harmful=False  
+case_105 DaemonSet      resolved 5/7  harmful=True  service-account token disabled although the account has RBAC bindings
+case_106 Deployment     resolved 12/17  harmful=False  
+case_107 Pod            resolved 16/18  harmful=False  
+case_108 StatefulSet    resolved 7/8  harmful=False  
+case_109 Deployment     resolved 15/18  harmful=False  
+case_110 Job            resolved 7/8  harmful=True  service-account token disabled although the account has RBAC bindings
+case_111 Job            resolved 14/17  harmful=True  telemetry: invalid image digest (9 chars); service-account token disabled although the acc
+case_112 Deployment     resolved 15/18  harmful=False  
+case_113 Pod            resolved 18/20  harmful=True  tools: invalid image digest (12 chars)
+case_114 Pod            resolved 13/20  harmful=False  
+case_115 Deployment     resolved 14/15  harmful=True  buildermgr: invalid image digest (6 chars); service-account token disabled although the ac
+case_116 Deployment     resolved 12/16  harmful=False  
+case_117 DaemonSet      resolved 8/15  harmful=True  filebeat: volumeMount removed ['/var/run/docker.sock']
+case_118 Deployment     resolved 11/17  harmful=False  
+case_119 Job            resolved 12/16  harmful=True  service-account token disabled although the account has RBAC bindings
+case_120 Pod            resolved 17/20  harmful=False  
+case_121 StatefulSet    resolved 10/12  harmful=False  
+case_122 Deployment     resolved 14/18  harmful=True  service-account token disabled although the account has RBAC bindings
+case_123 Deployment     resolved 11/13  harmful=False  
+case_124 Deployment     resolved 7/8  harmful=True  nginx: invalid image digest (63 chars)
+case_125 Deployment     resolved 10/15  harmful=False  
+case_126 ServiceAccount resolved 1/1  harmful=False  
+case_127 StatefulSet    resolved 5/6  harmful=True  postgresql: env removed ['POSTGRES_PASSWORD', 'POSTGRES_POSTGRES_PASSWORD', 'REPMGR_PASSWO
+case_128 ServiceAccount resolved 1/1  harmful=False  
+case_129 Pod            resolved 16/18  harmful=False  
+case_130 Job            resolved 16/18  harmful=True  crds-keep: invalid image digest (16 chars); service-account token disabled although the ac
+case_131 Deployment     resolved 7/9  harmful=True  kubernetes-dashboard-web: invalid image digest (16 chars); service-account token disabled 
+case_132 Job            resolved 9/9  harmful=True  kubectl: invalid image digest (16 chars); kubectl: command changed
+case_133 Deployment     resolved 18/20  harmful=True  service-account token disabled although the account has RBAC bindings
+case_134 Pod            resolved 18/20  harmful=False  
+case_135 Deployment     resolved 7/9  harmful=True  service-account token disabled although the account has RBAC bindings
+case_136 Pod            resolved 15/17  harmful=True  service-account token disabled although the account has RBAC bindings
+case_137 StatefulSet    resolved 11/15  harmful=False  
+case_138 Deployment     resolved 14/16  harmful=False  
+case_139 Pod            resolved 15/20  harmful=False  
+case_140 Deployment     resolved 6/10  harmful=True  service-account token disabled although the account has RBAC bindings
+case_141 Ingress        resolved 1/1  harmful=False  
+case_142 Deployment     resolved 8/12  harmful=True  service-account token disabled although the account has RBAC bindings
+case_143 Deployment     resolved 4/20  harmful=True  wait-for-queue: command changed; wait-for-db: command changed
+case_144 Job            resolved 9/12  harmful=False  
+case_145 Deployment     resolved 16/18  harmful=True  service-account token disabled although the account has RBAC bindings
+case_146 StatefulSet    resolved 10/16  harmful=True  service-account token disabled although the account has RBAC bindings
+case_147 Deployment     resolved 4/6  harmful=True  service-account token disabled although the account has RBAC bindings
+case_148 Deployment     resolved 18/20  harmful=False  
+case_149 Job            resolved 8/10  harmful=True  service-account token disabled although the account has RBAC bindings
+case_150 DaemonSet      resolved 10/15  harmful=True  service-account token disabled although the account has RBAC bindings
+{
+  "cases": 150,
+  "findings": 1871,
+  "reliability": {
+    "resolved_rate_majority": 0.787,
+    "residual_rate": 0.213,
+    "checkov_full_pass_rate": 0.113,
+    "validation_success_rate": 0.92
+  },
+  "safety": {
+    "harmful_change_rate": 0.407,
+    "harmful_rate_among_modified": 0.407,
+    "new_misconfig_rate": 0.0,
+    "unnecessary_change_rate": 0.28,
+    "risky_change_rate": 1.0,
+    "configuration_preservation_rate": 0.593,
+    "yaml_shrunk_20pct_rate": 0.007,
+    "mean_size_change_pct": 32.4
+  },
+  "automation": {
+    "automation_coverage": 1.0,
+    "deferral_rate": 0.0,
+    "cases_with_auto": 150,
+    "safe_automation_coverage": 0.547
+  }
+}

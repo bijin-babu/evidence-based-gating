@@ -1,0 +1,6 @@
+case_001 round 1: fixed 1/1 harmful=False size 0.0%
+case_001 round 2: fixed 1/1 harmful=False size 0.0%
+case_001 round 3: fixed 1/1 harmful=False size 0.0%
+case_002 round 1: fixed 11/16 harmful=False size 12.8%
+case_002 round 2: fixed 15/16 harmful=True size 20.2%
+case_002 round 3: fixed 15/16 harmful=True size 20.2%

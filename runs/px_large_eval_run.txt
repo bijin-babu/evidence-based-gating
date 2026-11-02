@@ -1,0 +1,25 @@
+Project environment ready: scanners=checkov,kics,kubescape
+EVAL START Sun Nov  1 22:44:05 UTC 2026
+run                                    cases calls s/call mean    min     max LLM s/case total min
+runs/px_large_checkov_only             no per-call timing (run made before timing was added)
+runs/px_large_together                 no per-call timing (run made before timing was added)
+runs/px_large_chain                    no per-call timing (run made before timing was added)
+baseline scored Sun Nov  1 23:33:07 UTC 2026
+checkov_only scored Mon Nov  2 00:22:25 UTC 2026
+together scored Mon Nov  2 01:11:57 UTC 2026
+chain scored Mon Nov  2 02:01:48 UTC 2026
+Traceback (most recent call last):
+  File "/home/ubuntu/research/gate_kit/evaluate_rounds.py", line 57, in <module>
+    main()
+  File "/home/ubuntu/research/gate_kit/evaluate_rounds.py", line 41, in main
+    r = evaluate_case(tmp, a.chart_root, scanners)
+  File "/home/ubuntu/research/gate_kit/evaluate.py", line 156, in evaluate_case
+    harms, risky = harm_rules(orig, gen, chart_docs) if paths else ([], [])
+  File "/home/ubuntu/research/gate_kit/evaluate.py", line 86, in harm_rules
+    removed_env = {e["name"] for e in a.get("env") or []} - {e["name"] for e in b.get("env") or []}
+  File "/home/ubuntu/research/gate_kit/evaluate.py", line 86, in <setcomp>
+    removed_env = {e["name"] for e in a.get("env") or []} - {e["name"] for e in b.get("env") or []}
+KeyError: 'name'
+checkov_only rounds scored Mon Nov  2 02:03:57 UTC 2026
+together rounds scored Mon Nov  2 04:30:15 UTC 2026
+chain rounds scored Mon Nov  2 06:56:52 UTC 2026
