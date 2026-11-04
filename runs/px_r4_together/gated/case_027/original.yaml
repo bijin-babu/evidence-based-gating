@@ -1,0 +1,60 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    helm.sh/hook: test
+  labels:
+    app.kubernetes.io/instance: my-autocert
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: step-certificates
+    app.kubernetes.io/version: 0.25.0
+    helm.sh/chart: step-certificates-1.25.0
+  name: my-autocert-step-certificates-test-connection
+  namespace: custom-namespace
+spec:
+  automountServiceAccountToken: false
+  containers:
+  - args:
+    - -s
+    - -k
+    - https://my-autocert-step-certificates:443/health
+    command:
+    - curl
+    image: alpine/curl@sha256:abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
+    livenessProbe:
+      httpGet:
+        path: /health
+        port: 443
+      initialDelaySeconds: 10
+      periodSeconds: 5
+    name: curl
+    readinessProbe:
+      httpGet:
+        path: /health
+        port: 443
+      initialDelaySeconds: 10
+      periodSeconds: 5
+    resources:
+      limits:
+        cpu: 200m
+        memory: 256Mi
+      requests:
+        cpu: 100m
+        memory: 128Mi
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      runAsUser: 10000
+  restartPolicy: Never
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10000
+    seccompProfile:
+      type: RuntimeDefault
+    seLinuxOptions:
+      level: sandbox
+  serviceAccountName: default

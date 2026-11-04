@@ -1,0 +1,13 @@
+condition,round,fixed,findings,fixed_pct,harmful,resources_with_round4
+checkov_only,1,1487,1871,79.5,63,
+checkov_only,2,1649,1871,88.1,73,
+checkov_only,3,1665,1871,89.0,79,
+checkov_only,4,1660,1871,88.7,80,33
+together,1,1513,1871,80.9,60,
+together,2,1678,1871,89.7,70,
+together,3,1691,1871,90.4,73,
+together,4,1713,1871,91.6,79,83
+chain,1,1574,1871,84.1,74,
+chain,2,1697,1871,90.7,80,
+chain,3,1717,1871,91.8,83,
+chain,4,1722,1871,92.0,83,87

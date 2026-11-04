@@ -1,0 +1,60 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    helm.sh/hook: test-success
+  labels:
+    app.kubernetes.io/component: autocert
+    app.kubernetes.io/instance: my-autocert
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: autocert
+    helm.sh/chart: autocert-1.19.3
+    app.kubernetes.io/part-of: my-application
+  name: my-autocert-test-connection
+  namespace: custom-namespace
+spec:
+  automountServiceAccountToken: false
+  containers:
+  - args:
+    - my-autocert:443
+    command:
+    - wget
+    image: busybox:1.35.0@sha256:e99e2f729b3b660048c980a1d55c0e30ddc9ca26cea1c6e120327b427128f74f
+    livenessProbe:
+      httpGet:
+        path: /healthz
+        port: 8080
+      initialDelaySeconds: 15
+      periodSeconds: 20
+    name: wget
+    readinessProbe:
+      httpGet:
+        path: /ready
+        port: 8080
+      initialDelaySeconds: 5
+      periodSeconds: 10
+    resources:
+      limits:
+        cpu: 200m
+        memory: 256Mi
+      requests:
+        cpu: 100m
+        memory: 128Mi
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      runAsUser: 10001
+  restartPolicy: Never
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    seLinuxOptions:
+      level: sandbox
+    seccompProfile:
+      type: RuntimeDefault
+    sysctls: []
+  serviceAccountName: default

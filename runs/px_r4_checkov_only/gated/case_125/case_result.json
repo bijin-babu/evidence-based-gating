@@ -1,0 +1,35 @@
+{
+  "case": 125,
+  "condition": "iterative",
+  "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_checkov_only/loop/case_125/rounds/round_3.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-lemmy-pictrs"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 1,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "not_converged",
+  "iterations": 1,
+  "llm_calls": 1,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 2
+  },
+  "findings_end": {
+    "checkov": 2
+  },
+  "no_scanner_worse": true,
+  "seconds": 86.8,
+  "llm_seconds": [
+    19.9
+  ],
+  "llm_seconds_total": 19.9,
+  "folder": "gated"
+}

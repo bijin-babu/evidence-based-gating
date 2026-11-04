@@ -1,0 +1,43 @@
+{
+  "case": 47,
+  "condition": "iterative",
+  "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_chain/loop/case_047/rounds/round_3.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "Job",
+    "name": "my-stackstorm-ha-job-st2-apikey-load"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 1,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 1,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 2,
+    "kics": 5,
+    "kubescape": 8
+  },
+  "findings_end": {
+    "checkov": 2,
+    "kics": 5,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 297.6,
+  "llm_seconds": [
+    34.0,
+    29.0,
+    29.1
+  ],
+  "llm_seconds_total": 92.1,
+  "folder": "gated"
+}

@@ -1,0 +1,43 @@
+{
+  "case": 57,
+  "condition": "iterative",
+  "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_chain/loop/case_057/rounds/round_3.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-superset-redis-master"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 1,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 1,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 1,
+    "kics": 6,
+    "kubescape": 10
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 7,
+    "kubescape": 10
+  },
+  "no_scanner_worse": false,
+  "seconds": 283.2,
+  "llm_seconds": [
+    30.2,
+    23.7,
+    23.8
+  ],
+  "llm_seconds_total": 77.7,
+  "folder": "gated"
+}

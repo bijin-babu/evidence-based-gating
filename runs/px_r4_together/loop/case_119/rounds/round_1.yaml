@@ -1,0 +1,75 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  annotations:
+    helm.sh/hook: post-install,post-upgrade
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+  labels:
+    app.kubernetes.io/component: admission-certgen
+    app.kubernetes.io/instance: my-vpa
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: vpa
+    app.kubernetes.io/version: 1.0.0
+    helm.sh/chart: vpa-4.5.0
+  name: my-vpa-admission-certgen-patch
+  namespace: my-namespace
+spec:
+  template:
+    metadata:
+      annotations:
+        container.security.kubernetes.io/<container-name>: runtime/default
+      labels:
+        app.kubernetes.io/component: admission-certgen
+        app.kubernetes.io/instance: my-vpa
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: vpa
+        app.kubernetes.io/version: 1.0.0
+        helm.sh/chart: vpa-4.5.0
+      name: my-vpa-admission-certgen-patch
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - patch
+        - --webhook-name=my-vpa-webhook-config
+        - --namespace=default
+        - --secret-name=my-vpa-tls-secret
+        - --patch-validating=false
+        - --log-level=debug
+        image: registry.k8s.io/ingress-nginx/kube-webhook-certgen@sha256:abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 3
+        name: patch
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 3
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+      restartPolicy: OnFailure
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10000
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: my-vpa-admission-certgen
+    ttlSecondsAfterFinished: 300

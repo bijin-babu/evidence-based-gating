@@ -1,0 +1,43 @@
+{
+  "case": 136,
+  "condition": "iterative",
+  "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_chain/loop/case_136/rounds/round_3.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-redpanda-test-nodeport-tls"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 1,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 1,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 7
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 260.8,
+  "llm_seconds": [
+    21.6,
+    17.6,
+    16.5
+  ],
+  "llm_seconds_total": 55.7,
+  "folder": "loop"
+}

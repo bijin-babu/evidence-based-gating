@@ -1,0 +1,87 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: nfs-subdir-external-provisioner
+    chart: nfs-subdir-external-provisioner-4.0.18
+    heritage: Helm
+    release: my-nfs-subdir-external-provisioner
+  name: my-nfs-subdir-external-provisioner
+  namespace: custom-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nfs-subdir-external-provisioner
+      release: my-nfs-subdir-external-provisioner
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      annotations:
+        pod.beta.kubernetes.io/init-containers: '[ { "name": "install-network-policy",
+          "image": "busybox", "command": ["sh", "-c", "until kubectl apply -f - <<EOF;
+          do sleep 5; done\napiVersion: networking.k8s.io/v1\nkind: NetworkPolicy\nmetadata:\n  name:
+          allow-nfs-subdir-external-provisioner\n  namespace: custom-namespace\nspec:\n  podSelector:\n    matchLabels:\n      app:
+          nfs-subdir-external-provisioner\n  policyTypes:\n  - Ingress\n  - Egress\n  ingress:\n  -
+          from:\n    - podSelector:\n        matchLabels:\n          app: nfs-subdir-external-provisioner\n  egress:\n  -
+          to:\n    - podSelector:\n        matchLabels:\n          app: nfs-subdir-external-provisioner\nEOF"]
+          } ]'
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app: nfs-subdir-external-provisioner
+        release: my-nfs-subdir-external-provisioner
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: PROVISIONER_NAME
+          value: cluster.local/my-nfs-subdir-external-provisioner
+        - name: NFS_SERVER
+          value: 192.168.1.10
+        - name: NFS_PATH
+          value: /nfs-storage
+        image: registry.k8s.io/sig-storage/nfs-subdir-external-provisioner@sha256:<image-digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        name: nfs-subdir-external-provisioner
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        resources:
+          limits:
+            cpu: 200m
+            memory: 256Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+        volumeMounts:
+        - mountPath: /persistentvolumes
+          name: nfs-subdir-external-provisioner-root
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10000
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: my-nfs-subdir-external-provisioner
+      volumes:
+      - name: nfs-subdir-external-provisioner-root
+        nfs:
+          path: /nfs-storage
+          server: 192.168.1.10

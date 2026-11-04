@@ -1,0 +1,43 @@
+{
+  "case": 120,
+  "condition": "iterative",
+  "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_chain/loop/case_120/rounds/round_3.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-prometheus-mongodb-exporter-test-connection"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 1,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 1,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 7
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 245.3,
+  "llm_seconds": [
+    15.5,
+    12.4,
+    11.6
+  ],
+  "llm_seconds_total": 39.5,
+  "folder": "loop"
+}

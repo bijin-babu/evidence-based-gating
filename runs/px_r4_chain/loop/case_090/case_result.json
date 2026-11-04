@@ -1,0 +1,42 @@
+{
+  "case": 90,
+  "condition": "iterative",
+  "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_chain/loop/case_090/rounds/round_3.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "Ingress",
+    "name": "my-apim3-api-portal"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 1,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 1,
+  "llm_calls": 2,
+  "decision": "DEFER",
+  "output_unchanged": true,
+  "findings_start": {
+    "checkov": 0,
+    "kics": 1,
+    "kubescape": 1
+  },
+  "findings_end": {
+    "checkov": 0,
+    "kics": 1,
+    "kubescape": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 157.4,
+  "llm_seconds": [
+    7.1,
+    7.1
+  ],
+  "llm_seconds_total": 14.2,
+  "folder": "loop"
+}

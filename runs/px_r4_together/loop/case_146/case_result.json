@@ -1,0 +1,41 @@
+{
+  "case": 146,
+  "condition": "iterative",
+  "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_146/rounds/round_3.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-graylog"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 1,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 1,
+  "llm_calls": 1,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 3,
+    "kics": 9,
+    "kubescape": 11
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 8,
+    "kubescape": 9
+  },
+  "no_scanner_worse": true,
+  "seconds": 108.6,
+  "llm_seconds": [
+    29.2
+  ],
+  "llm_seconds_total": 29.2,
+  "folder": "loop"
+}

@@ -1,0 +1,41 @@
+{
+  "case": 52,
+  "condition": "iterative",
+  "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_052/rounds/round_3.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "Service",
+    "name": "onepassword-connect"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 1,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 1,
+  "llm_calls": 1,
+  "decision": "DEFER",
+  "output_unchanged": true,
+  "findings_start": {
+    "checkov": 0,
+    "kics": 2,
+    "kubescape": 1
+  },
+  "findings_end": {
+    "checkov": 0,
+    "kics": 2,
+    "kubescape": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 87.7,
+  "llm_seconds": [
+    9.6
+  ],
+  "llm_seconds_total": 9.6,
+  "folder": "gated"
+}

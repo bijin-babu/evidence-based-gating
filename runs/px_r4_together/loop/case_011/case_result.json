@@ -1,0 +1,41 @@
+{
+  "case": 11,
+  "condition": "iterative",
+  "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_011/rounds/round_3.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-consul-consul-connect-injector"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 1,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 1,
+  "llm_calls": 1,
+  "decision": "DEFER",
+  "output_unchanged": true,
+  "findings_start": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 7
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 111.4,
+  "llm_seconds": [
+    31.0
+  ],
+  "llm_seconds_total": 31.0,
+  "folder": "loop"
+}

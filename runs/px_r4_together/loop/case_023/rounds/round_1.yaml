@@ -1,0 +1,91 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-plane-ce-api-wl
+  namespace: my-custom-namespace
+  labels:
+    app: my-plane-ce-api
+    version: v1
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: my-plane-ce-api
+  template:
+    metadata:
+      annotations:
+        seccomp.security.alpha.kubernetes.io/pod: docker/default
+        timestamp: 2024-09-16 17:41:30.383637693 +0930 ACST m=+1.340254066
+      labels:
+        app: my-plane-ce-api
+        version: v1
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - command:
+        - ./bin/docker-entrypoint-api.sh
+        envFrom:
+        - configMapRef:
+            name: my-plane-ce-app-vars
+            optional: false
+        - configMapRef:
+            name: my-plane-ce-doc-store-vars
+            optional: false
+        image: makeplane/plane-backend@sha256:<image-digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 8000
+            scheme: HTTP
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: my-plane-ce-api
+        readinessProbe:
+          failureThreshold: 30
+          httpGet:
+            path: /
+            port: 8000
+            scheme: HTTP
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: 500m
+            memory: 1000Mi
+          requests:
+            cpu: 50m
+            memory: 50Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+        stdin: true
+        tty: true
+        volumeMounts:
+        - mountPath: /etc/secrets
+          name: my-plane-ce-app-secrets-volume
+          readOnly: true
+        - mountPath: /etc/doc-store-secrets
+          name: my-plane-ce-doc-store-secrets-volume
+          readOnly: true
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: my-plane-ce-srv-account
+      volumes:
+      - name: my-plane-ce-app-secrets-volume
+        secret:
+          secretName: my-plane-ce-app-secrets
+      - name: my-plane-ce-doc-store-secrets-volume
+        secret:
+          secretName: my-plane-ce-doc-store-secrets

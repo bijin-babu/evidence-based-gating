@@ -1,0 +1,3320 @@
+[
+  {
+    "case": 2,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_002/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "DaemonSet",
+      "name": "my-kured"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 6,
+      "kubescape": 9
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 6,
+      "kubescape": 9
+    },
+    "no_scanner_worse": true,
+    "seconds": 98.5,
+    "llm_seconds": [
+      19.4
+    ],
+    "llm_seconds_total": 19.4
+  },
+  {
+    "case": 4,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_004/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Job",
+      "name": "post-delete-my-kibana-kibana"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 5,
+      "kubescape": 12
+    },
+    "findings_end": {
+      "checkov": 0,
+      "kics": 4,
+      "kubescape": 11
+    },
+    "no_scanner_worse": true,
+    "seconds": 98.8,
+    "llm_seconds": [
+      19.4
+    ],
+    "llm_seconds_total": 19.4
+  },
+  {
+    "case": 5,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_005/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "StatefulSet",
+      "name": "my-rabbitmq"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 7,
+      "kubescape": 8
+    },
+    "findings_end": {
+      "checkov": 2,
+      "kics": 8,
+      "kubescape": 9
+    },
+    "no_scanner_worse": false,
+    "seconds": 134.8,
+    "llm_seconds": [
+      55.3
+    ],
+    "llm_seconds_total": 55.3
+  },
+  {
+    "case": 7,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_007/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-airflow-webserver"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 2,
+      "kics": 6,
+      "kubescape": 9
+    },
+    "findings_end": {
+      "checkov": 2,
+      "kics": 6,
+      "kubescape": 9
+    },
+    "no_scanner_worse": true,
+    "seconds": 125.7,
+    "llm_seconds": [
+      46.0
+    ],
+    "llm_seconds_total": 46.0
+  },
+  {
+    "case": 10,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_010/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-drupal"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 2,
+      "kics": 5,
+      "kubescape": 9
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "no_scanner_worse": true,
+    "seconds": 116.3,
+    "llm_seconds": [
+      36.7
+    ],
+    "llm_seconds_total": 36.7
+  },
+  {
+    "case": 11,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_011/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-consul-consul-connect-injector"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 7
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 7
+    },
+    "no_scanner_worse": true,
+    "seconds": 111.4,
+    "llm_seconds": [
+      31.0
+    ],
+    "llm_seconds_total": 31.0
+  },
+  {
+    "case": 13,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_013/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "StatefulSet",
+      "name": "my-keycloak-postgresql"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 2,
+      "kics": 7,
+      "kubescape": 7
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 6,
+      "kubescape": 6
+    },
+    "no_scanner_worse": true,
+    "seconds": 113.3,
+    "llm_seconds": [
+      33.6
+    ],
+    "llm_seconds_total": 33.6
+  },
+  {
+    "case": 14,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_014/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-node-feature-discovery-gc"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 7
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 7
+    },
+    "no_scanner_worse": true,
+    "seconds": 96.0,
+    "llm_seconds": [
+      16.6
+    ],
+    "llm_seconds_total": 16.6
+  },
+  {
+    "case": 17,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_017/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-nfs-subdir-external-provisioner"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 9
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 9
+    },
+    "no_scanner_worse": true,
+    "seconds": 105.1,
+    "llm_seconds": [
+      25.3
+    ],
+    "llm_seconds_total": 25.3
+  },
+  {
+    "case": 19,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_019/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "StatefulSet",
+      "name": "my-fluentd"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 2,
+      "kics": 6,
+      "kubescape": 9
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 6,
+      "kubescape": 8
+    },
+    "no_scanner_worse": true,
+    "seconds": 111.1,
+    "llm_seconds": [
+      31.4
+    ],
+    "llm_seconds_total": 31.4
+  },
+  {
+    "case": 20,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_020/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "StatefulSet",
+      "name": "my-cassandra"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 6,
+      "kubescape": 8
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 5,
+      "kubescape": 8
+    },
+    "no_scanner_worse": true,
+    "seconds": 120.6,
+    "llm_seconds": [
+      41.0
+    ],
+    "llm_seconds_total": 41.0
+  },
+  {
+    "case": 22,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_022/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Pod",
+      "name": "my-zammad-test-connection"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "no_scanner_worse": true,
+    "seconds": 94.6,
+    "llm_seconds": [
+      14.4
+    ],
+    "llm_seconds_total": 14.4
+  },
+  {
+    "case": 23,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_023/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-plane-ce-api-wl"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 9
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "no_scanner_worse": true,
+    "seconds": 97.4,
+    "llm_seconds": [
+      17.7
+    ],
+    "llm_seconds_total": 17.7
+  },
+  {
+    "case": 25,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_025/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "StatefulSet",
+      "name": "my-camunda-platform-elasticsearch-master"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 7,
+      "kubescape": 5
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 7,
+      "kubescape": 5
+    },
+    "no_scanner_worse": true,
+    "seconds": 119.5,
+    "llm_seconds": [
+      40.0
+    ],
+    "llm_seconds_total": 40.0
+  },
+  {
+    "case": 26,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_026/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Ingress",
+      "name": "my-okteto-cluster-endpoint"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 0,
+      "kics": 1,
+      "kubescape": 1
+    },
+    "findings_end": {
+      "checkov": 0,
+      "kics": 1,
+      "kubescape": 1
+    },
+    "no_scanner_worse": true,
+    "seconds": 89.1,
+    "llm_seconds": [
+      11.1
+    ],
+    "llm_seconds_total": 11.1
+  },
+  {
+    "case": 27,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_027/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Pod",
+      "name": "my-autocert-step-certificates-test-connection"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "no_scanner_worse": true,
+    "seconds": 94.3,
+    "llm_seconds": [
+      14.0
+    ],
+    "llm_seconds_total": 14.0
+  },
+  {
+    "case": 28,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_028/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "DaemonSet",
+      "name": "my-dragonfly-client"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 6,
+      "kubescape": 8
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 7
+    },
+    "no_scanner_worse": true,
+    "seconds": 104.4,
+    "llm_seconds": [
+      24.0
+    ],
+    "llm_seconds_total": 24.0
+  },
+  {
+    "case": 29,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_029/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "StatefulSet",
+      "name": "my-keydb"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 7,
+      "kubescape": 7
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 7,
+      "kubescape": 7
+    },
+    "no_scanner_worse": true,
+    "seconds": 103.0,
+    "llm_seconds": [
+      23.4
+    ],
+    "llm_seconds_total": 23.4
+  },
+  {
+    "case": 30,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_030/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "StatefulSet",
+      "name": "my-concourse-worker"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 8,
+      "kubescape": 10
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 8,
+      "kubescape": 10
+    },
+    "no_scanner_worse": true,
+    "seconds": 115.8,
+    "llm_seconds": [
+      36.5
+    ],
+    "llm_seconds_total": 36.5
+  },
+  {
+    "case": 32,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_032/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-datahub-datahub-frontend"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 11,
+      "kics": 17,
+      "kubescape": 13
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 7,
+      "kubescape": 12
+    },
+    "no_scanner_worse": true,
+    "seconds": 108.9,
+    "llm_seconds": [
+      29.4
+    ],
+    "llm_seconds_total": 29.4
+  },
+  {
+    "case": 33,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_033/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Pod",
+      "name": "my-kubeview-test-connection"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "no_scanner_worse": true,
+    "seconds": 94.0,
+    "llm_seconds": [
+      13.5
+    ],
+    "llm_seconds_total": 13.5
+  },
+  {
+    "case": 34,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_034/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Pod",
+      "name": "my-confluence-application-status-test"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "no_scanner_worse": true,
+    "seconds": 95.6,
+    "llm_seconds": [
+      15.0
+    ],
+    "llm_seconds_total": 15.0
+  },
+  {
+    "case": 35,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_035/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "StatefulSet",
+      "name": "my-outline-postgresql"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 6,
+      "kubescape": 7
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 6,
+      "kubescape": 7
+    },
+    "no_scanner_worse": true,
+    "seconds": 107.2,
+    "llm_seconds": [
+      27.7
+    ],
+    "llm_seconds_total": 27.7
+  },
+  {
+    "case": 37,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_037/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-plane-ce-space-wl"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "no_scanner_worse": true,
+    "seconds": 99.6,
+    "llm_seconds": [
+      20.0
+    ],
+    "llm_seconds_total": 20.0
+  },
+  {
+    "case": 41,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_041/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Pod",
+      "name": "my-nacos-test"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 7
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 7
+    },
+    "no_scanner_worse": true,
+    "seconds": 97.4,
+    "llm_seconds": [
+      16.7
+    ],
+    "llm_seconds_total": 16.7
+  },
+  {
+    "case": 42,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_042/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-harbor-jobservice"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 2,
+      "kics": 6,
+      "kubescape": 7
+    },
+    "findings_end": {
+      "checkov": 2,
+      "kics": 6,
+      "kubescape": 7
+    },
+    "no_scanner_worse": true,
+    "seconds": 105.2,
+    "llm_seconds": [
+      25.3
+    ],
+    "llm_seconds_total": 25.3
+  },
+  {
+    "case": 45,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_045/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-ollama"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 5,
+      "kubescape": 8
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 5,
+      "kubescape": 8
+    },
+    "no_scanner_worse": true,
+    "seconds": 98.8,
+    "llm_seconds": [
+      18.7
+    ],
+    "llm_seconds_total": 18.7
+  },
+  {
+    "case": 46,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_046/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "cilium-operator"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 6,
+      "kubescape": 9
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 5,
+      "kubescape": 7
+    },
+    "no_scanner_worse": true,
+    "seconds": 105.9,
+    "llm_seconds": [
+      23.1
+    ],
+    "llm_seconds_total": 23.1
+  },
+  {
+    "case": 50,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_050/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Pod",
+      "name": "my-autocert-test-connection"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "no_scanner_worse": true,
+    "seconds": 94.0,
+    "llm_seconds": [
+      13.1
+    ],
+    "llm_seconds_total": 13.1
+  },
+  {
+    "case": 51,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_051/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-nats-box"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 7
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 7
+    },
+    "no_scanner_worse": true,
+    "seconds": 104.5,
+    "llm_seconds": [
+      24.6
+    ],
+    "llm_seconds_total": 24.6
+  },
+  {
+    "case": 52,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_052/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Service",
+      "name": "onepassword-connect"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 0,
+      "kics": 2,
+      "kubescape": 1
+    },
+    "findings_end": {
+      "checkov": 0,
+      "kics": 2,
+      "kubescape": 1
+    },
+    "no_scanner_worse": true,
+    "seconds": 87.7,
+    "llm_seconds": [
+      9.6
+    ],
+    "llm_seconds_total": 9.6
+  },
+  {
+    "case": 55,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_055/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-metallb-controller"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 10
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 3,
+      "kubescape": 10
+    },
+    "no_scanner_worse": true,
+    "seconds": 97.9,
+    "llm_seconds": [
+      18.4
+    ],
+    "llm_seconds_total": 18.4
+  },
+  {
+    "case": 58,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_058/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Pod",
+      "name": "my-uptime-kuma-test-connection"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "no_scanner_worse": true,
+    "seconds": 96.0,
+    "llm_seconds": [
+      15.7
+    ],
+    "llm_seconds_total": 15.7
+  },
+  {
+    "case": 60,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_060/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "CronJob",
+      "name": "kyverno-cleanup-cluster-ephemeral-reports"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 0,
+      "kics": 3,
+      "kubescape": 9
+    },
+    "findings_end": {
+      "checkov": 0,
+      "kics": 3,
+      "kubescape": 9
+    },
+    "no_scanner_worse": true,
+    "seconds": 96.7,
+    "llm_seconds": [
+      17.2
+    ],
+    "llm_seconds_total": 17.2
+  },
+  {
+    "case": 61,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_061/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "strimzi-cluster-operator"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 9
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 9
+    },
+    "no_scanner_worse": true,
+    "seconds": 113.3,
+    "llm_seconds": [
+      33.3
+    ],
+    "llm_seconds_total": 33.3
+  },
+  {
+    "case": 64,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_064/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Pod",
+      "name": "my-redpanda-test-kafka-nodelete"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 3,
+      "kubescape": 7
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 3,
+      "kubescape": 7
+    },
+    "no_scanner_worse": true,
+    "seconds": 98.7,
+    "llm_seconds": [
+      19.0
+    ],
+    "llm_seconds_total": 19.0
+  },
+  {
+    "case": 65,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_065/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "istio-sidecar-injector"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 9
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 9
+    },
+    "no_scanner_worse": true,
+    "seconds": 104.1,
+    "llm_seconds": [
+      24.1
+    ],
+    "llm_seconds_total": 24.1
+  },
+  {
+    "case": 69,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_069/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "StatefulSet",
+      "name": "my-artifact-hub-postgresql"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 6,
+      "kubescape": 7
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 6,
+      "kubescape": 7
+    },
+    "no_scanner_worse": true,
+    "seconds": 107.2,
+    "llm_seconds": [
+      26.7
+    ],
+    "llm_seconds_total": 26.7
+  },
+  {
+    "case": 73,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_073/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Job",
+      "name": "my-hpe-csi-driver-pre-install"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 7
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 7
+    },
+    "no_scanner_worse": true,
+    "seconds": 94.0,
+    "llm_seconds": [
+      14.2
+    ],
+    "llm_seconds_total": 14.2
+  },
+  {
+    "case": 74,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_074/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "StatefulSet",
+      "name": "my-mongodb-sharded-shard0-data"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 6,
+      "kubescape": 6
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 6,
+      "kubescape": 6
+    },
+    "no_scanner_worse": true,
+    "seconds": 116.2,
+    "llm_seconds": [
+      36.4
+    ],
+    "llm_seconds_total": 36.4
+  },
+  {
+    "case": 81,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_081/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Pod",
+      "name": "my-k8tz-health-test"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 5,
+      "kubescape": 10
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "no_scanner_worse": true,
+    "seconds": 94.1,
+    "llm_seconds": [
+      14.8
+    ],
+    "llm_seconds_total": 14.8
+  },
+  {
+    "case": 83,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_083/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "StatefulSet",
+      "name": "my-spring-cloud-dataflow-rabbitmq"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 7,
+      "kubescape": 9
+    },
+    "findings_end": {
+      "checkov": 2,
+      "kics": 8,
+      "kubescape": 10
+    },
+    "no_scanner_worse": false,
+    "seconds": 124.4,
+    "llm_seconds": [
+      44.8
+    ],
+    "llm_seconds_total": 44.8
+  },
+  {
+    "case": 86,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_086/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-akhq"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 3,
+      "kubescape": 7
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 3,
+      "kubescape": 7
+    },
+    "no_scanner_worse": true,
+    "seconds": 100.6,
+    "llm_seconds": [
+      20.4
+    ],
+    "llm_seconds_total": 20.4
+  },
+  {
+    "case": 89,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_089/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "StatefulSet",
+      "name": "my-sentry-sentry-redis-master"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 8,
+      "kubescape": 12
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 8,
+      "kubescape": 12
+    },
+    "no_scanner_worse": true,
+    "seconds": 110.7,
+    "llm_seconds": [
+      31.1
+    ],
+    "llm_seconds_total": 31.1
+  },
+  {
+    "case": 90,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_090/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Ingress",
+      "name": "my-apim3-api-portal"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 0,
+      "kics": 1,
+      "kubescape": 1
+    },
+    "findings_end": {
+      "checkov": 0,
+      "kics": 1,
+      "kubescape": 1
+    },
+    "no_scanner_worse": true,
+    "seconds": 89.0,
+    "llm_seconds": [
+      10.7
+    ],
+    "llm_seconds_total": 10.7
+  },
+  {
+    "case": 92,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_092/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-sentry-subscription-consumer-events"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 2,
+      "kics": 5,
+      "kubescape": 8
+    },
+    "findings_end": {
+      "checkov": 2,
+      "kics": 5,
+      "kubescape": 8
+    },
+    "no_scanner_worse": true,
+    "seconds": 105.9,
+    "llm_seconds": [
+      26.2
+    ],
+    "llm_seconds_total": 26.2
+  },
+  {
+    "case": 93,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_093/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-locust-master"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 6,
+      "kubescape": 10
+    },
+    "findings_end": {
+      "checkov": 2,
+      "kics": 5,
+      "kubescape": 9
+    },
+    "no_scanner_worse": false,
+    "seconds": 104.0,
+    "llm_seconds": [
+      24.0
+    ],
+    "llm_seconds_total": 24.0
+  },
+  {
+    "case": 94,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_094/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-sentry-relay"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 7
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 7
+    },
+    "no_scanner_worse": true,
+    "seconds": 105.3,
+    "llm_seconds": [
+      25.5
+    ],
+    "llm_seconds_total": 25.5
+  },
+  {
+    "case": 99,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_099/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-ambassador-redis"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 3,
+      "kubescape": 7
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 3,
+      "kubescape": 7
+    },
+    "no_scanner_worse": true,
+    "seconds": 96.1,
+    "llm_seconds": [
+      16.5
+    ],
+    "llm_seconds_total": 16.5
+  },
+  {
+    "case": 103,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_103/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-mimir-distributed-minio"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 7
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 7
+    },
+    "no_scanner_worse": true,
+    "seconds": 104.0,
+    "llm_seconds": [
+      24.2
+    ],
+    "llm_seconds_total": 24.2
+  },
+  {
+    "case": 104,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_104/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Job",
+      "name": "db-migrator-install"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 0,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "findings_end": {
+      "checkov": 0,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "no_scanner_worse": true,
+    "seconds": 100.5,
+    "llm_seconds": [
+      21.1
+    ],
+    "llm_seconds_total": 21.1
+  },
+  {
+    "case": 105,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_105/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "DaemonSet",
+      "name": "my-grafana-loki-promtail"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 6,
+      "kubescape": 7
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 6
+    },
+    "no_scanner_worse": true,
+    "seconds": 103.6,
+    "llm_seconds": [
+      23.8
+    ],
+    "llm_seconds_total": 23.8
+  },
+  {
+    "case": 106,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_106/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-zabbix-zabbix-web"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 2,
+      "kics": 6,
+      "kubescape": 7
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 5,
+      "kubescape": 6
+    },
+    "no_scanner_worse": true,
+    "seconds": 99.9,
+    "llm_seconds": [
+      20.0
+    ],
+    "llm_seconds_total": 20.0
+  },
+  {
+    "case": 107,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_107/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Pod",
+      "name": "my-confluence-shared-home-permissions-test"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 7
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 7
+    },
+    "no_scanner_worse": true,
+    "seconds": 95.2,
+    "llm_seconds": [
+      15.7
+    ],
+    "llm_seconds_total": 15.7
+  },
+  {
+    "case": 108,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_108/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "StatefulSet",
+      "name": "my-mimir-distributed-ingester-zone-c"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 6,
+      "kubescape": 7
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 6,
+      "kubescape": 7
+    },
+    "no_scanner_worse": true,
+    "seconds": 111.2,
+    "llm_seconds": [
+      31.6
+    ],
+    "llm_seconds_total": 31.6
+  },
+  {
+    "case": 109,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_109/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-sentry-snuba-subscription-consumer-events"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 7
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 7
+    },
+    "no_scanner_worse": true,
+    "seconds": 103.6,
+    "llm_seconds": [
+      23.6
+    ],
+    "llm_seconds_total": 23.6
+  },
+  {
+    "case": 110,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_110/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Job",
+      "name": "my-ingress-nginx-admission-patch"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 6
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 6
+    },
+    "no_scanner_worse": true,
+    "seconds": 101.5,
+    "llm_seconds": [
+      19.7
+    ],
+    "llm_seconds_total": 19.7
+  },
+  {
+    "case": 111,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_111/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Job",
+      "name": "my-okteto-telemetry-post-install"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 10
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 10
+    },
+    "no_scanner_worse": true,
+    "seconds": 97.7,
+    "llm_seconds": [
+      18.1
+    ],
+    "llm_seconds_total": 18.1
+  },
+  {
+    "case": 112,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_112/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-sentry-snuba-group-attributes-consumer"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 7
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 7
+    },
+    "no_scanner_worse": true,
+    "seconds": 102.7,
+    "llm_seconds": [
+      22.9
+    ],
+    "llm_seconds_total": 22.9
+  },
+  {
+    "case": 113,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_113/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Pod",
+      "name": "my-podinfo-jwt-test-3yas5"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "no_scanner_worse": true,
+    "seconds": 238.2,
+    "llm_seconds": [
+      158.4
+    ],
+    "llm_seconds_total": 158.4
+  },
+  {
+    "case": 114,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_114/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Pod",
+      "name": "grafana-agent-test-probe"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "no_scanner_worse": true,
+    "seconds": 96.8,
+    "llm_seconds": [
+      15.8
+    ],
+    "llm_seconds_total": 15.8
+  },
+  {
+    "case": 117,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_117/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "DaemonSet",
+      "name": "my-filebeat-filebeat"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 2,
+      "kics": 8,
+      "kubescape": 13
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 7,
+      "kubescape": 12
+    },
+    "no_scanner_worse": true,
+    "seconds": 102.4,
+    "llm_seconds": [
+      22.7
+    ],
+    "llm_seconds_total": 22.7
+  },
+  {
+    "case": 118,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_118/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "chaos-controller-manager"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 6,
+      "kubescape": 10
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 5,
+      "kubescape": 8
+    },
+    "no_scanner_worse": true,
+    "seconds": 115.7,
+    "llm_seconds": [
+      36.0
+    ],
+    "llm_seconds_total": 36.0
+  },
+  {
+    "case": 119,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_119/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Job",
+      "name": "my-vpa-admission-certgen-patch"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "no_scanner_worse": true,
+    "seconds": 98.4,
+    "llm_seconds": [
+      17.5
+    ],
+    "llm_seconds_total": 17.5
+  },
+  {
+    "case": 122,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_122/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-telegraf"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "no_scanner_worse": true,
+    "seconds": 99.3,
+    "llm_seconds": [
+      19.7
+    ],
+    "llm_seconds_total": 19.7
+  },
+  {
+    "case": 123,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_123/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-uptime-kuma"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 7
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 7
+    },
+    "no_scanner_worse": true,
+    "seconds": 98.2,
+    "llm_seconds": [
+      18.6
+    ],
+    "llm_seconds_total": 18.6
+  },
+  {
+    "case": 125,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_125/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-lemmy-pictrs"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 5,
+      "kubescape": 10
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 5,
+      "kubescape": 10
+    },
+    "no_scanner_worse": true,
+    "seconds": 102.7,
+    "llm_seconds": [
+      23.4
+    ],
+    "llm_seconds_total": 23.4
+  },
+  {
+    "case": 127,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_127/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "StatefulSet",
+      "name": "my-gitea-postgresql-ha-postgresql"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 7,
+      "kubescape": 7
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 7,
+      "kubescape": 7
+    },
+    "no_scanner_worse": true,
+    "seconds": 132.2,
+    "llm_seconds": [
+      52.6
+    ],
+    "llm_seconds_total": 52.6
+  },
+  {
+    "case": 129,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_129/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Pod",
+      "name": "my-jira-shared-home-permissions-test"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 7
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 7
+    },
+    "no_scanner_worse": true,
+    "seconds": 94.6,
+    "llm_seconds": [
+      15.2
+    ],
+    "llm_seconds_total": 15.2
+  },
+  {
+    "case": 132,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_132/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Job",
+      "name": "my-kyverno-scale-to-zero"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 9
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 9
+    },
+    "no_scanner_worse": true,
+    "seconds": 96.5,
+    "llm_seconds": [
+      17.3
+    ],
+    "llm_seconds_total": 17.3
+  },
+  {
+    "case": 133,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_133/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-emissary-ingress-agent"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4
+    },
+    "no_scanner_worse": true,
+    "seconds": 100.3,
+    "llm_seconds": [
+      21.9
+    ],
+    "llm_seconds_total": 21.9
+  },
+  {
+    "case": 134,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_134/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Pod",
+      "name": "my-step-certificates-test-connection"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 5,
+      "kics": 8,
+      "kubescape": 10
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "no_scanner_worse": true,
+    "seconds": 93.9,
+    "llm_seconds": [
+      13.7
+    ],
+    "llm_seconds_total": 13.7
+  },
+  {
+    "case": 136,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_136/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Pod",
+      "name": "my-redpanda-test-nodeport-tls"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 7
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 7
+    },
+    "no_scanner_worse": true,
+    "seconds": 101.7,
+    "llm_seconds": [
+      22.2
+    ],
+    "llm_seconds_total": 22.2
+  },
+  {
+    "case": 138,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_138/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-plane-ce-admin-wl"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "no_scanner_worse": true,
+    "seconds": 99.8,
+    "llm_seconds": [
+      20.3
+    ],
+    "llm_seconds_total": 20.3
+  },
+  {
+    "case": 139,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_139/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Pod",
+      "name": "my-signoz-query-service-test-connection"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "no_scanner_worse": true,
+    "seconds": 97.1,
+    "llm_seconds": [
+      16.3
+    ],
+    "llm_seconds_total": 16.3
+  },
+  {
+    "case": 140,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_140/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-okteto-defaultbackend"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 2,
+      "kics": 6,
+      "kubescape": 9
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 5,
+      "kubescape": 8
+    },
+    "no_scanner_worse": true,
+    "seconds": 102.7,
+    "llm_seconds": [
+      23.0
+    ],
+    "llm_seconds_total": 23.0
+  },
+  {
+    "case": 141,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_141/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Ingress",
+      "name": "hub"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 0,
+      "kics": 1,
+      "kubescape": 1
+    },
+    "findings_end": {
+      "checkov": 0,
+      "kics": 1,
+      "kubescape": 1
+    },
+    "no_scanner_worse": true,
+    "seconds": 89.0,
+    "llm_seconds": [
+      10.8
+    ],
+    "llm_seconds_total": 10.8
+  },
+  {
+    "case": 142,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_142/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-apm-server-apm-server"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 2,
+      "kics": 6,
+      "kubescape": 10
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 5,
+      "kubescape": 9
+    },
+    "no_scanner_worse": true,
+    "seconds": 100.9,
+    "llm_seconds": [
+      21.7
+    ],
+    "llm_seconds_total": 21.7
+  },
+  {
+    "case": 144,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_144/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Job",
+      "name": "my-datahub-system-update"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 5,
+      "kubescape": 11
+    },
+    "findings_end": {
+      "checkov": 0,
+      "kics": 4,
+      "kubescape": 10
+    },
+    "no_scanner_worse": true,
+    "seconds": 111.1,
+    "llm_seconds": [
+      31.7
+    ],
+    "llm_seconds_total": 31.7
+  },
+  {
+    "case": 145,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_145/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-openebs-ndm-operator"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 8
+    },
+    "no_scanner_worse": true,
+    "seconds": 97.9,
+    "llm_seconds": [
+      18.5
+    ],
+    "llm_seconds_total": 18.5
+  },
+  {
+    "case": 146,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_146/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "StatefulSet",
+      "name": "my-graylog"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 3,
+      "kics": 9,
+      "kubescape": 11
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 8,
+      "kubescape": 9
+    },
+    "no_scanner_worse": true,
+    "seconds": 108.6,
+    "llm_seconds": [
+      29.2
+    ],
+    "llm_seconds_total": 29.2
+  },
+  {
+    "case": 148,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_148/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-dask-scheduler"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": true,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 3,
+      "kubescape": 7
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 3,
+      "kubescape": 7
+    },
+    "no_scanner_worse": true,
+    "seconds": 96.1,
+    "llm_seconds": [
+      16.9
+    ],
+    "llm_seconds_total": 16.9
+  },
+  {
+    "case": 150,
+    "condition": "iterative",
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_150/rounds/round_3.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "DaemonSet",
+      "name": "kubeshark-worker-daemon-set"
+    },
+    "feedback": "together",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 1,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 1,
+    "llm_calls": 1,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 8,
+      "kubescape": 11
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 8,
+      "kubescape": 11
+    },
+    "no_scanner_worse": true,
+    "seconds": 112.4,
+    "llm_seconds": [
+      32.8
+    ],
+    "llm_seconds_total": 32.8
+  }
+]

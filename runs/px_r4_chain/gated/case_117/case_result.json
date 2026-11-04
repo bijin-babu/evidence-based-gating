@@ -1,0 +1,43 @@
+{
+  "case": 117,
+  "condition": "iterative",
+  "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_chain/loop/case_117/rounds/round_3.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "DaemonSet",
+    "name": "my-filebeat-filebeat"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 1,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 1,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 1,
+    "kics": 7,
+    "kubescape": 12
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 7,
+    "kubescape": 12
+  },
+  "no_scanner_worse": true,
+  "seconds": 262.8,
+  "llm_seconds": [
+    22.3,
+    17.6,
+    16.9
+  ],
+  "llm_seconds_total": 56.8,
+  "folder": "gated"
+}

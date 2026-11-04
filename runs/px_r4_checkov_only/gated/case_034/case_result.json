@@ -1,0 +1,35 @@
+{
+  "case": 34,
+  "condition": "iterative",
+  "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_checkov_only/loop/case_034/rounds/round_3.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-confluence-application-status-test"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 1,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "not_converged",
+  "iterations": 1,
+  "llm_calls": 1,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 1
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 81.4,
+  "llm_seconds": [
+    15.0
+  ],
+  "llm_seconds_total": 15.0,
+  "folder": "gated"
+}

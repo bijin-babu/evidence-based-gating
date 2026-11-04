@@ -1,0 +1,43 @@
+{
+  "case": 131,
+  "condition": "iterative",
+  "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_chain/loop/case_131/rounds/round_3.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-kubernetes-dashboard-web"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 1,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 1,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": true,
+  "findings_start": {
+    "checkov": 1,
+    "kics": 3,
+    "kubescape": 7
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 3,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 256.5,
+  "llm_seconds": [
+    20.6,
+    15.3,
+    15.3
+  ],
+  "llm_seconds_total": 51.2,
+  "folder": "gated"
+}

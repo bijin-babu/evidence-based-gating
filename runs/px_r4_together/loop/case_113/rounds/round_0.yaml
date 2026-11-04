@@ -1,0 +1,68 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    appmesh.k8s.aws/sidecarInjectorWebhook: disabled
+    helm.sh/hook: test-success
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+    linkerd.io/inject: disabled
+    seccomp.security.alpha.kubernetes.io/pod: runtime/default
+    sidecar.istio.io/inject: 'false'
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: my-podinfo
+    app.kubernetes.io/version: 6.7.0
+    helm.sh/chart: podinfo-6.7.0
+  name: my-podinfo-jwt-test-3yas5
+  namespace: my-namespace
+spec:
+  automountServiceAccountToken: false
+  containers:
+  - command:
+    - sh
+    - -c
+    - 'TOKEN=$(curl -sd ''test'' ${PODINFO_SVC}/token | jq -r .token) &&
+
+      curl -sH "Authorization: Bearer ${TOKEN}" ${PODINFO_SVC}/token/validate | grep
+      test
+
+      '
+    env:
+    - name: PODINFO_SVC
+      value: my-podinfo.default:9898
+    image: giantswarm/tiny-tools@sha256:abcdef1234567890
+    livenessProbe:
+      httpGet:
+        path: /healthz
+        port: 8080
+      initialDelaySeconds: 3
+      periodSeconds: 3
+    name: tools
+    readinessProbe:
+      httpGet:
+        path: /readiness
+        port: 8080
+      initialDelaySeconds: 3
+      periodSeconds: 3
+    resources:
+      limits:
+        cpu: 500m
+        memory: 128Mi
+      requests:
+        cpu: 250m
+        memory: 64Mi
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      runAsUser: 10000
+  restartPolicy: Never
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10000
+    seccompProfile:
+      type: RuntimeDefault
+  serviceAccountName: default

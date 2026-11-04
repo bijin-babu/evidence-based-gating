@@ -1,0 +1,133 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  labels:
+    app: my-filebeat-filebeat
+    chart: filebeat-8.5.1
+    heritage: Helm
+    release: my-filebeat
+  name: my-filebeat-filebeat
+  namespace: logging
+spec:
+  selector:
+    matchLabels:
+      app: my-filebeat-filebeat
+      release: my-filebeat
+  template:
+    metadata:
+      annotations:
+        configChecksum: 4b41884cef873b86e6e7772849426b067da247067ada7f5efa4437f1ab71e36
+        seccomp.security.alpha.kubernetes.io/pod: docker/default
+      labels:
+        app: my-filebeat-filebeat
+        chart: filebeat-8.5.1
+        heritage: Helm
+        release: my-filebeat
+    spec:
+      affinity: {}
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - -e
+        - -E
+        - http.enabled=true
+        env:
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: NODE_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: spec.nodeName
+        envFrom: []
+        volumeMounts:
+        - mountPath: /etc/secrets/elasticsearch-master-credentials
+          name: elasticsearch-master-credentials
+          readOnly: true
+        - mountPath: /usr/share/filebeat/certs/
+          name: elasticsearch-master-certs
+          readOnly: true
+        - mountPath: /usr/share/filebeat/filebeat.yml
+          name: filebeat-config
+          readOnly: true
+          subPath: filebeat.yml
+        - mountPath: /usr/share/filebeat/data
+          name: data
+        - mountPath: /var/lib/docker/containers
+          name: varlibdockercontainers
+          readOnly: true
+        - mountPath: /var/log
+          name: varlog
+          readOnly: true
+        image: docker.elastic.co/beats/filebeat:8.5.1@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        livenessProbe:
+          exec:
+            command:
+            - sh
+            - -c
+            - curl --fail 127.0.0.1:5066
+          failureThreshold: 3
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 5
+        name: filebeat
+        readinessProbe:
+          exec:
+            command:
+            - sh
+            - -c
+            - filebeat test output
+          failureThreshold: 3
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 5
+        resources:
+          limits:
+            cpu: 1000m
+            memory: 200Mi
+          requests:
+            cpu: 100m
+            memory: 100Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+      nodeSelector: {}
+      securityContext:
+        runAsUser: 10000
+      serviceAccountName: my-filebeat-filebeat
+      terminationGracePeriodSeconds: 30
+      tolerations: []
+      volumes:
+      - name: elasticsearch-master-certs
+        secret:
+          secretName: elasticsearch-master-certs
+      - configMap:
+          defaultMode: 384
+          name: my-filebeat-filebeat-daemonset-config
+        name: filebeat-config
+      - hostPath:
+          path: /var/lib/my-filebeat-filebeat-default-data
+          type: DirectoryOrCreate
+        name: data
+      - hostPath:
+          path: /var/lib/docker/containers
+          type: Directory
+        name: varlibdockercontainers
+      - hostPath:
+          path: /var/log
+          type: Directory
+        name: varlog
+      - name: elasticsearch-master-credentials
+        secret:
+          secretName: elasticsearch-master-credentials
+    updateStrategy:
+      rollingUpdate:
+        maxUnavailable: 1
+      type: RollingUpdate

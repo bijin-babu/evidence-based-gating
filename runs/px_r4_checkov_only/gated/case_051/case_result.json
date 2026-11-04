@@ -1,0 +1,35 @@
+{
+  "case": 51,
+  "condition": "iterative",
+  "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_checkov_only/loop/case_051/rounds/round_3.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-nats-box"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 1,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 1,
+  "llm_calls": 1,
+  "decision": "DEFER",
+  "output_unchanged": true,
+  "findings_start": {
+    "checkov": 1
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 89.0,
+  "llm_seconds": [
+    22.6
+  ],
+  "llm_seconds_total": 22.6,
+  "folder": "gated"
+}

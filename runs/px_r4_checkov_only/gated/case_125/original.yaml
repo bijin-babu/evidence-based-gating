@@ -1,0 +1,107 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: pictrs
+    app.kubernetes.io/instance: my-lemmy
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: lemmy
+    app.kubernetes.io/version: 0.19.5
+    helm.sh/chart: lemmy-0.5.8
+  name: my-lemmy-pictrs
+  namespace: custom-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: pictrs
+      app.kubernetes.io/instance: my-lemmy
+      app.kubernetes.io/name: lemmy
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      annotations:
+        checksum/config: e8f4b58277ded1f72aa7e45d2248a4bbd9580b3d7a5966aa2f17ad1b3756ca18
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app.kubernetes.io/component: pictrs
+        app.kubernetes.io/instance: my-lemmy
+        app.kubernetes.io/name: lemmy
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: PICTRS__API_KEY
+          valueFrom:
+            secretKeyRef:
+              key: pictrs_apikey
+              name: my-lemmy
+        - name: PICTRS__MEDIA__GIF__MAX_AREA
+          value: '65536'
+        - name: PICTRS__MEDIA__GIF__MAX_FRAME_COUNT
+          value: '400'
+        - name: PICTRS__MEDIA__GIF__MAX_HEIGHT
+          value: '256'
+        - name: PICTRS__MEDIA__GIF__MAX_WIDTH
+          value: '256'
+        - name: PICTRS__MEDIA__VIDEO_CODEC
+          value: vp9
+        envFrom:
+        - secretRef:
+            name: my-lemmy-pictrs
+        image: asonix/pictrs@sha256:<image-digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+        name: pictrs
+        ports:
+        - containerPort: 8080
+          name: http
+          protocol: TCP
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: http
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+        startupProbe:
+          httpGet:
+            path: /healthz
+            port: http
+        volumeMounts:
+        - mountPath: /mnt/database
+          name: data
+          subPath: database
+        - mountPath: /mnt/media
+          name: data
+          subPath: media
+        - mountPath: /etc/secrets/pictrs_apikey
+          name: pictrs-apikey-volume
+          subPath: pictrs_apikey
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10000
+      serviceAccountName: default
+      volumes:
+      - name: data
+        persistentVolumeClaim:
+          claimName: my-lemmy-pictrs
+      - name: pictrs-apikey-volume
+        secret:
+          secretName: my-lemmy
+          items:
+          - key: pictrs_apikey
+            path: pictrs_apikey

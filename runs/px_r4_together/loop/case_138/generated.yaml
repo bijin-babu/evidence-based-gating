@@ -1,0 +1,76 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: admin
+    app.kubernetes.io/instance: my-plane-ce-admin-wl
+    app.kubernetes.io/managed-by: kubectl
+    app.kubernetes.io/name: my-plane-ce-admin
+    app.kubernetes.io/part-of: my-plane-ce
+    app.kubernetes.io/version: 1.0.0
+  name: my-plane-ce-admin-wl
+  namespace: custom-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: my-plane-ce-admin
+  template:
+    metadata:
+      annotations:
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+        timestamp: 2024-09-16 17:41:30.383650233 +0930 ACST m=+1.340266606
+      labels:
+        app.kubernetes.io/component: admin
+        app.kubernetes.io/instance: my-plane-ce-admin-wl
+        app.kubernetes.io/managed-by: kubectl
+        app.kubernetes.io/name: my-plane-ce-admin
+        app.kubernetes.io/part-of: my-plane-ce
+        app.kubernetes.io/version: 1.0.0
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - admin/server.js
+        - admin
+        command:
+        - node
+        image: makeplane/plane-admin@sha256:<image-digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 3
+        name: my-plane-ce-admin
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 3
+        resources:
+          limits:
+            cpu: 500m
+            memory: 1000Mi
+          requests:
+            cpu: 50m
+            memory: 50Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+        stdin: false
+        tty: false
+      securityContext:
+        fsGroup: 2000
+        runAsNonRoot: true
+        runAsUser: 10000
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: my-plane-ce-srv-account

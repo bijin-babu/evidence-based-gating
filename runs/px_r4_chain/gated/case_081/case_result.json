@@ -1,0 +1,43 @@
+{
+  "case": 81,
+  "condition": "iterative",
+  "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_chain/loop/case_081/rounds/round_3.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-k8tz-health-test"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 1,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 1,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 8
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 5,
+    "kubescape": 8
+  },
+  "no_scanner_worse": false,
+  "seconds": 239.2,
+  "llm_seconds": [
+    14.1,
+    10.0,
+    9.6
+  ],
+  "llm_seconds_total": 33.7,
+  "folder": "gated"
+}

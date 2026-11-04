@@ -1,0 +1,69 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    helm.sh/hook: test-success
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+  labels:
+    app: my-nacos-test
+    app.kubernetes.io/component: server
+    app.kubernetes.io/instance: my-nacos-test
+    app.kubernetes.io/managed-by: helm
+    app.kubernetes.io/name: my-nacos-test
+    app.kubernetes.io/part-of: my-application
+    app.kubernetes.io/version: 1.0.0
+    environment: production
+  name: my-nacos-test
+  namespace: my-namespace
+spec:
+  automountServiceAccountToken: false
+  containers:
+  - command:
+    - sh
+    - -c
+    - curl -I -m 10 -o /dev/null -s -w %{http_code} http://$NACOS_SERVICE_HOST:$NACOS_SERVER_PORT/nacos/
+    env:
+    - name: NACOS_SERVER_PORT
+      value: '8848'
+    - name: NACOS_SERVICE_HOST
+      value: my-nacos
+    image: nginx@sha256:d64d3505b0d3701393cabc1f480e54de6e0102b0779e91792f5c02757c7932f1
+    imagePullPolicy: Always
+    livenessProbe:
+      httpGet:
+        path: /healthz
+        port: 8080
+      initialDelaySeconds: 5
+      periodSeconds: 10
+    name: my-nacos-test
+    readinessProbe:
+      httpGet:
+        path: /healthz
+        port: 8080
+      initialDelaySeconds: 5
+      periodSeconds: 10
+    resources:
+      limits:
+        cpu: 500m
+        memory: 128Mi
+      requests:
+        cpu: 250m
+        memory: 64Mi
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      runAsUser: 10001
+  restartPolicy: Never
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    seLinuxOptions:
+      level: s0
+    seccompProfile:
+      type: Localhost
+      localhostProfile: profile.json
+  serviceAccountName: default

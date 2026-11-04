@@ -1,0 +1,41 @@
+{
+  "case": 113,
+  "condition": "iterative",
+  "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_113/rounds/round_3.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-podinfo-jwt-test-3yas5"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 1,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 1,
+  "llm_calls": 1,
+  "decision": "DEFER",
+  "output_unchanged": true,
+  "findings_start": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 8
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 238.2,
+  "llm_seconds": [
+    158.4
+  ],
+  "llm_seconds_total": 158.4,
+  "folder": "loop"
+}

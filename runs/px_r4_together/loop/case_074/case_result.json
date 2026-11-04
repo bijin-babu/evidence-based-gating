@@ -1,0 +1,41 @@
+{
+  "case": 74,
+  "condition": "iterative",
+  "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_074/rounds/round_3.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-mongodb-sharded-shard0-data"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 1,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 1,
+  "llm_calls": 1,
+  "decision": "DEFER",
+  "output_unchanged": true,
+  "findings_start": {
+    "checkov": 1,
+    "kics": 6,
+    "kubescape": 6
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 6,
+    "kubescape": 6
+  },
+  "no_scanner_worse": true,
+  "seconds": 116.2,
+  "llm_seconds": [
+    36.4
+  ],
+  "llm_seconds_total": 36.4,
+  "folder": "loop"
+}

@@ -1,0 +1,43 @@
+{
+  "case": 110,
+  "condition": "iterative",
+  "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_chain/loop/case_110/rounds/round_3.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "Job",
+    "name": "my-ingress-nginx-admission-patch"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 1,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 1,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 1,
+    "kics": 3,
+    "kubescape": 6
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 3,
+    "kubescape": 6
+  },
+  "no_scanner_worse": true,
+  "seconds": 263.3,
+  "llm_seconds": [
+    22.9,
+    15.6,
+    15.6
+  ],
+  "llm_seconds_total": 54.1,
+  "folder": "gated"
+}

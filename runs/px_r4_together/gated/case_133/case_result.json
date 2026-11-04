@@ -1,0 +1,39 @@
+{
+  "case": 133,
+  "condition": "iterative",
+  "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_133/rounds/round_3.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-emissary-ingress-agent"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 1,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 1,
+  "llm_calls": 1,
+  "decision": "DEFER",
+  "output_unchanged": true,
+  "findings_start": {
+    "checkov": 1,
+    "kics": 4
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4
+  },
+  "no_scanner_worse": true,
+  "seconds": 100.3,
+  "llm_seconds": [
+    21.9
+  ],
+  "llm_seconds_total": 21.9,
+  "folder": "gated"
+}

@@ -1,0 +1,43 @@
+{
+  "case": 25,
+  "condition": "iterative",
+  "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_chain/loop/case_025/rounds/round_3.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-camunda-platform-elasticsearch-master"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 1,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 1,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 1,
+    "kics": 7,
+    "kubescape": 5
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 7,
+    "kubescape": 5
+  },
+  "no_scanner_worse": true,
+  "seconds": 314.5,
+  "llm_seconds": [
+    40.0,
+    34.4,
+    34.5
+  ],
+  "llm_seconds_total": 108.9,
+  "folder": "loop"
+}

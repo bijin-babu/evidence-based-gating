@@ -1,0 +1,87 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/instance: my-akhq
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: akhq
+    helm.sh/chart: akhq-0.25.1
+  name: my-akhq
+  namespace: my-namespace
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-akhq
+      app.kubernetes.io/name: akhq
+  template:
+    metadata:
+      annotations:
+        checksum/config: 1c617dad0f2265dcbd7ad9f51dda954af21557f56df5f954a52b27211d56a5fd
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+        container.apparmor.security.beta.kubernetes.io/akhq: runtime/default
+      labels:
+        app.kubernetes.io/instance: my-akhq
+        app.kubernetes.io/name: akhq
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - env: null
+        image: tchiotludo/akhq@sha256:<digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health
+            port: management
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 5
+        name: akhq
+        ports:
+        - containerPort: 8080
+          name: http
+          protocol: TCP
+        - containerPort: 28081
+          name: management
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health
+            port: management
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 5
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+        volumeMounts:
+        - mountPath: /app/application.yml
+          name: config
+          subPath: application.yml
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10000
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: default
+      volumes:
+      - configMap:
+          name: my-akhq
+        name: config

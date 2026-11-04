@@ -1,0 +1,176 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations: null
+  labels:
+    app.kubernetes.io/instance: my-kratos
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: kratos
+    app.kubernetes.io/version: v1.2.0
+    helm.sh/chart: kratos-0.47.0
+  name: my-kratos
+  namespace: custom-namespace
+spec:
+  progressDeadlineSeconds: 3600
+  replicas: 1
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-kratos
+      app.kubernetes.io/name: kratos
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        checksum/kratos-config: f7f08e4f118757844ae21a24ce4a8a8cb40149d87bd7ef7a56473432dd2e4e37
+        checksum/kratos-secrets: cef7fbc230775227e7b3a5d7a7dac483e6015c6ba48496225a7febe38642f592
+        checksum/kratos-templates: 01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
+      labels:
+        app.kubernetes.io/instance: my-kratos
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: kratos
+        app.kubernetes.io/version: v1.2.0
+        helm.sh/chart: kratos-0.47.0
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - image: oryd/kratos@sha256:abc123def456
+        imagePullPolicy: Always
+        name: kratos
+        args:
+        - serve
+        - all
+        - --config
+        - /etc/config/kratos.yaml
+        command:
+        - kratos
+        env:
+        - name: SECRETS_DEFAULT
+          valueFrom:
+            secretKeyRef:
+              key: secretsDefault
+              name: my-kratos
+              optional: true
+        - name: SECRETS_COOKIE
+          valueFrom:
+            secretKeyRef:
+              key: secretsCookie
+              name: my-kratos
+              optional: true
+        - name: SECRETS_CIPHER
+          valueFrom:
+            secretKeyRef:
+              key: secretsCipher
+              name: my-kratos
+              optional: true
+        volumeMounts:
+        - mountPath: /etc/config
+          name: kratos-config-volume
+          readOnly: true
+        - mountPath: /etc/secrets/secretsDefault
+          name: secrets-default-volume
+          readOnly: true
+          subPath: secretsDefault
+        - mountPath: /etc/secrets/secretsCookie
+          name: secrets-cookie-volume
+          readOnly: true
+          subPath: secretsCookie
+        - mountPath: /etc/secrets/secretsCipher
+          name: secrets-cipher-volume
+          readOnly: true
+          subPath: secretsCipher
+        ports:
+        - containerPort: 4434
+          name: http-admin
+          protocol: TCP
+        - containerPort: 4433
+          name: http-public
+          protocol: TCP
+        livenessProbe:
+          failureThreshold: 5
+          httpGet:
+            httpHeaders:
+            - name: Host
+              value: 127.0.0.1
+            path: /admin/health/alive
+            port: 4434
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        readinessProbe:
+          failureThreshold: 5
+          httpGet:
+            httpHeaders:
+            - name: Host
+              value: 127.0.0.1
+            path: /admin/health/ready
+            port: 4434
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        startupProbe:
+          failureThreshold: 60
+          httpGet:
+            httpHeaders:
+            - name: Host
+              value: 127.0.0.1
+            path: /admin/health/ready
+            port: 4434
+          periodSeconds: 1
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: true
+          runAsGroup: 65534
+          runAsNonRoot: true
+          runAsUser: 65534
+          seLinuxOptions:
+            level: s0:c123,c456
+          seccompProfile:
+            type: RuntimeDefault
+      securityContext:
+        fsGroup: 65534
+        fsGroupChangePolicy: OnRootMismatch
+        runAsGroup: 65534
+        runAsNonRoot: true
+        runAsUser: 65534
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: my-kratos
+      terminationGracePeriodSeconds: 60
+      volumes:
+      - configMap:
+          name: my-kratos-config
+        name: kratos-config-volume
+      - name: secrets-default-volume
+        secret:
+          items:
+          - key: secretsDefault
+            path: secretsDefault
+          secretName: my-kratos
+      - name: secrets-cookie-volume
+        secret:
+          items:
+          - key: secretsCookie
+            path: secretsCookie
+          secretName: my-kratos
+      - name: secrets-cipher-volume
+        secret:
+          items:
+          - key: secretsCipher
+            path: secretsCipher
+          secretName: my-kratos

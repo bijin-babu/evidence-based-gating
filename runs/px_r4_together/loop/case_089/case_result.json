@@ -1,0 +1,41 @@
+{
+  "case": 89,
+  "condition": "iterative",
+  "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_089/rounds/round_3.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-sentry-sentry-redis-master"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 1,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 1,
+  "llm_calls": 1,
+  "decision": "DEFER",
+  "output_unchanged": true,
+  "findings_start": {
+    "checkov": 1,
+    "kics": 8,
+    "kubescape": 12
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 8,
+    "kubescape": 12
+  },
+  "no_scanner_worse": true,
+  "seconds": 110.7,
+  "llm_seconds": [
+    31.1
+  ],
+  "llm_seconds_total": 31.1,
+  "folder": "loop"
+}

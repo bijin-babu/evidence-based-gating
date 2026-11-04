@@ -1,0 +1,417 @@
+[
+  {
+    "case": 2,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_002/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 4,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_004/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 5,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_005/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 7,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_007/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 10,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_010/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 11,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_011/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 13,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_013/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 14,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_014/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 17,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_017/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 19,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_019/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 20,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_020/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 22,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_022/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 23,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_023/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 25,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_025/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 26,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_026/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 27,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_027/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 28,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_028/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 29,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_029/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 30,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_030/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 32,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_032/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 33,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_033/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 34,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_034/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 35,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_035/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 37,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_037/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 41,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_041/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 42,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_042/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 45,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_045/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 46,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_046/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 50,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_050/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 51,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_051/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 52,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_052/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 55,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_055/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 58,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_058/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 60,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_060/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 61,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_061/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 64,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_064/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 65,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_065/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 69,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_069/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 73,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_073/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 74,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_074/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 81,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_081/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 83,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_083/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 86,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_086/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 89,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_089/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 90,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_090/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 92,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_092/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 93,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_093/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 94,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_094/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 99,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_099/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 103,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_103/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 104,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_104/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 105,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_105/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 106,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_106/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 107,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_107/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 108,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_108/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 109,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_109/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 110,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_110/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 111,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_111/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 112,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_112/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 113,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_113/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 114,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_114/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 117,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_117/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 118,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_118/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 119,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_119/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 122,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_122/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 123,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_123/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 125,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_125/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 127,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_127/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 129,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_129/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 132,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_132/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 133,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_133/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 134,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_134/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 136,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_136/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 138,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_138/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 139,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_139/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 140,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_140/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 141,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_141/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 142,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_142/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 144,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_144/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 145,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_145/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 146,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_146/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 148,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_148/rounds/round_3.yaml",
+    "configuration_index": 0
+  },
+  {
+    "case": 150,
+    "dataset_file": "/home/ubuntu/research/gate_kit/runs/px_large_together/loop/case_150/rounds/round_3.yaml",
+    "configuration_index": 0
+  }
+]

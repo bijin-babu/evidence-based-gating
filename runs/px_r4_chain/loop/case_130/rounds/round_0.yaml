@@ -1,0 +1,83 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  annotations:
+    helm.sh/hook: pre-upgrade
+    helm.sh/hook-delete-policy: hook-succeeded,before-hook-creation
+    helm.sh/hook-weight: '20'
+  labels:
+    app: secrets-store-csi-driver
+    app.kubernetes.io/instance: my-secrets-store-csi-driver
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: secrets-store-csi-driver
+    app.kubernetes.io/version: 1.4.5
+    helm.sh/chart: secrets-store-csi-driver-1.4.5
+  name: secrets-store-csi-driver-keep-crds
+  namespace: non-default-namespace
+spec:
+  backoffLimit: 3
+  template:
+    metadata:
+      labels:
+        app: secrets-store-csi-driver
+        app.kubernetes.io/instance: my-secrets-store-csi-driver
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: secrets-store-csi-driver
+        app.kubernetes.io/version: 1.4.5
+        helm.sh/chart: secrets-store-csi-driver-1.4.5
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - patch
+        - crd
+        - secretproviderclasses.secrets-store.csi.x-k8s.io
+        - secretproviderclasspodstatuses.secrets-store.csi.x-k8s.io
+        - -p
+        - '{"metadata":{"annotations": {"helm.sh/resource-policy": "keep"}}}'
+        image: registry.k8s.io/csi-secrets-store/driver-crds@sha256:<image_digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        name: crds-keep
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        resources:
+          limits:
+            cpu: 200m
+            memory: 256Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+          seLinuxOptions:
+            level: sandbox
+          seccompProfile:
+            type: RuntimeDefault
+      nodeSelector:
+        kubernetes.io/os: linux
+      restartPolicy: Never
+      securityContext:
+        runAsUser: 10001
+        seLinuxOptions:
+          level: sandbox
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: my-secrets-store-csi-driver-keep-crds
+      tolerations:
+      - operator: Exists
