@@ -1,0 +1,11 @@
+condition,case,kind,name,original,original_detail,repaired,repaired_detail,verdict
+together,case_085,Deployment,my-victoria-metrics-agent,not_running,"ContainersNotReady,Error",not_running,"ContainerCreating,ContainersNotReady",same
+together,case_049,Deployment,my-edge-stack,not_running,"ContainersNotInitialized,ContainersNotReady,PodInitializing",apply_failed,"Error from server (BadRequest): error when creating ""/tmp/tmp0q287hxu.yaml"": Deployment in version ""v1"" cannot be handled as a Deployment: strict decoding error: unknown field ""spec.topologySpreadCons",repaired_worse
+together,case_101,Deployment,my-lgtm-distributed-tempo-querier,not_running,"ContainersNotReady,CrashLoopBackOff",not_running,"ContainersNotReady,InvalidImageName",same
+together,case_015,ServiceAccount,my-okteto-okteto-nginx,applied,,applied,,same
+together,case_021,Deployment,my-goldilocks-dashboard,running,,not_running,"ContainersNotReady,ImagePullBackOff",repaired_worse
+chain,case_126,ServiceAccount,argocd-notifications-controller,applied,,applied,,same
+chain,case_070,ServiceAccount,my-keycloakx,applied,,applied,,same
+chain,case_009,Deployment,my-mimir-distributed-ruler,not_running,"ContainersNotReady,CrashLoopBackOff",not_running,Failed,same
+chain,case_049,Deployment,my-edge-stack,not_running,"ContainersNotInitialized,ContainersNotReady,PodInitializing",not_running,"ContainersNotInitialized,ContainersNotReady,ImagePullBackOff,PodInitializing,Unschedulable",same
+chain,case_080,ServiceAccount,my-lgtm-distributed-loki,applied,,applied,,same
