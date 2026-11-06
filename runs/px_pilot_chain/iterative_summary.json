@@ -1,0 +1,362 @@
+[
+  {
+    "case": 1,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/cert-manager_cert-manager.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "ServiceAccount",
+      "name": "my-cert-manager-cainjector"
+    },
+    "feedback": "chain",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 2,
+    "llm_calls": 3,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 2,
+      "kubescape": 0
+    },
+    "findings_end": {
+      "checkov": 0,
+      "kics": 1,
+      "kubescape": 0
+    },
+    "no_scanner_worse": true,
+    "seconds": 234.3
+  },
+  {
+    "case": 2,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/ingress-nginx_ingress-nginx.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "ServiceAccount",
+      "name": "my-ingress-nginx"
+    },
+    "feedback": "chain",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 2,
+    "llm_calls": 3,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 2,
+      "kubescape": 0
+    },
+    "findings_end": {
+      "checkov": 0,
+      "kics": 1,
+      "kubescape": 0
+    },
+    "no_scanner_worse": true,
+    "seconds": 238.0
+  },
+  {
+    "case": 3,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/argo_argo-cd.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "ServiceAccount",
+      "name": "argocd-application-controller"
+    },
+    "feedback": "chain",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 2,
+    "llm_calls": 3,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 2,
+      "kubescape": 0
+    },
+    "findings_end": {
+      "checkov": 0,
+      "kics": 1,
+      "kubescape": 0
+    },
+    "no_scanner_worse": true,
+    "seconds": 235.0
+  },
+  {
+    "case": 4,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/prometheus-community_prometheus.yaml",
+    "configuration_index": 0,
+    "resource": {
+      "kind": "ServiceAccount",
+      "name": "my-prometheus-alertmanager"
+    },
+    "feedback": "chain",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 2,
+    "llm_calls": 3,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 2,
+      "kubescape": 0
+    },
+    "findings_end": {
+      "checkov": 0,
+      "kics": 1,
+      "kubescape": 0
+    },
+    "no_scanner_worse": true,
+    "seconds": 233.5
+  },
+  {
+    "case": 5,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/grafana_grafana.yaml",
+    "configuration_index": 8,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-grafana"
+    },
+    "feedback": "chain",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 3,
+    "llm_calls": 9,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 12,
+      "kics": 16,
+      "kubescape": 19
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 5,
+      "kubescape": 7
+    },
+    "no_scanner_worse": true,
+    "seconds": 781.4
+  },
+  {
+    "case": 6,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/bitnami_postgresql.yaml",
+    "configuration_index": 6,
+    "resource": {
+      "kind": "StatefulSet",
+      "name": "my-postgresql"
+    },
+    "feedback": "chain",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 3,
+    "llm_calls": 9,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 6,
+      "kics": 12,
+      "kubescape": 8
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 6,
+      "kubescape": 6
+    },
+    "no_scanner_worse": true,
+    "seconds": 839.8
+  },
+  {
+    "case": 7,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/k8s-dashboard_kubernetes-dashboard.yaml",
+    "configuration_index": 13,
+    "resource": {
+      "kind": "Service",
+      "name": "my-kubernetes-dashboard-kong-manager"
+    },
+    "feedback": "chain",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "converged_stable",
+    "iterations": 2,
+    "llm_calls": 5,
+    "decision": "ACCEPT",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 1,
+      "kics": 4,
+      "kubescape": 1
+    },
+    "findings_end": {
+      "checkov": 0,
+      "kics": 2,
+      "kubescape": 1
+    },
+    "no_scanner_worse": true,
+    "seconds": 373.7
+  },
+  {
+    "case": 8,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/traefik_traefik.yaml",
+    "configuration_index": 4,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-traefik"
+    },
+    "feedback": "chain",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 3,
+    "llm_calls": 9,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 10,
+      "kics": 11,
+      "kubescape": 19
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 3,
+      "kubescape": 7
+    },
+    "no_scanner_worse": true,
+    "seconds": 783.3
+  },
+  {
+    "case": 9,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/metrics-server_metrics-server.yaml",
+    "configuration_index": 7,
+    "resource": {
+      "kind": "Deployment",
+      "name": "my-metrics-server"
+    },
+    "feedback": "chain",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 3,
+    "llm_calls": 9,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 9,
+      "kics": 11,
+      "kubescape": 15
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 3,
+      "kubescape": 8
+    },
+    "no_scanner_worse": true,
+    "seconds": 731.0
+  },
+  {
+    "case": 10,
+    "condition": "iterative",
+    "dataset_file": "fetch_artifacthub/assets/jenkinsci_jenkins.yaml",
+    "configuration_index": 11,
+    "resource": {
+      "kind": "StatefulSet",
+      "name": "my-jenkins"
+    },
+    "feedback": "chain",
+    "model": "pixtral-large",
+    "temperature": 0.5,
+    "max_iter": 3,
+    "scanners": [
+      "checkov",
+      "kics",
+      "kubescape"
+    ],
+    "status": "not_converged",
+    "iterations": 3,
+    "llm_calls": 9,
+    "decision": "DEFER",
+    "output_unchanged": false,
+    "findings_start": {
+      "checkov": 13,
+      "kics": 19,
+      "kubescape": 22
+    },
+    "findings_end": {
+      "checkov": 1,
+      "kics": 5,
+      "kubescape": 7
+    },
+    "no_scanner_worse": true,
+    "seconds": 947.3
+  }
+]

@@ -23,3 +23,33 @@ KeyError: 'name'
 checkov_only rounds scored Mon Nov  2 02:03:57 UTC 2026
 together rounds scored Mon Nov  2 04:30:15 UTC 2026
 chain rounds scored Mon Nov  2 06:56:52 UTC 2026
+[main deabd16] Add evaluation results for the 150-resource run
+ 25 files changed, 3728 insertions(+)
+ create mode 100644 runs/px_large_baseline_eval_cases.csv
+ create mode 100644 runs/px_large_baseline_eval_log.txt
+ create mode 100644 runs/px_large_baseline_eval_summary.json
+ create mode 100644 runs/px_large_chain_comparison.json
+ create mode 100644 runs/px_large_chain_comparison.txt
+ create mode 100644 runs/px_large_chain_eval_cases.csv
+ create mode 100644 runs/px_large_chain_eval_log.txt
+ create mode 100644 runs/px_large_chain_eval_summary.json
+ create mode 100644 runs/px_large_chain_rounds.csv
+ create mode 100644 runs/px_large_chain_rounds_log.txt
+ create mode 100644 runs/px_large_checkov_only_comparison.json
+ create mode 100644 runs/px_large_checkov_only_comparison.txt
+ create mode 100644 runs/px_large_checkov_only_eval_cases.csv
+ create mode 100644 runs/px_large_checkov_only_eval_log.txt
+ create mode 100644 runs/px_large_checkov_only_eval_summary.json
+ create mode 100644 runs/px_large_checkov_only_rounds_log.txt
+ create mode 100644 runs/px_large_eval_run.txt
+ create mode 100644 runs/px_large_timing.txt
+ create mode 100644 runs/px_large_together_comparison.json
+ create mode 100644 runs/px_large_together_comparison.txt
+ create mode 100644 runs/px_large_together_eval_cases.csv
+ create mode 100644 runs/px_large_together_eval_log.txt
+ create mode 100644 runs/px_large_together_eval_summary.json
+ create mode 100644 runs/px_large_together_rounds.csv
+ create mode 100644 runs/px_large_together_rounds_log.txt
+To https://github.com/bijin-babu/evidence-based-gating.git
+   7f8ea4e..deabd16  main -> main
+EVAL FINISHED Mon Nov  2 06:56:54 UTC 2026

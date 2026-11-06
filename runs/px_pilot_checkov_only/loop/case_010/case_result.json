@@ -1,0 +1,31 @@
+{
+  "case": 10,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/jenkinsci_jenkins.yaml",
+  "configuration_index": 11,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-jenkins"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 13
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 324.9,
+  "folder": "loop"
+}

@@ -1,0 +1,20 @@
+{
+  "case": 4,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/prometheus-community_prometheus.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "ServiceAccount",
+    "name": "my-prometheus-alertmanager"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": true,
+  "status": "completed",
+  "seconds": 75.7,
+  "initial_failed": 1,
+  "final_failed": 0
+}

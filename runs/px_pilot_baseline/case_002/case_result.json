@@ -1,0 +1,20 @@
+{
+  "case": 2,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/ingress-nginx_ingress-nginx.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "ServiceAccount",
+    "name": "my-ingress-nginx"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": true,
+  "status": "completed",
+  "seconds": 74.3,
+  "initial_failed": 1,
+  "final_failed": 0
+}
