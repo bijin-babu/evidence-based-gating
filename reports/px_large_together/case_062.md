@@ -1,0 +1,501 @@
+# case_062 · StatefulSet `my-zookeeper`
+*px_large_together · proposed repair from loop/*
+
+## Decision
+
+| Gate | Decision | Why |
+|---|---|---|
+| v1 (scanner evidence) | **ACCEPT** | loop converged_stable; file changed: True; no scanner worse: True |
+| v2 (+ preservation) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 container image changed: $.spec.template.spec.containers[0].image |
+
+## Findings per scanner
+
+| Scanner | Before | After |
+|---|---|---|
+| checkov | 5 | 1 |
+| kics | 10 | 6 |
+| kubescape | 7 | 6 |
+
+## Rounds
+
+| Round | Findings (total) | Per scanner | YAML changed |
+|---|---|---|---|
+| 0 | 22 | checkov 5, kics 10, kubescape 7 | False |
+| 1 | 13 | checkov 1, kics 6, kubescape 6 | True |
+| 2 | 13 | checkov 1, kics 6, kubescape 6 | False |
+
+## What changed
+
+| Path | Type |
+|---|---|
+| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.containers[0].imagePullPolicy` | security setting |
+| `$.spec.template.spec.containers[0].securityContext.runAsUser` | security setting |
+| `$.spec.template.spec.securityContext.runAsUser` | security setting |
+
+## Full change (original → proposed)
+
+```diff
+--- original.yaml
++++ proposed.yaml
+@@ -2,7 +2,6 @@
+ kind: StatefulSet
+ metadata:
+-  name: my-zookeeper
+-  namespace: default
+   labels:
++    app.kubernetes.io/component: zookeeper
+     app.kubernetes.io/instance: my-zookeeper
+     app.kubernetes.io/managed-by: Helm
+@@ -10,23 +9,22 @@
+     app.kubernetes.io/version: 3.9.2
+     helm.sh/chart: zookeeper-13.4.12
+-    app.kubernetes.io/component: zookeeper
+     role: zookeeper
++  name: my-zookeeper
++  namespace: my-namespace
+ spec:
++  podManagementPolicy: Parallel
+   replicas: 1
+   revisionHistoryLimit: 10
+-  podManagementPolicy: Parallel
+   selector:
+     matchLabels:
++      app.kubernetes.io/component: zookeeper
+       app.kubernetes.io/instance: my-zookeeper
+       app.kubernetes.io/name: zookeeper
+-      app.kubernetes.io/component: zookeeper
+   serviceName: my-zookeeper-headless
+-  updateStrategy:
+-    rollingUpdate: {}
+-    type: RollingUpdate
+   template:
+     metadata:
+       annotations: null
+       labels:
++        app.kubernetes.io/component: zookeeper
+         app.kubernetes.io/instance: my-zookeeper
+         app.kubernetes.io/managed-by: Helm
+@@ -34,10 +32,7 @@
+         app.kubernetes.io/version: 3.9.2
+         helm.sh/chart: zookeeper-13.4.12
+-        app.kubernetes.io/component: zookeeper
+     spec:
+-      enableServiceLinks: true
+-      serviceAccountName: my-zookeeper
+-      automountServiceAccountToken: false
+       affinity:
++        nodeAffinity: null
+         podAffinity: null
+         podAntiAffinity:
+@@ -46,44 +41,13 @@
+               labelSelector:
+                 matchLabels:
++                  app.kubernetes.io/component: zookeeper
+                   app.kubernetes.io/instance: my-zookeeper
+                   app.kubernetes.io/name: zookeeper
+-                  app.kubernetes.io/component: zookeeper
+               topologyKey: kubernetes.io/hostname
+             weight: 1
+-        nodeAffinity: null
+-      securityContext:
+-        fsGroup: 1001
+-        fsGroupChangePolicy: Always
+-        supplementalGroups: []
+-        sysctls: []
+-      initContainers: null
++      automountServiceAccountToken: false
+       containers:
+-      - name: zookeeper
+-        image: docker.io/bitnami/zookeeper:3.9.2-debian-12-r12
+-        imagePullPolicy: IfNotPresent
+-        securityContext:
+-          allowPrivilegeEscalation: false
+-          capabilities:
+-            drop:
+-            - ALL
+-          privileged: false
+-          readOnlyRootFilesystem: true
+-          runAsGroup: 1001
+-          runAsNonRoot: true
+-          runAsUser: 1001
+-          seLinuxOptions: {}
+-          seccompProfile:
+-            type: RuntimeDefault
+-        command:
++      - command:
+         - /scripts/setup.sh
+-        resources:
+-          limits:
+-            cpu: 375m
+-            ephemeral-storage: 2Gi
+-            memory: 384Mi
+-          requests:
+-            cpu: 250m
+-            ephemeral-storage: 50Mi
+-            memory: 256Mi
+         env:
+         - name: BITNAMI_DEBUG
+@@ -134,10 +98,12 @@
+         - name: ZOO_ADMIN_SERVER_PORT_NUMBER
+           value: '8080'
+-        ports:
+-        - name: client
+-          containerPort: 2181
+-        - name: http-admin
+-          containerPort: 8080
++        image: docker.io/bitnami/zookeeper@sha256:d64d3505b0d6450ec4c40216ba64327c1d1b802a18718d7a8b254e1c8cf7844b
++        imagePullPolicy: Always
+         livenessProbe:
++          exec:
++            command:
++            - /bin/bash
++            - -ec
++            - ZOO_HC_TIMEOUT=3 /opt/bitnami/scripts/zookeeper/healthcheck.sh
+           failureThreshold: 6
+           initialDelaySeconds: 30
+@@ -145,10 +111,16 @@
+           successThreshold: 1
+           timeoutSeconds: 5
++        name: zookeeper
++        ports:
++        - containerPort: 2181
++          name: client
++        - containerPort: 8080
++          name: http-admin
++        readinessProbe:
+           exec:
+             command:
+             - /bin/bash
+             - -ec
+-            - ZOO_HC_TIMEOUT=3 /opt/bitnami/scripts/zookeeper/healthcheck.sh
+-        readinessProbe:
++            - ZOO_HC_TIMEOUT=2 /opt/bitnami/scripts/zookeeper/healthcheck.sh
+           failureThreshold: 6
+           initialDelaySeconds: 5
+@@ -156,31 +128,60 @@
+           successThreshold: 1
+           timeoutSeconds: 5
+-          exec:
+-            command:
+-            - /bin/bash
+-            - -ec
+-            - ZOO_HC_TIMEOUT=2 /opt/bitnami/scripts/zookeeper/healthcheck.sh
++        resources:
++          limits:
++            cpu: 375m
++            ephemeral-storage: 2Gi
++            memory: 384Mi
++          requests:
++            cpu: 250m
++            ephemeral-storage: 50Mi
++            memory: 256Mi
++        securityContext:
++          allowPrivilegeEscalation: false
++          capabilities:
++            drop:
++            - ALL
++          privileged: false
++          readOnlyRootFilesystem: true
++          runAsGroup: 1001
++          runAsNonRoot: true
++          runAsUser: 10001
++          seLinuxOptions: {}
++          seccompProfile:
++            type: RuntimeDefault
+         volumeMounts:
+-        - name: empty-dir
+-          mountPath: /tmp
++        - mountPath: /tmp
++          name: empty-dir
+           subPath: tmp-dir
+-        - name: empty-dir
+-          mountPath: /opt/bitnami/zookeeper/conf
++        - mountPath: /opt/bitnami/zookeeper/conf
++          name: empty-dir
+           subPath: app-conf-dir
+-        - name: empty-dir
+-          mountPath: /opt/bitnami/zookeeper/logs
++        - mountPath: /opt/bitnami/zookeeper/logs
++          name: empty-dir
+           subPath: app-logs-dir
+-        - name: scripts
+-          mountPath: /scripts/setup.sh
++        - mountPath: /scripts/setup.sh
++          name: scripts
+           subPath: setup.sh
+-        - name: data
+-          mountPath: /bitnami/zookeeper
++        - mountPath: /bitnami/zookeeper
++          name: data
++      enableServiceLinks: true
++      initContainers: null
++      securityContext:
++        fsGroup: 1001
++        fsGroupChangePolicy: Always
++        runAsUser: 10001
++        supplementalGroups: []
++        sysctls: []
++      serviceAccountName: my-zookeeper
+       volumes:
+-      - name: empty-dir
+-        emptyDir: {}
+-      - name: scripts
+-        configMap:
++      - emptyDir: {}
++        name: empty-dir
++      - configMap:
++          defaultMode: 493
+           name: my-zookeeper-scripts
+-          defaultMode: 493
++        name: scripts
++  updateStrategy:
++    rollingUpdate: {}
++    type: RollingUpdate
+   volumeClaimTemplates:
+   - apiVersion: v1
+```
+
+## Change history, round by round
+
+<details><summary>round_0 → round_1</summary>
+
+```diff
+--- round_0
++++ round_1
+@@ -2,7 +2,6 @@
+ kind: StatefulSet
+ metadata:
+-  name: my-zookeeper
+-  namespace: default
+   labels:
++    app.kubernetes.io/component: zookeeper
+     app.kubernetes.io/instance: my-zookeeper
+     app.kubernetes.io/managed-by: Helm
+@@ -10,23 +9,22 @@
+     app.kubernetes.io/version: 3.9.2
+     helm.sh/chart: zookeeper-13.4.12
+-    app.kubernetes.io/component: zookeeper
+     role: zookeeper
++  name: my-zookeeper
++  namespace: my-namespace
+ spec:
++  podManagementPolicy: Parallel
+   replicas: 1
+   revisionHistoryLimit: 10
+-  podManagementPolicy: Parallel
+   selector:
+     matchLabels:
++      app.kubernetes.io/component: zookeeper
+       app.kubernetes.io/instance: my-zookeeper
+       app.kubernetes.io/name: zookeeper
+-      app.kubernetes.io/component: zookeeper
+   serviceName: my-zookeeper-headless
+-  updateStrategy:
+-    rollingUpdate: {}
+-    type: RollingUpdate
+   template:
+     metadata:
+       annotations: null
+       labels:
++        app.kubernetes.io/component: zookeeper
+         app.kubernetes.io/instance: my-zookeeper
+         app.kubernetes.io/managed-by: Helm
+@@ -34,10 +32,7 @@
+         app.kubernetes.io/version: 3.9.2
+         helm.sh/chart: zookeeper-13.4.12
+-        app.kubernetes.io/component: zookeeper
+     spec:
+-      enableServiceLinks: true
+-      serviceAccountName: my-zookeeper
+-      automountServiceAccountToken: false
+       affinity:
++        nodeAffinity: null
+         podAffinity: null
+         podAntiAffinity:
+@@ -46,44 +41,13 @@
+               labelSelector:
+                 matchLabels:
++                  app.kubernetes.io/component: zookeeper
+                   app.kubernetes.io/instance: my-zookeeper
+                   app.kubernetes.io/name: zookeeper
+-                  app.kubernetes.io/component: zookeeper
+               topologyKey: kubernetes.io/hostname
+             weight: 1
+-        nodeAffinity: null
+-      securityContext:
+-        fsGroup: 1001
+-        fsGroupChangePolicy: Always
+-        supplementalGroups: []
+-        sysctls: []
+-      initContainers: null
++      automountServiceAccountToken: false
+       containers:
+-      - name: zookeeper
+-        image: docker.io/bitnami/zookeeper:3.9.2-debian-12-r12
+-        imagePullPolicy: IfNotPresent
+-        securityContext:
+-          allowPrivilegeEscalation: false
+-          capabilities:
+-            drop:
+-            - ALL
+-          privileged: false
+-          readOnlyRootFilesystem: true
+-          runAsGroup: 1001
+-          runAsNonRoot: true
+-          runAsUser: 1001
+-          seLinuxOptions: {}
+-          seccompProfile:
+-            type: RuntimeDefault
+-        command:
++      - command:
+         - /scripts/setup.sh
+-        resources:
+-          limits:
+-            cpu: 375m
+-            ephemeral-storage: 2Gi
+-            memory: 384Mi
+-          requests:
+-            cpu: 250m
+-            ephemeral-storage: 50Mi
+-            memory: 256Mi
+         env:
+         - name: BITNAMI_DEBUG
+@@ -134,10 +98,12 @@
+         - name: ZOO_ADMIN_SERVER_PORT_NUMBER
+           value: '8080'
+-        ports:
+-        - name: client
+-          containerPort: 2181
+-        - name: http-admin
+-          containerPort: 8080
++        image: docker.io/bitnami/zookeeper@sha256:d64d3505b0d6450ec4c40216ba64327c1d1b802a18718d7a8b254e1c8cf7844b
++        imagePullPolicy: Always
+         livenessProbe:
++          exec:
++            command:
++            - /bin/bash
++            - -ec
++            - ZOO_HC_TIMEOUT=3 /opt/bitnami/scripts/zookeeper/healthcheck.sh
+           failureThreshold: 6
+           initialDelaySeconds: 30
+@@ -145,10 +111,16 @@
+           successThreshold: 1
+           timeoutSeconds: 5
++        name: zookeeper
++        ports:
++        - containerPort: 2181
++          name: client
++        - containerPort: 8080
++          name: http-admin
++        readinessProbe:
+           exec:
+             command:
+             - /bin/bash
+             - -ec
+-            - ZOO_HC_TIMEOUT=3 /opt/bitnami/scripts/zookeeper/healthcheck.sh
+-        readinessProbe:
++            - ZOO_HC_TIMEOUT=2 /opt/bitnami/scripts/zookeeper/healthcheck.sh
+           failureThreshold: 6
+           initialDelaySeconds: 5
+@@ -156,31 +128,60 @@
+           successThreshold: 1
+           timeoutSeconds: 5
+-          exec:
+-            command:
+-            - /bin/bash
+-            - -ec
+-            - ZOO_HC_TIMEOUT=2 /opt/bitnami/scripts/zookeeper/healthcheck.sh
++        resources:
++          limits:
++            cpu: 375m
++            ephemeral-storage: 2Gi
++            memory: 384Mi
++          requests:
++            cpu: 250m
++            ephemeral-storage: 50Mi
++            memory: 256Mi
++        securityContext:
++          allowPrivilegeEscalation: false
++          capabilities:
++            drop:
++            - ALL
++          privileged: false
++          readOnlyRootFilesystem: true
++          runAsGroup: 1001
++          runAsNonRoot: true
++          runAsUser: 10001
++          seLinuxOptions: {}
++          seccompProfile:
++            type: RuntimeDefault
+         volumeMounts:
+-        - name: empty-dir
+-          mountPath: /tmp
++        - mountPath: /tmp
++          name: empty-dir
+           subPath: tmp-dir
+-        - name: empty-dir
+-          mountPath: /opt/bitnami/zookeeper/conf
++        - mountPath: /opt/bitnami/zookeeper/conf
++          name: empty-dir
+           subPath: app-conf-dir
+-        - name: empty-dir
+-          mountPath: /opt/bitnami/zookeeper/logs
++        - mountPath: /opt/bitnami/zookeeper/logs
++          name: empty-dir
+           subPath: app-logs-dir
+-        - name: scripts
+-          mountPath: /scripts/setup.sh
++        - mountPath: /scripts/setup.sh
++          name: scripts
+           subPath: setup.sh
+-        - name: data
+-          mountPath: /bitnami/zookeeper
++        - mountPath: /bitnami/zookeeper
++          name: data
++      enableServiceLinks: true
++      initContainers: null
++      securityContext:
++        fsGroup: 1001
++        fsGroupChangePolicy: Always
++        supplementalGroups: []
++        sysctls: []
++        runAsUser: 10001
++      serviceAccountName: my-zookeeper
+       volumes:
+-      - name: empty-dir
+-        emptyDir: {}
+-      - name: scripts
+-        configMap:
++      - emptyDir: {}
++        name: empty-dir
++      - configMap:
++          defaultMode: 493
+           name: my-zookeeper-scripts
+-          defaultMode: 493
++        name: scripts
++  updateStrategy:
++    rollingUpdate: {}
++    type: RollingUpdate
+   volumeClaimTemplates:
+   - apiVersion: v1
+```
+</details>
+
+<details><summary>round_1 → round_2</summary>
+
+```diff
+--- round_1
++++ round_2
+@@ -170,7 +170,7 @@
+         fsGroup: 1001
+         fsGroupChangePolicy: Always
++        runAsUser: 10001
+         supplementalGroups: []
+         sysctls: []
+-        runAsUser: 10001
+       serviceAccountName: my-zookeeper
+       volumes:
+```
+</details>

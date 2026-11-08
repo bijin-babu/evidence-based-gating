@@ -1,0 +1,66 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-kwatch
+  namespace: default
+  labels:
+    helm.sh/chart: kwatch-0.10.0
+    app.kubernetes.io/name: kwatch
+    app.kubernetes.io/instance: my-kwatch
+    app.kubernetes.io/version: v0.10.0
+    app.kubernetes.io/managed-by: Helm
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: kwatch
+      app.kubernetes.io/instance: my-kwatch
+  template:
+    metadata:
+      annotations:
+        checksum/config: f9b295a6f8b143e56c38e4b80e290f32cff26c2e0fde9abf71c90505cde664da
+      labels:
+        app.kubernetes.io/name: kwatch
+        app.kubernetes.io/instance: my-kwatch
+    spec:
+      serviceAccountName: my-kwatch
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: hello
+        image: busybox:1.36.1
+        imagePullPolicy: Always
+        command:
+        - sh
+        - -c
+        - echo Hello World && sleep 3600
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          privileged: false
+          runAsNonRoot: true
+          runAsUser: 10001
+          capabilities:
+            drop:
+            - ALL
+          seccompProfile:
+            type: RuntimeDefault
+        resources:
+          requests:
+            cpu: 10m
+            memory: 16Mi
+          limits:
+            cpu: 50m
+            memory: 32Mi
+        livenessProbe:
+          exec:
+            command:
+            - 'true'
+        readinessProbe:
+          exec:
+            command:
+            - 'true'

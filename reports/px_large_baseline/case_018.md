@@ -1,0 +1,38 @@
+# case_018 · ServiceAccount `my-prometheus-cloudwatch-exporter`
+*px_large_baseline · proposed repair from px_large_baseline/*
+
+## Decision
+
+| Gate | Decision | Why |
+|---|---|---|
+| v1 (scanner evidence) | **ACCEPT (baseline has no gate)** | loop completed; file changed: True; no scanner worse: None |
+| v2 (+ preservation) | **DEFER** | P1 namespace changed: $.metadata.namespace |
+
+## What changed
+
+| Path | Type |
+|---|---|
+| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
+
+## Full change (original → proposed)
+
+```diff
+--- original.yaml
++++ proposed.yaml
+@@ -1,11 +1,11 @@
+ apiVersion: v1
++automountServiceAccountToken: true
+ kind: ServiceAccount
+-automountServiceAccountToken: true
+ metadata:
+-  name: my-prometheus-cloudwatch-exporter
+-  namespace: default
+   labels:
+     app: prometheus-cloudwatch-exporter
+     chart: prometheus-cloudwatch-exporter-0.25.3
++    heritage: Helm
+     release: my-prometheus-cloudwatch-exporter
+-    heritage: Helm
++  name: my-prometheus-cloudwatch-exporter
++  namespace: prometheus
+```

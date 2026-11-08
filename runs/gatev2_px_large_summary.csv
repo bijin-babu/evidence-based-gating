@@ -1,0 +1,9 @@
+condition,gate,resources,findings,fixed,fixed_pct,deferred,accepted,harmful,harmful_pct,harmful_among_accepted_pct,safe_automated,harm_only_baseline,harm_only_this,mcnemar_p
+baseline,none,150,1871,1473,78.7,0,150,61,40.7,40.7,82,0,0,1.0
+baseline,v2*,150,1871,0,0.0,150,0,0,0.0,0.0,0,61,0,0.0
+checkov_only,v1,150,1871,1257,67.2,33,117,55,36.7,47.0,60,18,12,0.3616
+checkov_only,v2,150,1871,0,0.0,150,0,0,0.0,0.0,0,61,0,0.0
+together,v1,150,1871,597,31.9,84,66,29,19.3,43.9,36,38,6,0.0
+together,v2,150,1871,0,0.0,150,0,0,0.0,0.0,0,61,0,0.0
+chain,v1,150,1871,559,29.9,88,62,26,17.3,41.9,34,44,9,0.0
+chain,v2,150,1871,0,0.0,150,0,0,0.0,0.0,0,61,0,0.0

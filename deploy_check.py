@@ -158,6 +158,8 @@ def main():
     ap.add_argument("--n", type=int, default=10)
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--wait", type=int, default=180, help="seconds to wait for pods")
+    ap.add_argument("--gate", choices=["v1", "v2"], default="v1",
+                    help="v2: pick only repairs that gate v2 accepts (needs runs/gatev2_px_large_<cond>_cases.csv)")
     a = ap.parse_args()
 
     pool = []
@@ -166,9 +168,16 @@ def main():
             cr = json.load(open(cr_path))
             if cr.get("decision") == "ACCEPT" and not cr.get("output_unchanged"):
                 pool.append((cond, os.path.dirname(cr_path)))
+    if a.gate == "v2":
+        v2ok = set()
+        for cond in ("together", "chain"):
+            for r in csv.DictReader(open(f"runs/gatev2_px_large_{cond}_cases.csv")):
+                if r["v2_decision"] == "ACCEPT":
+                    v2ok.add((cond, r["case"]))
+        pool = [p for p in pool if (p[0], os.path.basename(p[1])) in v2ok]
     rnd = random.Random(a.seed)
     pick = [x for c in ("together", "chain") for x in rnd.sample([p for p in pool if p[0] == c], a.n // 2)]
-    print(f"accepted & changed: {len(pool)} resources; testing {len(pick)} (seed {a.seed})\n")
+    print(f"gate {a.gate} accepted & changed: {len(pool)} resources; testing {len(pick)} (seed {a.seed})\n")
 
     rows = []
     for i, (cond, d) in enumerate(pick, 1):
@@ -198,13 +207,14 @@ def main():
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     os.makedirs("runs", exist_ok=True)
-    with open("runs/deploy_check.csv", "w", newline="") as f:
+    out_csv = "runs/deploy_check.csv" if a.gate == "v1" else "runs/deploy_check_gatev2.csv"
+    with open(out_csv, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     from collections import Counter
     print("\nSUMMARY", dict(Counter(r["verdict"] for r in rows)))
     print("repaired runs or applies:", sum(r["repaired"] in ("running", "applied") for r in rows), "/", len(rows))
     print("original runs or applies:", sum(r["original"] in ("running", "applied") for r in rows), "/", len(rows))
-    print("saved runs/deploy_check.csv")
+    print("saved", out_csv)
 
 
 if __name__ == "__main__":

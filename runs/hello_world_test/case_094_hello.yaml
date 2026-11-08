@@ -1,0 +1,73 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-sentry-relay
+  labels:
+    app: my-sentry
+    chart: sentry-25.7.0
+    release: my-sentry
+    heritage: Helm
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+    meta.helm.sh/release-name: my-sentry
+    meta.helm.sh/release-namespace: default
+    helm.sh/hook: post-install,post-upgrade
+    helm.sh/hook-weight: '25'
+spec:
+  selector:
+    matchLabels:
+      app: my-sentry
+      release: my-sentry
+      role: relay
+  replicas: 1
+  revisionHistoryLimit: 10
+  template:
+    metadata:
+      annotations:
+        checksum/relay: 8074a66c015a8309dc9bdef7524b89bb223749847663f454012dba4e7ed06cc3
+        checksum/config.yaml: 3ea47406d7e6264babb4664d6016221d4409a6e110d5c923c37befec27d9d8ae
+      labels:
+        app: my-sentry
+        release: my-sentry
+        role: relay
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: hello
+        image: busybox:1.36.1
+        imagePullPolicy: Always
+        command:
+        - sh
+        - -c
+        - echo Hello World && sleep 3600
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          privileged: false
+          runAsNonRoot: true
+          runAsUser: 10001
+          capabilities:
+            drop:
+            - ALL
+          seccompProfile:
+            type: RuntimeDefault
+        resources:
+          requests:
+            cpu: 10m
+            memory: 16Mi
+          limits:
+            cpu: 50m
+            memory: 32Mi
+        livenessProbe:
+          exec:
+            command:
+            - 'true'
+        readinessProbe:
+          exec:
+            command:
+            - 'true'

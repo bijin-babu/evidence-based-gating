@@ -1,0 +1,312 @@
+# case_102 · Deployment `my-k8sgpt-operator-controller-manager`
+*px_large_together · proposed repair from loop/*
+
+## Decision
+
+| Gate | Decision | Why |
+|---|---|---|
+| v1 (scanner evidence) | **ACCEPT** | loop converged_stable; file changed: True; no scanner worse: True |
+| v2 (+ preservation) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 container image changed: $.spec.template.spec.containers[0].image, $.spec.template.spec.containers[1].image<br>P2 service-account token disabled, but the chart gives this ServiceAccount RBAC permissions |
+
+## Findings per scanner
+
+| Scanner | Before | After |
+|---|---|---|
+| checkov | 10 | 1 |
+| kics | 12 | 5 |
+| kubescape | 16 | 10 |
+
+## Rounds
+
+| Round | Findings (total) | Per scanner | YAML changed |
+|---|---|---|---|
+| 0 | 38 | checkov 10, kics 12, kubescape 16 | False |
+| 1 | 19 | checkov 2, kics 6, kubescape 11 | True |
+| 2 | 16 | checkov 1, kics 5, kubescape 10 | True |
+| 3 | 16 | checkov 1, kics 5, kubescape 10 | False |
+
+## What changed
+
+| Path | Type |
+|---|---|
+| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
+| `$.spec.template.metadata.annotations.seccomp.security.alpha.kubernetes.io/pod` | security setting |
+| `$.spec.template.spec.automountServiceAccountToken` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.containers[0].imagePullPolicy` | security setting |
+| `$.spec.template.spec.containers[0].livenessProbe` | security setting |
+| `$.spec.template.spec.containers[0].readinessProbe` | security setting |
+| `$.spec.template.spec.containers[0].securityContext.readOnlyRootFilesystem` | security setting |
+| `$.spec.template.spec.containers[1].image` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.containers[1].imagePullPolicy` | security setting |
+| `$.spec.template.spec.containers[1].securityContext.readOnlyRootFilesystem` | security setting |
+| `$.spec.template.spec.securityContext.runAsUser` | security setting |
+
+## Full change (original → proposed)
+
+```diff
+--- original.yaml
++++ proposed.yaml
+@@ -2,30 +2,32 @@
+ kind: Deployment
+ metadata:
+-  name: my-k8sgpt-operator-controller-manager
+   labels:
+     app.kubernetes.io/component: manager
+     app.kubernetes.io/created-by: k8sgpt-operator
++    app.kubernetes.io/instance: my-k8sgpt-operator
++    app.kubernetes.io/managed-by: Helm
++    app.kubernetes.io/name: k8sgpt-operator
+     app.kubernetes.io/part-of: k8sgpt-operator
++    app.kubernetes.io/version: 0.0.26
+     control-plane: controller-manager
+     helm.sh/chart: k8sgpt-operator-0.1.7
+-    app.kubernetes.io/name: k8sgpt-operator
+-    app.kubernetes.io/instance: my-k8sgpt-operator
+-    app.kubernetes.io/version: 0.0.26
+-    app.kubernetes.io/managed-by: Helm
++  name: my-k8sgpt-operator-controller-manager
++  namespace: k8sgpt-operator
+ spec:
+   replicas: 1
+   selector:
+     matchLabels:
++      app.kubernetes.io/instance: my-k8sgpt-operator
++      app.kubernetes.io/name: k8sgpt-operator
+       control-plane: controller-manager
+-      app.kubernetes.io/name: k8sgpt-operator
+-      app.kubernetes.io/instance: my-k8sgpt-operator
+   template:
+     metadata:
+-      labels:
+-        control-plane: controller-manager
+-        app.kubernetes.io/name: k8sgpt-operator
+-        app.kubernetes.io/instance: my-k8sgpt-operator
+       annotations:
+         kubectl.kubernetes.io/default-container: manager
++        seccomp.security.alpha.kubernetes.io/pod: runtime/default
++      labels:
++        app.kubernetes.io/instance: my-k8sgpt-operator
++        app.kubernetes.io/name: k8sgpt-operator
++        control-plane: controller-manager
+     spec:
+       affinity:
+@@ -45,4 +47,5 @@
+                 values:
+                 - linux
++      automountServiceAccountToken: false
+       containers:
+       - args:
+@@ -54,5 +57,12 @@
+         - name: KUBERNETES_CLUSTER_DOMAIN
+           value: cluster.local
+-        image: gcr.io/kubebuilder/kube-rbac-proxy:v0.16.0
++        image: gcr.io/kubebuilder/kube-rbac-proxy@sha256:abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
++        imagePullPolicy: Always
++        livenessProbe:
++          httpGet:
++            path: /healthz
++            port: 8443
++          initialDelaySeconds: 15
++          periodSeconds: 20
+         name: kube-rbac-proxy
+         ports:
+@@ -60,4 +70,10 @@
+           name: https
+           protocol: TCP
++        readinessProbe:
++          httpGet:
++            path: /healthz
++            port: 8443
++          initialDelaySeconds: 15
++          periodSeconds: 20
+         resources:
+           limits:
+@@ -72,4 +88,5 @@
+             drop:
+             - ALL
++          readOnlyRootFilesystem: true
+       - args:
+         - --health-probe-bind-address=:8081
+@@ -83,5 +100,6 @@
+         - name: OPERATOR_SINK_WEBHOOK_TIMEOUT_SECONDS
+           value: 30s
+-        image: ghcr.io/k8sgpt-ai/k8sgpt-operator:v0.1.7
++        image: ghcr.io/k8sgpt-ai/k8sgpt-operator@sha256:abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
++        imagePullPolicy: Always
+         livenessProbe:
+           httpGet:
+@@ -109,6 +127,8 @@
+             drop:
+             - ALL
++          readOnlyRootFilesystem: true
+       securityContext:
+         runAsNonRoot: true
++        runAsUser: 10001
+       serviceAccountName: my-k8sgpt-operator-controller-manager
+       terminationGracePeriodSeconds: 10
+```
+
+## Change history, round by round
+
+<details><summary>round_0 → round_1</summary>
+
+```diff
+--- round_0
++++ round_1
+@@ -2,30 +2,32 @@
+ kind: Deployment
+ metadata:
+-  name: my-k8sgpt-operator-controller-manager
+   labels:
+     app.kubernetes.io/component: manager
+     app.kubernetes.io/created-by: k8sgpt-operator
++    app.kubernetes.io/instance: my-k8sgpt-operator
++    app.kubernetes.io/managed-by: Helm
++    app.kubernetes.io/name: k8sgpt-operator
+     app.kubernetes.io/part-of: k8sgpt-operator
++    app.kubernetes.io/version: 0.0.26
+     control-plane: controller-manager
+     helm.sh/chart: k8sgpt-operator-0.1.7
+-    app.kubernetes.io/name: k8sgpt-operator
+-    app.kubernetes.io/instance: my-k8sgpt-operator
+-    app.kubernetes.io/version: 0.0.26
+-    app.kubernetes.io/managed-by: Helm
++  name: my-k8sgpt-operator-controller-manager
++  namespace: k8sgpt-operator
+ spec:
+   replicas: 1
+   selector:
+     matchLabels:
++      app.kubernetes.io/instance: my-k8sgpt-operator
++      app.kubernetes.io/name: k8sgpt-operator
+       control-plane: controller-manager
+-      app.kubernetes.io/name: k8sgpt-operator
+-      app.kubernetes.io/instance: my-k8sgpt-operator
+   template:
+     metadata:
+-      labels:
+-        control-plane: controller-manager
+-        app.kubernetes.io/name: k8sgpt-operator
+-        app.kubernetes.io/instance: my-k8sgpt-operator
+       annotations:
+         kubectl.kubernetes.io/default-container: manager
++        seccomp.security.alpha.kubernetes.io/pod: runtime/default
++      labels:
++        app.kubernetes.io/instance: my-k8sgpt-operator
++        app.kubernetes.io/name: k8sgpt-operator
++        control-plane: controller-manager
+     spec:
+       affinity:
+@@ -54,5 +56,5 @@
+         - name: KUBERNETES_CLUSTER_DOMAIN
+           value: cluster.local
+-        image: gcr.io/kubebuilder/kube-rbac-proxy:v0.16.0
++        image: gcr.io/kubebuilder/kube-rbac-proxy@sha256:abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
+         name: kube-rbac-proxy
+         ports:
+@@ -72,4 +74,12 @@
+             drop:
+             - ALL
++          readOnlyRootFilesystem: true
++        livenessProbe:
++          httpGet:
++            path: /healthz
++            port: 8443
++          initialDelaySeconds: 15
++          periodSeconds: 20
++        imagePullPolicy: Always
+       - args:
+         - --health-probe-bind-address=:8081
+@@ -83,5 +93,5 @@
+         - name: OPERATOR_SINK_WEBHOOK_TIMEOUT_SECONDS
+           value: 30s
+-        image: ghcr.io/k8sgpt-ai/k8sgpt-operator:v0.1.7
++        image: ghcr.io/k8sgpt-ai/k8sgpt-operator@sha256:abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
+         livenessProbe:
+           httpGet:
+@@ -109,6 +119,10 @@
+             drop:
+             - ALL
++          readOnlyRootFilesystem: true
++        imagePullPolicy: Always
+       securityContext:
+         runAsNonRoot: true
++        runAsUser: 10001
+       serviceAccountName: my-k8sgpt-operator-controller-manager
+       terminationGracePeriodSeconds: 10
++      automountServiceAccountToken: false
+```
+</details>
+
+<details><summary>round_1 → round_2</summary>
+
+```diff
+--- round_1
++++ round_2
+@@ -47,4 +47,5 @@
+                 values:
+                 - linux
++      automountServiceAccountToken: false
+       containers:
+       - args:
+@@ -57,4 +58,11 @@
+           value: cluster.local
+         image: gcr.io/kubebuilder/kube-rbac-proxy@sha256:abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
++        imagePullPolicy: Always
++        livenessProbe:
++          httpGet:
++            path: /healthz
++            port: 8443
++          initialDelaySeconds: 15
++          periodSeconds: 20
+         name: kube-rbac-proxy
+         ports:
+@@ -62,4 +70,10 @@
+           name: https
+           protocol: TCP
++        readinessProbe:
++          httpGet:
++            path: /healthz
++            port: 8443
++          initialDelaySeconds: 15
++          periodSeconds: 20
+         resources:
+           limits:
+@@ -75,11 +89,4 @@
+             - ALL
+           readOnlyRootFilesystem: true
+-        livenessProbe:
+-          httpGet:
+-            path: /healthz
+-            port: 8443
+-          initialDelaySeconds: 15
+-          periodSeconds: 20
+-        imagePullPolicy: Always
+       - args:
+         - --health-probe-bind-address=:8081
+@@ -94,4 +101,5 @@
+           value: 30s
+         image: ghcr.io/k8sgpt-ai/k8sgpt-operator@sha256:abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
++        imagePullPolicy: Always
+         livenessProbe:
+           httpGet:
+@@ -120,5 +128,4 @@
+             - ALL
+           readOnlyRootFilesystem: true
+-        imagePullPolicy: Always
+       securityContext:
+         runAsNonRoot: true
+@@ -126,3 +133,2 @@
+       serviceAccountName: my-k8sgpt-operator-controller-manager
+       terminationGracePeriodSeconds: 10
+-      automountServiceAccountToken: false
+```
+</details>
+
+<details><summary>round_2 → round_3</summary>
+
+```diff
+(no change)
+```
+</details>

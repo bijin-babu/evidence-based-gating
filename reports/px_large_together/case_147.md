@@ -1,0 +1,283 @@
+# case_147 · Deployment `my-rbac-manager`
+*px_large_together · proposed repair from loop/*
+
+## Decision
+
+| Gate | Decision | Why |
+|---|---|---|
+| v1 (scanner evidence) | **ACCEPT** | loop converged_stable; file changed: True; no scanner worse: True |
+| v2 (+ preservation) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 container image changed: $.spec.template.spec.containers[0].image<br>P2 service-account token disabled, but the chart gives this ServiceAccount RBAC permissions |
+
+## Findings per scanner
+
+| Scanner | Before | After |
+|---|---|---|
+| checkov | 6 | 1 |
+| kics | 8 | 5 |
+| kubescape | 13 | 10 |
+
+## Rounds
+
+| Round | Findings (total) | Per scanner | YAML changed |
+|---|---|---|---|
+| 0 | 27 | checkov 6, kics 8, kubescape 13 | False |
+| 1 | 16 | checkov 1, kics 5, kubescape 10 | True |
+| 2 | 16 | checkov 1, kics 5, kubescape 10 | True |
+| 3 | 16 | checkov 1, kics 5, kubescape 10 | False |
+
+## What changed
+
+| Path | Type |
+|---|---|
+| `$.metadata.annotations` | security setting |
+| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
+| `$.spec.template.metadata.annotations` | security setting |
+| `$.spec.template.spec.automountServiceAccountToken` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.containers[0].securityContext.runAsUser` | security setting |
+| `$.spec.template.spec.securityContext.runAsUser` | security setting |
+
+## Full change (original → proposed)
+
+```diff
+--- original.yaml
++++ proposed.yaml
+@@ -2,10 +2,13 @@
+ kind: Deployment
+ metadata:
+-  name: my-rbac-manager
++  annotations:
++    seccomp.security.alpha.kubernetes.io/pod: docker/default
+   labels:
+     app: rbac-manager
+     chart: rbac-manager-1.21.0
++    heritage: Helm
+     release: my-rbac-manager
+-    heritage: Helm
++  name: my-rbac-manager
++  namespace: rbac-manager
+ spec:
+   replicas: 1
+@@ -16,30 +19,42 @@
+   template:
+     metadata:
++      annotations:
++        seccomp.security.alpha.kubernetes.io/pod: docker/default
+       labels:
+         app: rbac-manager
+         release: my-rbac-manager
+     spec:
+-      serviceAccountName: my-rbac-manager
+-      securityContext: {}
++      automountServiceAccountToken: false
+       containers:
+-      - name: rbac-manager
+-        image: quay.io/reactiveops/rbac-manager:v1.9.0
++      - command:
++        - /rbac-manager
++        image: quay.io/reactiveops/rbac-manager@sha256:<IMAGE_DIGEST>
+         imagePullPolicy: Always
+-        command:
+-        - /rbac-manager
+-        readinessProbe:
++        livenessProbe:
+           httpGet:
+-            scheme: HTTP
+             path: /metrics
+             port: 8042
+-          initialDelaySeconds: 5
+-          timeoutSeconds: 3
+-          periodSeconds: 3
++            scheme: HTTP
++        name: rbac-manager
++        ports:
++        - containerPort: 8042
++          name: http-metrics
++          protocol: TCP
++        readinessProbe:
+           failureThreshold: 3
+-        livenessProbe:
+           httpGet:
+-            scheme: HTTP
+             path: /metrics
+             port: 8042
++            scheme: HTTP
++          initialDelaySeconds: 5
++          periodSeconds: 3
++          timeoutSeconds: 3
++        resources:
++          limits:
++            cpu: 100m
++            memory: 128Mi
++          requests:
++            cpu: 100m
++            memory: 128Mi
+         securityContext:
+           allowPrivilegeEscalation: false
+@@ -50,13 +65,6 @@
+           readOnlyRootFilesystem: true
+           runAsNonRoot: true
+-        ports:
+-        - name: http-metrics
+-          containerPort: 8042
+-          protocol: TCP
+-        resources:
+-          limits:
+-            cpu: 100m
+-            memory: 128Mi
+-          requests:
+-            cpu: 100m
+-            memory: 128Mi
++          runAsUser: 10000
++      securityContext:
++        runAsUser: 10000
++      serviceAccountName: my-rbac-manager
+```
+
+## Change history, round by round
+
+<details><summary>round_0 → round_1</summary>
+
+```diff
+--- round_0
++++ round_1
+@@ -2,10 +2,13 @@
+ kind: Deployment
+ metadata:
+-  name: my-rbac-manager
+   labels:
+     app: rbac-manager
+     chart: rbac-manager-1.21.0
++    heritage: Helm
+     release: my-rbac-manager
+-    heritage: Helm
++  name: my-rbac-manager
++  namespace: rbac-manager
++  annotations:
++    seccomp.security.alpha.kubernetes.io/pod: runtime/default
+ spec:
+   replicas: 1
+@@ -19,27 +22,41 @@
+         app: rbac-manager
+         release: my-rbac-manager
++      annotations:
++        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+     spec:
+-      serviceAccountName: my-rbac-manager
+-      securityContext: {}
++      automountServiceAccountToken: false
++      securityContext:
++        runAsUser: 10000
+       containers:
+-      - name: rbac-manager
+-        image: quay.io/reactiveops/rbac-manager:v1.9.0
++      - command:
++        - /rbac-manager
++        image: quay.io/reactiveops/rbac-manager@sha256:<IMAGE_DIGEST>
+         imagePullPolicy: Always
+-        command:
+-        - /rbac-manager
+-        readinessProbe:
++        livenessProbe:
+           httpGet:
+-            scheme: HTTP
+             path: /metrics
+             port: 8042
+-          initialDelaySeconds: 5
+-          timeoutSeconds: 3
+-          periodSeconds: 3
++            scheme: HTTP
++        name: rbac-manager
++        ports:
++        - containerPort: 8042
++          name: http-metrics
++          protocol: TCP
++        readinessProbe:
+           failureThreshold: 3
+-        livenessProbe:
+           httpGet:
+-            scheme: HTTP
+             path: /metrics
+             port: 8042
++            scheme: HTTP
++          initialDelaySeconds: 5
++          periodSeconds: 3
++          timeoutSeconds: 3
++        resources:
++          limits:
++            cpu: 100m
++            memory: 128Mi
++          requests:
++            cpu: 100m
++            memory: 128Mi
+         securityContext:
+           allowPrivilegeEscalation: false
+@@ -50,13 +67,4 @@
+           readOnlyRootFilesystem: true
+           runAsNonRoot: true
+-        ports:
+-        - name: http-metrics
+-          containerPort: 8042
+-          protocol: TCP
+-        resources:
+-          limits:
+-            cpu: 100m
+-            memory: 128Mi
+-          requests:
+-            cpu: 100m
+-            memory: 128Mi
++          runAsUser: 10000
++      serviceAccountName: my-rbac-manager
+```
+</details>
+
+<details><summary>round_1 → round_2</summary>
+
+```diff
+--- round_1
++++ round_2
+@@ -2,4 +2,6 @@
+ kind: Deployment
+ metadata:
++  annotations:
++    seccomp.security.alpha.kubernetes.io/pod: docker/default
+   labels:
+     app: rbac-manager
+@@ -9,6 +11,4 @@
+   name: my-rbac-manager
+   namespace: rbac-manager
+-  annotations:
+-    seccomp.security.alpha.kubernetes.io/pod: runtime/default
+ spec:
+   replicas: 1
+@@ -19,13 +19,11 @@
+   template:
+     metadata:
++      annotations:
++        seccomp.security.alpha.kubernetes.io/pod: docker/default
+       labels:
+         app: rbac-manager
+         release: my-rbac-manager
+-      annotations:
+-        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+     spec:
+       automountServiceAccountToken: false
+-      securityContext:
+-        runAsUser: 10000
+       containers:
+       - command:
+@@ -68,3 +66,5 @@
+           runAsNonRoot: true
+           runAsUser: 10000
++      securityContext:
++        runAsUser: 10000
+       serviceAccountName: my-rbac-manager
+```
+</details>
+
+<details><summary>round_2 → round_3</summary>
+
+```diff
+(no change)
+```
+</details>

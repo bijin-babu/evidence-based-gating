@@ -1,0 +1,79 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations: {}
+  labels:
+    helm.sh/chart: mimir-distributed-5.4.1
+    app.kubernetes.io/name: mimir
+    app.kubernetes.io/instance: my-mimir-distributed
+    app.kubernetes.io/component: overrides-exporter
+    app.kubernetes.io/version: 2.13.0
+    app.kubernetes.io/managed-by: Helm
+  name: my-mimir-distributed-overrides-exporter
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: mimir
+      app.kubernetes.io/instance: my-mimir-distributed
+      app.kubernetes.io/component: overrides-exporter
+  strategy:
+    rollingUpdate:
+      maxSurge: 15%
+      maxUnavailable: 0
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        helm.sh/chart: mimir-distributed-5.4.1
+        app.kubernetes.io/name: mimir
+        app.kubernetes.io/instance: my-mimir-distributed
+        app.kubernetes.io/version: 2.13.0
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/component: overrides-exporter
+      annotations:
+        checksum/config: 308b143a911048507e9f00e8a6a3a16d58c4c961d6c487b78ce14bc47acbefb7
+      namespace: default
+    spec:
+      serviceAccountName: my-mimir-distributed
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: hello
+        image: busybox:1.36.1
+        imagePullPolicy: Always
+        command:
+        - sh
+        - -c
+        - echo Hello World && sleep 3600
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          privileged: false
+          runAsNonRoot: true
+          runAsUser: 10001
+          capabilities:
+            drop:
+            - ALL
+          seccompProfile:
+            type: RuntimeDefault
+        resources:
+          requests:
+            cpu: 10m
+            memory: 16Mi
+          limits:
+            cpu: 50m
+            memory: 32Mi
+        livenessProbe:
+          exec:
+            command:
+            - 'true'
+        readinessProbe:
+          exec:
+            command:
+            - 'true'

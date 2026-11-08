@@ -1,0 +1,77 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: my-grafana-loki-promtail
+  namespace: default
+  labels:
+    app.kubernetes.io/instance: my-grafana-loki
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: grafana-loki
+    app.kubernetes.io/version: 3.1.1
+    helm.sh/chart: grafana-loki-4.6.15
+    app.kubernetes.io/part-of: grafana-loki
+    app.kubernetes.io/component: promtail
+spec:
+  updateStrategy:
+    rollingUpdate: null
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-grafana-loki
+      app.kubernetes.io/name: grafana-loki
+      app.kubernetes.io/part-of: grafana-loki
+      app.kubernetes.io/component: promtail
+  template:
+    metadata:
+      annotations:
+        checksum/config: 2dbfd7b51cb725154a33be138929f9aa3b132755bd8acf8053e25b201e122518
+      labels:
+        app.kubernetes.io/instance: my-grafana-loki
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: grafana-loki
+        app.kubernetes.io/version: 3.1.1
+        helm.sh/chart: grafana-loki-4.6.15
+        app.kubernetes.io/part-of: grafana-loki
+        app.kubernetes.io/component: promtail
+    spec:
+      serviceAccountName: my-grafana-loki-promtail
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: hello
+        image: busybox:1.36.1
+        imagePullPolicy: Always
+        command:
+        - sh
+        - -c
+        - echo Hello World && sleep 3600
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          privileged: false
+          runAsNonRoot: true
+          runAsUser: 10001
+          capabilities:
+            drop:
+            - ALL
+          seccompProfile:
+            type: RuntimeDefault
+        resources:
+          requests:
+            cpu: 10m
+            memory: 16Mi
+          limits:
+            cpu: 50m
+            memory: 32Mi
+        livenessProbe:
+          exec:
+            command:
+            - 'true'
+        readinessProbe:
+          exec:
+            command:
+            - 'true'
