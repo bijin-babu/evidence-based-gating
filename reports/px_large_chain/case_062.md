@@ -6,7 +6,7 @@
 | Gate | Decision | Why |
 |---|---|---|
 | v1 (scanner evidence) | **ACCEPT** | loop converged_stable; file changed: True; no scanner worse: True |
-| v2 (+ preservation) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 changed outside security settings: $.spec.template.spec.affinity.nodeAffinity, $.spec.template.spec.affinity.podAffinity<br>P1 environment variables changed/removed: $.spec.template.spec.containers[0].env[14].value<br>P1 container image changed: $.spec.template.spec.containers[0].image<br>P1 containers added/removed: $.spec.template.spec.initContainers |
+| v2 (+ preservation, standard level) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 changed outside security settings: $.spec.template.spec.affinity.nodeAffinity, $.spec.template.spec.affinity.podAffinity<br>P1 environment variables changed/removed: $.spec.template.spec.containers[0].env[14].value<br>P1 container image changed: $.spec.template.spec.containers[0].image<br>P1 containers added/removed: $.spec.template.spec.initContainers |
 
 ## Findings per scanner
 
@@ -29,15 +29,15 @@
 
 | Path | Type |
 |---|---|
-| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
+| `$.metadata.namespace` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.metadata.annotations` | security setting |
-| `$.spec.template.spec.affinity.nodeAffinity` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.affinity.podAffinity` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[14].value` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.affinity.nodeAffinity` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.affinity.podAffinity` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[14].value` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.containers[0].imagePullPolicy` | security setting |
 | `$.spec.template.spec.containers[0].securityContext.runAsUser` | security setting |
-| `$.spec.template.spec.initContainers` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.initContainers` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.securityContext.runAsUser` | security setting |
 
 ## Full change (original → proposed)

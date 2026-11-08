@@ -6,7 +6,7 @@
 | Gate | Decision | Why |
 |---|---|---|
 | v1 (scanner evidence) | **ACCEPT** | loop converged_stable; file changed: True; no scanner worse: True |
-| v2 (+ preservation) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 changed outside security settings: $.spec.tls[0].secretName |
+| v2 (+ preservation, standard level) | **DEFER** | P1 changed outside security settings: $.spec.tls[0].secretName |
 
 ## Findings per scanner
 
@@ -31,8 +31,8 @@
 |---|---|
 | `$.metadata.annotations.ingress.kubernetes.io/proxy-body-size` | security setting |
 | `$.metadata.annotations.ingress.kubernetes.io/ssl-redirect` | security setting |
-| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
-| `$.spec.tls[0].secretName` | ⚠️ **not a security setting – review** |
+| `$.metadata.namespace` | review: allowed at standard level (namespace / image tag / labels) |
+| `$.spec.tls[0].secretName` | ⚠️ **not a security setting – blocks gate v2** |
 
 ## Full change (original → proposed)
 

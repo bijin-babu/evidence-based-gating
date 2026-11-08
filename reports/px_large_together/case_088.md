@@ -6,7 +6,7 @@
 | Gate | Decision | Why |
 |---|---|---|
 | v1 (scanner evidence) | **ACCEPT** | loop converged_stable; file changed: True; no scanner worse: True |
-| v2 (+ preservation) | **DEFER** | P1 namespace changed: $.metadata.namespace |
+| v2 (+ preservation, standard level) | **ACCEPT** | only security settings changed |
 
 ## Findings per scanner
 
@@ -30,7 +30,7 @@
 | Path | Type |
 |---|---|
 | `$.automountServiceAccountToken` | security setting |
-| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
+| `$.metadata.namespace` | review: allowed at standard level (namespace / image tag / labels) |
 
 ## Full change (original → proposed)
 

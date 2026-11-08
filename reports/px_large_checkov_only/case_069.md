@@ -6,7 +6,7 @@
 | Gate | Decision | Why |
 |---|---|---|
 | v1 (scanner evidence) | **DEFER** | loop not_converged; file changed: True; no scanner worse: True |
-| v2 (+ preservation) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 labels changed: $.spec.template.metadata.labels.release<br>P1 changed outside security settings: $.spec.template.metadata.name<br>P1 environment variables changed/removed: $.spec.template.spec.containers[0].env.length, $.spec.template.spec.containers[0].env[5].name (+5 more)<br>P1 container image changed: $.spec.template.spec.containers[0].image, $.spec.template.spec.initContainers[0].image<br>P1 container command/args changed: $.spec.template.spec.initContainers[0].command[2] |
+| v2 (+ preservation, standard level) | **DEFER** | P1 labels changed: $.spec.template.metadata.labels.release<br>P1 changed outside security settings: $.spec.template.metadata.name<br>P1 environment variables changed/removed: $.spec.template.spec.containers[0].env.length, $.spec.template.spec.containers[0].env[5].name (+5 more)<br>P1 container image changed: $.spec.template.spec.containers[0].image, $.spec.template.spec.initContainers[0].image<br>P1 container command/args changed: $.spec.template.spec.initContainers[0].command[2] |
 
 ## Findings per scanner
 
@@ -27,18 +27,18 @@
 
 | Path | Type |
 |---|---|
-| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
-| `$.spec.template.metadata.labels.release` | ⚠️ **not a security setting – review** |
-| `$.spec.template.metadata.name` | ⚠️ **not a security setting – review** |
+| `$.metadata.namespace` | review: allowed at standard level (namespace / image tag / labels) |
+| `$.spec.template.metadata.labels.release` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.metadata.name` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.automountServiceAccountToken` | security setting |
-| `$.spec.template.spec.containers[0].env.length` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[5].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[5].value` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[5].valueFrom` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[6].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[6].value` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].envFrom` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.containers[0].env.length` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[5].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[5].value` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[5].valueFrom` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[6].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[6].value` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].envFrom` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.containers[0].imagePullPolicy` | security setting |
 | `$.spec.template.spec.containers[0].readinessProbe.exec.command.length` | security setting |
 | `$.spec.template.spec.containers[0].readinessProbe.exec.command[2]` | security setting |
@@ -47,8 +47,8 @@
 | `$.spec.template.spec.containers[0].securityContext.capabilities` | security setting |
 | `$.spec.template.spec.containers[0].securityContext.readOnlyRootFilesystem` | security setting |
 | `$.spec.template.spec.containers[0].securityContext.runAsUser` | security setting |
-| `$.spec.template.spec.initContainers[0].command[2]` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.initContainers[0].image` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.initContainers[0].command[2]` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.initContainers[0].image` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.initContainers[0].resources.limits` | security setting |
 | `$.spec.template.spec.initContainers[0].securityContext.allowPrivilegeEscalation` | security setting |
 | `$.spec.template.spec.initContainers[0].securityContext.capabilities` | security setting |

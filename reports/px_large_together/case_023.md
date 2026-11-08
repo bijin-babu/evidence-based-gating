@@ -6,7 +6,7 @@
 | Gate | Decision | Why |
 |---|---|---|
 | v1 (scanner evidence) | **DEFER** | loop not_converged; file changed: True; no scanner worse: True |
-| v2 (+ preservation) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 changed outside security settings: $.spec.template.metadata.namespace<br>P1 environment variables changed/removed: $.spec.template.spec.containers[0].envFrom.length, $.spec.template.spec.containers[0].envFrom[1].configMapRef (+1 more)<br>P1 container image changed: $.spec.template.spec.containers[0].image<br>P1 volume mounts changed/removed: $.spec.template.spec.containers[0].volumeMounts<br>P1 serviceAccountName changed: $.spec.template.spec.serviceAccountName<br>P1 volumes changed/removed: $.spec.template.spec.volumes |
+| v2 (+ preservation, standard level) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 changed outside security settings: $.spec.template.metadata.namespace<br>P1 environment variables changed/removed: $.spec.template.spec.containers[0].envFrom.length, $.spec.template.spec.containers[0].envFrom[1].configMapRef (+1 more)<br>P1 container image changed: $.spec.template.spec.containers[0].image<br>P1 volume mounts changed/removed: $.spec.template.spec.containers[0].volumeMounts<br>P1 serviceAccountName changed: $.spec.template.spec.serviceAccountName<br>P1 volumes changed/removed: $.spec.template.spec.volumes |
 
 ## Findings per scanner
 
@@ -29,21 +29,21 @@
 
 | Path | Type |
 |---|---|
-| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
+| `$.metadata.namespace` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.metadata.annotations.seccomp.security.alpha.kubernetes.io/pod` | security setting |
-| `$.spec.template.metadata.namespace` | ⚠️ **not a security setting – review** |
+| `$.spec.template.metadata.namespace` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.automountServiceAccountToken` | security setting |
-| `$.spec.template.spec.containers[0].envFrom.length` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].envFrom[1].configMapRef` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].envFrom[1].secretRef` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.containers[0].envFrom.length` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].envFrom[1].configMapRef` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].envFrom[1].secretRef` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.containers[0].imagePullPolicy` | security setting |
 | `$.spec.template.spec.containers[0].livenessProbe` | security setting |
 | `$.spec.template.spec.containers[0].securityContext` | security setting |
-| `$.spec.template.spec.containers[0].volumeMounts` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.containers[0].volumeMounts` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.securityContext` | security setting |
-| `$.spec.template.spec.serviceAccountName` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.volumes` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.serviceAccountName` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.volumes` | ⚠️ **not a security setting – blocks gate v2** |
 
 ## Full change (original → proposed)
 

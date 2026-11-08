@@ -6,24 +6,24 @@
 | Gate | Decision | Why |
 |---|---|---|
 | v1 (scanner evidence) | **ACCEPT (baseline has no gate)** | loop completed; file changed: True; no scanner worse: None |
-| v2 (+ preservation) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 container command/args changed: $.spec.containers[0].command[4]<br>P1 environment variables changed/removed: $.spec.containers[0].env<br>P1 container image changed: $.spec.containers[0].image<br>P1 container renamed: $.spec.containers[0].name<br>P1 volume mounts changed/removed: $.spec.containers[0].volumeMounts<br>P1 changed outside security settings: $.spec.restartPolicy<br>P1 volumes changed/removed: $.spec.volumes<br>P3 repaired YAML is not valid Kubernetes (kubeconform -strict)<br>P4 YAML shrank by 65.5% |
+| v2 (+ preservation, standard level) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 container command/args changed: $.spec.containers[0].command[4]<br>P1 environment variables changed/removed: $.spec.containers[0].env<br>P1 container image changed: $.spec.containers[0].image<br>P1 container renamed: $.spec.containers[0].name<br>P1 volume mounts changed/removed: $.spec.containers[0].volumeMounts<br>P1 changed outside security settings: $.spec.restartPolicy<br>P1 volumes changed/removed: $.spec.volumes<br>P3 repaired YAML is not valid Kubernetes (kubeconform -strict)<br>P4 YAML shrank by 65.5% |
 
 ## What changed
 
 | Path | Type |
 |---|---|
 | `$.metadata.annotations.seccomp.security.alpha.kubernetes.io/pod` | security setting |
-| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
-| `$.spec.containers[0].command[4]` | ⚠️ **not a security setting – review** |
-| `$.spec.containers[0].env` | ⚠️ **not a security setting – review** |
-| `$.spec.containers[0].image` | ⚠️ **not a security setting – review** |
-| `$.spec.containers[0].name` | ⚠️ **not a security setting – review** |
+| `$.metadata.namespace` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.containers[0].command[4]` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.containers[0].env` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.containers[0].image` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.containers[0].name` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.containers[0].resources` | security setting |
 | `$.spec.containers[0].securityContext` | security setting |
-| `$.spec.containers[0].volumeMounts` | ⚠️ **not a security setting – review** |
-| `$.spec.restartPolicy` | ⚠️ **not a security setting – review** |
+| `$.spec.containers[0].volumeMounts` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.restartPolicy` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.securityContext` | security setting |
-| `$.spec.volumes` | ⚠️ **not a security setting – review** |
+| `$.spec.volumes` | ⚠️ **not a security setting – blocks gate v2** |
 
 ## Full change (original → proposed)
 

@@ -6,16 +6,16 @@
 | Gate | Decision | Why |
 |---|---|---|
 | v1 (scanner evidence) | **ACCEPT (baseline has no gate)** | loop completed; file changed: True; no scanner worse: None |
-| v2 (+ preservation) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 changed outside security settings: $.spec.jobTemplate.spec.template.metadata<br>P1 container image changed: $.spec.jobTemplate.spec.template.spec.containers[0].image<br>P2 service-account token disabled, but the chart gives this ServiceAccount RBAC permissions |
+| v2 (+ preservation, standard level) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 changed outside security settings: $.spec.jobTemplate.spec.template.metadata<br>P1 container image changed: $.spec.jobTemplate.spec.template.spec.containers[0].image<br>P2 service-account token disabled, but the chart gives this ServiceAccount RBAC permissions |
 
 ## What changed
 
 | Path | Type |
 |---|---|
-| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
-| `$.spec.jobTemplate.spec.template.metadata` | ⚠️ **not a security setting – review** |
-| `$.spec.jobTemplate.spec.template.spec.automountServiceAccountToken` | ⚠️ **not a security setting – review** |
-| `$.spec.jobTemplate.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – review** |
+| `$.metadata.namespace` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.jobTemplate.spec.template.metadata` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.jobTemplate.spec.template.spec.automountServiceAccountToken` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.jobTemplate.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.jobTemplate.spec.template.spec.containers[0].imagePullPolicy` | security setting |
 | `$.spec.jobTemplate.spec.template.spec.containers[0].resources` | security setting |
 | `$.spec.jobTemplate.spec.template.spec.securityContext` | security setting |

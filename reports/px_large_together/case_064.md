@@ -6,7 +6,7 @@
 | Gate | Decision | Why |
 |---|---|---|
 | v1 (scanner evidence) | **DEFER** | loop not_converged; file changed: True; no scanner worse: True |
-| v2 (+ preservation) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 container command/args changed: $.spec.containers[0].command[4]<br>P1 environment variables changed/removed: $.spec.containers[0].env<br>P1 container image changed: $.spec.containers[0].image<br>P1 container renamed: $.spec.containers[0].name<br>P1 volume mounts changed/removed: $.spec.containers[0].volumeMounts<br>P1 changed outside security settings: $.spec.restartPolicy<br>P1 serviceAccountName changed: $.spec.serviceAccountName<br>P1 volumes changed/removed: $.spec.volumes<br>P3 repaired YAML is not valid Kubernetes (kubeconform -strict)<br>P4 YAML shrank by 45.3% |
+| v2 (+ preservation, standard level) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 container command/args changed: $.spec.containers[0].command[4]<br>P1 environment variables changed/removed: $.spec.containers[0].env<br>P1 container image changed: $.spec.containers[0].image<br>P1 container renamed: $.spec.containers[0].name<br>P1 volume mounts changed/removed: $.spec.containers[0].volumeMounts<br>P1 changed outside security settings: $.spec.restartPolicy<br>P1 serviceAccountName changed: $.spec.serviceAccountName<br>P1 volumes changed/removed: $.spec.volumes<br>P3 repaired YAML is not valid Kubernetes (kubeconform -strict)<br>P4 YAML shrank by 45.3% |
 
 ## Findings per scanner
 
@@ -30,14 +30,14 @@
 | Path | Type |
 |---|---|
 | `$.metadata.annotations.seccomp.security.alpha.kubernetes.io/pod` | security setting |
-| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
+| `$.metadata.namespace` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.automountServiceAccountToken` | security setting |
-| `$.spec.containers[0].command[4]` | ⚠️ **not a security setting – review** |
-| `$.spec.containers[0].env` | ⚠️ **not a security setting – review** |
-| `$.spec.containers[0].image` | ⚠️ **not a security setting – review** |
+| `$.spec.containers[0].command[4]` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.containers[0].env` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.containers[0].image` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.containers[0].imagePullPolicy` | security setting |
 | `$.spec.containers[0].livenessProbe` | security setting |
-| `$.spec.containers[0].name` | ⚠️ **not a security setting – review** |
+| `$.spec.containers[0].name` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.containers[0].readinessProbe` | security setting |
 | `$.spec.containers[0].resources` | security setting |
 | `$.spec.containers[0].securityContext.allowPrivilegeEscalation` | security setting |
@@ -46,15 +46,15 @@
 | `$.spec.containers[0].securityContext.runAsGroup` | security setting |
 | `$.spec.containers[0].securityContext.runAsNonRoot` | security setting |
 | `$.spec.containers[0].securityContext.runAsUser` | security setting |
-| `$.spec.containers[0].volumeMounts` | ⚠️ **not a security setting – review** |
-| `$.spec.restartPolicy` | ⚠️ **not a security setting – review** |
+| `$.spec.containers[0].volumeMounts` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.restartPolicy` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.securityContext.fsGroup` | security setting |
 | `$.spec.securityContext.fsGroupChangePolicy` | security setting |
 | `$.spec.securityContext.runAsNonRoot` | security setting |
 | `$.spec.securityContext.runAsUser` | security setting |
 | `$.spec.securityContext.seccompProfile` | security setting |
-| `$.spec.serviceAccountName` | ⚠️ **not a security setting – review** |
-| `$.spec.volumes` | ⚠️ **not a security setting – review** |
+| `$.spec.serviceAccountName` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.volumes` | ⚠️ **not a security setting – blocks gate v2** |
 
 ## Full change (original → proposed)
 

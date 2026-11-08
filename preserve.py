@@ -20,7 +20,17 @@ Rules
     P3  the repaired YAML must be valid Kubernetes (kubeconform -strict).
     P4  the YAML must not shrink by 20% or more.
 This is an allow-list, written as a general principle, not a list of known harms.
+
+Strictness levels (scanner rules themselves ask for namespace and image changes, so a
+pure allow-list rejects almost every repair; the levels make that trade-off explicit):
+    strict    everything outside security settings blocks (incl. namespace and image)
+    standard  also allowed: adding a namespace where the original had none, changing the
+              image TAG of the same repository, adding top-level metadata labels.
+              Still blocked: image digests (cannot be verified offline - an invented
+              digest breaks the pull), other image/repository changes, everything else.
+    lenient   standard + image digests that look valid (64 hex characters)
 """
+LEVELS = ("strict", "standard", "lenient")
 import re
 import shutil
 import subprocess
@@ -95,7 +105,17 @@ def sa_has_rbac(doc, chart_docs):
     return False
 
 
+_KC = {}
+
+
 def kubeconform_ok(path):
+    if path in _KC:
+        return _KC[path]
+    _KC[path] = _kubeconform(path)
+    return _KC[path]
+
+
+def _kubeconform(path):
     exe = shutil.which("kubeconform")
     if not exe or not path:
         return None
@@ -109,20 +129,69 @@ def size_change_pct(orig, gen):
     return round(100 * (b - a) / a, 1) if a else 0.0
 
 
-def disallowed_changes(orig, gen):
-    """Changed paths that are NOT security settings, as (friendly reason, path)."""
+_TOKEN = re.compile(r"\.([^.\[]+)|\[(\d+)\]")
+
+
+def get_path(doc, path):
+    cur = doc
+    for key, idx in _TOKEN.findall(path[1:]):
+        try:
+            cur = cur[int(idx)] if idx else cur.get(key)
+        except (KeyError, IndexError, TypeError, AttributeError):
+            return None
+        if cur is None:
+            return None
+    return cur
+
+
+def image_change(a, b):
+    """'repo' (different image), 'tag', 'digest' (64 hex), 'bad_digest' or 'other'."""
+    a, b = a or "", b or ""
+    def repo(ref):
+        ref = ref.split("@")[0]
+        for pre in ("docker.io/", "index.docker.io/"):
+            ref = ref[len(pre):] if ref.startswith(pre) else ref
+        ref = ref[len("library/"):] if ref.startswith("library/") else ref
+        last = ref.rsplit("/", 1)[-1]
+        return ref[: len(ref) - len(last)] + last.split(":")[0]
+    if repo(a) != repo(b):
+        return "repo"
+    if "@sha256:" in b:
+        return "digest" if re.search(r"@sha256:[0-9a-f]{64}$", b) else "bad_digest"
+    return "tag"
+
+
+def soft_allowed(level, reason, path, orig, gen):
+    """Changes tolerated at the given level (shown for review, but not blocking)."""
+    if level == "strict":
+        return False
+    if reason == "namespace changed" and not (orig.get("metadata") or {}).get("namespace"):
+        return True
+    if reason == "labels changed" and path.startswith("$.metadata.labels"):
+        return True
+    if reason == "container image changed":
+        kind = image_change(get_path(orig, path), get_path(gen, path))
+        return kind == "tag" or (level == "lenient" and kind == "digest")
+    return False
+
+
+def disallowed_changes(orig, gen, level="strict"):
+    """Changed paths that are NOT security settings (and not tolerated at this level),
+    as (friendly reason, path)."""
     out = []
     for p in diff_paths(orig, gen):
         if _ALLOWED.search(p.lstrip("$.")):
             continue
         reason = next((txt for pat, txt in FRIENDLY if re.search(pat, p)), "changed outside security settings")
+        if soft_allowed(level, reason, p, orig, gen):
+            continue
         out.append((reason, p))
     return out
 
 
-def preservation_violations(orig, gen, chart_docs=None, gen_path=None):
+def preservation_violations(orig, gen, chart_docs=None, gen_path=None, level="standard"):
     reasons = []
-    bad = disallowed_changes(orig, gen)
+    bad = disallowed_changes(orig, gen, level)
     seen = {}
     for reason, p in bad:
         seen.setdefault(reason, []).append(p)

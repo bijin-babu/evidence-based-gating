@@ -6,16 +6,16 @@
 | Gate | Decision | Why |
 |---|---|---|
 | v1 (scanner evidence) | **ACCEPT (baseline has no gate)** | loop completed; file changed: True; no scanner worse: None |
-| v2 (+ preservation) | **DEFER** | P1 changed outside security settings: $.apiVersion<br>P1 namespace changed: $.metadata.namespace<br>P1 container image changed: $.spec.template.spec.containers[0].image<br>P2 service-account token disabled, but the chart gives this ServiceAccount RBAC permissions<br>P3 repaired YAML is not valid Kubernetes (kubeconform -strict) |
+| v2 (+ preservation, standard level) | **DEFER** | P1 changed outside security settings: $.apiVersion<br>P1 namespace changed: $.metadata.namespace<br>P1 container image changed: $.spec.template.spec.containers[0].image<br>P2 service-account token disabled, but the chart gives this ServiceAccount RBAC permissions<br>P3 repaired YAML is not valid Kubernetes (kubeconform -strict) |
 
 ## What changed
 
 | Path | Type |
 |---|---|
-| `$.apiVersion` | ⚠️ **not a security setting – review** |
-| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.automountServiceAccountToken` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – review** |
+| `$.apiVersion` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.metadata.namespace` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.automountServiceAccountToken` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.containers[0].imagePullPolicy` | security setting |
 | `$.spec.template.spec.containers[0].livenessProbe` | security setting |
 | `$.spec.template.spec.containers[0].readinessProbe` | security setting |

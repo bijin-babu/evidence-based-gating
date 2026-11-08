@@ -6,7 +6,7 @@
 | Gate | Decision | Why |
 |---|---|---|
 | v1 (scanner evidence) | **ACCEPT** | loop converged_stable; file changed: True; no scanner worse: True |
-| v2 (+ preservation) | **DEFER** | P1 labels changed: $.metadata.labels.app.kubernetes.io/component, $.metadata.labels.app.kubernetes.io/instance (+8 more)<br>P1 namespace changed: $.metadata.namespace<br>P1 container command/args changed: $.spec.template.spec.containers[0].command[2]<br>P1 environment variables changed/removed: $.spec.template.spec.containers[0].env[2].value<br>P1 container image changed: $.spec.template.spec.containers[0].image<br>P2 service-account token disabled, but the chart gives this ServiceAccount RBAC permissions |
+| v2 (+ preservation, standard level) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 labels changed: $.spec.template.metadata.labels.app.kubernetes.io/component, $.spec.template.metadata.labels.app.kubernetes.io/instance (+3 more)<br>P1 container command/args changed: $.spec.template.spec.containers[0].command[2]<br>P1 environment variables changed/removed: $.spec.template.spec.containers[0].env[2].value<br>P1 container image changed: $.spec.template.spec.containers[0].image<br>P2 service-account token disabled, but the chart gives this ServiceAccount RBAC permissions |
 
 ## Findings per scanner
 
@@ -29,21 +29,21 @@
 | Path | Type |
 |---|---|
 | `$.metadata.annotations` | security setting |
-| `$.metadata.labels.app.kubernetes.io/component` | ⚠️ **not a security setting – review** |
-| `$.metadata.labels.app.kubernetes.io/instance` | ⚠️ **not a security setting – review** |
-| `$.metadata.labels.app.kubernetes.io/managed-by` | ⚠️ **not a security setting – review** |
-| `$.metadata.labels.app.kubernetes.io/name` | ⚠️ **not a security setting – review** |
-| `$.metadata.labels.app.kubernetes.io/version` | ⚠️ **not a security setting – review** |
-| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
-| `$.spec.template.metadata.labels.app.kubernetes.io/component` | ⚠️ **not a security setting – review** |
-| `$.spec.template.metadata.labels.app.kubernetes.io/instance` | ⚠️ **not a security setting – review** |
-| `$.spec.template.metadata.labels.app.kubernetes.io/managed-by` | ⚠️ **not a security setting – review** |
-| `$.spec.template.metadata.labels.app.kubernetes.io/name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.metadata.labels.app.kubernetes.io/version` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.automountServiceAccountToken` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].command[2]` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[2].value` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – review** |
+| `$.metadata.labels.app.kubernetes.io/component` | review: allowed at standard level (namespace / image tag / labels) |
+| `$.metadata.labels.app.kubernetes.io/instance` | review: allowed at standard level (namespace / image tag / labels) |
+| `$.metadata.labels.app.kubernetes.io/managed-by` | review: allowed at standard level (namespace / image tag / labels) |
+| `$.metadata.labels.app.kubernetes.io/name` | review: allowed at standard level (namespace / image tag / labels) |
+| `$.metadata.labels.app.kubernetes.io/version` | review: allowed at standard level (namespace / image tag / labels) |
+| `$.metadata.namespace` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.metadata.labels.app.kubernetes.io/component` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.metadata.labels.app.kubernetes.io/instance` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.metadata.labels.app.kubernetes.io/managed-by` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.metadata.labels.app.kubernetes.io/name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.metadata.labels.app.kubernetes.io/version` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.automountServiceAccountToken` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].command[2]` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[2].value` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.containers[0].imagePullPolicy` | security setting |
 | `$.spec.template.spec.containers[0].securityContext.capabilities.add` | security setting |
 | `$.spec.template.spec.containers[0].securityContext.runAsUser` | security setting |

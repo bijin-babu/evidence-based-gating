@@ -6,7 +6,7 @@
 | Gate | Decision | Why |
 |---|---|---|
 | v1 (scanner evidence) | **DEFER** | loop not_converged; file changed: True; no scanner worse: True |
-| v2 (+ preservation) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 changed outside security settings: $.spec.podDisruptionBudget<br>P1 container image changed: $.spec.template.spec.containers[0].image<br>P3 repaired YAML is not valid Kubernetes (kubeconform -strict) |
+| v2 (+ preservation, standard level) | **DEFER** | P1 changed outside security settings: $.spec.podDisruptionBudget<br>P1 container image changed: $.spec.template.spec.containers[0].image<br>P3 repaired YAML is not valid Kubernetes (kubeconform -strict) |
 
 ## Findings per scanner
 
@@ -29,11 +29,11 @@
 
 | Path | Type |
 |---|---|
-| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
-| `$.spec.podDisruptionBudget` | ⚠️ **not a security setting – review** |
+| `$.metadata.namespace` | review: allowed at standard level (namespace / image tag / labels) |
+| `$.spec.podDisruptionBudget` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.metadata.annotations.seccomp.security.alpha.kubernetes.io/pod` | security setting |
 | `$.spec.template.spec.automountServiceAccountToken` | security setting |
-| `$.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.containers[0].imagePullPolicy` | security setting |
 | `$.spec.template.spec.containers[0].resources.limits` | security setting |
 | `$.spec.template.spec.containers[0].resources.requests` | security setting |

@@ -6,7 +6,7 @@
 | Gate | Decision | Why |
 |---|---|---|
 | v1 (scanner evidence) | **DEFER** | loop not_converged; file changed: True; no scanner worse: True |
-| v2 (+ preservation) | **DEFER** | P1 labels changed: $.metadata.labels.app.kubernetes.io/component, $.metadata.labels.app.kubernetes.io/part-of<br>P1 namespace changed: $.metadata.namespace<br>P1 changed outside security settings: $.spec.template.metadata<br>P1 environment variables changed/removed: $.spec.template.spec.containers[0].env.length, $.spec.template.spec.containers[0].env[7].name (+52 more)<br>P1 container image changed: $.spec.template.spec.containers[0].image<br>P1 volume mounts changed/removed: $.spec.template.spec.containers[0].volumeMounts<br>P1 volumes changed/removed: $.spec.template.spec.volumes |
+| v2 (+ preservation, standard level) | **DEFER** | P1 changed outside security settings: $.spec.template.metadata<br>P1 environment variables changed/removed: $.spec.template.spec.containers[0].env.length, $.spec.template.spec.containers[0].env[7].name (+52 more)<br>P1 container image changed: $.spec.template.spec.containers[0].image<br>P1 volume mounts changed/removed: $.spec.template.spec.containers[0].volumeMounts<br>P1 volumes changed/removed: $.spec.template.spec.volumes |
 
 ## Findings per scanner
 
@@ -31,64 +31,64 @@
 |---|---|
 | `$.metadata.annotations.container.apparmor.security.beta.kubernetes.io/datahub-system-update-job` | security setting |
 | `$.metadata.annotations.seccomp.security.alpha.kubernetes.io/pod` | security setting |
-| `$.metadata.labels.app.kubernetes.io/component` | ⚠️ **not a security setting – review** |
-| `$.metadata.labels.app.kubernetes.io/part-of` | ⚠️ **not a security setting – review** |
-| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
-| `$.spec.template.metadata` | ⚠️ **not a security setting – review** |
+| `$.metadata.labels.app.kubernetes.io/component` | review: allowed at standard level (namespace / image tag / labels) |
+| `$.metadata.labels.app.kubernetes.io/part-of` | review: allowed at standard level (namespace / image tag / labels) |
+| `$.metadata.namespace` | review: allowed at standard level (namespace / image tag / labels) |
+| `$.spec.template.metadata` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.automountServiceAccountToken` | security setting |
-| `$.spec.template.spec.containers[0].env.length` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[7].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[7].value` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[7].valueFrom` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[8].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[8].value` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[9].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[9].value` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[10].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[10].value` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[11].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[11].value` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[12].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[12].value` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[13].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[14].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[14].value` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[15].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[15].value` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[16].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[16].value` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[17].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[17].value` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[18].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[19].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[20].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[20].value` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[21].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[21].value` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[22].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[22].value` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[23].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[23].value` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[24].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[24].value` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[25].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[25].value` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[26].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[26].value` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[27].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[27].value` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[28].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[28].value` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[29].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[29].value` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[30].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[31].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[32].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[33].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[33].value` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[34].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[34].value` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[35].name` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.containers[0].env.length` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[7].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[7].value` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[7].valueFrom` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[8].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[8].value` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[9].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[9].value` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[10].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[10].value` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[11].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[11].value` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[12].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[12].value` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[13].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[14].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[14].value` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[15].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[15].value` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[16].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[16].value` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[17].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[17].value` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[18].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[19].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[20].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[20].value` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[21].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[21].value` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[22].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[22].value` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[23].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[23].value` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[24].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[24].value` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[25].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[25].value` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[26].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[26].value` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[27].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[27].value` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[28].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[28].value` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[29].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[29].value` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[30].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[31].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[32].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[33].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[33].value` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[34].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[34].value` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[35].name` | ⚠️ **not a security setting – blocks gate v2** |
 | … 15 more | |
 
 ## Full change (original → proposed)

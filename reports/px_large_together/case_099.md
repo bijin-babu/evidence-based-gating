@@ -6,7 +6,7 @@
 | Gate | Decision | Why |
 |---|---|---|
 | v1 (scanner evidence) | **DEFER** | loop not_converged; file changed: True; no scanner worse: True |
-| v2 (+ preservation) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 container image changed: $.spec.template.spec.containers[0].image<br>P1 changed outside security settings: $.spec.template.spec.restartPolicy |
+| v2 (+ preservation, standard level) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 container image changed: $.spec.template.spec.containers[0].image<br>P1 changed outside security settings: $.spec.template.spec.restartPolicy |
 
 ## Findings per scanner
 
@@ -29,17 +29,17 @@
 
 | Path | Type |
 |---|---|
-| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
+| `$.metadata.namespace` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.metadata.annotations` | security setting |
 | `$.spec.template.spec.automountServiceAccountToken` | security setting |
-| `$.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.containers[0].imagePullPolicy` | security setting |
 | `$.spec.template.spec.containers[0].livenessProbe` | security setting |
 | `$.spec.template.spec.containers[0].readinessProbe` | security setting |
 | `$.spec.template.spec.containers[0].resources.limits` | security setting |
 | `$.spec.template.spec.containers[0].resources.requests` | security setting |
 | `$.spec.template.spec.containers[0].securityContext` | security setting |
-| `$.spec.template.spec.restartPolicy` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.restartPolicy` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.securityContext` | security setting |
 
 ## Full change (original → proposed)

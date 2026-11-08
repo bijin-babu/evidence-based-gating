@@ -6,7 +6,7 @@
 | Gate | Decision | Why |
 |---|---|---|
 | v1 (scanner evidence) | **ACCEPT** | loop converged_stable; file changed: True; no scanner worse: True |
-| v2 (+ preservation) | **DEFER** | P1 labels changed: $.metadata.labels.app.kubernetes.io/component, $.metadata.labels.app.kubernetes.io/instance<br>P1 namespace changed: $.metadata.namespace<br>P1 container command/args changed: $.spec.containers[0].command[2]<br>P1 container image changed: $.spec.containers[0].image<br>P1 serviceAccountName changed: $.spec.serviceAccountName |
+| v2 (+ preservation, standard level) | **DEFER** | P1 container command/args changed: $.spec.containers[0].command[2]<br>P1 container image changed: $.spec.containers[0].image<br>P1 serviceAccountName changed: $.spec.serviceAccountName |
 
 ## Findings per scanner
 
@@ -30,18 +30,18 @@
 | Path | Type |
 |---|---|
 | `$.metadata.annotations.seccomp.security.alpha.kubernetes.io/pod` | security setting |
-| `$.metadata.labels.app.kubernetes.io/component` | ⚠️ **not a security setting – review** |
-| `$.metadata.labels.app.kubernetes.io/instance` | ⚠️ **not a security setting – review** |
-| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
+| `$.metadata.labels.app.kubernetes.io/component` | review: allowed at standard level (namespace / image tag / labels) |
+| `$.metadata.labels.app.kubernetes.io/instance` | review: allowed at standard level (namespace / image tag / labels) |
+| `$.metadata.namespace` | review: allowed at standard level (namespace / image tag / labels) |
 | `$.spec.automountServiceAccountToken` | security setting |
-| `$.spec.containers[0].command[2]` | ⚠️ **not a security setting – review** |
-| `$.spec.containers[0].image` | ⚠️ **not a security setting – review** |
+| `$.spec.containers[0].command[2]` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.containers[0].image` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.containers[0].livenessProbe` | security setting |
 | `$.spec.containers[0].readinessProbe` | security setting |
 | `$.spec.containers[0].resources` | security setting |
 | `$.spec.containers[0].securityContext` | security setting |
 | `$.spec.securityContext` | security setting |
-| `$.spec.serviceAccountName` | ⚠️ **not a security setting – review** |
+| `$.spec.serviceAccountName` | ⚠️ **not a security setting – blocks gate v2** |
 
 ## Full change (original → proposed)
 

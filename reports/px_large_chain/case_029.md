@@ -6,7 +6,7 @@
 | Gate | Decision | Why |
 |---|---|---|
 | v1 (scanner evidence) | **DEFER** | loop not_converged; file changed: True; no scanner worse: True |
-| v2 (+ preservation) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 container image changed: $.spec.template.spec.containers[0].image<br>P1 changed outside security settings: $.spec.volumeClaimTemplates.length<br>P1 labels changed: $.spec.volumeClaimTemplates[0].metadata.labels<br>P3 repaired YAML is not valid Kubernetes (kubeconform -strict) |
+| v2 (+ preservation, standard level) | **DEFER** | P1 container image changed: $.spec.template.spec.containers[0].image<br>P1 changed outside security settings: $.spec.volumeClaimTemplates.length<br>P1 labels changed: $.spec.volumeClaimTemplates[0].metadata.labels<br>P3 repaired YAML is not valid Kubernetes (kubeconform -strict) |
 
 ## Findings per scanner
 
@@ -29,11 +29,11 @@
 
 | Path | Type |
 |---|---|
-| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
+| `$.metadata.namespace` | review: allowed at standard level (namespace / image tag / labels) |
 | `$.spec.template.metadata.annotations.container.apparmor.security.beta.kubernetes.io/keydb` | security setting |
 | `$.spec.template.metadata.annotations.seccomp.security.alpha.kubernetes.io/pod` | security setting |
 | `$.spec.template.spec.automountServiceAccountToken` | security setting |
-| `$.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.containers[0].imagePullPolicy` | security setting |
 | `$.spec.template.spec.containers[0].resources.limits` | security setting |
 | `$.spec.template.spec.containers[0].resources.requests` | security setting |
@@ -45,9 +45,9 @@
 | `$.spec.template.spec.securityContext.runAsNonRoot` | security setting |
 | `$.spec.template.spec.securityContext.runAsUser` | security setting |
 | `$.spec.template.spec.securityContext.seccompProfile` | security setting |
-| `$.spec.volumeClaimTemplates.length` | ⚠️ **not a security setting – review** |
+| `$.spec.volumeClaimTemplates.length` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.volumeClaimTemplates[0].metadata.annotations` | security setting |
-| `$.spec.volumeClaimTemplates[0].metadata.labels` | ⚠️ **not a security setting – review** |
+| `$.spec.volumeClaimTemplates[0].metadata.labels` | ⚠️ **not a security setting – blocks gate v2** |
 
 ## Full change (original → proposed)
 

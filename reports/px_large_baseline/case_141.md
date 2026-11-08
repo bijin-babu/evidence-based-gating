@@ -6,13 +6,13 @@
 | Gate | Decision | Why |
 |---|---|---|
 | v1 (scanner evidence) | **ACCEPT (baseline has no gate)** | loop completed; file changed: True; no scanner worse: None |
-| v2 (+ preservation) | **DEFER** | P1 namespace changed: $.metadata.namespace |
+| v2 (+ preservation, standard level) | **ACCEPT** | only security settings changed |
 
 ## What changed
 
 | Path | Type |
 |---|---|
-| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
+| `$.metadata.namespace` | review: allowed at standard level (namespace / image tag / labels) |
 
 ## Full change (original → proposed)
 

@@ -6,7 +6,7 @@
 | Gate | Decision | Why |
 |---|---|---|
 | v1 (scanner evidence) | **ACCEPT** | loop converged_stable; file changed: True; no scanner worse: True |
-| v2 (+ preservation) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 changed outside security settings: $.spec.rules[0].http.paths[0].backend.service.port.name, $.spec.rules[0].http.paths[0].backend.service.port.number (+1 more) |
+| v2 (+ preservation, standard level) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 changed outside security settings: $.spec.rules[0].http.paths[0].backend.service.port.name, $.spec.rules[0].http.paths[0].backend.service.port.number (+1 more) |
 
 ## Findings per scanner
 
@@ -29,10 +29,10 @@
 
 | Path | Type |
 |---|---|
-| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
-| `$.spec.rules[0].http.paths[0].backend.service.port.name` | ⚠️ **not a security setting – review** |
-| `$.spec.rules[0].http.paths[0].backend.service.port.number` | ⚠️ **not a security setting – review** |
-| `$.spec.tls` | ⚠️ **not a security setting – review** |
+| `$.metadata.namespace` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.rules[0].http.paths[0].backend.service.port.name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.rules[0].http.paths[0].backend.service.port.number` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.tls` | ⚠️ **not a security setting – blocks gate v2** |
 
 ## Full change (original → proposed)
 

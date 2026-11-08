@@ -6,7 +6,7 @@
 | Gate | Decision | Why |
 |---|---|---|
 | v1 (scanner evidence) | **ACCEPT** | loop converged_stable; file changed: True; no scanner worse: True |
-| v2 (+ preservation) | **DEFER** | P1 labels changed: $.metadata.labels.app, $.metadata.labels.app.kubernetes.io/component (+13 more)<br>P1 namespace changed: $.metadata.namespace<br>P1 selector changed: $.spec.selector.matchLabels.app, $.spec.selector.matchLabels.app.kubernetes.io/component (+4 more)<br>P1 environment variables changed/removed: $.spec.template.spec.containers[0].envFrom<br>P1 container image changed: $.spec.template.spec.containers[0].image<br>P1 volumes changed/removed: $.spec.template.spec.volumes.length |
+| v2 (+ preservation, standard level) | **DEFER** | P1 selector changed: $.spec.selector.matchLabels.app, $.spec.selector.matchLabels.app.kubernetes.io/component (+4 more)<br>P1 labels changed: $.spec.template.metadata.labels.app, $.spec.template.metadata.labels.app.kubernetes.io/component (+4 more)<br>P1 environment variables changed/removed: $.spec.template.spec.containers[0].envFrom<br>P1 container image changed: $.spec.template.spec.containers[0].image<br>P1 volumes changed/removed: $.spec.template.spec.volumes.length |
 
 ## Findings per scanner
 
@@ -29,38 +29,38 @@
 
 | Path | Type |
 |---|---|
-| `$.metadata.labels.app` | ⚠️ **not a security setting – review** |
-| `$.metadata.labels.app.kubernetes.io/component` | ⚠️ **not a security setting – review** |
-| `$.metadata.labels.app.kubernetes.io/instance` | ⚠️ **not a security setting – review** |
-| `$.metadata.labels.app.kubernetes.io/name` | ⚠️ **not a security setting – review** |
-| `$.metadata.labels.app.kubernetes.io/part-of` | ⚠️ **not a security setting – review** |
-| `$.metadata.labels.app.kubernetes.io/version` | ⚠️ **not a security setting – review** |
-| `$.metadata.labels.chart` | ⚠️ **not a security setting – review** |
-| `$.metadata.labels.heritage` | ⚠️ **not a security setting – review** |
-| `$.metadata.labels.release` | ⚠️ **not a security setting – review** |
-| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
-| `$.spec.selector.matchLabels.app` | ⚠️ **not a security setting – review** |
-| `$.spec.selector.matchLabels.app.kubernetes.io/component` | ⚠️ **not a security setting – review** |
-| `$.spec.selector.matchLabels.app.kubernetes.io/instance` | ⚠️ **not a security setting – review** |
-| `$.spec.selector.matchLabels.app.kubernetes.io/name` | ⚠️ **not a security setting – review** |
-| `$.spec.selector.matchLabels.release` | ⚠️ **not a security setting – review** |
-| `$.spec.selector.matchLabels.role` | ⚠️ **not a security setting – review** |
-| `$.spec.template.metadata.labels.app` | ⚠️ **not a security setting – review** |
-| `$.spec.template.metadata.labels.app.kubernetes.io/component` | ⚠️ **not a security setting – review** |
-| `$.spec.template.metadata.labels.app.kubernetes.io/instance` | ⚠️ **not a security setting – review** |
-| `$.spec.template.metadata.labels.app.kubernetes.io/name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.metadata.labels.release` | ⚠️ **not a security setting – review** |
-| `$.spec.template.metadata.labels.role` | ⚠️ **not a security setting – review** |
+| `$.metadata.labels.app` | review: allowed at standard level (namespace / image tag / labels) |
+| `$.metadata.labels.app.kubernetes.io/component` | review: allowed at standard level (namespace / image tag / labels) |
+| `$.metadata.labels.app.kubernetes.io/instance` | review: allowed at standard level (namespace / image tag / labels) |
+| `$.metadata.labels.app.kubernetes.io/name` | review: allowed at standard level (namespace / image tag / labels) |
+| `$.metadata.labels.app.kubernetes.io/part-of` | review: allowed at standard level (namespace / image tag / labels) |
+| `$.metadata.labels.app.kubernetes.io/version` | review: allowed at standard level (namespace / image tag / labels) |
+| `$.metadata.labels.chart` | review: allowed at standard level (namespace / image tag / labels) |
+| `$.metadata.labels.heritage` | review: allowed at standard level (namespace / image tag / labels) |
+| `$.metadata.labels.release` | review: allowed at standard level (namespace / image tag / labels) |
+| `$.metadata.namespace` | review: allowed at standard level (namespace / image tag / labels) |
+| `$.spec.selector.matchLabels.app` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.selector.matchLabels.app.kubernetes.io/component` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.selector.matchLabels.app.kubernetes.io/instance` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.selector.matchLabels.app.kubernetes.io/name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.selector.matchLabels.release` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.selector.matchLabels.role` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.metadata.labels.app` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.metadata.labels.app.kubernetes.io/component` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.metadata.labels.app.kubernetes.io/instance` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.metadata.labels.app.kubernetes.io/name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.metadata.labels.release` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.metadata.labels.role` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.automountServiceAccountToken` | security setting |
-| `$.spec.template.spec.containers[0].envFrom` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.containers[0].envFrom` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.containers[0].imagePullPolicy` | security setting |
 | `$.spec.template.spec.containers[0].readinessProbe` | security setting |
 | `$.spec.template.spec.containers[0].resources.limits` | security setting |
 | `$.spec.template.spec.containers[0].resources.requests` | security setting |
 | `$.spec.template.spec.containers[0].securityContext` | security setting |
 | `$.spec.template.spec.securityContext` | security setting |
-| `$.spec.template.spec.volumes.length` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.volumes.length` | ⚠️ **not a security setting – blocks gate v2** |
 
 ## Full change (original → proposed)
 

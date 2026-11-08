@@ -6,7 +6,7 @@
 | Gate | Decision | Why |
 |---|---|---|
 | v1 (scanner evidence) | **DEFER** | loop not_converged; file changed: True; no scanner worse: True |
-| v2 (+ preservation) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 changed outside security settings: $.spec.rules[0].http.paths[0].pathType, $.status |
+| v2 (+ preservation, standard level) | **DEFER** | P1 changed outside security settings: $.spec.rules[0].http.paths[0].pathType, $.status |
 
 ## Findings per scanner
 
@@ -29,9 +29,9 @@
 
 | Path | Type |
 |---|---|
-| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
-| `$.spec.rules[0].http.paths[0].pathType` | ⚠️ **not a security setting – review** |
-| `$.status` | ⚠️ **not a security setting – review** |
+| `$.metadata.namespace` | review: allowed at standard level (namespace / image tag / labels) |
+| `$.spec.rules[0].http.paths[0].pathType` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.status` | ⚠️ **not a security setting – blocks gate v2** |
 
 ## Full change (original → proposed)
 

@@ -6,7 +6,7 @@
 | Gate | Decision | Why |
 |---|---|---|
 | v1 (scanner evidence) | **DEFER** | loop not_converged; file changed: True; no scanner worse: True |
-| v2 (+ preservation) | **DEFER** | P1 labels changed: $.metadata.labels.app.kubernetes.io/instance, $.metadata.labels.app.kubernetes.io/managed-by (+6 more)<br>P1 namespace changed: $.metadata.namespace<br>P1 container image changed: $.spec.template.spec.containers[0].image<br>P1 changed outside security settings: $.spec.template.spec.networkPolicy<br>P3 repaired YAML is not valid Kubernetes (kubeconform -strict) |
+| v2 (+ preservation, standard level) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 labels changed: $.spec.template.metadata.labels.app.kubernetes.io/instance, $.spec.template.metadata.labels.app.kubernetes.io/managed-by (+2 more)<br>P1 container image changed: $.spec.template.spec.containers[0].image<br>P1 changed outside security settings: $.spec.template.spec.networkPolicy<br>P3 repaired YAML is not valid Kubernetes (kubeconform -strict) |
 
 ## Findings per scanner
 
@@ -30,23 +30,23 @@
 | Path | Type |
 |---|---|
 | `$.metadata.annotations` | security setting |
-| `$.metadata.labels.app.kubernetes.io/instance` | ⚠️ **not a security setting – review** |
-| `$.metadata.labels.app.kubernetes.io/managed-by` | ⚠️ **not a security setting – review** |
-| `$.metadata.labels.app.kubernetes.io/name` | ⚠️ **not a security setting – review** |
-| `$.metadata.labels.app.kubernetes.io/version` | ⚠️ **not a security setting – review** |
-| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
+| `$.metadata.labels.app.kubernetes.io/instance` | review: allowed at standard level (namespace / image tag / labels) |
+| `$.metadata.labels.app.kubernetes.io/managed-by` | review: allowed at standard level (namespace / image tag / labels) |
+| `$.metadata.labels.app.kubernetes.io/name` | review: allowed at standard level (namespace / image tag / labels) |
+| `$.metadata.labels.app.kubernetes.io/version` | review: allowed at standard level (namespace / image tag / labels) |
+| `$.metadata.namespace` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.metadata.annotations.seccomp.security.alpha.kubernetes.io/pod` | security setting |
-| `$.spec.template.metadata.labels.app.kubernetes.io/instance` | ⚠️ **not a security setting – review** |
-| `$.spec.template.metadata.labels.app.kubernetes.io/managed-by` | ⚠️ **not a security setting – review** |
-| `$.spec.template.metadata.labels.app.kubernetes.io/name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.metadata.labels.app.kubernetes.io/version` | ⚠️ **not a security setting – review** |
+| `$.spec.template.metadata.labels.app.kubernetes.io/instance` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.metadata.labels.app.kubernetes.io/managed-by` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.metadata.labels.app.kubernetes.io/name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.metadata.labels.app.kubernetes.io/version` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.automountServiceAccountToken` | security setting |
-| `$.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.containers[0].imagePullPolicy` | security setting |
 | `$.spec.template.spec.containers[0].resources.limits` | security setting |
 | `$.spec.template.spec.containers[0].resources.requests` | security setting |
 | `$.spec.template.spec.containers[0].securityContext` | security setting |
-| `$.spec.template.spec.networkPolicy` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.networkPolicy` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.securityContext` | security setting |
 
 ## Full change (original → proposed)

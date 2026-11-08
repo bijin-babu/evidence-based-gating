@@ -6,7 +6,7 @@
 | Gate | Decision | Why |
 |---|---|---|
 | v1 (scanner evidence) | **ACCEPT** | loop converged_stable; file changed: True; no scanner worse: True |
-| v2 (+ preservation) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 container image changed: $.spec.containers[0].image, $.spec.initContainers[0].image |
+| v2 (+ preservation, standard level) | **DEFER** | P1 container image changed: $.spec.containers[0].image, $.spec.initContainers[0].image |
 
 ## Findings per scanner
 
@@ -27,14 +27,14 @@
 
 | Path | Type |
 |---|---|
-| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
+| `$.metadata.namespace` | review: allowed at standard level (namespace / image tag / labels) |
 | `$.spec.automountServiceAccountToken` | security setting |
-| `$.spec.containers[0].image` | ⚠️ **not a security setting – review** |
+| `$.spec.containers[0].image` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.containers[0].livenessProbe` | security setting |
 | `$.spec.containers[0].readinessProbe` | security setting |
 | `$.spec.containers[0].resources` | security setting |
 | `$.spec.containers[0].securityContext` | security setting |
-| `$.spec.initContainers[0].image` | ⚠️ **not a security setting – review** |
+| `$.spec.initContainers[0].image` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.initContainers[0].resources` | security setting |
 | `$.spec.initContainers[0].securityContext` | security setting |
 | `$.spec.securityContext` | security setting |

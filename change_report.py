@@ -57,7 +57,7 @@ def report_case(cdir, chart_root, title):
     else:
         why1 = "baseline applies every repair"
     L.append(f"| v1 (scanner evidence) | **{v1}** | {why1} |")
-    L.append(f"| v2 (+ preservation) | **{v2}** | " + ("<br>".join(v2_reasons) if v2_reasons else
+    L.append(f"| v2 (+ preservation, standard level) | **{v2}** | " + ("<br>".join(v2_reasons) if v2_reasons else
              ("deferred by v1" if v2 == "DEFER" else "only security settings changed")) + " |")
     L.append("")
 
@@ -76,13 +76,16 @@ def report_case(cdir, chart_root, title):
         L.append("")
 
     paths = diff_paths(orig, gen)
-    bad = {p for _, p in disallowed_changes(orig, gen)}
+    bad = {p for _, p in disallowed_changes(orig, gen, "standard")}
+    soft = {p for _, p in disallowed_changes(orig, gen, "strict")} - bad
     if any(r.startswith("P2") for r in v2_reasons):
         bad |= {p for p in paths if p.endswith("automountServiceAccountToken")}
     if paths:
         L += ["## What changed", "", "| Path | Type |", "|---|---|"]
         for p in paths[:60]:
-            L.append(f"| `{p}` | " + ("⚠️ **not a security setting – review**" if p in bad else "security setting") + " |")
+            L.append(f"| `{p}` | " + ("⚠️ **not a security setting – blocks gate v2**" if p in bad else
+                     "review: allowed at standard level (namespace / image tag / labels)" if p in soft else
+                     "security setting") + " |")
         if len(paths) > 60:
             L.append(f"| … {len(paths) - 60} more | |")
         L.append("")

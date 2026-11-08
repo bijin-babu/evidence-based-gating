@@ -15,6 +15,7 @@ Writes (new files only, nothing existing is changed):
     runs/gatev2_<prefix>_summary.csv             one row per condition, v1 vs v2
 """
 import argparse
+import re
 import csv
 import glob
 import json
@@ -23,7 +24,7 @@ from math import comb
 
 import yaml
 
-from preserve import preservation_violations
+from preserve import LEVELS, diff_paths, disallowed_changes, preservation_violations
 
 CONDS = ["baseline", "checkov_only", "together", "chain"]
 
@@ -55,7 +56,7 @@ def chart_docs_for(case_result, chart_root, orig):
     return [orig]
 
 
-def run_condition(prefix, cond, chart_root):
+def run_condition(prefix, cond, chart_root, level):
     folder = f"runs/{prefix}_{cond}" + ("" if cond == "baseline" else "/gated")
     ev = load_eval(prefix, cond)
     rows = []
@@ -70,7 +71,7 @@ def run_condition(prefix, cond, chart_root):
         gen = yaml.safe_load(open(gen_p))
         v1_accept = True if cond == "baseline" else cr.get("decision") == "ACCEPT"
         changed = bool(gen) and gen != orig
-        reasons = preservation_violations(orig, gen, chart_docs_for(cr, chart_root, orig), gen_p) \
+        reasons = preservation_violations(orig, gen, chart_docs_for(cr, chart_root, orig), gen_p, level) \
             if (v1_accept and changed) else []
         v2_accept = v1_accept and not reasons
         harmful_v1 = truthy(e["harmful"])
@@ -109,15 +110,33 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--chart-root", default=os.environ.get("P"), help="LLMSecConfig folder (for RBAC check)")
     ap.add_argument("--prefix", default="px_large")
+    ap.add_argument("--level", choices=list(LEVELS) + ["all"], default="all",
+                    help="strictness of the preservation check (default: run all three)")
     a = ap.parse_args()
+    levels = LEVELS if a.level == "all" else [a.level]
+    all_rows = []
+    for level in levels:
+        print(f"\n=== preservation level: {level.upper()} ===")
+        all_rows += run_level(a, level)
+    with open(f"runs/gatev2_{a.prefix}_summary.csv", "w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(all_rows[0])); w.writeheader(); w.writerows(all_rows)
+    print(f"\nsaved runs/gatev2_{a.prefix}_summary.csv and runs/gatev2_{a.prefix}_<condition>[_<level>]_cases.csv")
+    print("(the file without a level suffix is the STANDARD level, used by deploy_check.py --gate v2)")
+
+
+def run_level(a, level):
     out_rows, results = [], {}
     for cond in CONDS:
         if not os.path.exists(f"runs/{a.prefix}_{cond}_eval_cases.csv"):
             print(f"skip {cond}: no eval file"); continue
-        rows = run_condition(a.prefix, cond, a.chart_root)
+        rows = run_condition(a.prefix, cond, a.chart_root, level)
         results[cond] = rows
-        with open(f"runs/gatev2_{a.prefix}_{cond}_cases.csv", "w", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+        names = [f"runs/gatev2_{a.prefix}_{cond}_{level}_cases.csv"]
+        if level == "standard":
+            names.append(f"runs/gatev2_{a.prefix}_{cond}_cases.csv")
+        for name in names:
+            with open(name, "w", newline="") as f:
+                w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     base_harm = {r["case"]: r["harmful_v1"] for r in results.get("baseline", [])}
     print(f"\n{'condition':13} {'gate':4} {'fixed%':>7} {'harmful':>8} {'harm%':>6} {'deferred':>8} "
           f"{'accepted':>8} {'harm|acc%':>9} {'safe':>5} {'McNemar p':>10}")
@@ -125,13 +144,11 @@ def main():
         for which in ("v1", "v2"):
             s = summary(rows, which, base_harm)
             label = ("none" if which == "v1" else "v2*") if cond == "baseline" else which
-            out_rows.append(dict(condition=cond, gate=label, **s))
+            out_rows.append(dict(level=level, condition=cond, gate=label, **s))
             p = "–" if (cond == "baseline" and which == "v1") else f"{s['mcnemar_p']:.4f}"
             print(f"{cond:13} {label:4} {s['fixed_pct']:6.1f}% {s['harmful']:8d} {s['harmful_pct']:5.1f}% "
                   f"{s['deferred']:8d} {s['accepted']:8d} {s['harmful_among_accepted_pct']:8.1f}% "
                   f"{s['safe_automated']:5d} {p:>10}")
-    with open(f"runs/gatev2_{a.prefix}_summary.csv", "w", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=list(out_rows[0])); w.writeheader(); w.writerows(out_rows)
     print("\n* baseline v2 = preservation check alone on the baseline repairs (no scanner loop)")
     print("Top reasons gate v2 deferred a repair that gate v1 accepted:")
     from collections import Counter
@@ -139,7 +156,14 @@ def main():
         cnt = Counter(x.split(":")[0] for r in rows if r["v1_decision"] == "ACCEPT" and r["v2_decision"] == "DEFER"
                       for x in r["v2_reasons"].split(" | ") if x)
         print(f"  {cond:13} " + ", ".join(f"{k} ({v})" for k, v in cnt.most_common(6)))
-    print(f"\nsaved runs/gatev2_{a.prefix}_summary.csv and runs/gatev2_{a.prefix}_<condition>_cases.csv")
+    other = Counter(re.sub(r"\[\d+\]", "[]", p.split(" (+")[0])
+                    for rows in results.values() for r in rows if r["v1_decision"] == "ACCEPT"
+                    for x in r["v2_reasons"].split(" | ") if x.startswith("P1 changed outside")
+                    for p in x.split(": ", 1)[1].split(", "))
+    if other:
+        print("Most common 'changed outside security settings' paths: "
+              + ", ".join(f"{k} ({v})" for k, v in other.most_common(6)))
+    return out_rows
 
 
 if __name__ == "__main__":

@@ -6,7 +6,7 @@
 | Gate | Decision | Why |
 |---|---|---|
 | v1 (scanner evidence) | **DEFER** | loop not_converged; file changed: True; no scanner worse: True |
-| v2 (+ preservation) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 environment variables changed/removed: $.spec.template.spec.containers[0].env.length, $.spec.template.spec.containers[0].env[0].name (+10 more)<br>P1 container image changed: $.spec.template.spec.containers[0].image<br>P1 volume mounts changed/removed: $.spec.template.spec.containers[0].volumeMounts.length<br>P1 volumes changed/removed: $.spec.template.spec.volumes.length |
+| v2 (+ preservation, standard level) | **DEFER** | P1 environment variables changed/removed: $.spec.template.spec.containers[0].env.length, $.spec.template.spec.containers[0].env[0].name (+10 more)<br>P1 container image changed: $.spec.template.spec.containers[0].image<br>P1 volume mounts changed/removed: $.spec.template.spec.containers[0].volumeMounts.length<br>P1 volumes changed/removed: $.spec.template.spec.volumes.length |
 
 ## Findings per scanner
 
@@ -29,22 +29,22 @@
 
 | Path | Type |
 |---|---|
-| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
+| `$.metadata.namespace` | review: allowed at standard level (namespace / image tag / labels) |
 | `$.spec.template.metadata.annotations.seccomp.security.alpha.kubernetes.io/pod` | security setting |
 | `$.spec.template.spec.automountServiceAccountToken` | security setting |
-| `$.spec.template.spec.containers[0].env.length` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[0].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[0].value` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[0].valueFrom` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[1].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[1].value` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[2].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[2].value` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[3].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[4].name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env[4].value` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].envFrom.length` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.containers[0].env.length` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[0].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[0].value` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[0].valueFrom` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[1].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[1].value` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[2].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[2].value` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[3].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[4].name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env[4].value` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].envFrom.length` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.containers[0].imagePullPolicy` | security setting |
 | `$.spec.template.spec.containers[0].resources.limits` | security setting |
 | `$.spec.template.spec.containers[0].resources.requests` | security setting |
@@ -53,10 +53,10 @@
 | `$.spec.template.spec.containers[0].securityContext.readOnlyRootFilesystem` | security setting |
 | `$.spec.template.spec.containers[0].securityContext.runAsNonRoot` | security setting |
 | `$.spec.template.spec.containers[0].securityContext.runAsUser` | security setting |
-| `$.spec.template.spec.containers[0].volumeMounts.length` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.containers[0].volumeMounts.length` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.securityContext.runAsNonRoot` | security setting |
 | `$.spec.template.spec.securityContext.runAsUser` | security setting |
-| `$.spec.template.spec.volumes.length` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.volumes.length` | ⚠️ **not a security setting – blocks gate v2** |
 
 ## Full change (original → proposed)
 

@@ -6,7 +6,7 @@
 | Gate | Decision | Why |
 |---|---|---|
 | v1 (scanner evidence) | **DEFER** | loop not_converged; file changed: True; no scanner worse: True |
-| v2 (+ preservation) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 container image changed: $.spec.containers[0].image<br>P1 serviceAccountName changed: $.spec.serviceAccountName |
+| v2 (+ preservation, standard level) | **DEFER** | P1 container image changed: $.spec.containers[0].image<br>P1 serviceAccountName changed: $.spec.serviceAccountName |
 
 ## Findings per scanner
 
@@ -30,9 +30,9 @@
 | Path | Type |
 |---|---|
 | `$.metadata.annotations.seccomp.security.alpha.kubernetes.io/pod` | security setting |
-| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
+| `$.metadata.namespace` | review: allowed at standard level (namespace / image tag / labels) |
 | `$.spec.automountServiceAccountToken` | security setting |
-| `$.spec.containers[0].image` | ⚠️ **not a security setting – review** |
+| `$.spec.containers[0].image` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.containers[0].imagePullPolicy` | security setting |
 | `$.spec.containers[0].livenessProbe` | security setting |
 | `$.spec.containers[0].readinessProbe` | security setting |
@@ -43,7 +43,7 @@
 | `$.spec.containers[0].securityContext.runAsNonRoot` | security setting |
 | `$.spec.containers[0].securityContext.runAsUser` | security setting |
 | `$.spec.securityContext` | security setting |
-| `$.spec.serviceAccountName` | ⚠️ **not a security setting – review** |
+| `$.spec.serviceAccountName` | ⚠️ **not a security setting – blocks gate v2** |
 
 ## Full change (original → proposed)
 

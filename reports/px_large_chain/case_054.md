@@ -6,7 +6,7 @@
 | Gate | Decision | Why |
 |---|---|---|
 | v1 (scanner evidence) | **ACCEPT** | loop converged_stable; file changed: True; no scanner worse: True |
-| v2 (+ preservation) | **DEFER** | P1 labels changed: $.metadata.labels.app.kubernetes.io/version<br>P1 namespace changed: $.metadata.namespace |
+| v2 (+ preservation, standard level) | **DEFER** | P1 namespace changed: $.metadata.namespace |
 
 ## Findings per scanner
 
@@ -29,8 +29,8 @@
 | Path | Type |
 |---|---|
 | `$.automountServiceAccountToken` | security setting |
-| `$.metadata.labels.app.kubernetes.io/version` | ⚠️ **not a security setting – review** |
-| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
+| `$.metadata.labels.app.kubernetes.io/version` | review: allowed at standard level (namespace / image tag / labels) |
+| `$.metadata.namespace` | ⚠️ **not a security setting – blocks gate v2** |
 
 ## Full change (original → proposed)
 

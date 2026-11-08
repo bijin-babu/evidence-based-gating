@@ -6,7 +6,7 @@
 | Gate | Decision | Why |
 |---|---|---|
 | v1 (scanner evidence) | **ACCEPT** | loop converged_stable; file changed: True; no scanner worse: True |
-| v2 (+ preservation) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 container image changed: $.spec.template.spec.containers[0].image, $.spec.template.spec.containers[1].image (+1 more)<br>P1 volume mounts changed/removed: $.spec.template.spec.containers[0].volumeMounts.length<br>P1 volumes changed/removed: $.spec.template.spec.volumes.length |
+| v2 (+ preservation, standard level) | **DEFER** | P1 container image changed: $.spec.template.spec.containers[0].image, $.spec.template.spec.containers[1].image (+1 more)<br>P1 volume mounts changed/removed: $.spec.template.spec.containers[0].volumeMounts.length<br>P1 volumes changed/removed: $.spec.template.spec.volumes.length |
 
 ## Findings per scanner
 
@@ -28,10 +28,10 @@
 
 | Path | Type |
 |---|---|
-| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
+| `$.metadata.namespace` | review: allowed at standard level (namespace / image tag / labels) |
 | `$.spec.template.metadata.annotations.seccomp.security.alpha.kubernetes.io/pod` | security setting |
 | `$.spec.template.spec.automountServiceAccountToken` | security setting |
-| `$.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.containers[0].imagePullPolicy` | security setting |
 | `$.spec.template.spec.containers[0].livenessProbe.exec.command[2]` | security setting |
 | `$.spec.template.spec.containers[0].readinessProbe` | security setting |
@@ -39,21 +39,21 @@
 | `$.spec.template.spec.containers[0].resources.requests` | security setting |
 | `$.spec.template.spec.containers[0].securityContext.readOnlyRootFilesystem` | security setting |
 | `$.spec.template.spec.containers[0].startupProbe.exec.command[2]` | security setting |
-| `$.spec.template.spec.containers[0].volumeMounts.length` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[1].image` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.containers[0].volumeMounts.length` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[1].image` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.containers[1].imagePullPolicy` | security setting |
 | `$.spec.template.spec.containers[1].livenessProbe` | security setting |
 | `$.spec.template.spec.containers[1].readinessProbe` | security setting |
 | `$.spec.template.spec.containers[1].resources.limits` | security setting |
 | `$.spec.template.spec.containers[1].resources.requests` | security setting |
 | `$.spec.template.spec.containers[1].securityContext.readOnlyRootFilesystem` | security setting |
-| `$.spec.template.spec.initContainers[0].image` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.initContainers[0].image` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.initContainers[0].imagePullPolicy` | security setting |
 | `$.spec.template.spec.initContainers[0].resources.limits` | security setting |
 | `$.spec.template.spec.initContainers[0].resources.requests` | security setting |
 | `$.spec.template.spec.initContainers[0].securityContext.readOnlyRootFilesystem` | security setting |
 | `$.spec.template.spec.securityContext.seccompProfile` | security setting |
-| `$.spec.template.spec.volumes.length` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.volumes.length` | ⚠️ **not a security setting – blocks gate v2** |
 
 ## Full change (original → proposed)
 

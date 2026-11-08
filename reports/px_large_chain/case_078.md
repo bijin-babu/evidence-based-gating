@@ -6,7 +6,7 @@
 | Gate | Decision | Why |
 |---|---|---|
 | v1 (scanner evidence) | **DEFER** | loop not_converged; file changed: True; no scanner worse: True |
-| v2 (+ preservation) | **DEFER** | P1 labels changed: $.metadata.labels.app.kubernetes.io/part-of, $.spec.template.metadata.labels.app.kubernetes.io/name (+1 more)<br>P1 namespace changed: $.metadata.namespace<br>P1 container image changed: $.spec.template.spec.containers[0].image<br>P1 changed outside security settings: $.spec.template.spec.shareProcessNamespace |
+| v2 (+ preservation, standard level) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 labels changed: $.spec.template.metadata.labels.app.kubernetes.io/name, $.spec.template.metadata.labels.app.kubernetes.io/part-of<br>P1 container image changed: $.spec.template.spec.containers[0].image<br>P1 changed outside security settings: $.spec.template.spec.shareProcessNamespace |
 
 ## Findings per scanner
 
@@ -29,12 +29,12 @@
 
 | Path | Type |
 |---|---|
-| `$.metadata.labels.app.kubernetes.io/part-of` | ⚠️ **not a security setting – review** |
-| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
-| `$.spec.template.metadata.labels.app.kubernetes.io/name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.metadata.labels.app.kubernetes.io/part-of` | ⚠️ **not a security setting – review** |
+| `$.metadata.labels.app.kubernetes.io/part-of` | review: allowed at standard level (namespace / image tag / labels) |
+| `$.metadata.namespace` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.metadata.labels.app.kubernetes.io/name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.metadata.labels.app.kubernetes.io/part-of` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.automountServiceAccountToken` | security setting |
-| `$.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.containers[0].livenessProbe` | security setting |
 | `$.spec.template.spec.containers[0].readinessProbe` | security setting |
 | `$.spec.template.spec.containers[0].resources` | security setting |
@@ -45,7 +45,7 @@
 | `$.spec.template.spec.hostPID` | security setting |
 | `$.spec.template.spec.securityContext.runAsUser` | security setting |
 | `$.spec.template.spec.securityContext.seLinuxOptions` | security setting |
-| `$.spec.template.spec.shareProcessNamespace` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.shareProcessNamespace` | ⚠️ **not a security setting – blocks gate v2** |
 
 ## Full change (original → proposed)
 

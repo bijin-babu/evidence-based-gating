@@ -6,7 +6,7 @@
 | Gate | Decision | Why |
 |---|---|---|
 | v1 (scanner evidence) | **DEFER** | loop not_converged; file changed: True; no scanner worse: True |
-| v2 (+ preservation) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 volume mounts changed/removed: $.spec.template.spec.containers[0].volumeMounts<br>P1 changed outside security settings: $.spec.template.spec.networkPolicy<br>P1 volumes changed/removed: $.spec.template.spec.volumes<br>P3 repaired YAML is not valid Kubernetes (kubeconform -strict) |
+| v2 (+ preservation, standard level) | **DEFER** | P1 volume mounts changed/removed: $.spec.template.spec.containers[0].volumeMounts<br>P1 changed outside security settings: $.spec.template.spec.networkPolicy<br>P1 volumes changed/removed: $.spec.template.spec.volumes<br>P3 repaired YAML is not valid Kubernetes (kubeconform -strict) |
 
 ## Findings per scanner
 
@@ -30,7 +30,7 @@
 | Path | Type |
 |---|---|
 | `$.metadata.annotations` | security setting |
-| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
+| `$.metadata.namespace` | review: allowed at standard level (namespace / image tag / labels) |
 | `$.spec.template.metadata.annotations` | security setting |
 | `$.spec.template.spec.automountServiceAccountToken` | security setting |
 | `$.spec.template.spec.containers[0].resources.limits` | security setting |
@@ -40,12 +40,12 @@
 | `$.spec.template.spec.containers[0].securityContext.readOnlyRootFilesystem` | security setting |
 | `$.spec.template.spec.containers[0].securityContext.runAsNonRoot` | security setting |
 | `$.spec.template.spec.containers[0].securityContext.runAsUser` | security setting |
-| `$.spec.template.spec.containers[0].volumeMounts` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.networkPolicy` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.containers[0].volumeMounts` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.networkPolicy` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.securityContext.runAsNonRoot` | security setting |
 | `$.spec.template.spec.securityContext.runAsUser` | security setting |
 | `$.spec.template.spec.securityContext.seccompProfile` | security setting |
-| `$.spec.template.spec.volumes` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.volumes` | ⚠️ **not a security setting – blocks gate v2** |
 
 ## Full change (original → proposed)
 

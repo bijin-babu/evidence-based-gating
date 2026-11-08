@@ -6,7 +6,7 @@
 | Gate | Decision | Why |
 |---|---|---|
 | v1 (scanner evidence) | **DEFER** | loop not_converged; file changed: True; no scanner worse: True |
-| v2 (+ preservation) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 changed outside security settings: $.spec.defaultBackend, $.spec.rules (+1 more) |
+| v2 (+ preservation, standard level) | **DEFER** | P1 changed outside security settings: $.spec.defaultBackend, $.spec.rules (+1 more) |
 
 ## Findings per scanner
 
@@ -30,10 +30,10 @@
 | Path | Type |
 |---|---|
 | `$.metadata.annotations` | security setting |
-| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
-| `$.spec.defaultBackend` | ⚠️ **not a security setting – review** |
-| `$.spec.rules` | ⚠️ **not a security setting – review** |
-| `$.spec.tls` | ⚠️ **not a security setting – review** |
+| `$.metadata.namespace` | review: allowed at standard level (namespace / image tag / labels) |
+| `$.spec.defaultBackend` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.rules` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.tls` | ⚠️ **not a security setting – blocks gate v2** |
 
 ## Full change (original → proposed)
 

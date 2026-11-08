@@ -6,7 +6,7 @@
 | Gate | Decision | Why |
 |---|---|---|
 | v1 (scanner evidence) | **DEFER** | loop not_converged; file changed: True; no scanner worse: True |
-| v2 (+ preservation) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 labels changed: $.spec.template.metadata.labels.app.kubernetes.io/instance, $.spec.template.metadata.labels.app.kubernetes.io/managed-by (+5 more)<br>P1 changed outside security settings: $.spec.template.metadata.name<br>P1 environment variables changed/removed: $.spec.template.spec.containers[0].env.length<br>P1 container image changed: $.spec.template.spec.containers[0].image<br>P1 volume mounts changed/removed: $.spec.template.spec.containers[0].volumeMounts.length, $.spec.template.spec.containers[0].volumeMounts[3].mountPath (+1 more)<br>P1 volumes changed/removed: $.spec.template.spec.volumes.length, $.spec.template.spec.volumes[3].hostPath.path (+3 more)<br>P2 service-account token disabled, but the chart gives this ServiceAccount RBAC permissions<br>P3 repaired YAML is not valid Kubernetes (kubeconform -strict) |
+| v2 (+ preservation, standard level) | **DEFER** | P1 labels changed: $.spec.template.metadata.labels.app.kubernetes.io/instance, $.spec.template.metadata.labels.app.kubernetes.io/managed-by (+5 more)<br>P1 changed outside security settings: $.spec.template.metadata.name<br>P1 environment variables changed/removed: $.spec.template.spec.containers[0].env.length<br>P1 container image changed: $.spec.template.spec.containers[0].image<br>P1 volume mounts changed/removed: $.spec.template.spec.containers[0].volumeMounts.length, $.spec.template.spec.containers[0].volumeMounts[3].mountPath (+1 more)<br>P1 volumes changed/removed: $.spec.template.spec.volumes.length, $.spec.template.spec.volumes[3].hostPath.path (+3 more)<br>P2 service-account token disabled, but the chart gives this ServiceAccount RBAC permissions<br>P3 repaired YAML is not valid Kubernetes (kubeconform -strict) |
 
 ## Findings per scanner
 
@@ -29,19 +29,19 @@
 
 | Path | Type |
 |---|---|
-| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
+| `$.metadata.namespace` | review: allowed at standard level (namespace / image tag / labels) |
 | `$.spec.template.metadata.annotations.seccomp.security.alpha.kubernetes.io/pod` | security setting |
-| `$.spec.template.metadata.labels.app.kubernetes.io/instance` | ⚠️ **not a security setting – review** |
-| `$.spec.template.metadata.labels.app.kubernetes.io/managed-by` | ⚠️ **not a security setting – review** |
-| `$.spec.template.metadata.labels.app.kubernetes.io/name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.metadata.labels.app.kubernetes.io/version` | ⚠️ **not a security setting – review** |
-| `$.spec.template.metadata.labels.pod-security.kubernetes.io/audit` | ⚠️ **not a security setting – review** |
-| `$.spec.template.metadata.labels.pod-security.kubernetes.io/enforce` | ⚠️ **not a security setting – review** |
-| `$.spec.template.metadata.labels.pod-security.kubernetes.io/warn` | ⚠️ **not a security setting – review** |
-| `$.spec.template.metadata.name` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.automountServiceAccountToken` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].env.length` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – review** |
+| `$.spec.template.metadata.labels.app.kubernetes.io/instance` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.metadata.labels.app.kubernetes.io/managed-by` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.metadata.labels.app.kubernetes.io/name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.metadata.labels.app.kubernetes.io/version` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.metadata.labels.pod-security.kubernetes.io/audit` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.metadata.labels.pod-security.kubernetes.io/enforce` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.metadata.labels.pod-security.kubernetes.io/warn` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.metadata.name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.automountServiceAccountToken` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].env.length` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.containers[0].imagePullPolicy` | security setting |
 | `$.spec.template.spec.containers[0].livenessProbe.exec.command[2]` | security setting |
 | `$.spec.template.spec.containers[0].livenessProbe.failureThreshold` | security setting |
@@ -58,15 +58,15 @@
 | `$.spec.template.spec.containers[0].securityContext.readOnlyRootFilesystem` | security setting |
 | `$.spec.template.spec.containers[0].securityContext.runAsNonRoot` | security setting |
 | `$.spec.template.spec.containers[0].securityContext.runAsUser` | security setting |
-| `$.spec.template.spec.containers[0].volumeMounts.length` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].volumeMounts[3].mountPath` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].volumeMounts[3].name` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.containers[0].volumeMounts.length` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].volumeMounts[3].mountPath` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].volumeMounts[3].name` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.securityContext` | security setting |
-| `$.spec.template.spec.volumes.length` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.volumes[3].hostPath.path` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.volumes[3].hostPath.readOnly` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.volumes[3].hostPath.type` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.volumes[3].name` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.volumes.length` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.volumes[3].hostPath.path` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.volumes[3].hostPath.readOnly` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.volumes[3].hostPath.type` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.volumes[3].name` | ⚠️ **not a security setting – blocks gate v2** |
 
 ## Full change (original → proposed)
 

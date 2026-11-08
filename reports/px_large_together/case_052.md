@@ -6,7 +6,7 @@
 | Gate | Decision | Why |
 |---|---|---|
 | v1 (scanner evidence) | **DEFER** | loop not_converged; file changed: True; no scanner worse: True |
-| v2 (+ preservation) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 ports changed: $.spec.ports[0].targetPort, $.spec.ports[1].targetPort<br>P1 selector changed: $.spec.selector.app, $.spec.selector.app.kubernetes.io/instance (+1 more)<br>P1 changed outside security settings: $.spec.type |
+| v2 (+ preservation, standard level) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 ports changed: $.spec.ports[0].targetPort, $.spec.ports[1].targetPort<br>P1 selector changed: $.spec.selector.app, $.spec.selector.app.kubernetes.io/instance (+1 more)<br>P1 changed outside security settings: $.spec.type |
 
 ## Findings per scanner
 
@@ -29,13 +29,13 @@
 
 | Path | Type |
 |---|---|
-| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
-| `$.spec.ports[0].targetPort` | ⚠️ **not a security setting – review** |
-| `$.spec.ports[1].targetPort` | ⚠️ **not a security setting – review** |
-| `$.spec.selector.app` | ⚠️ **not a security setting – review** |
-| `$.spec.selector.app.kubernetes.io/instance` | ⚠️ **not a security setting – review** |
-| `$.spec.selector.app.kubernetes.io/name` | ⚠️ **not a security setting – review** |
-| `$.spec.type` | ⚠️ **not a security setting – review** |
+| `$.metadata.namespace` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.ports[0].targetPort` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.ports[1].targetPort` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.selector.app` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.selector.app.kubernetes.io/instance` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.selector.app.kubernetes.io/name` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.type` | ⚠️ **not a security setting – blocks gate v2** |
 
 ## Full change (original → proposed)
 

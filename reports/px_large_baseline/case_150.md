@@ -6,16 +6,16 @@
 | Gate | Decision | Why |
 |---|---|---|
 | v1 (scanner evidence) | **ACCEPT (baseline has no gate)** | loop completed; file changed: True; no scanner worse: None |
-| v2 (+ preservation) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 changed outside security settings: $.spec.template.metadata.namespace<br>P1 container image changed: $.spec.template.spec.containers[0].image, $.spec.template.spec.containers[1].image<br>P2 service-account token disabled, but the chart gives this ServiceAccount RBAC permissions |
+| v2 (+ preservation, standard level) | **DEFER** | P1 namespace changed: $.metadata.namespace<br>P1 changed outside security settings: $.spec.template.metadata.namespace<br>P1 container image changed: $.spec.template.spec.containers[0].image, $.spec.template.spec.containers[1].image<br>P2 service-account token disabled, but the chart gives this ServiceAccount RBAC permissions |
 
 ## What changed
 
 | Path | Type |
 |---|---|
-| `$.metadata.namespace` | ⚠️ **not a security setting – review** |
-| `$.spec.template.metadata.namespace` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.automountServiceAccountToken` | ⚠️ **not a security setting – review** |
-| `$.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – review** |
+| `$.metadata.namespace` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.metadata.namespace` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.automountServiceAccountToken` | ⚠️ **not a security setting – blocks gate v2** |
+| `$.spec.template.spec.containers[0].image` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.containers[0].securityContext.allowPrivilegeEscalation` | security setting |
 | `$.spec.template.spec.containers[0].securityContext.capabilities.add.length` | security setting |
 | `$.spec.template.spec.containers[0].securityContext.capabilities.add[2]` | security setting |
@@ -23,7 +23,7 @@
 | `$.spec.template.spec.containers[0].securityContext.readOnlyRootFilesystem` | security setting |
 | `$.spec.template.spec.containers[0].securityContext.runAsNonRoot` | security setting |
 | `$.spec.template.spec.containers[0].securityContext.runAsUser` | security setting |
-| `$.spec.template.spec.containers[1].image` | ⚠️ **not a security setting – review** |
+| `$.spec.template.spec.containers[1].image` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.containers[1].livenessProbe` | security setting |
 | `$.spec.template.spec.containers[1].readinessProbe` | security setting |
 | `$.spec.template.spec.containers[1].securityContext.allowPrivilegeEscalation` | security setting |
