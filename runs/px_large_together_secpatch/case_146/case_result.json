@@ -1,0 +1,54 @@
+{
+  "case": 146,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/kong-z_graylog.yaml",
+  "configuration_index": 20,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-graylog"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 16,
+    "kics": 22,
+    "kubescape": 17
+  },
+  "findings_end": {
+    "checkov": 3,
+    "kics": 9,
+    "kubescape": 11
+  },
+  "no_scanner_worse": true,
+  "seconds": 300.8,
+  "folder": "loop",
+  "source": "runs/px_large_together/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container graylog-server: securityContext",
+    "container graylog-server: resources",
+    "container graylog-server: imagePullPolicy",
+    "container setup: securityContext",
+    "container setup: resources",
+    "container setup: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.containers[0].volumeMounts[2].readOnly",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 4
+}

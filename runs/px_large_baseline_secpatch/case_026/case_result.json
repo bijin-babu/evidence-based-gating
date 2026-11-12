@@ -1,0 +1,28 @@
+{
+  "case": 26,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/okteto_okteto.yaml",
+  "configuration_index": 69,
+  "resource": {
+    "kind": "Ingress",
+    "name": "my-okteto-cluster-endpoint"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": true,
+  "status": "completed",
+  "seconds": 48.4,
+  "initial_failed": 1,
+  "final_failed": 0,
+  "source": "runs/px_large_baseline",
+  "decision": "DEFER",
+  "output_unchanged": true,
+  "patch_applied": [],
+  "patch_skipped": [
+    "$.metadata.namespace"
+  ],
+  "patch_skipped_count": 1
+}

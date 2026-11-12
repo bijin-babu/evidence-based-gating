@@ -1,0 +1,93 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    meta.helm.sh/release-namespace: default
+    meta.helm.sh/release-name: my-okteto
+  labels:
+    app: my-okteto-reloader
+    chart: reloader-1.0.119
+    release: my-okteto
+    heritage: Helm
+    app.kubernetes.io/managed-by: Helm
+    group: com.stakater.platform
+    provider: stakater
+    version: v1.0.119
+  name: my-okteto-reloader
+  namespace: default
+spec:
+  replicas: 1
+  revisionHistoryLimit: 2
+  selector:
+    matchLabels:
+      app: my-okteto-reloader
+      release: my-okteto
+  template:
+    metadata:
+      labels:
+        app: my-okteto-reloader
+        chart: reloader-1.0.119
+        release: my-okteto
+        heritage: Helm
+        app.kubernetes.io/managed-by: Helm
+        group: com.stakater.platform
+        provider: stakater
+        version: v1.0.119
+      annotations:
+        container.apparmor.security.beta.kubernetes.io/reloader: runtime/default
+    spec:
+      containers:
+      - image: ghcr.io/stakater/reloader:v1.0.119
+        imagePullPolicy: Always
+        name: my-okteto-reloader
+        env:
+        - name: KUBERNETES_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        ports:
+        - name: http
+          containerPort: 9090
+        livenessProbe:
+          httpGet:
+            path: /live
+            port: http
+          timeoutSeconds: 5
+          failureThreshold: 5
+          periodSeconds: 10
+          successThreshold: 1
+          initialDelaySeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /metrics
+            port: http
+          timeoutSeconds: 5
+          failureThreshold: 5
+          periodSeconds: 10
+          successThreshold: 1
+          initialDelaySeconds: 10
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 65534
+          seccompProfile:
+            type: RuntimeDefault
+        args:
+        - --resources-to-ignore=configMaps
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: reloader

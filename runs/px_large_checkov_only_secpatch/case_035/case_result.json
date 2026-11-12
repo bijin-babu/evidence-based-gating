@@ -1,0 +1,66 @@
+{
+  "case": 35,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/outline_outline.yaml",
+  "configuration_index": 16,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-outline-postgresql"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 13
+  },
+  "findings_end": {
+    "checkov": 2
+  },
+  "no_scanner_worse": true,
+  "seconds": 273.1,
+  "folder": "loop",
+  "source": "runs/px_large_checkov_only/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container my-outline-postgresql: securityContext",
+    "container my-outline-postgresql: resources",
+    "container my-outline-postgresql: readinessProbe",
+    "container my-outline-postgresql: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[0].podAffinityTerm.namespaces[0]",
+    "$.spec.template.spec.containers[0].env.length",
+    "$.spec.template.spec.containers[0].env[4].name",
+    "$.spec.template.spec.containers[0].env[4].value",
+    "$.spec.template.spec.containers[0].env[4].valueFrom",
+    "$.spec.template.spec.containers[0].env[5].name",
+    "$.spec.template.spec.containers[0].env[6].name",
+    "$.spec.template.spec.containers[0].env[6].value",
+    "$.spec.template.spec.containers[0].env[6].valueFrom",
+    "$.spec.template.spec.containers[0].env[7].name",
+    "$.spec.template.spec.containers[0].env[7].value",
+    "$.spec.template.spec.containers[0].env[8].name",
+    "$.spec.template.spec.containers[0].env[8].value",
+    "$.spec.template.spec.containers[0].env[9].name",
+    "$.spec.template.spec.containers[0].env[9].value",
+    "$.spec.template.spec.containers[0].env[10].name",
+    "$.spec.template.spec.containers[0].env[11].name",
+    "$.spec.template.spec.containers[0].env[11].value",
+    "$.spec.template.spec.containers[0].env[12].name",
+    "$.spec.template.spec.containers[0].env[12].value",
+    "$.spec.template.spec.containers[0].env[13].name",
+    "$.spec.template.spec.containers[0].env[13].value",
+    "$.spec.template.spec.containers[0].envFrom"
+  ],
+  "patch_skipped_count": 24
+}

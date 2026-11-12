@@ -1,0 +1,34 @@
+{
+  "case": 56,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/grafana_lgtm-distributed.yaml",
+  "configuration_index": 83,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-lgtm-distributed-mimir-nginx"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 87.0,
+  "initial_failed": 8,
+  "final_failed": 1,
+  "source": "runs/px_large_baseline",
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "patch_applied": [
+    "pod automountServiceAccountToken = false",
+    "container nginx: resources",
+    "container nginx: livenessProbe",
+    "container nginx: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.metadata.namespace"
+  ],
+  "patch_skipped_count": 2
+}

@@ -1,0 +1,47 @@
+{
+  "case": 62,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/bitnami_zookeeper.yaml",
+  "configuration_index": 6,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-zookeeper"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 2,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 5,
+    "kics": 10,
+    "kubescape": 7
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 6,
+    "kubescape": 6
+  },
+  "no_scanner_worse": true,
+  "seconds": 211.7,
+  "folder": "loop",
+  "source": "runs/px_large_together/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container zookeeper: securityContext",
+    "container zookeeper: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace"
+  ],
+  "patch_skipped_count": 1
+}

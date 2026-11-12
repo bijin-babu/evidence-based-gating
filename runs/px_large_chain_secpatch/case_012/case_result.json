@@ -1,0 +1,52 @@
+{
+  "case": 12,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/external-secrets-operator_external-secrets.yaml",
+  "configuration_index": 28,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-external-secrets-cert-controller"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 12,
+    "kics": 14,
+    "kubescape": 18
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 734.4,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container cert-controller: securityContext",
+    "container cert-controller: resources",
+    "container cert-controller: livenessProbe",
+    "container cert-controller: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.annotations",
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken"
+  ],
+  "patch_skipped_count": 3
+}

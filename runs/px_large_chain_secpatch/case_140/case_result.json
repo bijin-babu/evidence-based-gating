@@ -1,0 +1,53 @@
+{
+  "case": 140,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/okteto_okteto.yaml",
+  "configuration_index": 54,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-okteto-defaultbackend"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 10,
+    "kics": 14,
+    "kubescape": 21
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 5,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 806.3,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container default-backend: resources",
+    "container default-backend: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.annotations.seccomp.security.alpha.kubernetes.io/pod",
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.containers[0].env",
+    "$.spec.template.spec.containers[0].envFrom.length",
+    "$.spec.template.spec.containers[0].volumeMounts",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 7
+}

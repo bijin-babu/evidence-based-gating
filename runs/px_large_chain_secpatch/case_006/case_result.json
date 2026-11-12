@@ -1,0 +1,73 @@
+{
+  "case": 6,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+  "configuration_index": 86,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-sentry-snuba-generic-metrics-sets-consumer"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 18,
+    "kics": 21,
+    "kubescape": 23
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 6
+  },
+  "no_scanner_worse": true,
+  "seconds": 762.7,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container sentry-snuba: securityContext",
+    "container sentry-snuba: resources",
+    "container sentry-snuba: readinessProbe",
+    "container sentry-snuba: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.labels.app",
+    "$.metadata.labels.app.kubernetes.io/component",
+    "$.metadata.labels.app.kubernetes.io/instance",
+    "$.metadata.labels.app.kubernetes.io/name",
+    "$.metadata.labels.app.kubernetes.io/part-of",
+    "$.metadata.labels.app.kubernetes.io/version",
+    "$.metadata.labels.chart",
+    "$.metadata.labels.heritage",
+    "$.metadata.labels.release",
+    "$.metadata.namespace",
+    "$.spec.selector.matchLabels.app",
+    "$.spec.selector.matchLabels.app.kubernetes.io/component",
+    "$.spec.selector.matchLabels.app.kubernetes.io/instance",
+    "$.spec.selector.matchLabels.app.kubernetes.io/name",
+    "$.spec.selector.matchLabels.release",
+    "$.spec.selector.matchLabels.role",
+    "$.spec.template.metadata.labels.app",
+    "$.spec.template.metadata.labels.app.kubernetes.io/component",
+    "$.spec.template.metadata.labels.app.kubernetes.io/instance",
+    "$.spec.template.metadata.labels.app.kubernetes.io/name",
+    "$.spec.template.metadata.labels.release",
+    "$.spec.template.metadata.labels.role",
+    "$.spec.template.spec.containers[0].envFrom",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 24
+}

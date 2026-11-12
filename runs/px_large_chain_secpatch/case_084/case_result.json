@@ -1,0 +1,71 @@
+{
+  "case": 84,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/opsmx_spinnaker.yaml",
+  "configuration_index": 23,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-spinnaker-redis-master"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 16,
+    "kics": 19,
+    "kubescape": 22
+  },
+  "findings_end": {
+    "checkov": 2,
+    "kics": 7,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 815.8,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container my-spinnaker-redis: securityContext",
+    "container my-spinnaker-redis: resources",
+    "container my-spinnaker-redis: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.labels.app.kubernetes.io/component",
+    "$.metadata.labels.app.kubernetes.io/instance",
+    "$.metadata.labels.app.kubernetes.io/managed-by",
+    "$.metadata.labels.app.kubernetes.io/name",
+    "$.metadata.labels.app.kubernetes.io/version",
+    "$.metadata.namespace",
+    "$.spec.template.metadata.labels.app.kubernetes.io/component",
+    "$.spec.template.metadata.labels.app.kubernetes.io/instance",
+    "$.spec.template.metadata.labels.app.kubernetes.io/managed-by",
+    "$.spec.template.metadata.labels.app.kubernetes.io/name",
+    "$.spec.template.metadata.labels.app.kubernetes.io/version",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.containers[0].env[1].name",
+    "$.spec.template.spec.containers[0].env[1].value",
+    "$.spec.template.spec.containers[0].env[1].valueFrom",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.volumes.length",
+    "$.spec.volumeClaimTemplates[0].metadata.labels.app.kubernetes.io/component",
+    "$.spec.volumeClaimTemplates[0].metadata.labels.app.kubernetes.io/instance",
+    "$.spec.volumeClaimTemplates[0].metadata.labels.app.kubernetes.io/managed-by",
+    "$.spec.volumeClaimTemplates[0].metadata.labels.app.kubernetes.io/name",
+    "$.spec.volumeClaimTemplates[0].metadata.labels.app.kubernetes.io/version",
+    "$.spec.volumeClaimTemplates[0].spec.selector"
+  ],
+  "patch_skipped_count": 23
+}

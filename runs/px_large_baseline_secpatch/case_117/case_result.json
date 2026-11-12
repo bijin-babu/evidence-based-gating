@@ -1,0 +1,36 @@
+{
+  "case": 117,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/elastic_filebeat.yaml",
+  "configuration_index": 6,
+  "resource": {
+    "kind": "DaemonSet",
+    "name": "my-filebeat-filebeat"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 88.1,
+  "initial_failed": 15,
+  "final_failed": 6,
+  "source": "runs/px_large_baseline",
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "patch_applied": [
+    "container filebeat: securityContext",
+    "container filebeat: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.metadata.name",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.updateStrategy",
+    "$.spec.updateStrategy"
+  ],
+  "patch_skipped_count": 5
+}

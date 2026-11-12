@@ -1,0 +1,63 @@
+{
+  "case": 4,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/elastic_kibana.yaml",
+  "configuration_index": 9,
+  "resource": {
+    "kind": "Job",
+    "name": "post-delete-my-kibana-kibana"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 8,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 18,
+    "kics": 20,
+    "kubescape": 26
+  },
+  "findings_end": {
+    "checkov": 0,
+    "kics": 4,
+    "kubescape": 11
+  },
+  "no_scanner_worse": true,
+  "seconds": 652.9,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container clean-kibana-token: securityContext",
+    "container clean-kibana-token: resources",
+    "container clean-kibana-token: imagePullPolicy",
+    "annotation container.apparmor.security.beta.kubernetes.io/clean-kibana-token",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.labels.app.kubernetes.io/instance",
+    "$.metadata.labels.app.kubernetes.io/managed-by",
+    "$.metadata.labels.app.kubernetes.io/name",
+    "$.metadata.labels.app.kubernetes.io/version",
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].env.length",
+    "$.spec.template.spec.containers[0].env[0].name",
+    "$.spec.template.spec.containers[0].env[0].value",
+    "$.spec.template.spec.containers[0].env[0].valueFrom",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.serviceAccount",
+    "$.spec.template.spec.serviceAccountName",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 13
+}

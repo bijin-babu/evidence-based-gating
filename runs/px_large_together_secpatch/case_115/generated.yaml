@@ -1,0 +1,115 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: buildermgr
+  labels:
+    chart: fission-all-v1.20.4
+    svc: buildermgr
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      svc: buildermgr
+  template:
+    metadata:
+      labels:
+        svc: buildermgr
+      annotations:
+        prometheus.io/scrape: 'true'
+        prometheus.io/path: /metrics
+        prometheus.io/port: '8080'
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+    spec:
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: buildermgr
+        image: ghcr.io/fission/fission-bundle:v1.20.4
+        imagePullPolicy: Always
+        command:
+        - /fission-bundle
+        args:
+        - --builderMgr
+        - --storageSvcUrl
+        - http://storagesvc.default
+        env:
+        - name: FETCHER_IMAGE
+          value: fission/fetcher:v1.20.4
+        - name: FETCHER_IMAGE_PULL_POLICY
+          value: IfNotPresent
+        - name: BUILDER_IMAGE_PULL_POLICY
+          value: IfNotPresent
+        - name: ENABLE_ISTIO
+          value: 'false'
+        - name: FETCHER_MINCPU
+          value: 10m
+        - name: FETCHER_MINMEM
+          value: 16Mi
+        - name: FETCHER_MAXCPU
+          value: ''
+        - name: FETCHER_MAXMEM
+          value: ''
+        - name: DEBUG_ENV
+          value: 'false'
+        - name: PPROF_ENABLED
+          value: 'false'
+        - name: HELM_RELEASE_NAME
+          value: my-fission-all
+        - name: FISSION_BUILDER_NAMESPACE
+          value: ''
+        - name: FISSION_FUNCTION_NAMESPACE
+          value: ''
+        - name: FISSION_DEFAULT_NAMESPACE
+          value: default
+        - name: FISSION_RESOURCE_NAMESPACES
+          value: default
+        - name: KUBE_CLIENT_QPS
+          value: '200'
+        - name: KUBE_CLIENT_BURST
+          value: '500'
+        - name: OTEL_EXPORTER_OTLP_ENDPOINT
+          value: ''
+        - name: OTEL_EXPORTER_OTLP_INSECURE
+          value: 'true'
+        - name: OTEL_TRACES_SAMPLER
+          value: parentbased_traceidratio
+        - name: OTEL_TRACES_SAMPLER_ARG
+          value: '0.1'
+        - name: OTEL_PROPAGATORS
+          value: tracecontext,baggage
+        ports:
+        - containerPort: 8080
+          name: metrics
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 100m
+            memory: 256Mi
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 10
+      serviceAccountName: fission-buildermgr

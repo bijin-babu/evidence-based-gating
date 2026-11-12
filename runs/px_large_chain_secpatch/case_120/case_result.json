@@ -1,0 +1,55 @@
+{
+  "case": 120,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/prometheus-community_prometheus-mongodb-exporter.yaml",
+  "configuration_index": 4,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-prometheus-mongodb-exporter-test-connection"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 20,
+    "kics": 22,
+    "kubescape": 24
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 703.4,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container wget: securityContext",
+    "container wget: resources",
+    "container wget: livenessProbe",
+    "container wget: readinessProbe",
+    "container wget: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.labels.app.kubernetes.io/component",
+    "$.metadata.labels.app.kubernetes.io/part-of",
+    "$.metadata.namespace",
+    "$.spec.containers[0].annotations",
+    "$.spec.serviceAccountName"
+  ],
+  "patch_skipped_count": 5
+}

@@ -1,0 +1,53 @@
+{
+  "case": 97,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/jaegertracing_jaeger.yaml",
+  "configuration_index": 9,
+  "resource": {
+    "kind": "DaemonSet",
+    "name": "my-jaeger-agent"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 14,
+    "kics": 18,
+    "kubescape": 22
+  },
+  "findings_end": {
+    "checkov": 3,
+    "kics": 5,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 725.9,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container my-jaeger-agent: securityContext",
+    "container my-jaeger-agent: resources",
+    "annotation container.apparmor.security.beta.kubernetes.io/my-jaeger-agent"
+  ],
+  "patch_skipped": [
+    "$.metadata.annotations",
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].volumeMounts",
+    "$.spec.template.spec.networkPolicy",
+    "$.spec.template.spec.volumes"
+  ],
+  "patch_skipped_count": 5
+}

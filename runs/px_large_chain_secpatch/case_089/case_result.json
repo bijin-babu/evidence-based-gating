@@ -1,0 +1,71 @@
+{
+  "case": 89,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+  "configuration_index": 60,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-sentry-sentry-redis-master"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 15,
+    "kics": 21,
+    "kubescape": 24
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 7,
+    "kubescape": 10
+  },
+  "no_scanner_worse": true,
+  "seconds": 855.2,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container redis: securityContext",
+    "container redis: resources",
+    "container redis: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.affinity.nodeAffinity",
+    "$.spec.template.spec.containers[0].env.length",
+    "$.spec.template.spec.containers[0].env[2].value",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.containers[0].volumeMounts[0].mountPath",
+    "$.spec.template.spec.containers[0].volumeMounts[0].name",
+    "$.spec.template.spec.containers[0].volumeMounts[0].subPath",
+    "$.spec.template.spec.containers[0].volumeMounts[1].mountPath",
+    "$.spec.template.spec.containers[0].volumeMounts[1].name",
+    "$.spec.template.spec.containers[0].volumeMounts[2].mountPath",
+    "$.spec.template.spec.containers[0].volumeMounts[2].name",
+    "$.spec.template.spec.containers[0].volumeMounts[3].mountPath",
+    "$.spec.template.spec.containers[0].volumeMounts[3].name",
+    "$.spec.template.spec.containers[0].volumeMounts[4].mountPath",
+    "$.spec.template.spec.containers[0].volumeMounts[4].name",
+    "$.spec.template.spec.containers[0].volumeMounts[5].mountPath",
+    "$.spec.template.spec.containers[0].volumeMounts[5].name",
+    "$.spec.template.spec.volumes.length",
+    "$.spec.template.spec.volumes[3].emptyDir",
+    "$.spec.template.spec.volumes[3].name",
+    "$.spec.template.spec.volumes[3].secret",
+    "$.spec.template.spec.volumes[4].name"
+  ],
+  "patch_skipped_count": 23
+}

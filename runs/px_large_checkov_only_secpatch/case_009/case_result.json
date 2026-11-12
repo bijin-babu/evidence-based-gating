@@ -1,0 +1,43 @@
+{
+  "case": 9,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/grafana_mimir-distributed.yaml",
+  "configuration_index": 54,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-mimir-distributed-ruler"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 2,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 8
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 175.6,
+  "folder": "loop",
+  "source": "runs/px_large_checkov_only/loop",
+  "patch_applied": [
+    "pod automountServiceAccountToken = false",
+    "container ruler: resources",
+    "container ruler: livenessProbe",
+    "container ruler: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.metadata.namespace"
+  ],
+  "patch_skipped_count": 2
+}

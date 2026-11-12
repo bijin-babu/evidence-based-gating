@@ -1,0 +1,65 @@
+{
+  "case": 115,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/fission-charts_fission-all.yaml",
+  "configuration_index": 57,
+  "resource": {
+    "kind": "Deployment",
+    "name": "buildermgr"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 15,
+    "kics": 19,
+    "kubescape": 23
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 3,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 783.3,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container buildermgr: securityContext",
+    "container buildermgr: resources",
+    "container buildermgr: livenessProbe",
+    "container buildermgr: readinessProbe",
+    "container buildermgr: imagePullPolicy",
+    "annotation container.apparmor.security.beta.kubernetes.io/buildermgr",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.labels.app.kubernetes.io/instance",
+    "$.metadata.labels.app.kubernetes.io/managed-by",
+    "$.metadata.labels.app.kubernetes.io/name",
+    "$.metadata.labels.app.kubernetes.io/part-of",
+    "$.metadata.labels.app.kubernetes.io/version",
+    "$.metadata.namespace",
+    "$.spec.template.metadata.labels.app.kubernetes.io/instance",
+    "$.spec.template.metadata.labels.app.kubernetes.io/managed-by",
+    "$.spec.template.metadata.labels.app.kubernetes.io/name",
+    "$.spec.template.metadata.labels.app.kubernetes.io/part-of",
+    "$.spec.template.metadata.labels.app.kubernetes.io/version",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.containers[0].env[13].value",
+    "$.spec.template.spec.containers[0].env[14].value"
+  ],
+  "patch_skipped_count": 14
+}

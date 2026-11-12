@@ -1,0 +1,48 @@
+{
+  "case": 74,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/bitnami_mongodb-sharded.yaml",
+  "configuration_index": 16,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-mongodb-sharded-shard0-data"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 6
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 294.9,
+  "folder": "loop",
+  "source": "runs/px_large_checkov_only/loop",
+  "patch_applied": [
+    "container mongodb: securityContext",
+    "container mongodb: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].env[15].name",
+    "$.spec.template.spec.containers[0].env[15].value",
+    "$.spec.template.spec.containers[0].env[15].valueFrom",
+    "$.spec.template.spec.containers[0].env[16].name",
+    "$.spec.template.spec.containers[0].env[16].value",
+    "$.spec.template.spec.containers[0].env[16].valueFrom",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 9
+}

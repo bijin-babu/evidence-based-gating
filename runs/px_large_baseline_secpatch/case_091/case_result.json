@@ -1,0 +1,35 @@
+{
+  "case": 91,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/okteto_okteto.yaml",
+  "configuration_index": 60,
+  "resource": {
+    "kind": "CronJob",
+    "name": "my-okteto-gc"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 83.9,
+  "initial_failed": 18,
+  "final_failed": 3,
+  "source": "runs/px_large_baseline",
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "patch_applied": [
+    "pod securityContext",
+    "container gc: securityContext",
+    "container gc: resources",
+    "container gc: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.jobTemplate.spec.template.spec.automountServiceAccountToken",
+    "$.spec.jobTemplate.spec.template.spec.containers[0].envFrom.length"
+  ],
+  "patch_skipped_count": 3
+}

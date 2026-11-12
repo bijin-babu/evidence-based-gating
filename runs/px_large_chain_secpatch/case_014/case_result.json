@@ -1,0 +1,54 @@
+{
+  "case": 14,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/node-feature-discovery_node-feature-discovery.yaml",
+  "configuration_index": 13,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-node-feature-discovery-gc"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 6,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 10,
+    "kics": 13,
+    "kubescape": 17
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 3,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 484.4,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container gc: securityContext",
+    "container gc: resources",
+    "container gc: livenessProbe",
+    "container gc: readinessProbe",
+    "container gc: imagePullPolicy",
+    "annotation container.apparmor.security.beta.kubernetes.io/gc",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.revisionHistoryLimit",
+    "$.spec.template.spec.automountServiceAccountToken"
+  ],
+  "patch_skipped_count": 3
+}

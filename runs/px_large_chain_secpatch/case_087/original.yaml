@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  labels:
+    app.kubernetes.io/instance: my-cluster-autoscaler
+    app.kubernetes.io/name: aws-cluster-autoscaler
+    app.kubernetes.io/managed-by: Helm
+    helm.sh/chart: cluster-autoscaler-9.37.0
+  name: my-cluster-autoscaler-aws-cluster-autoscaler
+  namespace: default
+automountServiceAccountToken: true

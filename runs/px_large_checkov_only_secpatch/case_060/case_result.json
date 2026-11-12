@@ -1,0 +1,44 @@
+{
+  "case": 60,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/kyverno_kyverno.yaml",
+  "configuration_index": 64,
+  "resource": {
+    "kind": "CronJob",
+    "name": "kyverno-cleanup-cluster-ephemeral-reports"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_clean",
+  "iterations": 1,
+  "llm_calls": 1,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 11
+  },
+  "findings_end": {
+    "checkov": 0
+  },
+  "no_scanner_worse": true,
+  "seconds": 81.1,
+  "folder": "loop",
+  "source": "runs/px_large_checkov_only/loop",
+  "patch_applied": [
+    "container cleanup: securityContext",
+    "container cleanup: resources",
+    "container cleanup: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.jobTemplate.spec.template.spec.automountServiceAccountToken",
+    "$.spec.jobTemplate.spec.template.spec.securityContext"
+  ],
+  "patch_skipped_count": 3
+}

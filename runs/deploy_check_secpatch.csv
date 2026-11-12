@@ -1,0 +1,11 @@
+condition,case,kind,name,original,original_detail,repaired,repaired_detail,verdict
+together,case_093,Deployment,my-locust-master,not_running,"ContainersNotReady,CrashLoopBackOff",not_running,"ContainersNotReady,Error",same
+together,case_044,Deployment,my-mimir-distributed-querier,not_running,"ContainersNotReady,CrashLoopBackOff",not_running,"ContainersNotReady,CrashLoopBackOff",same
+together,case_112,Deployment,my-sentry-snuba-group-attributes-consumer,not_running,"ContainersNotReady,CrashLoopBackOff",apply_failed,"Error from server (BadRequest): error when creating ""/tmp/tmpqcimt0b6.yaml"": Deployment in version ""v1"" cannot be handled as a Deployment: strict decoding error: unknown field ""spec.template.spec.secu",repaired_worse
+together,case_014,Deployment,my-node-feature-discovery-gc,running,,not_running,"ContainersNotReady,CrashLoopBackOff",repaired_worse
+together,case_022,Pod,my-zammad-test-connection,not_running,"Error,PodFailed",not_running,"Error,PodFailed",same
+chain,case_029,StatefulSet,my-keydb,not_running,"ContainersNotReady,CrashLoopBackOff",not_running,Failed,same
+chain,case_104,Job,db-migrator-install,not_running,"ContainersNotInitialized,ContainersNotReady,PodInitializing",not_running,"ContainersNotInitialized,ContainersNotReady,PodInitializing",same
+chain,case_017,Deployment,my-nfs-subdir-external-provisioner,apply_failed,"* spec.template.spec.containers[0].volumeMounts[0].name: Not found: ""nfs-subdir-external-provisioner-root""",apply_failed,"* spec.template.spec.containers[0].volumeMounts[0].name: Not found: ""nfs-subdir-external-provisioner-root""",same
+chain,case_143,Deployment,my-stackstorm-ha-st2rulesengine,not_running,"ContainersNotInitialized,ContainersNotReady,PodInitializing",not_running,"ContainersNotInitialized,ContainersNotReady,PodInitializing",same
+chain,case_061,Deployment,strimzi-cluster-operator,running,,not_running,Failed,repaired_worse

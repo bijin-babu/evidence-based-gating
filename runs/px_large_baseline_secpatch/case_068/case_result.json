@@ -1,0 +1,32 @@
+{
+  "case": 68,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/ory_kratos.yaml",
+  "configuration_index": 5,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-kratos"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 93.1,
+  "initial_failed": 7,
+  "final_failed": 2,
+  "source": "runs/px_large_baseline",
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "patch_applied": [
+    "container kratos: resources",
+    "container kratos: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 2
+}

@@ -1,0 +1,55 @@
+{
+  "case": 45,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/ollama-helm_ollama.yaml",
+  "configuration_index": 2,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-ollama"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 16,
+    "kics": 19,
+    "kubescape": 22
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 6,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 726.6,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container ollama: securityContext",
+    "container ollama: resources",
+    "container ollama: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.annotations",
+    "$.spec.template.spec.containers[0].volumeMounts[0].readOnly",
+    "$.spec.template.spec.hostIPC",
+    "$.spec.template.spec.hostNetwork",
+    "$.spec.template.spec.hostPID",
+    "$.spec.template.spec.shareProcessNamespace"
+  ],
+  "patch_skipped_count": 7
+}

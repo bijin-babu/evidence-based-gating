@@ -1,0 +1,47 @@
+{
+  "case": 1,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/outline_outline.yaml",
+  "configuration_index": 18,
+  "resource": {
+    "kind": "Ingress",
+    "name": "my-outline-minio"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 5,
+  "decision": "DEFER",
+  "output_unchanged": true,
+  "findings_start": {
+    "checkov": 1,
+    "kics": 2,
+    "kubescape": 2
+  },
+  "findings_end": {
+    "checkov": 0,
+    "kics": 1,
+    "kubescape": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 372.4,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [],
+  "patch_skipped": [
+    "$.metadata.annotations",
+    "$.metadata.namespace",
+    "$.spec.rules[0].http.paths[0].backend.service.port.name",
+    "$.spec.rules[0].http.paths[0].backend.service.port.number",
+    "$.spec.tls"
+  ],
+  "patch_skipped_count": 5
+}

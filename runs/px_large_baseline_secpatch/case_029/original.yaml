@@ -1,0 +1,123 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: my-keydb
+  labels:
+    helm.sh/chart: keydb-0.48.0
+    app.kubernetes.io/name: keydb
+    app.kubernetes.io/instance: my-keydb
+    app.kubernetes.io/version: 6.3.2
+    app.kubernetes.io/managed-by: Helm
+spec:
+  replicas: 3
+  serviceName: my-keydb-headless
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: keydb
+      app.kubernetes.io/instance: my-keydb
+  template:
+    metadata:
+      annotations:
+        checksum/secret-utils: 64522b126d5aadc998e3d4343a8355be4851950b9180d8df35d415aef8b3b4d7
+      labels:
+        helm.sh/chart: keydb-0.48.0
+        app.kubernetes.io/name: keydb
+        app.kubernetes.io/instance: my-keydb
+        app.kubernetes.io/version: 6.3.2
+        app.kubernetes.io/managed-by: Helm
+    spec:
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - podAffinityTerm:
+              labelSelector:
+                matchExpressions:
+                - key: app.kubernetes.io/name
+                  operator: In
+                  values:
+                  - keydb
+                - key: app.kubernetes.io/instance
+                  operator: In
+                  values:
+                  - my-keydb
+              topologyKey: kubernetes.io/hostname
+            weight: 100
+      containers:
+      - name: keydb
+        image: eqalpha/keydb:x86_64_v6.3.2
+        imagePullPolicy: IfNotPresent
+        command:
+        - /utils/server.sh
+        env:
+        - name: REDIS_PORT
+          value: '6379'
+        ports:
+        - name: keydb
+          containerPort: 6379
+          protocol: TCP
+        livenessProbe:
+          initialDelaySeconds: 20
+          periodSeconds: 5
+          timeoutSeconds: 6
+          successThreshold: 1
+          failureThreshold: 5
+          exec:
+            command:
+            - sh
+            - -c
+            - /health/ping_liveness_local.sh 5
+        readinessProbe:
+          initialDelaySeconds: 20
+          periodSeconds: 5
+          timeoutSeconds: 2
+          successThreshold: 1
+          failureThreshold: 5
+          exec:
+            command:
+            - sh
+            - -c
+            - /health/ping_readiness_local.sh 1
+        startupProbe:
+          periodSeconds: 5
+          timeoutSeconds: 2
+          failureThreshold: 24
+          exec:
+            command:
+            - sh
+            - -c
+            - /health/ping_readiness_local.sh 1
+        resources: {}
+        securityContext: {}
+        volumeMounts:
+        - name: health
+          mountPath: /health
+        - name: keydb-data
+          mountPath: /data
+        - name: utils
+          mountPath: /utils
+          readOnly: true
+      imagePullSecrets: []
+      securityContext: {}
+      volumes:
+      - name: health
+        configMap:
+          name: my-keydb-health
+          defaultMode: 493
+      - name: utils
+        secret:
+          secretName: my-keydb-utils
+          defaultMode: 493
+          items:
+          - key: server.sh
+            path: server.sh
+  volumeClaimTemplates:
+  - metadata:
+      name: keydb-data
+      annotations: null
+      labels: null
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 1Gi

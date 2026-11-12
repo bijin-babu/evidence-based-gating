@@ -1,0 +1,50 @@
+{
+  "case": 46,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/cilium_cilium.yaml",
+  "configuration_index": 16,
+  "resource": {
+    "kind": "Deployment",
+    "name": "cilium-operator"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 18,
+    "kics": 20,
+    "kubescape": 23
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 5,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 775.4,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod hostNetwork = false",
+    "container cilium-operator: securityContext",
+    "container cilium-operator: resources"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.containers[0].ports[0].hostPort"
+  ],
+  "patch_skipped_count": 3
+}

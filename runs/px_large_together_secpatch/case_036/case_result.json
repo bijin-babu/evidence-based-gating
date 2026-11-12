@@ -1,0 +1,45 @@
+{
+  "case": 36,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/outline_outline.yaml",
+  "configuration_index": 1,
+  "resource": {
+    "kind": "ServiceAccount",
+    "name": "my-outline-redis"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 1,
+    "kics": 2,
+    "kubescape": 0
+  },
+  "findings_end": {
+    "checkov": 0,
+    "kics": 1,
+    "kubescape": 0
+  },
+  "no_scanner_worse": true,
+  "seconds": 235.9,
+  "folder": "loop",
+  "source": "runs/px_large_together/loop",
+  "patch_applied": [
+    "$.automountServiceAccountToken = false"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace"
+  ],
+  "patch_skipped_count": 1
+}

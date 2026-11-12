@@ -1,0 +1,76 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: my-vpa-admission-certgen-patch
+  annotations:
+    helm.sh/hook: post-install,post-upgrade
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+  labels:
+    app.kubernetes.io/component: admission-certgen
+    helm.sh/chart: vpa-4.5.0
+    app.kubernetes.io/name: vpa
+    app.kubernetes.io/instance: my-vpa
+    app.kubernetes.io/version: 1.0.0
+    app.kubernetes.io/managed-by: Helm
+spec:
+  ttlSecondsAfterFinished: 300
+  template:
+    metadata:
+      name: my-vpa-admission-certgen-patch
+      labels:
+        app.kubernetes.io/component: admission-certgen
+        helm.sh/chart: vpa-4.5.0
+        app.kubernetes.io/name: vpa
+        app.kubernetes.io/instance: my-vpa
+        app.kubernetes.io/version: 1.0.0
+        app.kubernetes.io/managed-by: Helm
+      annotations:
+        container.apparmor.security.beta.kubernetes.io/patch: runtime/default
+    spec:
+      restartPolicy: OnFailure
+      serviceAccountName: my-vpa-admission-certgen
+      containers:
+      - name: patch
+        image: registry.k8s.io/ingress-nginx/kube-webhook-certgen:v20230312-helm-chart-4.5.2-28-g66a760794
+        args:
+        - patch
+        - --webhook-name=my-vpa-webhook-config
+        - --namespace=default
+        - --secret-name=my-vpa-tls-secret
+        - --patch-validating=false
+        - --log-level=debug
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 100m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+        livenessProbe:
+          exec:
+            command:
+            - cat
+            - /tmp/healthy
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        readinessProbe:
+          exec:
+            command:
+            - cat
+            - /tmp/ready
+          initialDelaySeconds: 5
+          periodSeconds: 5
+      securityContext:
+        apparmorProfile: runtime/default
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+        runAsNonRoot: true

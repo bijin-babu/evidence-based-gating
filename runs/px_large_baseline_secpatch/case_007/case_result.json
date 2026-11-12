@@ -1,0 +1,37 @@
+{
+  "case": 7,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/apache-airflow_airflow.yaml",
+  "configuration_index": 26,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-airflow-webserver"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 103.6,
+  "initial_failed": 10,
+  "final_failed": 2,
+  "source": "runs/px_large_baseline",
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "patch_applied": [
+    "container webserver: securityContext",
+    "container webserver: resources",
+    "container webserver: imagePullPolicy",
+    "container wait-for-airflow-migrations: securityContext",
+    "container wait-for-airflow-migrations: resources",
+    "container wait-for-airflow-migrations: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken"
+  ],
+  "patch_skipped_count": 2
+}

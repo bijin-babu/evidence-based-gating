@@ -1,0 +1,44 @@
+{
+  "case": 26,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/okteto_okteto.yaml",
+  "configuration_index": 69,
+  "resource": {
+    "kind": "Ingress",
+    "name": "my-okteto-cluster-endpoint"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 5,
+  "decision": "DEFER",
+  "output_unchanged": true,
+  "findings_start": {
+    "checkov": 1,
+    "kics": 1,
+    "kubescape": 1
+  },
+  "findings_end": {
+    "checkov": 0,
+    "kics": 1,
+    "kubescape": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 373.2,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.rules[0].http.paths[0].pathType"
+  ],
+  "patch_skipped_count": 2
+}

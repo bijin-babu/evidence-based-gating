@@ -1,0 +1,53 @@
+{
+  "case": 41,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/ygqygq2_nacos.yaml",
+  "configuration_index": 16,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-nacos-test"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 20,
+    "kics": 22,
+    "kubescape": 25
+  },
+  "findings_end": {
+    "checkov": 2,
+    "kics": 4,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 705.0,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container my-nacos-test: securityContext",
+    "container my-nacos-test: resources",
+    "container my-nacos-test: livenessProbe",
+    "container my-nacos-test: readinessProbe",
+    "container my-nacos-test: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.labels",
+    "$.metadata.namespace",
+    "$.spec.serviceAccountName"
+  ],
+  "patch_skipped_count": 3
+}

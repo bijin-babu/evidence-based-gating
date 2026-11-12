@@ -1,0 +1,50 @@
+{
+  "case": 16,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/okteto_okteto.yaml",
+  "configuration_index": 52,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-okteto-reloader"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 13,
+    "kics": 16,
+    "kubescape": 19
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 727.6,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "container my-okteto-reloader: securityContext",
+    "container my-okteto-reloader: resources",
+    "container my-okteto-reloader: imagePullPolicy",
+    "annotation container.apparmor.security.beta.kubernetes.io/reloader"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.networkPolicy"
+  ],
+  "patch_skipped_count": 3
+}

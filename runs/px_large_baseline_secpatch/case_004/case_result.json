@@ -1,0 +1,35 @@
+{
+  "case": 4,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/elastic_kibana.yaml",
+  "configuration_index": 9,
+  "resource": {
+    "kind": "Job",
+    "name": "post-delete-my-kibana-kibana"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 53.4,
+  "initial_failed": 18,
+  "final_failed": 2,
+  "source": "runs/px_large_baseline",
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container clean-kibana-token: securityContext",
+    "container clean-kibana-token: resources",
+    "container clean-kibana-token: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace"
+  ],
+  "patch_skipped_count": 1
+}

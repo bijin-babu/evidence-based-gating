@@ -1,0 +1,36 @@
+{
+  "case": 135,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/istio-official_gateway.yaml",
+  "configuration_index": 4,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-gateway"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 82.6,
+  "initial_failed": 9,
+  "final_failed": 2,
+  "source": "runs/px_large_baseline",
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "patch_applied": [
+    "pod securityContext",
+    "container istio-proxy: securityContext",
+    "container istio-proxy: livenessProbe",
+    "container istio-proxy: readinessProbe"
+  ],
+  "patch_skipped": [
+    "$.metadata.annotations.seccomp.security.alpha.kubernetes.io/pod",
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.containers[0].image"
+  ],
+  "patch_skipped_count": 4
+}

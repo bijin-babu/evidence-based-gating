@@ -1,0 +1,50 @@
+{
+  "case": 83,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/bitnami_spring-cloud-dataflow.yaml",
+  "configuration_index": 32,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-spring-cloud-dataflow-rabbitmq"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 7
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 323.9,
+  "folder": "loop",
+  "source": "runs/px_large_checkov_only/loop",
+  "patch_applied": [
+    "container rabbitmq: securityContext",
+    "container rabbitmq: imagePullPolicy",
+    "container prepare-plugins-dir: securityContext",
+    "container prepare-plugins-dir: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.containers[0].env.length",
+    "$.spec.template.spec.containers[0].env[11].name",
+    "$.spec.template.spec.containers[0].env[11].value",
+    "$.spec.template.spec.containers[0].env[11].valueFrom",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.initContainers[0].args[1]",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 9
+}

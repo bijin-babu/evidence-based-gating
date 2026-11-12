@@ -1,0 +1,69 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: upgrade-crds-my-vault-secrets-operator
+  namespace: default
+  labels:
+    app.kubernetes.io/component: controller-manager
+    helm.sh/chart: vault-secrets-operator-0.8.1
+    app.kubernetes.io/name: vault-secrets-operator
+    app.kubernetes.io/instance: my-vault-secrets-operator
+    app.kubernetes.io/version: 0.8.1
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+    helm.sh/hook: pre-upgrade
+    helm.sh/hook-delete-policy: hook-succeeded,before-hook-creation
+    helm.sh/hook-weight: '99'
+spec:
+  backoffLimit: 5
+  template:
+    metadata:
+      name: upgrade-crds-my-vault-secrets-operator
+    spec:
+      serviceAccountName: my-vault-secrets-operator-upgrade-crds
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seLinuxOptions:
+          level: s0
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: pre-upgrade-crds
+        image: hashicorp/vault-secrets-operator:0.8.1
+        imagePullPolicy: Always
+        env:
+        - name: VSO_UPGRADE_CRDS_TIMEOUT
+          value: 30s
+        command:
+        - /scripts/upgrade-crds
+        resources:
+          limits:
+            cpu: 500m
+            memory: 128Mi
+          requests:
+            cpu: 10m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+        livenessProbe:
+          exec:
+            command:
+            - cat
+            - /tmp/healthy
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        readinessProbe:
+          exec:
+            command:
+            - cat
+            - /tmp/ready
+          initialDelaySeconds: 5
+          periodSeconds: 5
+      restartPolicy: Never

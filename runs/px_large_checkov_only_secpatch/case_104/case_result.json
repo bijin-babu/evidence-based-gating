@@ -1,0 +1,49 @@
+{
+  "case": 104,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/artifact-hub_artifact-hub.yaml",
+  "configuration_index": 15,
+  "resource": {
+    "kind": "Job",
+    "name": "db-migrator-install"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_clean",
+  "iterations": 2,
+  "llm_calls": 2,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 18
+  },
+  "findings_end": {
+    "checkov": 0
+  },
+  "no_scanner_worse": true,
+  "seconds": 158.5,
+  "folder": "loop",
+  "source": "runs/px_large_checkov_only/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container db-migrator: securityContext",
+    "container db-migrator: resources",
+    "container db-migrator: imagePullPolicy",
+    "container check-db-ready: securityContext",
+    "container check-db-ready: resources",
+    "container check-db-ready: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.annotations",
+    "$.metadata.namespace",
+    "$.spec.ttlSecondsAfterFinished"
+  ],
+  "patch_skipped_count": 3
+}

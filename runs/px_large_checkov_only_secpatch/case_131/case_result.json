@@ -1,0 +1,44 @@
+{
+  "case": 131,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/k8s-dashboard_kubernetes-dashboard.yaml",
+  "configuration_index": 23,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-kubernetes-dashboard-web"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 2,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 9
+  },
+  "findings_end": {
+    "checkov": 2
+  },
+  "no_scanner_worse": true,
+  "seconds": 166.7,
+  "folder": "loop",
+  "source": "runs/px_large_checkov_only/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container kubernetes-dashboard-web: securityContext",
+    "container kubernetes-dashboard-web: livenessProbe",
+    "container kubernetes-dashboard-web: readinessProbe",
+    "container kubernetes-dashboard-web: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken"
+  ],
+  "patch_skipped_count": 2
+}

@@ -1,0 +1,53 @@
+{
+  "case": 124,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/grafana_mimir-distributed.yaml",
+  "configuration_index": 49,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-mimir-distributed-nginx"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 8,
+    "kics": 13,
+    "kubescape": 18
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 3,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 771.0,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod automountServiceAccountToken = false",
+    "container nginx: securityContext",
+    "container nginx: resources",
+    "container nginx: livenessProbe",
+    "container nginx: imagePullPolicy",
+    "annotation container.apparmor.security.beta.kubernetes.io/nginx"
+  ],
+  "patch_skipped": [
+    "$.metadata.annotations.container.apparmor.security.beta.kubernetes.io/nginx",
+    "$.metadata.namespace",
+    "$.spec.+  networkPolicy",
+    "$.spec.template.metadata.namespace"
+  ],
+  "patch_skipped_count": 4
+}

@@ -1,0 +1,56 @@
+{
+  "case": 106,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/cetic_zabbix.yaml",
+  "configuration_index": 7,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-zabbix-zabbix-web"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 17,
+    "kics": 19,
+    "kubescape": 21
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 6
+  },
+  "no_scanner_worse": true,
+  "seconds": 755.8,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container zabbix-web: securityContext",
+    "container zabbix-web: resources",
+    "container zabbix-web: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.annotations",
+    "$.metadata.namespace",
+    "$.spec.template.spec.affinity",
+    "$.spec.template.spec.containers[0].env.length",
+    "$.spec.template.spec.containers[0].volumeMounts",
+    "$.spec.template.spec.envFrom",
+    "$.spec.template.spec.imagePullSecrets",
+    "$.spec.template.spec.volumes"
+  ],
+  "patch_skipped_count": 8
+}

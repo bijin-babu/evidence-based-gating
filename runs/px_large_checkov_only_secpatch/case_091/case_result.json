@@ -1,0 +1,48 @@
+{
+  "case": 91,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/okteto_okteto.yaml",
+  "configuration_index": 60,
+  "resource": {
+    "kind": "CronJob",
+    "name": "my-okteto-gc"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_clean",
+  "iterations": 2,
+  "llm_calls": 2,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 18
+  },
+  "findings_end": {
+    "checkov": 0
+  },
+  "no_scanner_worse": true,
+  "seconds": 165.6,
+  "folder": "loop",
+  "source": "runs/px_large_checkov_only/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container gc: securityContext",
+    "container gc: resources",
+    "container gc: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.jobTemplate.spec.template.spec.automountServiceAccountToken",
+    "$.spec.jobTemplate.spec.template.spec.containers[0].envFrom.length",
+    "$.spec.jobTemplate.spec.template.spec.volumes.length",
+    "$.spec.schedule",
+    "$.spec.startingDeadlineSeconds"
+  ],
+  "patch_skipped_count": 6
+}

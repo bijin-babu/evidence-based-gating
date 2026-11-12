@@ -1,0 +1,42 @@
+{
+  "case": 75,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/bitnami_grafana-loki.yaml",
+  "configuration_index": 45,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-grafana-loki-memcachedfrontend"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 5
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 257.6,
+  "folder": "loop",
+  "source": "runs/px_large_checkov_only/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container memcached: securityContext",
+    "container memcached: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.updateStrategy"
+  ],
+  "patch_skipped_count": 2
+}

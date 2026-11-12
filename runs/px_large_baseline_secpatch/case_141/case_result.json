@@ -1,0 +1,28 @@
+{
+  "case": 141,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/artifact-hub_artifact-hub.yaml",
+  "configuration_index": 18,
+  "resource": {
+    "kind": "Ingress",
+    "name": "hub"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": true,
+  "status": "completed",
+  "seconds": 44.1,
+  "initial_failed": 1,
+  "final_failed": 0,
+  "source": "runs/px_large_baseline",
+  "decision": "DEFER",
+  "output_unchanged": true,
+  "patch_applied": [],
+  "patch_skipped": [
+    "$.metadata.namespace"
+  ],
+  "patch_skipped_count": 1
+}

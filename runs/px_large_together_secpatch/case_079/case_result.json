@@ -1,0 +1,63 @@
+{
+  "case": 79,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/apache-airflow_airflow.yaml",
+  "configuration_index": 24,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-airflow-scheduler"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 2,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 12,
+    "kics": 17,
+    "kubescape": 24
+  },
+  "findings_end": {
+    "checkov": 2,
+    "kics": 6,
+    "kubescape": 9
+  },
+  "no_scanner_worse": true,
+  "seconds": 246.4,
+  "folder": "loop",
+  "source": "runs/px_large_together/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container scheduler: securityContext",
+    "container scheduler: resources",
+    "container scheduler: livenessProbe",
+    "container scheduler: readinessProbe",
+    "container scheduler: startupProbe",
+    "container scheduler: imagePullPolicy",
+    "container scheduler-log-groomer: securityContext",
+    "container scheduler-log-groomer: resources",
+    "container scheduler-log-groomer: livenessProbe",
+    "container scheduler-log-groomer: readinessProbe",
+    "container scheduler-log-groomer: imagePullPolicy",
+    "container wait-for-airflow-migrations: securityContext",
+    "container wait-for-airflow-migrations: resources",
+    "container wait-for-airflow-migrations: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 3
+}

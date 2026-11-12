@@ -1,0 +1,67 @@
+{
+  "case": 47,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/stackstorm_stackstorm-ha.yaml",
+  "configuration_index": 55,
+  "resource": {
+    "kind": "Job",
+    "name": "my-stackstorm-ha-job-st2-apikey-load"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 19,
+    "kics": 20,
+    "kubescape": 24
+  },
+  "findings_end": {
+    "checkov": 2,
+    "kics": 5,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 852.4,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container st2-apikey-load: securityContext",
+    "container st2-apikey-load: resources",
+    "container st2-apikey-load: livenessProbe",
+    "container st2-apikey-load: readinessProbe",
+    "container st2-apikey-load: imagePullPolicy",
+    "container wait-for-db: securityContext",
+    "container wait-for-db: resources",
+    "container wait-for-api: securityContext",
+    "container wait-for-api: resources",
+    "container generate-st2client-config: securityContext",
+    "container generate-st2client-config: resources"
+  ],
+  "patch_skipped": [
+    "$.metadata.annotations.seccomp.security.alpha.kubernetes.io/pod",
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].env",
+    "$.spec.template.spec.containers[0].envFrom.length",
+    "$.spec.template.spec.imagePullSecrets",
+    "$.spec.template.spec.initContainers[0].command[2]",
+    "$.spec.template.spec.initContainers[0].image",
+    "$.spec.template.spec.initContainers[1].command[2]",
+    "$.spec.template.spec.initContainers[1].image",
+    "$.spec.template.spec.initContainers[2].command[2]",
+    "$.spec.template.spec.initContainers[2].image"
+  ],
+  "patch_skipped_count": 11
+}

@@ -1,0 +1,70 @@
+{
+  "case": 112,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+  "configuration_index": 87,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-sentry-snuba-group-attributes-consumer"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 18,
+    "kics": 21,
+    "kubescape": 23
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 6
+  },
+  "no_scanner_worse": true,
+  "seconds": 780.7,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container sentry-snuba: securityContext",
+    "container sentry-snuba: resources",
+    "container sentry-snuba: readinessProbe",
+    "container sentry-snuba: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.labels.app.kubernetes.io/component",
+    "$.metadata.labels.app.kubernetes.io/instance",
+    "$.metadata.labels.app.kubernetes.io/name",
+    "$.metadata.labels.app.kubernetes.io/version",
+    "$.metadata.namespace",
+    "$.spec.template.metadata.labels.app.kubernetes.io/component",
+    "$.spec.template.metadata.labels.app.kubernetes.io/instance",
+    "$.spec.template.metadata.labels.app.kubernetes.io/name",
+    "$.spec.template.metadata.labels.app.kubernetes.io/version",
+    "$.spec.template.spec.allowPrivilegeEscalation",
+    "$.spec.template.spec.annotations",
+    "$.spec.template.spec.containers[0].envFrom.length",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.dnsPolicy",
+    "$.spec.template.spec.hostIPC",
+    "$.spec.template.spec.hostNetwork",
+    "$.spec.template.spec.hostPID",
+    "$.spec.template.spec.seccompProfile",
+    "$.spec.template.spec.shareProcessNamespace",
+    "$.spec.template.spec.tolerations",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 21
+}

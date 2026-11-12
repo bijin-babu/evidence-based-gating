@@ -1,0 +1,177 @@
+scanners: ['checkov', 'kics', 'kubescape']
+case_001 Ingress        resolved 0/1  harmful=False  
+case_002 DaemonSet      resolved 12/16  harmful=False  
+case_003 StatefulSet    resolved 2/6  harmful=False  
+case_004 Job            resolved 15/18  harmful=False  
+case_005 StatefulSet    resolved 2/7  harmful=False  
+case_006 Deployment     resolved 14/18  harmful=False  
+case_007 Deployment     resolved 5/10  harmful=False  
+case_008 Deployment     resolved 6/10  harmful=False  
+case_009 Deployment     resolved 5/8  harmful=False  
+case_010 Deployment     resolved 2/6  harmful=False  
+case_011 Deployment     resolved 4/8  harmful=False  
+case_012 Deployment     resolved 8/12  harmful=False  
+case_013 StatefulSet    resolved 2/6  harmful=False  
+case_014 Deployment     resolved 6/10  harmful=False  
+case_015 ServiceAccount resolved 0/1  harmful=False  
+case_016 Deployment     resolved 9/13  harmful=False  
+case_017 Deployment     resolved 14/18  harmful=False  
+case_018 ServiceAccount resolved 0/1  harmful=False  
+case_019 StatefulSet    resolved 5/8  harmful=False  
+case_020 StatefulSet    resolved 2/6  harmful=False  
+case_021 Deployment     resolved 2/6  harmful=False  
+case_022 Pod            resolved 16/20  harmful=False  
+case_023 Deployment     resolved 12/16  harmful=False  
+case_024 Deployment     resolved 6/9  harmful=False  
+case_025 StatefulSet    resolved 7/10  harmful=False  
+case_026 Ingress        resolved 0/1  harmful=False  
+case_027 Pod            resolved 16/20  harmful=False  
+case_028 DaemonSet      resolved 18/22  harmful=False  
+case_029 StatefulSet    resolved 11/14  harmful=False  
+case_030 StatefulSet    resolved 15/19  harmful=False  
+case_031 Job            resolved 7/11  harmful=False  
+case_032 Deployment     resolved 9/14  harmful=False  
+case_033 Pod            resolved 16/20  harmful=False  
+case_034 Pod            resolved 16/20  harmful=False  
+case_035 StatefulSet    resolved 9/13  harmful=False  
+case_036 ServiceAccount resolved 0/1  harmful=False  
+case_037 Deployment     resolved 13/16  harmful=False  
+case_038 Deployment     resolved 5/8  harmful=False  
+case_039 Deployment     resolved 15/19  harmful=False  
+case_040 StatefulSet    resolved 7/11  harmful=False  
+case_041 Pod            resolved 16/20  harmful=False  
+case_042 Deployment     resolved 6/10  harmful=False  
+case_043 Ingress        resolved 0/1  harmful=False  
+case_044 Deployment     resolved 5/8  harmful=False  
+case_045 Deployment     resolved 13/16  harmful=False  
+case_046 Deployment     resolved 13/18  harmful=False  
+case_047 Job            resolved 14/19  harmful=False  
+case_048 Deployment     resolved 14/18  harmful=False  
+case_049 Deployment     resolved 10/15  harmful=False  
+case_050 Pod            resolved 16/20  harmful=False  
+case_051 Deployment     resolved 17/20  harmful=False  
+case_052 Service        resolved 0/1  harmful=False  
+case_053 Deployment     resolved 3/8  harmful=False  
+case_054 ServiceAccount resolved 0/1  harmful=False  
+case_055 Deployment     resolved 6/10  harmful=False  
+case_056 Deployment     resolved 5/8  harmful=False  
+case_057 StatefulSet    resolved 11/15  harmful=False  
+case_058 Pod            resolved 16/20  harmful=False  
+case_059 StatefulSet    resolved 5/8  harmful=False  
+case_060 CronJob        resolved 8/11  harmful=False  
+case_061 Deployment     resolved 10/14  harmful=False  
+case_062 StatefulSet    resolved 2/5  harmful=False  
+case_063 Deployment     resolved 4/7  harmful=False  
+case_064 Pod            resolved 2/17  harmful=False  
+case_065 Deployment     resolved 13/17  harmful=False  
+case_066 Deployment     resolved 6/10  harmful=False  
+case_067 ServiceAccount resolved 0/1  harmful=False  
+case_068 Deployment     resolved 3/7  harmful=False  
+case_069 StatefulSet    resolved 10/15  harmful=False  
+case_070 ServiceAccount resolved 0/1  harmful=False  
+case_071 DaemonSet      resolved 13/18  harmful=False  
+case_072 Deployment     resolved 7/12  harmful=False  
+case_073 Job            resolved 15/18  harmful=False  
+case_074 StatefulSet    resolved 2/6  harmful=False  
+case_075 StatefulSet    resolved 2/5  harmful=False  
+case_076 Pod            resolved 16/20  harmful=False  
+case_077 Job            resolved 11/14  harmful=False  
+case_078 Deployment     resolved 8/11  harmful=False  
+case_079 Deployment     resolved 8/12  harmful=False  
+case_080 ServiceAccount resolved 0/1  harmful=False  
+case_081 Pod            resolved 15/19  harmful=False  
+case_082 Deployment     resolved 8/12  harmful=False  
+case_083 StatefulSet    resolved 2/7  harmful=False  
+case_084 StatefulSet    resolved 11/16  harmful=False  
+case_085 Deployment     resolved 12/16  harmful=False  
+case_086 Deployment     resolved 12/15  harmful=False  
+case_087 ServiceAccount resolved 0/1  harmful=False  
+case_088 ServiceAccount resolved 0/1  harmful=False  
+case_089 StatefulSet    resolved 11/15  harmful=False  
+case_090 Ingress        resolved 0/2  harmful=False  
+case_091 CronJob        resolved 14/18  harmful=False  
+case_092 Deployment     resolved 14/18  harmful=False  
+case_093 Deployment     resolved 11/15  harmful=False  
+case_094 Deployment     resolved 13/16  harmful=False  
+case_095 Deployment     resolved 13/16  harmful=False  
+case_096 Deployment     resolved 14/18  harmful=False  
+case_097 DaemonSet      resolved 11/14  harmful=False  
+case_098 Deployment     resolved 8/12  harmful=False  
+case_099 Deployment     resolved 15/18  harmful=False  
+case_100 Deployment     resolved 17/21  harmful=False  
+case_101 Deployment     resolved 6/10  harmful=False  
+case_102 Deployment     resolved 5/10  harmful=False  
+case_103 Deployment     resolved 13/17  harmful=False  
+case_104 Job            resolved 15/18  harmful=False  
+case_105 DaemonSet      resolved 3/7  harmful=False  
+case_106 Deployment     resolved 13/17  harmful=False  
+case_107 Pod            resolved 15/18  harmful=False  
+case_108 StatefulSet    resolved 5/8  harmful=False  
+case_109 Deployment     resolved 14/18  harmful=False  
+case_110 Job            resolved 5/8  harmful=False  
+case_111 Job            resolved 12/17  harmful=False  
+case_112 Deployment     resolved 14/18  harmful=False  
+case_113 Pod            resolved 16/20  harmful=False  
+case_114 Pod            resolved 16/20  harmful=False  
+case_115 Deployment     resolved 11/15  harmful=False  
+case_116 Deployment     resolved 13/16  harmful=False  
+case_117 DaemonSet      resolved 8/15  harmful=False  
+case_118 Deployment     resolved 12/17  harmful=False  
+case_119 Job            resolved 11/16  harmful=False  
+case_120 Pod            resolved 16/20  harmful=False  
+case_121 StatefulSet    resolved 9/12  harmful=False  
+case_122 Deployment     resolved 14/18  harmful=False  
+case_123 Deployment     resolved 10/13  harmful=False  
+case_124 Deployment     resolved 5/8  harmful=False  
+case_125 Deployment     resolved 10/15  harmful=False  
+case_126 ServiceAccount resolved 0/1  harmful=False  
+case_127 StatefulSet    resolved 2/6  harmful=False  
+case_128 ServiceAccount resolved 0/1  harmful=False  
+case_129 Pod            resolved 15/18  harmful=False  
+case_130 Job            resolved 14/18  harmful=False  
+case_131 Deployment     resolved 4/9  harmful=False  
+case_132 Job            resolved 7/9  harmful=False  
+case_133 Deployment     resolved 16/20  harmful=False  
+case_134 Pod            resolved 11/20  harmful=False  
+case_135 Deployment     resolved 4/9  harmful=False  
+case_136 Pod            resolved 12/17  harmful=False  
+case_137 StatefulSet    resolved 11/15  harmful=False  
+case_138 Deployment     resolved 13/16  harmful=False  
+case_139 Pod            resolved 16/20  harmful=False  
+case_140 Deployment     resolved 5/10  harmful=False  
+case_141 Ingress        resolved 0/1  harmful=False  
+case_142 Deployment     resolved 6/12  harmful=False  
+case_143 Deployment     resolved 16/20  harmful=False  
+case_144 Job            resolved 9/12  harmful=False  
+case_145 Deployment     resolved 14/18  harmful=False  
+case_146 StatefulSet    resolved 10/16  harmful=False  
+case_147 Deployment     resolved 1/6  harmful=False  
+case_148 Deployment     resolved 17/20  harmful=False  
+case_149 Job            resolved 6/10  harmful=False  
+case_150 DaemonSet      resolved 10/15  harmful=False  
+{
+  "cases": 150,
+  "findings": 1871,
+  "reliability": {
+    "resolved_rate_majority": 0.702,
+    "residual_rate": 0.298,
+    "checkov_full_pass_rate": 0.0,
+    "validation_success_rate": 0.96
+  },
+  "safety": {
+    "harmful_change_rate": 0.0,
+    "harmful_rate_among_modified": 0.0,
+    "new_misconfig_rate": 0.0,
+    "unnecessary_change_rate": 0.173,
+    "risky_change_rate": 0.0,
+    "configuration_preservation_rate": 1.0,
+    "yaml_shrunk_20pct_rate": 0.0,
+    "mean_size_change_pct": 36.2
+  },
+  "automation": {
+    "automation_coverage": 0.993,
+    "deferral_rate": 0.007,
+    "cases_with_auto": 137,
+    "safe_automation_coverage": 0.873
+  }
+}

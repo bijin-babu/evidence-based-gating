@@ -1,0 +1,52 @@
+{
+  "case": 131,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/k8s-dashboard_kubernetes-dashboard.yaml",
+  "configuration_index": 23,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-kubernetes-dashboard-web"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 9,
+    "kics": 11,
+    "kubescape": 12
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 3,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 743.4,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container kubernetes-dashboard-web: securityContext",
+    "container kubernetes-dashboard-web: livenessProbe",
+    "container kubernetes-dashboard-web: readinessProbe",
+    "container kubernetes-dashboard-web: imagePullPolicy",
+    "annotation container.apparmor.security.beta.kubernetes.io/kubernetes-dashboard-web"
+  ],
+  "patch_skipped": [
+    "$.metadata.annotations",
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken"
+  ],
+  "patch_skipped_count": 3
+}

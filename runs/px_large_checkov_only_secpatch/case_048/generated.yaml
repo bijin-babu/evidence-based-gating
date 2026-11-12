@@ -1,0 +1,89 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-jaeger-operator
+  namespace: default
+  labels:
+    app.kubernetes.io/name: jaeger-operator
+    app.kubernetes.io/instance: my-jaeger-operator
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: jaeger-operator
+      app.kubernetes.io/instance: my-jaeger-operator
+  template:
+    metadata:
+      name: my-jaeger-operator
+      labels:
+        app.kubernetes.io/name: jaeger-operator
+        app.kubernetes.io/instance: my-jaeger-operator
+    spec:
+      serviceAccountName: my-jaeger-operator
+      containers:
+      - name: my-jaeger-operator
+        image: jaegertracing/jaeger-operator:1.57.0
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8383
+          name: metrics
+        - containerPort: 9443
+          name: webhook-server
+          protocol: TCP
+        volumeMounts:
+        - mountPath: /tmp/k8s-webhook-server/serving-certs
+          name: cert
+          readOnly: true
+        args:
+        - start
+        - --metrics-port=8383
+        - --webhook-bind-port=9443
+        env:
+        - name: WATCH_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: OPERATOR_NAME
+          value: my-jaeger-operator
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8383
+          initialDelaySeconds: 3
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8383
+          initialDelaySeconds: 3
+          periodSeconds: 10
+      volumes:
+      - name: cert
+        secret:
+          defaultMode: 420
+          secretName: jaeger-operator-service-cert
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault

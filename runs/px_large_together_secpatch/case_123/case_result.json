@@ -1,0 +1,50 @@
+{
+  "case": 123,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/uptime-kuma_uptime-kuma.yaml",
+  "configuration_index": 2,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-uptime-kuma"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 13,
+    "kics": 17,
+    "kubescape": 20
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 269.5,
+  "folder": "loop",
+  "source": "runs/px_large_together/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container uptime-kuma: securityContext",
+    "container uptime-kuma: resources",
+    "container uptime-kuma: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.strategy.type",
+    "$.spec.template.metadata.annotations"
+  ],
+  "patch_skipped_count": 3
+}

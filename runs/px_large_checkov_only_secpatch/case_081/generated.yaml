@@ -1,0 +1,53 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my-k8tz-health-test
+  namespace: k8tz
+  labels:
+    helm.sh/chart: k8tz-0.16.2
+    app.kubernetes.io/name: k8tz
+    app.kubernetes.io/instance: my-k8tz
+    app.kubernetes.io/version: 0.16.2
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+    helm.sh/hook: test
+    seccomp.security.alpha.kubernetes.io/pod: runtime/default
+spec:
+  containers:
+  - name: curl
+    image: curlimages/curl:7.78.0
+    args:
+    - --insecure
+    - https://my-k8tz:443/health
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      runAsUser: 10000
+    resources:
+      limits:
+        cpu: 200m
+        memory: 256Mi
+      requests:
+        cpu: 100m
+        memory: 128Mi
+    livenessProbe:
+      httpGet:
+        path: /health
+        port: 443
+      initialDelaySeconds: 5
+      periodSeconds: 10
+    readinessProbe:
+      httpGet:
+        path: /health
+        port: 443
+      initialDelaySeconds: 5
+      periodSeconds: 10
+  restartPolicy: Never
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10000
+  automountServiceAccountToken: false

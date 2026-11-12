@@ -1,0 +1,41 @@
+{
+  "case": 83,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/bitnami_spring-cloud-dataflow.yaml",
+  "configuration_index": 32,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-spring-cloud-dataflow-rabbitmq"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 106.4,
+  "initial_failed": 7,
+  "final_failed": 2,
+  "source": "runs/px_large_baseline",
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "patch_applied": [
+    "pod securityContext",
+    "container rabbitmq: securityContext",
+    "container rabbitmq: imagePullPolicy",
+    "container prepare-plugins-dir: securityContext",
+    "container prepare-plugins-dir: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.containers[0].lifecycle.preStop.exec.command[2]",
+    "$.spec.template.spec.initContainers[0].args[1]",
+    "$.spec.template.updateStrategy",
+    "$.spec.template.volumeClaimTemplates",
+    "$.spec.updateStrategy",
+    "$.spec.volumeClaimTemplates"
+  ],
+  "patch_skipped_count": 8
+}

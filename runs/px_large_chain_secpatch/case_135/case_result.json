@@ -1,0 +1,53 @@
+{
+  "case": 135,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/istio-official_gateway.yaml",
+  "configuration_index": 4,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-gateway"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 9,
+    "kics": 12,
+    "kubescape": 13
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 6
+  },
+  "no_scanner_worse": true,
+  "seconds": 733.3,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container istio-proxy: securityContext",
+    "container istio-proxy: livenessProbe",
+    "container istio-proxy: readinessProbe"
+  ],
+  "patch_skipped": [
+    "$.metadata.annotations.container.apparmor.security.beta.kubernetes.io/my-gateway",
+    "$.metadata.annotations.seccomp.security.alpha.kubernetes.io/pod",
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.containers[0].image",
+    "$.spec.template.spec.networkPolicy"
+  ],
+  "patch_skipped_count": 6
+}

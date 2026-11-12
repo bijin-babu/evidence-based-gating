@@ -1,0 +1,55 @@
+{
+  "case": 136,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/redpanda-data_redpanda.yaml",
+  "configuration_index": 34,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-redpanda-test-nodeport-tls"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 17,
+    "kics": 20,
+    "kubescape": 24
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 762.1,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container redpanda: securityContext",
+    "container redpanda: resources",
+    "container redpanda: livenessProbe",
+    "container redpanda: readinessProbe",
+    "container redpanda: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.labels.app.kubernetes.io/part-of",
+    "$.metadata.namespace",
+    "$.spec.automountServiceAccountToken",
+    "$.spec.containers[0].command[2]",
+    "$.spec.volumes[1].secret.defaultMode",
+    "$.spec.volumes[2].secret.defaultMode"
+  ],
+  "patch_skipped_count": 6
+}

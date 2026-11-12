@@ -1,0 +1,44 @@
+{
+  "case": 128,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/cert-manager_cert-manager.yaml",
+  "configuration_index": 45,
+  "resource": {
+    "kind": "ServiceAccount",
+    "name": "my-cert-manager-startupapicheck"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": true,
+  "findings_start": {
+    "checkov": 1,
+    "kics": 2,
+    "kubescape": 0
+  },
+  "findings_end": {
+    "checkov": 0,
+    "kics": 1,
+    "kubescape": 0
+  },
+  "no_scanner_worse": true,
+  "seconds": 241.2,
+  "folder": "loop",
+  "source": "runs/px_large_together/loop",
+  "patch_applied": [],
+  "patch_skipped": [
+    "$.automountServiceAccountToken",
+    "$.metadata.namespace"
+  ],
+  "patch_skipped_count": 2
+}

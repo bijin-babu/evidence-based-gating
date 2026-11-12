@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-gateway
+  namespace: default
+  labels:
+    helm.sh/chart: gateway-1.23.1
+    app: my-gateway
+    istio: my-gateway
+    app.kubernetes.io/name: my-gateway
+    app.kubernetes.io/version: 1.23.1
+    app.kubernetes.io/managed-by: Helm
+  annotations: {}
+spec:
+  selector:
+    matchLabels:
+      app: my-gateway
+      istio: my-gateway
+  template:
+    metadata:
+      annotations:
+        inject.istio.io/templates: gateway
+        prometheus.io/path: /stats/prometheus
+        prometheus.io/port: '15020'
+        prometheus.io/scrape: 'true'
+        sidecar.istio.io/inject: 'true'
+      labels:
+        sidecar.istio.io/inject: 'true'
+        app: my-gateway
+        istio: my-gateway
+        app.kubernetes.io/name: my-gateway
+        app.kubernetes.io/version: 1.23.1
+    spec:
+      serviceAccountName: my-gateway
+      securityContext:
+        sysctls:
+        - name: net.ipv4.ip_unprivileged_port_start
+          value: '0'
+      containers:
+      - name: istio-proxy
+        image: auto
+        securityContext:
+          capabilities:
+            drop:
+            - ALL
+          allowPrivilegeEscalation: false
+          privileged: false
+          readOnlyRootFilesystem: true
+          runAsUser: 1337
+          runAsGroup: 1337
+          runAsNonRoot: true
+        env: null
+        ports:
+        - containerPort: 15090
+          protocol: TCP
+          name: http-envoy-prom
+        resources:
+          limits:
+            cpu: 2000m
+            memory: 1024Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+      terminationGracePeriodSeconds: 30

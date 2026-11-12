@@ -1,0 +1,87 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my-redpanda-test-nodeport-tls
+  namespace: default
+  labels:
+    app.kubernetes.io/component: redpanda
+    app.kubernetes.io/instance: my-redpanda
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: redpanda
+    helm.sh/chart: redpanda-5.9.3
+  annotations:
+    helm.sh/hook: test
+    helm.sh/hook-delete-policy: before-hook-creation
+    seccomp.security.alpha.kubernetes.io/pod: runtime/default
+spec:
+  serviceAccountName: test-nodeport-tls-redpanda-no-a-test
+  restartPolicy: Never
+  securityContext:
+    fsGroup: 101
+    fsGroupChangePolicy: OnRootMismatch
+    runAsUser: 10001
+  containers:
+  - name: redpanda
+    image: mintel/docker-alpine-bash-curl-jq:latest
+    command:
+    - bash
+    - -c
+    - "set -x\nexport APISERVER=https://kubernetes.default.svc\nexport SERVICEACCOUNT=/var/run/secrets/kubernetes.io/serviceaccount\n\
+      export NAMESPACE=$(cat ${SERVICEACCOUNT}/namespace)\nexport TOKEN=$(cat ${SERVICEACCOUNT}/token)\n\
+      export CACERT=${SERVICEACCOUNT}/ca.crt\n\nip_list=\"\"\n\nreplicas=3\nif [ \"\
+      ${replicas}\" -lt \"1\" ]; then\n  echo \"replicas cannot be less than 1\"\n\
+      \  exit 1\nfi\n\nrange=$(expr $replicas - 1)          \nordinal_list=$(seq 0\
+      \ $range)\n\nset -e \n\nfor i in $ordinal_list\ndo\n  POD_DESC=$(curl --cacert\
+      \ ${CACERT} --header \"Authorization: Bearer ${TOKEN}\" \\\n  -X GET ${APISERVER}/api/v1/namespaces/default/pods/my-redpanda-$i)\n\
+      \  ip=$(echo $POD_DESC | jq -r .status.hostIP )\n  ip_list=\"$ip $ip_list\"\n\
+      done\n\necho test will be run against $ip_list\necho testing NodePort connectivity\n"
+    volumeMounts:
+    - mountPath: /etc/redpanda
+      name: config
+    - mountPath: /etc/tls/certs/default
+      name: redpanda-default-cert
+    - mountPath: /etc/tls/certs/external
+      name: redpanda-external-cert
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+        - NET_RAW
+      runAsGroup: 101
+      runAsNonRoot: true
+      runAsUser: 10001
+      readOnlyRootFilesystem: true
+    resources:
+      limits:
+        cpu: 500m
+        memory: 512Mi
+      requests:
+        cpu: 250m
+        memory: 256Mi
+    livenessProbe:
+      exec:
+        command:
+        - cat
+        - /tmp/healthy
+      initialDelaySeconds: 5
+      periodSeconds: 5
+    readinessProbe:
+      exec:
+        command:
+        - cat
+        - /tmp/ready
+      initialDelaySeconds: 5
+      periodSeconds: 5
+  volumes:
+  - configMap:
+      name: my-redpanda
+    name: config
+  - name: redpanda-default-cert
+    secret:
+      defaultMode: 288
+      secretName: my-redpanda-default-cert
+  - name: redpanda-external-cert
+    secret:
+      defaultMode: 288
+      secretName: my-redpanda-external-cert

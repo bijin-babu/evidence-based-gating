@@ -1,0 +1,53 @@
+{
+  "case": 107,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/atlassian-data-center_confluence.yaml",
+  "configuration_index": 6,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-confluence-shared-home-permissions-test"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 18,
+    "kics": 21,
+    "kubescape": 23
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 5,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 712.9,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container test: securityContext",
+    "container test: resources",
+    "container test: livenessProbe",
+    "container test: readinessProbe"
+  ],
+  "patch_skipped": [
+    "$.metadata.labels.app.kubernetes.io/component",
+    "$.metadata.namespace",
+    "$.spec.containers[0].image",
+    "$.spec.serviceAccountName"
+  ],
+  "patch_skipped_count": 4
+}

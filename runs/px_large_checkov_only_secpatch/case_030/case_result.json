@@ -1,0 +1,53 @@
+{
+  "case": 30,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/concourse_concourse.yaml",
+  "configuration_index": 17,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-concourse-worker"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 19
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 292.7,
+  "folder": "loop",
+  "source": "runs/px_large_checkov_only/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container my-concourse-worker: securityContext",
+    "container my-concourse-worker: resources",
+    "container my-concourse-worker: readinessProbe",
+    "container my-concourse-worker: imagePullPolicy",
+    "container my-concourse-worker-init-rm: securityContext",
+    "container my-concourse-worker-init-rm: resources",
+    "container my-concourse-worker-init-rm: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.initContainers[0].args[1]",
+    "$.spec.template.updateStrategy",
+    "$.spec.template.volumeClaimTemplates",
+    "$.spec.updateStrategy",
+    "$.spec.volumeClaimTemplates"
+  ],
+  "patch_skipped_count": 6
+}

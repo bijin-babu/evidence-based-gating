@@ -1,0 +1,49 @@
+{
+  "case": 52,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/onepassword-connect_connect.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "Service",
+    "name": "onepassword-connect"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 7,
+  "decision": "DEFER",
+  "output_unchanged": true,
+  "findings_start": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 1
+  },
+  "findings_end": {
+    "checkov": 0,
+    "kics": 2,
+    "kubescape": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 518.8,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.ports[0].targetPort",
+    "$.spec.ports[1].targetPort",
+    "$.spec.selector.app",
+    "$.spec.selector.app.kubernetes.io/instance",
+    "$.spec.selector.app.kubernetes.io/name",
+    "$.spec.type"
+  ],
+  "patch_skipped_count": 7
+}

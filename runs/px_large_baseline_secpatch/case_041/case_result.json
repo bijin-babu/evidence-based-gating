@@ -1,0 +1,36 @@
+{
+  "case": 41,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/ygqygq2_nacos.yaml",
+  "configuration_index": 16,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-nacos-test"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 80.6,
+  "initial_failed": 20,
+  "final_failed": 3,
+  "source": "runs/px_large_baseline",
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "patch_applied": [
+    "pod automountServiceAccountToken = false",
+    "container my-nacos-test: securityContext",
+    "container my-nacos-test: resources",
+    "container my-nacos-test: livenessProbe",
+    "container my-nacos-test: readinessProbe",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.containers[0].image"
+  ],
+  "patch_skipped_count": 2
+}

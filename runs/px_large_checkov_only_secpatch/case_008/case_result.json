@@ -1,0 +1,45 @@
+{
+  "case": 8,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/hashicorp_consul.yaml",
+  "configuration_index": 69,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-consul-consul-webhook-cert-manager"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 10
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 246.5,
+  "folder": "loop",
+  "source": "runs/px_large_checkov_only/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container webhook-cert-manager: securityContext",
+    "container webhook-cert-manager: livenessProbe",
+    "container webhook-cert-manager: readinessProbe",
+    "container webhook-cert-manager: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.containers[0].command[2]"
+  ],
+  "patch_skipped_count": 3
+}

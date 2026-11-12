@@ -1,0 +1,153 @@
+case_001 Ingress        DEFER  applied  0  skipped   5  
+case_002 DaemonSet      ACCEPT applied  5  skipped   4  pod securityContext; pod hostPID = false; container kured: securityContext
+case_003 StatefulSet    ACCEPT applied  3  skipped  11  pod securityContext; container redis: securityContext; container redis: imagePullPolicy
+case_004 Job            ACCEPT applied  7  skipped  13  pod securityContext; pod automountServiceAccountToken = false; container clean-kibana-token: securityContext
+case_005 StatefulSet    ACCEPT applied  6  skipped  13  container rabbitmq: securityContext; container rabbitmq: livenessProbe; container rabbitmq: readinessProbe
+case_006 Deployment     ACCEPT applied  6  skipped  24  pod securityContext; pod automountServiceAccountToken = false; container sentry-snuba: securityContext
+case_007 Deployment     ACCEPT applied  8  skipped  41  pod securityContext; container webserver: securityContext; container webserver: resources
+case_008 Deployment     ACCEPT applied  5  skipped  17  pod securityContext; container webhook-cert-manager: securityContext; container webhook-cert-manager: livenessProbe
+case_009 Deployment     ACCEPT applied  5  skipped   3  pod automountServiceAccountToken = false; container ruler: resources; container ruler: livenessProbe
+case_010 Deployment     ACCEPT applied  5  skipped  12  pod securityContext; container my-drupal: securityContext; container my-drupal: imagePullPolicy
+case_011 Deployment     ACCEPT applied  3  skipped  15  pod securityContext; container sidecar-injector: securityContext; container sidecar-injector: imagePullPolicy
+case_012 Deployment     ACCEPT applied  6  skipped   3  pod securityContext; container cert-controller: securityContext; container cert-controller: resources
+case_013 StatefulSet    ACCEPT applied  3  skipped  11  container postgresql: securityContext; container postgresql: readinessProbe; container postgresql: imagePullPolicy
+case_014 Deployment     ACCEPT applied  8  skipped   3  pod securityContext; container gc: securityContext; container gc: resources
+case_015 ServiceAccount DEFER  applied  0  skipped   2  
+case_016 Deployment     ACCEPT applied  4  skipped   3  container my-okteto-reloader: securityContext; container my-okteto-reloader: resources; container my-okteto-reloader: imagePullPolicy
+case_017 Deployment     ACCEPT applied  7  skipped  10  pod securityContext; container nfs-subdir-external-provisioner: securityContext; container nfs-subdir-external-provisioner: resources
+case_018 ServiceAccount DEFER  applied  0  skipped   2  
+case_019 StatefulSet    ACCEPT applied  5  skipped   2  pod securityContext; container fluentd: securityContext; container fluentd: imagePullPolicy
+case_020 StatefulSet    ACCEPT applied  3  skipped  37  container cassandra: securityContext; container cassandra: livenessProbe; container cassandra: readinessProbe
+case_021 Deployment     ACCEPT applied  3  skipped   4  pod securityContext; container goldilocks: resources; annotation container.apparmor.security.beta.kubernetes.io/goldilocks
+case_022 Pod            ACCEPT applied  6  skipped   3  pod securityContext; pod automountServiceAccountToken = false; container wget: securityContext
+case_023 Deployment     ACCEPT applied  5  skipped  19  pod securityContext; pod automountServiceAccountToken = false; container my-plane-ce-api: securityContext
+case_024 Deployment     ACCEPT applied  6  skipped   2  pod securityContext; pod automountServiceAccountToken = false; container nginx: securityContext
+case_025 StatefulSet    ACCEPT applied  7  skipped   4  pod securityContext; container elasticsearch: securityContext; container elasticsearch: imagePullPolicy
+case_026 Ingress        DEFER  applied  0  skipped   2  
+case_027 Pod            ACCEPT applied  6  skipped   3  pod securityContext; pod automountServiceAccountToken = false; container curl: securityContext
+case_028 DaemonSet      ACCEPT applied 11  skipped   9  pod securityContext; pod automountServiceAccountToken = false; pod hostNetwork = false
+case_029 StatefulSet    ACCEPT applied  7  skipped   4  pod securityContext; pod automountServiceAccountToken = false; container keydb: securityContext
+case_030 StatefulSet    ACCEPT applied 11  skipped   7  pod securityContext; pod automountServiceAccountToken = false; container my-concourse-worker: securityContext
+case_031 Job            ACCEPT applied  6  skipped   5  pod securityContext; container cleaner: securityContext; container cleaner: resources
+case_032 Deployment     ACCEPT applied  7  skipped  35  pod securityContext; pod automountServiceAccountToken = false; container datahub-frontend: securityContext
+case_033 Pod            ACCEPT applied  6  skipped   8  pod securityContext; pod automountServiceAccountToken = false; container wget: securityContext
+case_034 Pod            ACCEPT applied  6  skipped   5  pod securityContext; pod automountServiceAccountToken = false; container test: securityContext
+case_035 StatefulSet    ACCEPT applied  5  skipped   5  pod securityContext; container my-outline-postgresql: securityContext; container my-outline-postgresql: resources
+case_036 ServiceAccount ACCEPT applied  1  skipped   1  $.automountServiceAccountToken = false
+case_037 Deployment     ACCEPT applied  8  skipped  12  pod securityContext; pod automountServiceAccountToken = false; container my-plane-ce-space: securityContext
+case_038 Deployment     ACCEPT applied  4  skipped   3  pod automountServiceAccountToken = false; container ruler: resources; container ruler: livenessProbe
+case_039 Deployment     ACCEPT applied  8  skipped  10  pod securityContext; container citadel: securityContext; container citadel: resources
+case_040 StatefulSet    ACCEPT applied  4  skipped  17  pod securityContext; container loki: securityContext; container loki: resources
+case_041 Pod            ACCEPT applied  7  skipped   3  pod securityContext; pod automountServiceAccountToken = false; container my-nacos-test: securityContext
+case_042 Deployment     ACCEPT applied  4  skipped  12  pod securityContext; container jobservice: securityContext; container jobservice: resources
+case_043 Ingress        DEFER  applied  0  skipped   4  
+case_044 Deployment     ACCEPT applied  4  skipped   1  pod automountServiceAccountToken = false; container querier: resources; container querier: livenessProbe
+case_045 Deployment     ACCEPT applied  5  skipped   7  pod securityContext; pod automountServiceAccountToken = false; container ollama: securityContext
+case_046 Deployment     ACCEPT applied  4  skipped   3  pod securityContext; pod hostNetwork = false; container cilium-operator: securityContext
+case_047 Job            ACCEPT applied 13  skipped  11  pod securityContext; pod automountServiceAccountToken = false; container st2-apikey-load: securityContext
+case_048 Deployment     ACCEPT applied  7  skipped   7  pod securityContext; container my-jaeger-operator: securityContext; container my-jaeger-operator: resources
+case_049 Deployment     ACCEPT applied  6  skipped   4  pod securityContext; container emissary-ingress: securityContext; container emissary-ingress: imagePullPolicy
+case_050 Pod            ACCEPT applied  6  skipped   5  pod securityContext; pod automountServiceAccountToken = false; container wget: securityContext
+case_051 Deployment     ACCEPT applied  6  skipped   3  pod securityContext; pod automountServiceAccountToken = false; container nats-box: securityContext
+case_052 Service        DEFER  applied  0  skipped   7  
+case_053 Deployment     ACCEPT applied  7  skipped   9  pod securityContext; container kube-rbac-proxy: securityContext; container kube-rbac-proxy: livenessProbe
+case_054 ServiceAccount ACCEPT applied  1  skipped   2  $.automountServiceAccountToken = false
+case_055 Deployment     ACCEPT applied  4  skipped   2  container controller: resources; container controller: imagePullPolicy; annotation container.apparmor.security.beta.kubernetes.io/controller
+case_056 Deployment     ACCEPT applied  4  skipped   3  pod automountServiceAccountToken = false; container nginx: resources; container nginx: livenessProbe
+case_057 StatefulSet    ACCEPT applied  5  skipped   3  pod securityContext; pod automountServiceAccountToken = false; container redis: securityContext
+case_058 Pod            ACCEPT applied  6  skipped   8  pod securityContext; pod automountServiceAccountToken = false; container wget: securityContext
+case_059 StatefulSet    ACCEPT applied  5  skipped   3  pod automountServiceAccountToken = false; container store-gateway: securityContext; container store-gateway: resources
+case_060 CronJob        ACCEPT applied  8  skipped   4  pod securityContext; container cleanup: securityContext; container cleanup: resources
+case_061 Deployment     ACCEPT applied  5  skipped  26  pod securityContext; container strimzi-cluster-operator: securityContext; container strimzi-cluster-operator: imagePullPolicy
+case_062 StatefulSet    ACCEPT applied  4  skipped   5  pod securityContext; container zookeeper: securityContext; container zookeeper: imagePullPolicy
+case_063 Deployment     ACCEPT applied  4  skipped   4  pod automountServiceAccountToken = false; container overrides-exporter: resources; container overrides-exporter: imagePullPolicy
+case_064 Pod            ACCEPT applied  3  skipped  19  pod securityContext; pod automountServiceAccountToken = false; annotation seccomp.security.alpha.kubernetes.io/pod
+case_065 Deployment     ACCEPT applied  6  skipped  11  pod securityContext; container sidecar-injector-webhook: securityContext; container sidecar-injector-webhook: resources
+case_066 Deployment     ACCEPT applied  4  skipped  28  pod automountServiceAccountToken = false; container camunda-platform: securityContext; container camunda-platform: livenessProbe
+case_067 ServiceAccount DEFER  applied  0  skipped   3  
+case_068 Deployment     ACCEPT applied  2  skipped   4  container kratos: resources; container kratos: imagePullPolicy
+case_069 StatefulSet    ACCEPT applied  8  skipped  24  pod securityContext; pod automountServiceAccountToken = false; container my-artifact-hub-postgresql: securityContext
+case_070 ServiceAccount ACCEPT applied  1  skipped   1  $.automountServiceAccountToken = false
+case_071 DaemonSet      ACCEPT applied  4  skipped   4  pod securityContext; container fluent-bit: securityContext; container fluent-bit: resources
+case_072 Deployment     ACCEPT applied  5  skipped   4  pod securityContext; container admission-controller: securityContext; container admission-controller: resources
+case_073 Job            ACCEPT applied  7  skipped  11  pod securityContext; pod automountServiceAccountToken = false; container pre-install: securityContext
+case_074 StatefulSet    ACCEPT applied  3  skipped  12  pod securityContext; container mongodb: securityContext; container mongodb: imagePullPolicy
+case_075 StatefulSet    ACCEPT applied  4  skipped   4  pod securityContext; container memcached: securityContext; container memcached: resources
+case_076 Pod            ACCEPT applied  6  skipped   3  pod securityContext; pod automountServiceAccountToken = false; container test-script: securityContext
+case_077 Job            ACCEPT applied  7  skipped   8  pod securityContext; pod automountServiceAccountToken = false; container smoke-test: securityContext
+case_078 Deployment     ACCEPT applied  6  skipped   9  pod securityContext; pod automountServiceAccountToken = false; container jaeger: securityContext
+case_079 Deployment     ACCEPT applied 17  skipped  15  pod securityContext; pod automountServiceAccountToken = false; container scheduler: securityContext
+case_080 ServiceAccount ACCEPT applied  1  skipped   1  $.automountServiceAccountToken = false
+case_081 Pod            ACCEPT applied  7  skipped   3  pod securityContext; pod automountServiceAccountToken = false; container curl: securityContext
+case_082 Deployment     ACCEPT applied  5  skipped   3  pod securityContext; container kwatch: securityContext; container kwatch: resources
+case_083 StatefulSet    ACCEPT applied  6  skipped  18  container rabbitmq: securityContext; container rabbitmq: livenessProbe; container rabbitmq: readinessProbe
+case_084 StatefulSet    ACCEPT applied  5  skipped  23  pod securityContext; container my-spinnaker-redis: securityContext; container my-spinnaker-redis: resources
+case_085 Deployment     ACCEPT applied  6  skipped   8  pod securityContext; container vmagent: securityContext; container vmagent: resources
+case_086 Deployment     ACCEPT applied  4  skipped  18  pod securityContext; pod automountServiceAccountToken = false; container akhq: securityContext
+case_087 ServiceAccount DEFER  applied  0  skipped   2  
+case_088 ServiceAccount DEFER  applied  0  skipped   2  
+case_089 StatefulSet    ACCEPT applied  5  skipped  23  pod securityContext; pod automountServiceAccountToken = false; container redis: securityContext
+case_090 Ingress        DEFER  applied  0  skipped   7  
+case_091 CronJob        ACCEPT applied  8  skipped   9  pod securityContext; container gc: securityContext; container gc: resources
+case_092 Deployment     ACCEPT applied  7  skipped  15  pod securityContext; pod automountServiceAccountToken = false; container sentry-subscription-consumer-events: securityContext
+case_093 Deployment     ACCEPT applied  7  skipped   1  pod securityContext; pod automountServiceAccountToken = false; container locust: securityContext
+case_094 Deployment     ACCEPT applied 10  skipped   9  pod securityContext; pod automountServiceAccountToken = false; container sentry-relay: securityContext
+case_095 Deployment     ACCEPT applied  8  skipped   1  pod securityContext; pod automountServiceAccountToken = false; container locust: securityContext
+case_096 Deployment     ACCEPT applied  7  skipped  11  pod securityContext; pod automountServiceAccountToken = false; container sentry-snuba: securityContext
+case_097 DaemonSet      ACCEPT applied  5  skipped   5  pod securityContext; pod automountServiceAccountToken = false; container my-jaeger-agent: securityContext
+case_098 Deployment     ACCEPT applied  7  skipped  14  pod securityContext; container k8gb: securityContext; container k8gb: livenessProbe
+case_099 Deployment     ACCEPT applied  7  skipped   6  pod securityContext; pod automountServiceAccountToken = false; container redis: securityContext
+case_100 Deployment     ACCEPT applied 11  skipped   4  pod securityContext; pod automountServiceAccountToken = false; container st2client: securityContext
+case_101 Deployment     ACCEPT applied  7  skipped   2  pod securityContext; pod automountServiceAccountToken = false; container querier: securityContext
+case_102 Deployment     ACCEPT applied  6  skipped  10  pod securityContext; container kube-rbac-proxy: securityContext; container kube-rbac-proxy: livenessProbe
+case_103 Deployment     ACCEPT applied  8  skipped  22  pod securityContext; pod automountServiceAccountToken = false; container minio: securityContext
+case_104 Job            ACCEPT applied 10  skipped   4  pod securityContext; pod automountServiceAccountToken = false; container db-migrator: securityContext
+case_105 DaemonSet      ACCEPT applied  3  skipped   7  pod securityContext; container promtail: securityContext; container promtail: imagePullPolicy
+case_106 Deployment     ACCEPT applied  5  skipped   8  pod securityContext; pod automountServiceAccountToken = false; container zabbix-web: securityContext
+case_107 Pod            ACCEPT applied  6  skipped   4  pod securityContext; pod automountServiceAccountToken = false; container test: securityContext
+case_108 StatefulSet    ACCEPT applied  6  skipped   2  pod securityContext; pod automountServiceAccountToken = false; container ingester: securityContext
+case_109 Deployment     ACCEPT applied  6  skipped  14  pod securityContext; pod automountServiceAccountToken = false; container sentry-snuba: securityContext
+case_110 Job            ACCEPT applied  5  skipped   3  pod securityContext; container patch: resources; container patch: livenessProbe
+case_111 Job            ACCEPT applied  6  skipped   7  pod securityContext; container telemetry: securityContext; container telemetry: resources
+case_112 Deployment     ACCEPT applied  6  skipped  21  pod securityContext; pod automountServiceAccountToken = false; container sentry-snuba: securityContext
+case_113 Pod            ACCEPT applied  7  skipped   6  pod securityContext; pod automountServiceAccountToken = false; container tools: securityContext
+case_114 Pod            ACCEPT applied  8  skipped   6  pod securityContext; pod automountServiceAccountToken = false; container busybox: securityContext
+case_115 Deployment     ACCEPT applied  8  skipped  14  pod securityContext; container buildermgr: securityContext; container buildermgr: resources
+case_116 Deployment     ACCEPT applied  6  skipped  11  pod securityContext; pod automountServiceAccountToken = false; container metabase: securityContext
+case_117 DaemonSet      ACCEPT applied  6  skipped  19  pod securityContext; container filebeat: securityContext; container filebeat: livenessProbe
+case_118 Deployment     ACCEPT applied  8  skipped   3  pod securityContext; container chaos-mesh: securityContext; container chaos-mesh: resources
+case_119 Job            ACCEPT applied  6  skipped   4  pod securityContext; container patch: securityContext; container patch: resources
+case_120 Pod            ACCEPT applied  7  skipped   5  pod securityContext; pod automountServiceAccountToken = false; container wget: securityContext
+case_121 StatefulSet    ACCEPT applied  6  skipped   2  pod securityContext; pod automountServiceAccountToken = false; container alertmanager: securityContext
+case_122 Deployment     ACCEPT applied  8  skipped   3  pod securityContext; container telegraf: securityContext; container telegraf: resources
+case_123 Deployment     ACCEPT applied  4  skipped   8  pod securityContext; container uptime-kuma: securityContext; container uptime-kuma: resources
+case_124 Deployment     ACCEPT applied  6  skipped   4  pod automountServiceAccountToken = false; container nginx: securityContext; container nginx: resources
+case_125 Deployment     ACCEPT applied  6  skipped  18  pod securityContext; pod automountServiceAccountToken = false; container pictrs: securityContext
+case_126 ServiceAccount DEFER  applied  0  skipped   2  
+case_127 StatefulSet    ACCEPT applied  3  skipped   5  container postgresql: securityContext; container postgresql: readinessProbe; container postgresql: imagePullPolicy
+case_128 ServiceAccount DEFER  applied  0  skipped   2  
+case_129 Pod            ACCEPT applied  6  skipped   5  pod securityContext; pod automountServiceAccountToken = false; container test: securityContext
+case_130 Job            ACCEPT applied  6  skipped   4  pod securityContext; container crds-keep: securityContext; container crds-keep: resources
+case_131 Deployment     ACCEPT applied  6  skipped   3  pod securityContext; container kubernetes-dashboard-web: securityContext; container kubernetes-dashboard-web: livenessProbe
+case_132 Job            ACCEPT applied  2  skipped  13  pod securityContext; pod automountServiceAccountToken = false
+case_133 Deployment     ACCEPT applied  8  skipped   2  pod securityContext; container agent: securityContext; container agent: resources
+case_134 Pod            ACCEPT applied  6  skipped   3  pod securityContext; pod automountServiceAccountToken = false; container curl: securityContext
+case_135 Deployment     ACCEPT applied  4  skipped   6  pod securityContext; container istio-proxy: securityContext; container istio-proxy: livenessProbe
+case_136 Pod            ACCEPT applied  6  skipped   6  pod securityContext; container redpanda: securityContext; container redpanda: resources
+case_137 StatefulSet    ACCEPT applied  9  skipped  10  pod securityContext; pod automountServiceAccountToken = false; container mysql: securityContext
+case_138 Deployment     ACCEPT applied  8  skipped  16  pod securityContext; pod automountServiceAccountToken = false; container my-plane-ce-admin: securityContext
+case_139 Pod            ACCEPT applied  8  skipped   4  pod securityContext; pod automountServiceAccountToken = false; container wget: securityContext
+case_140 Deployment     ACCEPT applied  3  skipped   7  pod securityContext; container default-backend: resources; container default-backend: imagePullPolicy
+case_141 Ingress        DEFER  applied  0  skipped   6  
+case_142 Deployment     ACCEPT applied  5  skipped  17  pod securityContext; container apm-server: securityContext; container apm-server: imagePullPolicy
+case_143 Deployment     ACCEPT applied 13  skipped   4  pod securityContext; pod automountServiceAccountToken = false; container st2rulesengine: securityContext
+case_144 Job            ACCEPT applied  8  skipped  61  pod securityContext; pod automountServiceAccountToken = false; container datahub-system-update-job: securityContext
+case_145 Deployment     ACCEPT applied  6  skipped  16  pod securityContext; container my-openebs-ndm-operator: securityContext; container my-openebs-ndm-operator: resources
+case_146 StatefulSet    ACCEPT applied  8  skipped   8  pod securityContext; container graylog-server: securityContext; container graylog-server: resources
+case_147 Deployment     ACCEPT applied  4  skipped  12  pod securityContext; container rbac-manager: securityContext; annotation container.apparmor.security.beta.kubernetes.io/rbac-manager
+case_148 Deployment     ACCEPT applied  7  skipped  12  pod securityContext; pod automountServiceAccountToken = false; container my-dask-scheduler: securityContext
+case_149 Job            ACCEPT applied  5  skipped   6  pod securityContext; container pre-upgrade-crds: securityContext; container pre-upgrade-crds: livenessProbe
+case_150 DaemonSet      ACCEPT applied  6  skipped  10  pod securityContext; pod hostNetwork = false; container sniffer: securityContext
+
+137 resources get a security-only patch; written to runs/px_large_chain_secpatch/
+next: python evaluate.py runs/px_large_chain_secpatch --chart-root $P --out runs/px_large_chain_secpatch_eval

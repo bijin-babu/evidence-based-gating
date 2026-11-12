@@ -1,0 +1,44 @@
+{
+  "case": 12,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/external-secrets-operator_external-secrets.yaml",
+  "configuration_index": 28,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-external-secrets-cert-controller"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 2,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 12
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 167.4,
+  "folder": "loop",
+  "source": "runs/px_large_checkov_only/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container cert-controller: securityContext",
+    "container cert-controller: resources",
+    "container cert-controller: livenessProbe",
+    "container cert-controller: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken"
+  ],
+  "patch_skipped_count": 2
+}

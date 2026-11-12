@@ -1,0 +1,65 @@
+{
+  "case": 7,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/apache-airflow_airflow.yaml",
+  "configuration_index": 26,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-airflow-webserver"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 10,
+    "kics": 15,
+    "kubescape": 22
+  },
+  "findings_end": {
+    "checkov": 2,
+    "kics": 6,
+    "kubescape": 9
+  },
+  "no_scanner_worse": true,
+  "seconds": 355.3,
+  "folder": "loop",
+  "source": "runs/px_large_together/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container webserver: securityContext",
+    "container webserver: resources",
+    "container webserver: imagePullPolicy",
+    "container wait-for-airflow-migrations: securityContext",
+    "container wait-for-airflow-migrations: resources",
+    "container wait-for-airflow-migrations: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.containers[0].volumeMounts[0].mountPath",
+    "$.spec.template.spec.containers[0].volumeMounts[0].name",
+    "$.spec.template.spec.containers[0].volumeMounts[0].subPath",
+    "$.spec.template.spec.containers[0].volumeMounts[1].mountPath",
+    "$.spec.template.spec.containers[0].volumeMounts[1].name",
+    "$.spec.template.spec.containers[0].volumeMounts[1].subPath",
+    "$.spec.template.spec.containers[0].volumeMounts[2].mountPath",
+    "$.spec.template.spec.containers[0].volumeMounts[2].name",
+    "$.spec.template.spec.containers[0].volumeMounts[2].subPath",
+    "$.spec.template.spec.initContainers[0].volumeMounts.length",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 14
+}

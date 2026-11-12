@@ -1,0 +1,67 @@
+{
+  "case": 125,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/ananace-charts_lemmy.yaml",
+  "configuration_index": 13,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-lemmy-pictrs"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 15,
+    "kics": 19,
+    "kubescape": 23
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 832.5,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container pictrs: securityContext",
+    "container pictrs: resources",
+    "container pictrs: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.annotations",
+    "$.metadata.namespace",
+    "$.spec.strategy.rollingUpdate",
+    "$.spec.strategy.type",
+    "$.spec.template.spec.containers[0].env.length",
+    "$.spec.template.spec.containers[0].env[0].name",
+    "$.spec.template.spec.containers[0].env[0].value",
+    "$.spec.template.spec.containers[0].env[0].valueFrom",
+    "$.spec.template.spec.containers[0].env[1].name",
+    "$.spec.template.spec.containers[0].env[1].value",
+    "$.spec.template.spec.containers[0].env[2].name",
+    "$.spec.template.spec.containers[0].env[2].value",
+    "$.spec.template.spec.containers[0].env[3].name",
+    "$.spec.template.spec.containers[0].env[4].name",
+    "$.spec.template.spec.containers[0].env[4].value",
+    "$.spec.template.spec.containers[0].envFrom",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 18
+}

@@ -1,0 +1,52 @@
+{
+  "case": 76,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/qdrant_qdrant.yaml",
+  "configuration_index": 6,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-qdrant-test-db-interaction"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 20,
+    "kics": 21,
+    "kubescape": 23
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 698.8,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container test-script: securityContext",
+    "container test-script: resources",
+    "container test-script: livenessProbe",
+    "container test-script: readinessProbe"
+  ],
+  "patch_skipped": [
+    "$.metadata.labels.app.kubernetes.io/version",
+    "$.metadata.namespace",
+    "$.spec.containers[0].image"
+  ],
+  "patch_skipped_count": 3
+}

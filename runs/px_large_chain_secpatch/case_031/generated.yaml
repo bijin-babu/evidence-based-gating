@@ -1,0 +1,72 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: my-cockroachdb-self-signer-cleaner
+  namespace: default
+  annotations:
+    helm.sh/hook: pre-delete
+    helm.sh/hook-delete-policy: hook-succeeded,hook-failed
+  labels:
+    helm.sh/chart: cockroachdb-14.0.1
+    app.kubernetes.io/name: cockroachdb
+    app.kubernetes.io/instance: my-cockroachdb
+    app.kubernetes.io/managed-by: Helm
+spec:
+  backoffLimit: 1
+  template:
+    metadata:
+      name: my-cockroachdb-self-signer-cleaner
+      labels:
+        helm.sh/chart: cockroachdb-14.0.1
+        app.kubernetes.io/name: cockroachdb
+        app.kubernetes.io/instance: my-cockroachdb
+        app.kubernetes.io/managed-by: Helm
+    spec:
+      securityContext:
+        annotations:
+          container.apparmor.security.beta.kubernetes.io/cleaner: runtime/default
+        fsGroup: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 10000
+        seccompProfile:
+          type: RuntimeDefault
+      restartPolicy: Never
+      containers:
+      - name: cleaner
+        image: gcr.io/cockroachlabs-helm-charts/cockroach-self-signer-cert:1.5
+        imagePullPolicy: Always
+        args:
+        - cleanup
+        - --namespace=default
+        env:
+        - name: STATEFULSET_NAME
+          value: my-cockroachdb
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          seccompProfile:
+            type: RuntimeDefault
+        resources:
+          limits:
+            cpu: 200m
+            memory: 256Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+      serviceAccountName: my-cockroachdb-rotate-self-signer

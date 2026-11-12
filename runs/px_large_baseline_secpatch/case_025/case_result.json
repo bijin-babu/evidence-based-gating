@@ -1,0 +1,35 @@
+{
+  "case": 25,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/camunda_camunda-platform.yaml",
+  "configuration_index": 50,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-camunda-platform-elasticsearch-master"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 106.5,
+  "initial_failed": 10,
+  "final_failed": 1,
+  "source": "runs/px_large_baseline",
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "patch_applied": [
+    "container elasticsearch: securityContext",
+    "container elasticsearch: imagePullPolicy",
+    "container sysctl: securityContext",
+    "container sysctl: imagePullPolicy",
+    "container copy-default-plugins: securityContext",
+    "container copy-default-plugins: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace"
+  ],
+  "patch_skipped_count": 1
+}

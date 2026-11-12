@@ -1,0 +1,54 @@
+{
+  "case": 50,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/smallstep_autocert.yaml",
+  "configuration_index": 28,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-autocert-test-connection"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 20,
+    "kics": 22,
+    "kubescape": 24
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 698.1,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container wget: securityContext",
+    "container wget: resources",
+    "container wget: livenessProbe",
+    "container wget: readinessProbe"
+  ],
+  "patch_skipped": [
+    "$.metadata.labels.app.kubernetes.io/component",
+    "$.metadata.namespace",
+    "$.spec.containers[0].image",
+    "$.spec.networkPolicy",
+    "$.spec.serviceAccountName"
+  ],
+  "patch_skipped_count": 5
+}

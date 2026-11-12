@@ -1,0 +1,61 @@
+{
+  "case": 30,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/concourse_concourse.yaml",
+  "configuration_index": 17,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-concourse-worker"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 19,
+    "kics": 23,
+    "kubescape": 22
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 7,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 911.0,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container my-concourse-worker: securityContext",
+    "container my-concourse-worker: resources",
+    "container my-concourse-worker: readinessProbe",
+    "container my-concourse-worker: imagePullPolicy",
+    "container my-concourse-worker-init-rm: securityContext",
+    "container my-concourse-worker-init-rm: resources",
+    "container my-concourse-worker-init-rm: imagePullPolicy",
+    "annotation container.apparmor.security.beta.kubernetes.io/my-concourse-worker",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.labels.app.kubernetes.io/instance",
+    "$.metadata.labels.app.kubernetes.io/managed-by",
+    "$.metadata.labels.app.kubernetes.io/name",
+    "$.metadata.labels.app.kubernetes.io/part-of",
+    "$.metadata.labels.app.kubernetes.io/version",
+    "$.metadata.namespace",
+    "$.spec.template.spec.initContainers[0].args[1]"
+  ],
+  "patch_skipped_count": 7
+}

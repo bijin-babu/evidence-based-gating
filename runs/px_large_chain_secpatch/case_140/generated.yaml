@@ -1,0 +1,119 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-okteto-defaultbackend
+  labels:
+    app.kubernetes.io/component: default-backend
+    app.kubernetes.io/part-of: okteto
+    app.kubernetes.io/name: my-okteto-defaultbackend
+    helm.sh/chart: okteto-1.24.2
+    app.kubernetes.io/instance: my-okteto
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+    secret.reloader.stakater.com/reload: default-ssl-certificate-selfsigned,okteto-cloud-secret
+spec:
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 0
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: my-okteto-defaultbackend
+      app.kubernetes.io/instance: my-okteto
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: my-okteto-defaultbackend
+        app.kubernetes.io/instance: my-okteto
+        app.kubernetes.io/component: defaultbackend
+        app.kubernetes.io/part-of: okteto
+      annotations:
+        checksum/configmap: bd70de4e79fc57f9152cf57a13d8864867a239b21c406dc943f04970ffdad8a1
+        checksum/secrets: 71408bd85c6f39573c64d9b48ab218c8f67961c4d8658923454ff8bd96d7caa3
+    spec:
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - preference:
+              matchExpressions:
+              - key: dev.okteto.com/overloaded
+                operator: DoesNotExist
+            weight: 50
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              labelSelector:
+                matchExpressions:
+                - key: app.kubernetes.io/name
+                  operator: In
+                  values:
+                  - my-okteto-defaultbackend
+              topologyKey: kubernetes.io/hostname
+      serviceAccountName: my-okteto
+      tolerations: null
+      nodeSelector: null
+      volumes:
+      - name: tls-certs
+        secret:
+          defaultMode: 420
+          secretName: default-ssl-certificate-selfsigned
+      - name: ca-pemstore
+        secret:
+          defaultMode: 420
+          secretName: default-ssl-certificate-selfsigned
+      priorityClassName: null
+      containers:
+      - name: default-backend
+        image: okteto/backend:143246320
+        imagePullPolicy: Always
+        ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        env: null
+        envFrom:
+        - configMapRef:
+            name: my-okteto
+        - secretRef:
+            name: my-okteto
+        - secretRef:
+            name: okteto-cloud-secret
+            optional: true
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 3
+          failureThreshold: 3
+          timeoutSeconds: 10
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 3
+          failureThreshold: 3
+          timeoutSeconds: 10
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 65534
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault

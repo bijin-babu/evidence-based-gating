@@ -1,0 +1,57 @@
+{
+  "case": 48,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/jaegertracing_jaeger-operator.yaml",
+  "configuration_index": 5,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-jaeger-operator"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 18,
+    "kics": 22,
+    "kubescape": 24
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 3,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 734.8,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container my-jaeger-operator: securityContext",
+    "container my-jaeger-operator: resources",
+    "container my-jaeger-operator: livenessProbe",
+    "container my-jaeger-operator: readinessProbe",
+    "container my-jaeger-operator: imagePullPolicy",
+    "annotation container.apparmor.security.beta.kubernetes.io/my-jaeger-operator"
+  ],
+  "patch_skipped": [
+    "$.metadata.annotations",
+    "$.metadata.labels.app.kubernetes.io/version",
+    "$.metadata.namespace",
+    "$.spec.template.metadata.labels.app.kubernetes.io/version",
+    "$.spec.template.metadata.name",
+    "$.spec.template.spec.+   networkPolicy",
+    "$.spec.template.spec.automountServiceAccountToken"
+  ],
+  "patch_skipped_count": 7
+}

@@ -1,0 +1,55 @@
+{
+  "case": 115,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/fission-charts_fission-all.yaml",
+  "configuration_index": 57,
+  "resource": {
+    "kind": "Deployment",
+    "name": "buildermgr"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 2,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 15,
+    "kics": 19,
+    "kubescape": 23
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 192.2,
+  "folder": "loop",
+  "source": "runs/px_large_together/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container buildermgr: securityContext",
+    "container buildermgr: resources",
+    "container buildermgr: livenessProbe",
+    "container buildermgr: readinessProbe",
+    "container buildermgr: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.containers[0].env[0].value",
+    "$.spec.template.spec.containers[0].env[13].value",
+    "$.spec.template.spec.containers[0].env[14].value"
+  ],
+  "patch_skipped_count": 5
+}

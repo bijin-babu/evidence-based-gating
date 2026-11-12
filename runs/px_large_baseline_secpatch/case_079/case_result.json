@@ -1,0 +1,45 @@
+{
+  "case": 79,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/apache-airflow_airflow.yaml",
+  "configuration_index": 24,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-airflow-scheduler"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 113.0,
+  "initial_failed": 12,
+  "final_failed": 4,
+  "source": "runs/px_large_baseline",
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "patch_applied": [
+    "pod automountServiceAccountToken = false",
+    "container scheduler: securityContext",
+    "container scheduler: resources",
+    "container scheduler: livenessProbe",
+    "container scheduler: readinessProbe",
+    "container scheduler: startupProbe",
+    "container scheduler: imagePullPolicy",
+    "container scheduler-log-groomer: securityContext",
+    "container scheduler-log-groomer: resources",
+    "container scheduler-log-groomer: imagePullPolicy",
+    "container wait-for-airflow-migrations: securityContext",
+    "container wait-for-airflow-migrations: resources",
+    "container wait-for-airflow-migrations: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 3
+}

@@ -1,0 +1,63 @@
+{
+  "case": 138,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/makeplane_plane-ce.yaml",
+  "configuration_index": 14,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-plane-ce-admin-wl"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 16,
+    "kics": 18,
+    "kubescape": 18
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 268.6,
+  "folder": "loop",
+  "source": "runs/px_large_together/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container my-plane-ce-admin: securityContext",
+    "container my-plane-ce-admin: livenessProbe",
+    "container my-plane-ce-admin: readinessProbe",
+    "container my-plane-ce-admin: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.labels",
+    "$.metadata.namespace",
+    "$.spec.selector.matchLabels.app.kubernetes.io/name",
+    "$.spec.selector.matchLabels.app.name",
+    "$.spec.template.metadata.labels.app.kubernetes.io/component",
+    "$.spec.template.metadata.labels.app.kubernetes.io/instance",
+    "$.spec.template.metadata.labels.app.kubernetes.io/managed-by",
+    "$.spec.template.metadata.labels.app.kubernetes.io/name",
+    "$.spec.template.metadata.labels.app.kubernetes.io/part-of",
+    "$.spec.template.metadata.labels.app.kubernetes.io/version",
+    "$.spec.template.metadata.labels.app.name",
+    "$.spec.template.metadata.namespace",
+    "$.spec.template.spec.serviceAccount"
+  ],
+  "patch_skipped_count": 13
+}

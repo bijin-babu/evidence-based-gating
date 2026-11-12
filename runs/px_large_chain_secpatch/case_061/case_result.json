@@ -1,0 +1,74 @@
+{
+  "case": 61,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/strimzi_strimzi-kafka-operator.yaml",
+  "configuration_index": 16,
+  "resource": {
+    "kind": "Deployment",
+    "name": "strimzi-cluster-operator"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 14,
+    "kics": 16,
+    "kubescape": 15
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 3,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 862.3,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container strimzi-cluster-operator: securityContext",
+    "container strimzi-cluster-operator: imagePullPolicy",
+    "annotation container.apparmor.security.beta.kubernetes.io/strimzi-cluster-operator",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.labels.app.kubernetes.io/component",
+    "$.metadata.labels.app.kubernetes.io/instance",
+    "$.metadata.labels.app.kubernetes.io/managed-by",
+    "$.metadata.labels.app.kubernetes.io/name",
+    "$.metadata.labels.app.kubernetes.io/part-of",
+    "$.metadata.labels.app.kubernetes.io/version",
+    "$.metadata.labels.component",
+    "$.metadata.namespace",
+    "$.spec.selector.matchLabels.app.kubernetes.io/name",
+    "$.spec.selector.matchLabels.name",
+    "$.spec.template.metadata.labels.app.kubernetes.io/name",
+    "$.spec.template.metadata.labels.name",
+    "$.spec.template.spec.+ networkPolicy",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.containers[0].env[3].value",
+    "$.spec.template.spec.containers[0].env[4].value",
+    "$.spec.template.spec.containers[0].env[5].value",
+    "$.spec.template.spec.containers[0].env[6].value",
+    "$.spec.template.spec.containers[0].env[7].value",
+    "$.spec.template.spec.containers[0].env[8].value",
+    "$.spec.template.spec.containers[0].env[9].value",
+    "$.spec.template.spec.containers[0].env[10].value",
+    "$.spec.template.spec.containers[0].env[11].value",
+    "$.spec.template.spec.containers[0].env[12].value",
+    "$.spec.template.spec.containers[0].env[13].value",
+    "$.spec.template.spec.containers[0].env[14].value"
+  ],
+  "patch_skipped_count": 26
+}

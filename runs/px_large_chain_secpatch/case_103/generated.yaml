@@ -1,0 +1,111 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-mimir-distributed-minio
+  labels:
+    app: minio
+    chart: minio-5.0.14
+    release: my-mimir-distributed
+    heritage: Helm
+spec:
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 100%
+      maxUnavailable: 0
+  replicas: 1
+  selector:
+    matchLabels:
+      app: minio
+      release: my-mimir-distributed
+  template:
+    metadata:
+      name: my-mimir-distributed-minio
+      labels:
+        app: minio
+        release: my-mimir-distributed
+      annotations:
+        checksum/secrets: 46a561a6e901b37fff47c861944d919e4f0c92b3d6bd9381adf735674e3b6176
+        checksum/config: da0589cb54afff50776f2c284b46914687cd98ac458b9e5620a92592b4368c18
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+    spec:
+      securityContext:
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: minio-sa
+      containers:
+      - name: minio
+        image: quay.io/minio/minio:RELEASE.2023-09-30T07-02-29Z
+        imagePullPolicy: Always
+        command:
+        - /bin/sh
+        - -ce
+        - /usr/bin/docker-entrypoint.sh minio server /export -S /etc/minio/certs/
+          --address :9000 --console-address :9001
+        volumeMounts:
+        - name: minio-user
+          mountPath: /tmp/credentials
+          readOnly: true
+        - name: export
+          mountPath: /export
+        ports:
+        - name: http
+          containerPort: 9000
+        - name: http-console
+          containerPort: 9001
+        env:
+        - name: MINIO_ROOT_USER
+          valueFrom:
+            secretKeyRef:
+              name: my-mimir-distributed-minio
+              key: rootUser
+        - name: MINIO_ROOT_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: my-mimir-distributed-minio
+              key: rootPassword
+        - name: MINIO_PROMETHEUS_AUTH_TYPE
+          value: public
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsGroup: 1000
+          runAsNonRoot: true
+          runAsUser: 10001
+          seLinuxOptions:
+            level: s0
+        livenessProbe:
+          httpGet:
+            path: /minio/health/live
+            port: 9000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /minio/health/ready
+            port: 9000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+      volumes:
+      - name: export
+        persistentVolumeClaim:
+          claimName: my-mimir-distributed-minio
+      - name: minio-user
+        secret:
+          secretName: my-mimir-distributed-minio
+      automountServiceAccountToken: false

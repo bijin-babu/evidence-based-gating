@@ -1,0 +1,37 @@
+{
+  "case": 32,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/datahub_datahub.yaml",
+  "configuration_index": 9,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-datahub-datahub-frontend"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 92.9,
+  "initial_failed": 14,
+  "final_failed": 3,
+  "source": "runs/px_large_baseline",
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container datahub-frontend: securityContext",
+    "container datahub-frontend: resources",
+    "container datahub-frontend: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].volumeMounts",
+    "$.spec.template.spec.volumes"
+  ],
+  "patch_skipped_count": 3
+}

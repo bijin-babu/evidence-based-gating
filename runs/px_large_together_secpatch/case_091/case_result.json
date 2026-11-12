@@ -1,0 +1,55 @@
+{
+  "case": 91,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/okteto_okteto.yaml",
+  "configuration_index": 60,
+  "resource": {
+    "kind": "CronJob",
+    "name": "my-okteto-gc"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 18,
+    "kics": 20,
+    "kubescape": 25
+  },
+  "findings_end": {
+    "checkov": 2,
+    "kics": 6,
+    "kubescape": 13
+  },
+  "no_scanner_worse": true,
+  "seconds": 276.5,
+  "folder": "loop",
+  "source": "runs/px_large_together/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container gc: securityContext",
+    "container gc: resources",
+    "container gc: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.jobTemplate.spec.automountServiceAccountToken",
+    "$.spec.jobTemplate.spec.template.spec.containers[0].env[0].value",
+    "$.spec.jobTemplate.spec.template.spec.containers[0].env[0].valueFrom",
+    "$.spec.jobTemplate.spec.template.spec.containers[0].env[1].value",
+    "$.spec.jobTemplate.spec.template.spec.containers[0].env[1].valueFrom",
+    "$.spec.jobTemplate.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.jobTemplate.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 8
+}

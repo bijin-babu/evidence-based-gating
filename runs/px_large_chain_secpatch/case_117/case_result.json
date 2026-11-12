@@ -1,0 +1,68 @@
+{
+  "case": 117,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/elastic_filebeat.yaml",
+  "configuration_index": 6,
+  "resource": {
+    "kind": "DaemonSet",
+    "name": "my-filebeat-filebeat"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 15,
+    "kics": 18,
+    "kubescape": 19
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 7,
+    "kubescape": 12
+  },
+  "no_scanner_worse": true,
+  "seconds": 854.5,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container filebeat: securityContext",
+    "container filebeat: livenessProbe",
+    "container filebeat: readinessProbe",
+    "container filebeat: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.metadata.labels.app.kubernetes.io/instance",
+    "$.spec.template.metadata.labels.app.kubernetes.io/managed-by",
+    "$.spec.template.metadata.labels.app.kubernetes.io/name",
+    "$.spec.template.metadata.labels.app.kubernetes.io/version",
+    "$.spec.template.metadata.labels.pod-security.kubernetes.io/audit",
+    "$.spec.template.metadata.labels.pod-security.kubernetes.io/enforce",
+    "$.spec.template.metadata.labels.pod-security.kubernetes.io/warn",
+    "$.spec.template.metadata.name",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.containers[0].env.length",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.containers[0].volumeMounts[3].mountPath",
+    "$.spec.template.spec.containers[0].volumeMounts[3].name",
+    "$.spec.template.spec.volumes.length",
+    "$.spec.template.spec.volumes[3].hostPath.path",
+    "$.spec.template.spec.volumes[3].hostPath.readOnly",
+    "$.spec.template.spec.volumes[3].hostPath.type",
+    "$.spec.template.spec.volumes[3].name"
+  ],
+  "patch_skipped_count": 19
+}

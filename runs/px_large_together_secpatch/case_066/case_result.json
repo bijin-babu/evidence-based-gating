@@ -1,0 +1,82 @@
+{
+  "case": 66,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/camunda_camunda-platform.yaml",
+  "configuration_index": 45,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-camunda-platform-identity"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 10,
+    "kics": 12,
+    "kubescape": 14
+  },
+  "findings_end": {
+    "checkov": 2,
+    "kics": 5,
+    "kubescape": 10
+  },
+  "no_scanner_worse": true,
+  "seconds": 308.8,
+  "folder": "loop",
+  "source": "runs/px_large_together/loop",
+  "patch_applied": [
+    "pod automountServiceAccountToken = false",
+    "container camunda-platform: securityContext",
+    "container camunda-platform: livenessProbe",
+    "container camunda-platform: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].env.length",
+    "$.spec.template.spec.containers[0].env[0].name",
+    "$.spec.template.spec.containers[0].env[0].value",
+    "$.spec.template.spec.containers[0].env[0].valueFrom",
+    "$.spec.template.spec.containers[0].env[1].name",
+    "$.spec.template.spec.containers[0].env[1].valueFrom.secretKeyRef.key",
+    "$.spec.template.spec.containers[0].env[1].valueFrom.secretKeyRef.name",
+    "$.spec.template.spec.containers[0].env[2].name",
+    "$.spec.template.spec.containers[0].env[2].value",
+    "$.spec.template.spec.containers[0].env[2].valueFrom",
+    "$.spec.template.spec.containers[0].env[3].name",
+    "$.spec.template.spec.containers[0].env[3].value",
+    "$.spec.template.spec.containers[0].env[3].valueFrom",
+    "$.spec.template.spec.containers[0].env[4].name",
+    "$.spec.template.spec.containers[0].env[4].value",
+    "$.spec.template.spec.containers[0].env[5].name",
+    "$.spec.template.spec.containers[0].env[5].value",
+    "$.spec.template.spec.containers[0].env[6].name",
+    "$.spec.template.spec.containers[0].env[6].value",
+    "$.spec.template.spec.containers[0].env[7].name",
+    "$.spec.template.spec.containers[0].env[7].value",
+    "$.spec.template.spec.containers[0].env[8].name",
+    "$.spec.template.spec.containers[0].env[8].value",
+    "$.spec.template.spec.containers[0].env[8].valueFrom",
+    "$.spec.template.spec.containers[0].env[9].name",
+    "$.spec.template.spec.containers[0].env[9].value",
+    "$.spec.template.spec.containers[0].env[10].name",
+    "$.spec.template.spec.containers[0].env[10].value",
+    "$.spec.template.spec.containers[0].env[11].name",
+    "$.spec.template.spec.containers[0].env[11].value",
+    "$.spec.template.spec.containers[0].env[12].name",
+    "$.spec.template.spec.containers[0].env[12].value",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 35
+}

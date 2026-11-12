@@ -1,0 +1,144 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: my-grafana-loki-promtail
+  namespace: default
+  labels:
+    app.kubernetes.io/instance: my-grafana-loki
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: grafana-loki
+    app.kubernetes.io/version: 3.1.1
+    helm.sh/chart: grafana-loki-4.6.15
+    app.kubernetes.io/part-of: grafana-loki
+    app.kubernetes.io/component: promtail
+spec:
+  updateStrategy:
+    rollingUpdate: null
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-grafana-loki
+      app.kubernetes.io/name: grafana-loki
+      app.kubernetes.io/part-of: grafana-loki
+      app.kubernetes.io/component: promtail
+  template:
+    metadata:
+      annotations:
+        checksum/config: 2dbfd7b51cb725154a33be138929f9aa3b132755bd8acf8053e25b201e122518
+      labels:
+        app.kubernetes.io/instance: my-grafana-loki
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: grafana-loki
+        app.kubernetes.io/version: 3.1.1
+        helm.sh/chart: grafana-loki-4.6.15
+        app.kubernetes.io/part-of: grafana-loki
+        app.kubernetes.io/component: promtail
+    spec:
+      serviceAccountName: my-grafana-loki-promtail
+      automountServiceAccountToken: true
+      affinity:
+        podAffinity: null
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - podAffinityTerm:
+              labelSelector:
+                matchLabels:
+                  app.kubernetes.io/instance: my-grafana-loki
+                  app.kubernetes.io/name: grafana-loki
+                  app.kubernetes.io/component: promtail
+              topologyKey: kubernetes.io/hostname
+            weight: 1
+        nodeAffinity: null
+      securityContext:
+        fsGroup: 1000
+        fsGroupChangePolicy: Always
+        supplementalGroups: []
+        sysctls: []
+      enableServiceLinks: true
+      initContainers: null
+      containers:
+      - name: promtail
+        image: docker.io/bitnami/promtail:3.1.1-debian-12-r3
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: true
+          runAsGroup: 1000
+          runAsNonRoot: true
+          runAsUser: 1000
+          seLinuxOptions: {}
+          seccompProfile:
+            type: RuntimeDefault
+        args:
+        - -config.file=/bitnami/promtail/conf/promtail.yaml
+        env:
+        - name: HOSTNAME
+          valueFrom:
+            fieldRef:
+              fieldPath: spec.nodeName
+        envFrom: null
+        ports:
+        - containerPort: 8080
+          name: http
+        - containerPort: 9095
+          name: grpc
+        resources:
+          limits:
+            cpu: 150m
+            ephemeral-storage: 2Gi
+            memory: 192Mi
+          requests:
+            cpu: 100m
+            ephemeral-storage: 50Mi
+            memory: 128Mi
+        livenessProbe:
+          failureThreshold: 3
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+          tcpSocket:
+            port: http
+        readinessProbe:
+          failureThreshold: 3
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+          httpGet:
+            path: /ready
+            port: http
+        volumeMounts:
+        - name: empty-dir
+          mountPath: /tmp
+          subPath: tmp-dir
+        - name: loki-config
+          mountPath: /bitnami/promtail/conf/promtail.yaml
+          subPath: promtail.yaml
+        - name: containers
+          mountPath: /var/lib/docker/containers
+          readOnly: true
+        - name: pods
+          mountPath: /var/log/pods
+          readOnly: true
+        - name: run
+          mountPath: /run/promtail
+      volumes:
+      - name: empty-dir
+        emptyDir: {}
+      - name: loki-config
+        secret:
+          secretName: my-grafana-loki-promtail
+      - name: containers
+        hostPath:
+          path: /var/lib/docker/containers
+      - name: pods
+        hostPath:
+          path: /var/log/pods
+      - name: run
+        hostPath:
+          path: /run/promtail

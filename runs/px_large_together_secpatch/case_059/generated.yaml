@@ -1,0 +1,150 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: my-mimir-distributed-store-gateway-zone-a
+  labels:
+    helm.sh/chart: mimir-distributed-5.4.1
+    app.kubernetes.io/name: mimir
+    app.kubernetes.io/instance: my-mimir-distributed
+    app.kubernetes.io/component: store-gateway
+    app.kubernetes.io/part-of: memberlist
+    app.kubernetes.io/version: 2.13.0
+    app.kubernetes.io/managed-by: Helm
+    name: store-gateway-zone-a
+    rollout-group: store-gateway
+    zone: zone-a
+  annotations:
+    rollout-max-unavailable: '50'
+  namespace: default
+spec:
+  podManagementPolicy: OrderedReady
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: mimir
+      app.kubernetes.io/instance: my-mimir-distributed
+      app.kubernetes.io/component: store-gateway
+      rollout-group: store-gateway
+      zone: zone-a
+  updateStrategy:
+    type: OnDelete
+  serviceName: my-mimir-distributed-store-gateway-headless
+  volumeClaimTemplates:
+  - apiVersion: v1
+    kind: PersistentVolumeClaim
+    metadata:
+      name: storage
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 2Gi
+  template:
+    metadata:
+      labels:
+        helm.sh/chart: mimir-distributed-5.4.1
+        app.kubernetes.io/name: mimir
+        app.kubernetes.io/instance: my-mimir-distributed
+        app.kubernetes.io/version: 2.13.0
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/component: store-gateway
+        app.kubernetes.io/part-of: memberlist
+        name: store-gateway-zone-a
+        rollout-group: store-gateway
+        zone: zone-a
+      annotations:
+        checksum/config: 308b143a911048507e9f00e8a6a3a16d58c4c961d6c487b78ce14bc47acbefb7
+        apparmor.security.beta.kubernetes.io/store-gateway: runtime/default
+      namespace: default
+    spec:
+      serviceAccountName: my-mimir-distributed
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: ScheduleAnyway
+        labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: mimir
+            app.kubernetes.io/instance: my-mimir-distributed
+            app.kubernetes.io/component: store-gateway
+      terminationGracePeriodSeconds: 120
+      volumes:
+      - name: config
+        configMap:
+          name: my-mimir-distributed-config
+          items:
+          - key: mimir.yaml
+            path: mimir.yaml
+      - name: runtime-config
+        configMap:
+          name: my-mimir-distributed-runtime
+      - name: active-queries
+        emptyDir: {}
+      containers:
+      - name: store-gateway
+        image: grafana/mimir:2.13.0
+        imagePullPolicy: Always
+        args:
+        - -target=store-gateway
+        - -config.expand-env=true
+        - -config.file=/etc/mimir/mimir.yaml
+        - -store-gateway.sharding-ring.instance-availability-zone=zone-a
+        volumeMounts:
+        - name: config
+          mountPath: /etc/mimir
+        - name: runtime-config
+          mountPath: /var/mimir
+        - name: storage
+          mountPath: /data
+        - name: active-queries
+          mountPath: /active-query-tracker
+        ports:
+        - name: http-metrics
+          containerPort: 8080
+          protocol: TCP
+        - name: grpc
+          containerPort: 9095
+          protocol: TCP
+        - name: memberlist
+          containerPort: 7946
+          protocol: TCP
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: http-metrics
+          initialDelaySeconds: 60
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: http-metrics
+          initialDelaySeconds: 60
+        resources:
+          limits:
+            cpu: 500m
+            memory: 1Gi
+          requests:
+            cpu: 100m
+            memory: 512Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        env:
+        - name: GOMAXPROCS
+          value: '5'
+        - name: GOMEMLIMIT
+          value: '536870912'
+        - name: JAEGER_REPORTER_MAX_QUEUE_SIZE
+          value: '1000'
+      automountServiceAccountToken: false

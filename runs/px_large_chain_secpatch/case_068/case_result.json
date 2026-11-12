@@ -1,0 +1,49 @@
+{
+  "case": 68,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/ory_kratos.yaml",
+  "configuration_index": 5,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-kratos"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 7,
+    "kics": 12,
+    "kubescape": 14
+  },
+  "findings_end": {
+    "checkov": 2,
+    "kics": 5,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 832.3,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "container kratos: resources",
+    "container kratos: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.initContainers",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 4
+}

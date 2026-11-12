@@ -1,0 +1,124 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-locust-master
+  labels:
+    component: master
+    helm.sh/chart: locust-0.31.6
+    app.kubernetes.io/name: locust
+    app.kubernetes.io/instance: my-locust
+    load_test: example
+    app.kubernetes.io/version: 2.15.1
+    app.kubernetes.io/managed-by: Helm
+spec:
+  selector:
+    matchLabels:
+      component: master
+      app.kubernetes.io/name: locust
+      app.kubernetes.io/instance: my-locust
+      load_test: example
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        checksum/config-locust-lib: 51746b060b089e5cb03c95586e69483f25352423fa9d290e0c07d9b3d725bba7
+        checksum/config-locust-locustfile: 8c0899dd49769eb8811f7dd45b2fbd7a2a31d0c28a033bab1c3ae563b2cb56cc
+        checksum/config-config: 9d213bb0f0810eb6cb5153e2ed0d5a04f7b9669eac2dbcf79cd26b78d8bdd627
+        checksum/config-secret: 01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        component: master
+        helm.sh/chart: locust-0.31.6
+        app.kubernetes.io/name: locust
+        app.kubernetes.io/instance: my-locust
+        load_test: example
+        app.kubernetes.io/version: 2.15.1
+        app.kubernetes.io/managed-by: Helm
+    spec:
+      securityContext:
+        runAsUser: 10001
+        seLinuxOptions:
+          level: s0
+        seccompProfile:
+          type: RuntimeDefault
+        sysctls:
+        - name: net.ipv4.ip_unprivileged_port_start
+          value: '53'
+      serviceAccountName: my-locust-master
+      containers:
+      - name: locust
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+        image: locustio/locust:2.15.1
+        command:
+        - sh
+        - /config/docker-entrypoint.sh
+        args:
+        - --master
+        imagePullPolicy: Always
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        volumeMounts:
+        - name: locustfile
+          mountPath: /mnt/locust
+        - name: lib
+          mountPath: /mnt/locust/lib
+        - name: config
+          mountPath: /config
+        env:
+        - name: LOCUST_HOST
+          value: https://www.google.com
+        - name: LOCUST_LOGLEVEL
+          value: INFO
+        - name: LOCUST_LOCUSTFILE
+          value: /mnt/locust/main.py
+        ports:
+        - containerPort: 8089
+          name: loc-master-web
+          protocol: TCP
+        - containerPort: 5557
+          name: loc-master-p1
+          protocol: TCP
+        - containerPort: 5558
+          name: loc-master-p2
+          protocol: TCP
+        readinessProbe:
+          initialDelaySeconds: 5
+          periodSeconds: 30
+          timeoutSeconds: 30
+          failureThreshold: 2
+          httpGet:
+            path: /
+            port: 8089
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 8089
+          initialDelaySeconds: 10
+          periodSeconds: 30
+          timeoutSeconds: 5
+      restartPolicy: Always
+      volumes:
+      - name: lib
+        configMap:
+          name: example-lib
+      - name: locustfile
+        configMap:
+          name: example-locustfile
+      - name: config
+        configMap:
+          name: my-locust-config
+      automountServiceAccountToken: false

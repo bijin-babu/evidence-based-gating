@@ -1,0 +1,58 @@
+{
+  "case": 28,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/dragonfly_dragonfly.yaml",
+  "configuration_index": 25,
+  "resource": {
+    "kind": "DaemonSet",
+    "name": "my-dragonfly-client"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 22,
+    "kics": 26,
+    "kubescape": 20
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 6,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 289.6,
+  "folder": "loop",
+  "source": "runs/px_large_together/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "pod hostNetwork = false",
+    "pod hostPID = false",
+    "pod hostIPC = false",
+    "container client: securityContext",
+    "container client: resources",
+    "container client: readinessProbe",
+    "container client: imagePullPolicy",
+    "container wait-for-scheduler: securityContext",
+    "container wait-for-scheduler: resources",
+    "container wait-for-scheduler: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.annotations",
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].volumeMounts[1].readOnly"
+  ],
+  "patch_skipped_count": 3
+}

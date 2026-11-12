@@ -1,0 +1,38 @@
+{
+  "case": 94,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+  "configuration_index": 66,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-sentry-relay"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 58.9,
+  "initial_failed": 16,
+  "final_failed": 2,
+  "source": "runs/px_large_baseline",
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container sentry-relay: securityContext",
+    "container sentry-relay: resources",
+    "container sentry-relay: imagePullPolicy",
+    "container sentry-relay-init: securityContext",
+    "container sentry-relay-init: resources",
+    "container sentry-relay-init: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.annotations.meta.helm.sh/release-namespace",
+    "$.metadata.namespace"
+  ],
+  "patch_skipped_count": 2
+}

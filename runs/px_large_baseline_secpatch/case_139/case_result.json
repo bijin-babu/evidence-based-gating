@@ -1,0 +1,36 @@
+{
+  "case": 139,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/signoz_signoz.yaml",
+  "configuration_index": 45,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-signoz-query-service-test-connection"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 80.3,
+  "initial_failed": 20,
+  "final_failed": 3,
+  "source": "runs/px_large_baseline",
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "patch_applied": [
+    "pod automountServiceAccountToken = false",
+    "container wget: securityContext",
+    "container wget: resources",
+    "container wget: livenessProbe",
+    "container wget: readinessProbe",
+    "container wget: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace"
+  ],
+  "patch_skipped_count": 1
+}

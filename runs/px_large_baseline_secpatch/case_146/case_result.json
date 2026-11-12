@@ -1,0 +1,37 @@
+{
+  "case": 146,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/kong-z_graylog.yaml",
+  "configuration_index": 20,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-graylog"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 91.2,
+  "initial_failed": 16,
+  "final_failed": 6,
+  "source": "runs/px_large_baseline",
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "patch_applied": [
+    "pod securityContext",
+    "container graylog-server: securityContext",
+    "container graylog-server: resources",
+    "container graylog-server: imagePullPolicy",
+    "container setup: securityContext",
+    "container setup: resources",
+    "container setup: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken"
+  ],
+  "patch_skipped_count": 2
+}

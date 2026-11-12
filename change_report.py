@@ -61,6 +61,13 @@ def report_case(cdir, chart_root, title):
              ("deferred by v1" if v2 == "DEFER" else "only security settings changed")) + " |")
     L.append("")
 
+    if "patch_applied" in cr:
+        L += ["## Security-only patch", "", "**Applied (security settings taken from the LLM's proposal):**", ""]
+        L += [f"- {x}" for x in cr["patch_applied"]] or ["- nothing – no security change to take, original kept"]
+        L += ["", f"**Skipped – proposed by the LLM but NOT applied ({cr.get('patch_skipped_count', 0)}):** "
+              "review these by hand if they are needed", ""]
+        L += [f"- `{x}`" for x in cr.get("patch_skipped", [])] or ["- none"]
+        L.append("")
     if cr.get("findings_start"):
         L += ["## Findings per scanner", "", "| Scanner | Before | After |", "|---|---|---|"]
         for s in cr["findings_start"]:

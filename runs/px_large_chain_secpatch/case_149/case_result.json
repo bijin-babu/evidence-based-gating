@@ -1,0 +1,54 @@
+{
+  "case": 149,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/hashicorp_vault-secrets-operator.yaml",
+  "configuration_index": 34,
+  "resource": {
+    "kind": "Job",
+    "name": "upgrade-crds-my-vault-secrets-operator"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 10,
+    "kics": 13,
+    "kubescape": 17
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 734.1,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container pre-upgrade-crds: securityContext",
+    "container pre-upgrade-crds: livenessProbe",
+    "container pre-upgrade-crds: readinessProbe",
+    "container pre-upgrade-crds: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.annotations.container.apparmor.security.beta.kubernetes.io/pre-upgrade-crds",
+    "$.metadata.annotations.seccomp.security.alpha.kubernetes.io/pod",
+    "$.metadata.namespace",
+    "$.spec.template.metadata.labels",
+    "$.spec.template.metadata.name",
+    "$.spec.template.spec.automountServiceAccountToken"
+  ],
+  "patch_skipped_count": 6
+}

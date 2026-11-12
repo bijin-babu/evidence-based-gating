@@ -1,0 +1,47 @@
+{
+  "case": 141,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/artifact-hub_artifact-hub.yaml",
+  "configuration_index": 18,
+  "resource": {
+    "kind": "Ingress",
+    "name": "hub"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": true,
+  "findings_start": {
+    "checkov": 1,
+    "kics": 1,
+    "kubescape": 2
+  },
+  "findings_end": {
+    "checkov": 0,
+    "kics": 1,
+    "kubescape": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 241.2,
+  "folder": "loop",
+  "source": "runs/px_large_together/loop",
+  "patch_applied": [],
+  "patch_skipped": [
+    "$.metadata.annotations",
+    "$.metadata.namespace",
+    "$.spec.defaultBackend",
+    "$.spec.rules",
+    "$.spec.tls"
+  ],
+  "patch_skipped_count": 5
+}

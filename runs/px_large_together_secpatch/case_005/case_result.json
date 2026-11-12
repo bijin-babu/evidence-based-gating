@@ -1,0 +1,61 @@
+{
+  "case": 5,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/bitnami_rabbitmq.yaml",
+  "configuration_index": 9,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-rabbitmq"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 7,
+    "kics": 13,
+    "kubescape": 12
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 7,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 347.0,
+  "folder": "loop",
+  "source": "runs/px_large_together/loop",
+  "patch_applied": [
+    "container rabbitmq: securityContext",
+    "container rabbitmq: imagePullPolicy",
+    "container prepare-plugins-dir: securityContext",
+    "container prepare-plugins-dir: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.containers[0].env.length",
+    "$.spec.template.spec.containers[0].env[11].name",
+    "$.spec.template.spec.containers[0].env[11].value",
+    "$.spec.template.spec.containers[0].env[11].valueFrom",
+    "$.spec.template.spec.containers[0].env[12].name",
+    "$.spec.template.spec.containers[0].env[12].value",
+    "$.spec.template.spec.containers[0].env[13].name",
+    "$.spec.template.spec.containers[0].env[13].value",
+    "$.spec.template.spec.containers[0].lifecycle.preStop.exec.command[2]",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.initContainers[0].args[1]",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 14
+}

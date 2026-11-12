@@ -1,0 +1,41 @@
+{
+  "case": 28,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/dragonfly_dragonfly.yaml",
+  "configuration_index": 25,
+  "resource": {
+    "kind": "DaemonSet",
+    "name": "my-dragonfly-client"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 89.0,
+  "initial_failed": 22,
+  "final_failed": 4,
+  "source": "runs/px_large_baseline",
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "patch_applied": [
+    "pod securityContext",
+    "pod hostNetwork = false",
+    "pod hostPID = false",
+    "pod hostIPC = false",
+    "container client: securityContext",
+    "container client: resources",
+    "container client: imagePullPolicy",
+    "container wait-for-scheduler: securityContext",
+    "container wait-for-scheduler: resources",
+    "container wait-for-scheduler: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.annotations",
+    "$.metadata.namespace",
+    "$.spec.template.spec.dnsPolicy"
+  ],
+  "patch_skipped_count": 3
+}

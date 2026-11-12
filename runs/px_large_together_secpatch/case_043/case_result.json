@@ -1,0 +1,46 @@
+{
+  "case": 43,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/harbor_harbor.yaml",
+  "configuration_index": 30,
+  "resource": {
+    "kind": "Ingress",
+    "name": "my-harbor-ingress"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": true,
+  "findings_start": {
+    "checkov": 1,
+    "kics": 1,
+    "kubescape": 1
+  },
+  "findings_end": {
+    "checkov": 0,
+    "kics": 1,
+    "kubescape": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 254.1,
+  "folder": "loop",
+  "source": "runs/px_large_together/loop",
+  "patch_applied": [],
+  "patch_skipped": [
+    "$.metadata.annotations.ingress.kubernetes.io/proxy-body-size",
+    "$.metadata.annotations.ingress.kubernetes.io/ssl-redirect",
+    "$.metadata.namespace",
+    "$.spec.tls[0].secretName"
+  ],
+  "patch_skipped_count": 4
+}

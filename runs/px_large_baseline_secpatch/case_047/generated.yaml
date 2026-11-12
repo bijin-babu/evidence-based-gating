@@ -1,0 +1,132 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: my-stackstorm-ha-job-st2-apikey-load
+  labels:
+    app.kubernetes.io/name: st2
+    app.kubernetes.io/instance: my-stackstorm-ha
+    app.kubernetes.io/component: backend
+    app.kubernetes.io/part-of: stackstorm
+    app.kubernetes.io/version: '3.8'
+    helm.sh/chart: stackstorm-ha-1.1.0
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+    helm.sh/hook: post-install, post-upgrade, post-rollback
+    helm.sh/hook-delete-policy: before-hook-creation
+    helm.sh/hook-weight: '6'
+spec:
+  template:
+    metadata:
+      name: job-st2-apikey-load
+      labels:
+        app.kubernetes.io/name: st2
+        app.kubernetes.io/instance: my-stackstorm-ha
+        app.kubernetes.io/component: backend
+        app.kubernetes.io/part-of: stackstorm
+        app.kubernetes.io/version: '3.8'
+        helm.sh/chart: stackstorm-ha-1.1.0
+        app.kubernetes.io/managed-by: Helm
+      annotations:
+        checksum/urls: 6659a0917ed0fc1a3ec113543ad9a429ebc02ab0ab70992fa4640f0abe940920
+        checksum/apikeys: 375aebb57809060b7c548e865fd1530ec32c547b217e0d27d7323b4f703f8d8e
+    spec:
+      imagePullSecrets: null
+      initContainers:
+      - name: wait-for-db
+        image: docker.io/library/busybox:1.28
+        imagePullPolicy: IfNotPresent
+        command:
+        - sh
+        - -c
+        - "until nc -z -w 2 my-stackstorm-ha-mongodb-headless 27017 && echo mongodb\
+          \ ok;\n  do\n    echo 'Waiting for MongoDB Connection...'\n    sleep 2;\n\
+          done\n"
+      - name: wait-for-api
+        image: docker.io/library/busybox:1.28
+        imagePullPolicy: IfNotPresent
+        command:
+        - sh
+        - -c
+        - "until nc -z -w 2 my-stackstorm-ha-st2api 9101 && echo st2api ready;\n \
+          \ do sleep 2;\ndone\n"
+      - name: generate-st2client-config
+        image: stackstorm/st2actionrunner:3.8
+        imagePullPolicy: IfNotPresent
+        envFrom:
+        - configMapRef:
+            name: my-stackstorm-ha-st2-urls
+        - secretRef:
+            name: my-stackstorm-ha-st2-auth
+        volumeMounts:
+        - name: st2client-config-vol
+          mountPath: /root/.st2/
+        command:
+        - sh
+        - -ec
+        - 'cat <<EOT > /root/.st2/config
+
+          [credentials]
+
+          username = ${ST2_AUTH_USERNAME}
+
+          password = ${ST2_AUTH_PASSWORD}
+
+
+          EOT
+
+          '
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 1000
+          capabilities:
+            drop:
+            - ALL
+      containers:
+      - name: st2-apikey-load
+        image: stackstorm/st2actionrunner:3.8
+        imagePullPolicy: Always
+        command:
+        - st2
+        - apikey
+        - load
+        - /etc/st2/apikeys.yaml
+        envFrom:
+        - configMapRef:
+            name: my-stackstorm-ha-st2-urls
+        volumeMounts:
+        - name: st2client-config-vol
+          mountPath: /root/.st2/
+        - name: st2-apikeys-vol
+          mountPath: /etc/st2/apikeys.yaml
+          subPath: apikeys.yaml
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 1000
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+      volumes:
+      - name: st2client-config-vol
+        emptyDir:
+          medium: Memory
+      - name: st2-apikeys-vol
+        secret:
+          secretName: my-stackstorm-ha-st2-apikeys
+      restartPolicy: OnFailure
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      automountServiceAccountToken: false

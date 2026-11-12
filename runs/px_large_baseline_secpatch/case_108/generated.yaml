@@ -1,0 +1,145 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: my-mimir-distributed-ingester-zone-c
+  labels:
+    helm.sh/chart: mimir-distributed-5.4.1
+    app.kubernetes.io/name: mimir
+    app.kubernetes.io/instance: my-mimir-distributed
+    app.kubernetes.io/component: ingester
+    app.kubernetes.io/part-of: memberlist
+    app.kubernetes.io/version: 2.13.0
+    app.kubernetes.io/managed-by: Helm
+    name: ingester-zone-c
+    rollout-group: ingester
+    zone: zone-c
+  annotations:
+    rollout-max-unavailable: '50'
+  namespace: default
+spec:
+  podManagementPolicy: Parallel
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: mimir
+      app.kubernetes.io/instance: my-mimir-distributed
+      app.kubernetes.io/component: ingester
+      rollout-group: ingester
+      zone: zone-c
+  updateStrategy:
+    type: OnDelete
+  serviceName: my-mimir-distributed-ingester-headless
+  volumeClaimTemplates:
+  - apiVersion: v1
+    kind: PersistentVolumeClaim
+    metadata:
+      name: storage
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 2Gi
+  template:
+    metadata:
+      labels:
+        helm.sh/chart: mimir-distributed-5.4.1
+        app.kubernetes.io/name: mimir
+        app.kubernetes.io/instance: my-mimir-distributed
+        app.kubernetes.io/version: 2.13.0
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/component: ingester
+        app.kubernetes.io/part-of: memberlist
+        name: ingester-zone-c
+        rollout-group: ingester
+        zone: zone-c
+      annotations:
+        checksum/config: 308b143a911048507e9f00e8a6a3a16d58c4c961d6c487b78ce14bc47acbefb7
+      namespace: default
+    spec:
+      serviceAccountName: my-mimir-distributed
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: ScheduleAnyway
+        labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: mimir
+            app.kubernetes.io/instance: my-mimir-distributed
+            app.kubernetes.io/component: ingester
+      terminationGracePeriodSeconds: 1200
+      volumes:
+      - name: config
+        configMap:
+          name: my-mimir-distributed-config
+          items:
+          - key: mimir.yaml
+            path: mimir.yaml
+      - name: runtime-config
+        configMap:
+          name: my-mimir-distributed-runtime
+      - name: active-queries
+        emptyDir: {}
+      containers:
+      - name: ingester
+        image: grafana/mimir:2.13.0
+        imagePullPolicy: Always
+        args:
+        - -target=ingester
+        - -config.expand-env=true
+        - -config.file=/etc/mimir/mimir.yaml
+        - -ingester.ring.instance-availability-zone=zone-c
+        volumeMounts:
+        - name: config
+          mountPath: /etc/mimir
+        - name: runtime-config
+          mountPath: /var/mimir
+        - name: storage
+          mountPath: /data
+        - name: active-queries
+          mountPath: /active-query-tracker
+        ports:
+        - name: http-metrics
+          containerPort: 8080
+          protocol: TCP
+        - name: grpc
+          containerPort: 9095
+          protocol: TCP
+        - name: memberlist
+          containerPort: 7946
+          protocol: TCP
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: http-metrics
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: http-metrics
+          initialDelaySeconds: 60
+        resources:
+          requests:
+            cpu: 100m
+            memory: 512Mi
+          limits:
+            cpu: 500m
+            memory: 1Gi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        env:
+        - name: JAEGER_REPORTER_MAX_QUEUE_SIZE
+          value: '1000'
+      automountServiceAccountToken: false

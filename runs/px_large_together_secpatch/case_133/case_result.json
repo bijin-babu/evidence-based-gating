@@ -1,0 +1,52 @@
+{
+  "case": 133,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/datawire_emissary-ingress.yaml",
+  "configuration_index": 21,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-emissary-ingress-agent"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 20,
+    "kics": 22,
+    "kubescape": 24
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4
+  },
+  "no_scanner_worse": true,
+  "seconds": 279.5,
+  "folder": "loop",
+  "source": "runs/px_large_together/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container agent: securityContext",
+    "container agent: resources",
+    "container agent: livenessProbe",
+    "container agent: readinessProbe",
+    "container agent: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod",
+    "annotation container.security.alpha.kubernetes.io/apparmorProfile"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken"
+  ],
+  "patch_skipped_count": 2
+}

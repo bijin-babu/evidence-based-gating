@@ -1,0 +1,11 @@
+Project environment ready: scanners=checkov,kics,kubescape
+SECPATCH START Sun Nov  8 20:04:14 GMT 2026
+wrote 150 reports + index.md to reports/px_large_baseline_secpatch/
+baseline secpatch done Mon Nov  9 03:55:50 GMT 2026
+wrote 150 reports + index.md to reports/px_large_together_secpatch/
+together secpatch done Mon Nov  9 04:52:40 GMT 2026
+wrote 150 reports + index.md to reports/px_large_chain_secpatch/
+chain secpatch done Mon Nov  9 05:51:30 GMT 2026
+wrote 150 reports + index.md to reports/px_large_checkov_only_secpatch/
+checkov_only secpatch done Mon Nov  9 06:39:21 GMT 2026
+SECPATCH FINISHED Mon Nov  9 06:39:21 GMT 2026

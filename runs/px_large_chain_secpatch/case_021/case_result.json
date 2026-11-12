@@ -1,0 +1,50 @@
+{
+  "case": 21,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/fairwinds-stable_goldilocks.yaml",
+  "configuration_index": 8,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-goldilocks-dashboard"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 6,
+    "kics": 10,
+    "kubescape": 15
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 722.7,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container goldilocks: resources",
+    "annotation container.apparmor.security.beta.kubernetes.io/goldilocks"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.containers[0].image",
+    "$.spec.template.spec.networkPolicy"
+  ],
+  "patch_skipped_count": 4
+}

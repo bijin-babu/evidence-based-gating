@@ -1,0 +1,62 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my-prometheus-mongodb-exporter-test-connection
+  labels:
+    helm.sh/chart: prometheus-mongodb-exporter-3.6.0
+    app.kubernetes.io/name: prometheus-mongodb-exporter
+    app.kubernetes.io/instance: my-prometheus-mongodb-exporter
+    app.kubernetes.io/version: 0.40.0
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+    helm.sh/hook: test-success
+spec:
+  containers:
+  - name: wget
+    image: busybox
+    command:
+    - wget
+    args:
+    - -qO-
+    - my-prometheus-mongodb-exporter:9216/metrics
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      runAsUser: 10000
+      seLinuxOptions:
+        level: s0
+      seccompProfile:
+        type: RuntimeDefault
+    resources:
+      limits:
+        cpu: 200m
+        memory: 256Mi
+      requests:
+        cpu: 100m
+        memory: 128Mi
+    livenessProbe:
+      httpGet:
+        path: /healthz
+        port: 8080
+      initialDelaySeconds: 3
+      periodSeconds: 3
+    readinessProbe:
+      httpGet:
+        path: /healthz
+        port: 8080
+      initialDelaySeconds: 3
+      periodSeconds: 3
+    imagePullPolicy: IfNotPresent
+  restartPolicy: Never
+  securityContext:
+    fsGroup: 2000
+    runAsGroup: 3000
+    runAsUser: 10000
+    seLinuxOptions:
+      level: s0
+    runAsNonRoot: true
+  automountServiceAccountToken: false

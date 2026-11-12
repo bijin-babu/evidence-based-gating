@@ -1,0 +1,57 @@
+{
+  "case": 69,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/artifact-hub_artifact-hub.yaml",
+  "configuration_index": 14,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-artifact-hub-postgresql"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 15
+  },
+  "findings_end": {
+    "checkov": 2
+  },
+  "no_scanner_worse": true,
+  "seconds": 262.4,
+  "folder": "loop",
+  "source": "runs/px_large_checkov_only/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container my-artifact-hub-postgresql: securityContext",
+    "container my-artifact-hub-postgresql: resources",
+    "container my-artifact-hub-postgresql: readinessProbe",
+    "container my-artifact-hub-postgresql: imagePullPolicy",
+    "container init-chmod-data: securityContext",
+    "container init-chmod-data: resources"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.metadata.labels.release",
+    "$.spec.template.metadata.name",
+    "$.spec.template.spec.containers[0].env.length",
+    "$.spec.template.spec.containers[0].env[5].name",
+    "$.spec.template.spec.containers[0].env[5].value",
+    "$.spec.template.spec.containers[0].env[5].valueFrom",
+    "$.spec.template.spec.containers[0].env[6].name",
+    "$.spec.template.spec.containers[0].env[6].value",
+    "$.spec.template.spec.containers[0].envFrom",
+    "$.spec.template.spec.initContainers[0].command[2]",
+    "$.spec.template.spec.initContainers[0].image"
+  ],
+  "patch_skipped_count": 12
+}

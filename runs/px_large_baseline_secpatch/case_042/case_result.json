@@ -1,0 +1,32 @@
+{
+  "case": 42,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/harbor_harbor.yaml",
+  "configuration_index": 24,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-harbor-jobservice"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 89.2,
+  "initial_failed": 10,
+  "final_failed": 2,
+  "source": "runs/px_large_baseline",
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "patch_applied": [
+    "container jobservice: securityContext",
+    "container jobservice: resources",
+    "container jobservice: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace"
+  ],
+  "patch_skipped_count": 1
+}

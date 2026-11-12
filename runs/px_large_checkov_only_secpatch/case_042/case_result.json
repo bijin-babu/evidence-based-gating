@@ -1,0 +1,52 @@
+{
+  "case": 42,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/harbor_harbor.yaml",
+  "configuration_index": 24,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-harbor-jobservice"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 10
+  },
+  "findings_end": {
+    "checkov": 2
+  },
+  "no_scanner_worse": true,
+  "seconds": 263.4,
+  "folder": "loop",
+  "source": "runs/px_large_checkov_only/loop",
+  "patch_applied": [
+    "container jobservice: securityContext",
+    "container jobservice: resources",
+    "container jobservice: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].env[0].name",
+    "$.spec.template.spec.containers[0].env[0].value",
+    "$.spec.template.spec.containers[0].env[0].valueFrom",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.containers[0].volumeMounts[1].mountPath",
+    "$.spec.template.spec.containers[0].volumeMounts[1].name",
+    "$.spec.template.spec.containers[0].volumeMounts[1].subPath",
+    "$.spec.template.spec.volumes.length",
+    "$.spec.template.spec.volumes[1].name",
+    "$.spec.template.spec.volumes[1].persistentVolumeClaim",
+    "$.spec.template.spec.volumes[1].secret"
+  ],
+  "patch_skipped_count": 12
+}

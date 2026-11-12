@@ -1,0 +1,43 @@
+{
+  "case": 127,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/gitea_gitea.yaml",
+  "configuration_index": 27,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-gitea-postgresql-ha-postgresql"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 112.0,
+  "initial_failed": 6,
+  "final_failed": 1,
+  "source": "runs/px_large_baseline",
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "patch_applied": [
+    "container postgresql: securityContext",
+    "container postgresql: livenessProbe",
+    "container postgresql: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].env[3].name",
+    "$.spec.template.spec.containers[0].env[3].value",
+    "$.spec.template.spec.containers[0].env[3].valueFrom",
+    "$.spec.template.spec.containers[0].env[5].name",
+    "$.spec.template.spec.containers[0].env[5].value",
+    "$.spec.template.spec.containers[0].env[5].valueFrom",
+    "$.spec.template.spec.containers[0].env[32].name",
+    "$.spec.template.spec.containers[0].env[32].value",
+    "$.spec.template.spec.containers[0].env[32].valueFrom",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 12
+}

@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ServiceAccount
+automountServiceAccountToken: true
+metadata:
+  name: my-prometheus-cloudwatch-exporter
+  namespace: default
+  labels:
+    app: prometheus-cloudwatch-exporter
+    chart: prometheus-cloudwatch-exporter-0.25.3
+    release: my-prometheus-cloudwatch-exporter
+    heritage: Helm

@@ -1,0 +1,59 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: secrets-store-csi-driver-keep-crds
+  namespace: default
+  labels:
+    app.kubernetes.io/instance: my-secrets-store-csi-driver
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: secrets-store-csi-driver
+    app.kubernetes.io/version: 1.4.5
+    app: secrets-store-csi-driver
+    helm.sh/chart: secrets-store-csi-driver-1.4.5
+  annotations:
+    helm.sh/hook: pre-upgrade
+    helm.sh/hook-weight: '20'
+    helm.sh/hook-delete-policy: hook-succeeded,before-hook-creation
+spec:
+  backoffLimit: 3
+  template:
+    metadata:
+      name: my-secrets-store-csi-driver-keep-crds
+    spec:
+      serviceAccountName: my-secrets-store-csi-driver-keep-crds
+      restartPolicy: Never
+      containers:
+      - name: crds-keep
+        image: registry.k8s.io/csi-secrets-store/driver-crds:v1.4.5
+        args:
+        - patch
+        - crd
+        - secretproviderclasses.secrets-store.csi.x-k8s.io
+        - secretproviderclasspodstatuses.secrets-store.csi.x-k8s.io
+        - -p
+        - '{"metadata":{"annotations": {"helm.sh/resource-policy": "keep"}}}'
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 1000
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 200m
+            memory: 256Mi
+      nodeSelector:
+        kubernetes.io/os: linux
+      tolerations:
+      - operator: Exists
+      securityContext:
+        runAsUser: 1000
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault

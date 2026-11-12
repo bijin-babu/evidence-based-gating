@@ -1,0 +1,54 @@
+{
+  "case": 25,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/camunda_camunda-platform.yaml",
+  "configuration_index": 50,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-camunda-platform-elasticsearch-master"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 10,
+    "kics": 18,
+    "kubescape": 11
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 7,
+    "kubescape": 5
+  },
+  "no_scanner_worse": true,
+  "seconds": 907.6,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container elasticsearch: securityContext",
+    "container elasticsearch: imagePullPolicy",
+    "container sysctl: securityContext",
+    "container sysctl: imagePullPolicy",
+    "container copy-default-plugins: securityContext",
+    "container copy-default-plugins: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.annotations",
+    "$.metadata.namespace",
+    "$.spec.podDisruptionBudget",
+    "$.spec.template.spec.containers[0].env[7].value"
+  ],
+  "patch_skipped_count": 4
+}

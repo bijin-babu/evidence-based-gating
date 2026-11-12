@@ -1,0 +1,50 @@
+{
+  "case": 19,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/bitnami_fluentd.yaml",
+  "configuration_index": 13,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-fluentd"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 6,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 8,
+    "kics": 14,
+    "kubescape": 10
+  },
+  "findings_end": {
+    "checkov": 2,
+    "kics": 7,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 551.9,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container fluentd: securityContext",
+    "container fluentd: imagePullPolicy",
+    "container tmp-dir-permissions: securityContext",
+    "container tmp-dir-permissions: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.podManagementPolicy"
+  ],
+  "patch_skipped_count": 2
+}

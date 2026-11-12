@@ -1,0 +1,65 @@
+{
+  "case": 64,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/redpanda-data_redpanda.yaml",
+  "configuration_index": 31,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-redpanda-test-kafka-nodelete"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 17,
+    "kics": 19,
+    "kubescape": 23
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 3,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 275.1,
+  "folder": "loop",
+  "source": "runs/px_large_together/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.containers[0].command[4]",
+    "$.spec.containers[0].env",
+    "$.spec.containers[0].image",
+    "$.spec.containers[0].imagePullPolicy",
+    "$.spec.containers[0].livenessProbe",
+    "$.spec.containers[0].name",
+    "$.spec.containers[0].readinessProbe",
+    "$.spec.containers[0].resources",
+    "$.spec.containers[0].securityContext.allowPrivilegeEscalation",
+    "$.spec.containers[0].securityContext.capabilities",
+    "$.spec.containers[0].securityContext.readOnlyRootFilesystem",
+    "$.spec.containers[0].securityContext.runAsGroup",
+    "$.spec.containers[0].securityContext.runAsNonRoot",
+    "$.spec.containers[0].securityContext.runAsUser",
+    "$.spec.containers[0].volumeMounts",
+    "$.spec.restartPolicy",
+    "$.spec.serviceAccountName",
+    "$.spec.volumes"
+  ],
+  "patch_skipped_count": 19
+}

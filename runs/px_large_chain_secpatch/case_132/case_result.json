@@ -1,0 +1,58 @@
+{
+  "case": 132,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/kyverno_kyverno.yaml",
+  "configuration_index": 83,
+  "resource": {
+    "kind": "Job",
+    "name": "my-kyverno-scale-to-zero"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 9,
+    "kics": 11,
+    "kubescape": 20
+  },
+  "findings_end": {
+    "checkov": 13,
+    "kics": 3,
+    "kubescape": 5
+  },
+  "no_scanner_worse": false,
+  "seconds": 783.6,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false"
+  ],
+  "patch_skipped": [
+    "$.metadata.labels.app.kubernetes.io/name",
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].command[2]",
+    "$.spec.template.spec.containers[0].image",
+    "$.spec.template.spec.containers[0].imagePullPolicy",
+    "$.spec.template.spec.containers[0].name",
+    "$.spec.template.spec.containers[0].securityContext",
+    "$.spec.template.spec.image",
+    "$.spec.template.spec.imagePullPolicy",
+    "$.spec.template.spec.name",
+    "$.spec.template.spec.resources",
+    "$.spec.template.spec.serviceAccount",
+    "$.spec.template.spec.serviceAccountName"
+  ],
+  "patch_skipped_count": 13
+}

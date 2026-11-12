@@ -1,0 +1,82 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-external-secrets-cert-controller
+  namespace: default
+  labels:
+    helm.sh/chart: external-secrets-0.10.3
+    app.kubernetes.io/name: external-secrets-cert-controller
+    app.kubernetes.io/instance: my-external-secrets
+    app.kubernetes.io/version: v0.10.3
+    app.kubernetes.io/managed-by: Helm
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: external-secrets-cert-controller
+      app.kubernetes.io/instance: my-external-secrets
+  template:
+    metadata:
+      labels:
+        helm.sh/chart: external-secrets-0.10.3
+        app.kubernetes.io/name: external-secrets-cert-controller
+        app.kubernetes.io/instance: my-external-secrets
+        app.kubernetes.io/version: v0.10.3
+        app.kubernetes.io/managed-by: Helm
+    spec:
+      serviceAccountName: external-secrets-cert-controller
+      automountServiceAccountToken: true
+      hostNetwork: false
+      containers:
+      - name: cert-controller
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+          seccompProfile:
+            type: RuntimeDefault
+        image: ghcr.io/external-secrets/external-secrets:v0.10.3
+        imagePullPolicy: Always
+        args:
+        - certcontroller
+        - --crd-requeue-interval=5m
+        - --service-name=my-external-secrets-webhook
+        - --service-namespace=default
+        - --secret-name=my-external-secrets-webhook
+        - --secret-namespace=default
+        - --metrics-addr=:8080
+        - --healthz-addr=:8081
+        - --loglevel=info
+        - --zap-time-encoding=epoch
+        - --enable-partial-cache=true
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+          name: metrics
+        readinessProbe:
+          httpGet:
+            port: 8081
+            path: /readyz
+          initialDelaySeconds: 20
+          periodSeconds: 5
+        resources:
+          requests:
+            memory: 128Mi
+            cpu: 250m
+          limits:
+            memory: 256Mi
+            cpu: 500m
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8081
+          initialDelaySeconds: 20
+          periodSeconds: 5
+      securityContext:
+        runAsUser: 10000
+        runAsNonRoot: true

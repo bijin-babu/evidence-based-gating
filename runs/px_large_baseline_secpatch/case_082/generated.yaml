@@ -1,0 +1,71 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-kwatch
+  namespace: default
+  labels:
+    helm.sh/chart: kwatch-0.10.0
+    app.kubernetes.io/name: kwatch
+    app.kubernetes.io/instance: my-kwatch
+    app.kubernetes.io/version: v0.10.0
+    app.kubernetes.io/managed-by: Helm
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: kwatch
+      app.kubernetes.io/instance: my-kwatch
+  template:
+    metadata:
+      annotations:
+        checksum/config: f9b295a6f8b143e56c38e4b80e290f32cff26c2e0fde9abf71c90505cde664da
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app.kubernetes.io/name: kwatch
+        app.kubernetes.io/instance: my-kwatch
+    spec:
+      restartPolicy: Always
+      serviceAccountName: my-kwatch
+      containers:
+      - name: kwatch
+        securityContext:
+          readOnlyRootFilesystem: true
+          runAsGroup: 101
+          runAsNonRoot: true
+          runAsUser: 101
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        image: ghcr.io/abahmed/kwatch:v0.10.0
+        imagePullPolicy: Always
+        volumeMounts:
+        - name: config-volume
+          mountPath: /config
+        env:
+        - name: CONFIG_FILE
+          value: /config/config.yaml
+        resources:
+          limits:
+            cpu: 100m
+            memory: 128Mi
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 3
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 3
+      volumes:
+      - name: config-volume
+        configMap:
+          name: my-kwatch
+      securityContext:
+        runAsUser: 10001
+        runAsGroup: 1001
+        runAsNonRoot: true

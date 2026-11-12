@@ -158,13 +158,16 @@ def main():
     ap.add_argument("--n", type=int, default=10)
     ap.add_argument("--seed", type=int, default=7)
     ap.add_argument("--wait", type=int, default=180, help="seconds to wait for pods")
-    ap.add_argument("--gate", choices=["v1", "v2"], default="v1",
-                    help="v2: pick only repairs that gate v2 accepts (needs runs/gatev2_px_large_<cond>_cases.csv)")
+    ap.add_argument("--gate", choices=["v1", "v2", "secpatch"], default="v1",
+                    help="v2: only repairs gate v2 accepts; secpatch: the security-only patches "
+                         "(runs/px_large_<cond>_secpatch, made by secpatch.py)")
     a = ap.parse_args()
 
     pool = []
     for cond in ("together", "chain"):
-        for cr_path in sorted(glob.glob(f"runs/px_large_{cond}/gated/case_*/case_result.json")):
+        pattern = (f"runs/px_large_{cond}_secpatch/case_*/case_result.json" if a.gate == "secpatch"
+                   else f"runs/px_large_{cond}/gated/case_*/case_result.json")
+        for cr_path in sorted(glob.glob(pattern)):
             cr = json.load(open(cr_path))
             if cr.get("decision") == "ACCEPT" and not cr.get("output_unchanged"):
                 pool.append((cond, os.path.dirname(cr_path)))
@@ -207,7 +210,8 @@ def main():
                              stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
     os.makedirs("runs", exist_ok=True)
-    out_csv = "runs/deploy_check.csv" if a.gate == "v1" else "runs/deploy_check_gatev2.csv"
+    out_csv = {"v1": "runs/deploy_check.csv", "v2": "runs/deploy_check_gatev2.csv",
+               "secpatch": "runs/deploy_check_secpatch.csv"}[a.gate]
     with open(out_csv, "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
     from collections import Counter

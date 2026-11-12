@@ -1,0 +1,40 @@
+{
+  "case": 64,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/redpanda-data_redpanda.yaml",
+  "configuration_index": 31,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-redpanda-test-kafka-nodelete"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 84.8,
+  "initial_failed": 17,
+  "final_failed": 19,
+  "source": "runs/px_large_baseline",
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "patch_applied": [
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.containers[0].command[4]",
+    "$.spec.containers[0].env",
+    "$.spec.containers[0].image",
+    "$.spec.containers[0].name",
+    "$.spec.containers[0].resources",
+    "$.spec.containers[0].securityContext",
+    "$.spec.containers[0].volumeMounts",
+    "$.spec.restartPolicy",
+    "$.spec.securityContext",
+    "$.spec.volumes"
+  ],
+  "patch_skipped_count": 11
+}

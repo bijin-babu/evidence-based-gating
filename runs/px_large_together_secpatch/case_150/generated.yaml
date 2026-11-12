@@ -1,0 +1,220 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  labels:
+    app.kubeshark.co/app: worker
+    sidecar.istio.io/inject: 'false'
+    helm.sh/chart: kubeshark-52.3.82
+    app.kubernetes.io/name: my-kubeshark
+    app.kubernetes.io/instance: my-kubeshark
+    app.kubernetes.io/version: 52.3.82
+    app.kubernetes.io/managed-by: Helm
+  annotations: null
+  name: kubeshark-worker-daemon-set
+  namespace: default
+spec:
+  selector:
+    matchLabels:
+      app.kubeshark.co/app: worker
+      app.kubernetes.io/name: my-kubeshark
+      app.kubernetes.io/instance: my-kubeshark
+  template:
+    metadata:
+      labels:
+        app.kubeshark.co/app: worker
+        helm.sh/chart: kubeshark-52.3.82
+        app.kubernetes.io/name: my-kubeshark
+        app.kubernetes.io/instance: my-kubeshark
+        app.kubernetes.io/version: 52.3.82
+        app.kubernetes.io/managed-by: Helm
+      name: kubeshark-worker-daemon-set
+      namespace: kubeshark
+      annotations:
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+    spec:
+      containers:
+      - command:
+        - ./worker
+        - -i
+        - any
+        - -port
+        - '30001'
+        - -metrics-port
+        - '49100'
+        - -packet-capture
+        - best
+        - -unixsocket
+        - -servicemesh
+        - -procfs
+        - /hostproc
+        - -disable-ebpf
+        - -resolution-strategy
+        - auto
+        image: docker.io/kubeshark/worker:v52.3.82
+        imagePullPolicy: Always
+        name: sniffer
+        ports:
+        - containerPort: 49100
+          protocol: TCP
+          name: metrics
+        env:
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: TCP_STREAM_CHANNEL_TIMEOUT_MS
+          value: '10000'
+        - name: TCP_STREAM_CHANNEL_TIMEOUT_SHOW
+          value: 'false'
+        - name: KUBESHARK_CLOUD_API_URL
+          value: https://api.kubeshark.co
+        - name: PROFILING_ENABLED
+          value: 'false'
+        - name: SENTRY_ENABLED
+          value: 'false'
+        - name: SENTRY_ENVIRONMENT
+          value: production
+        resources:
+          limits:
+            cpu: 1000m
+            memory: 1500Mi
+          requests:
+            cpu: 50m
+            memory: 50Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+        readinessProbe:
+          periodSeconds: 1
+          failureThreshold: 3
+          successThreshold: 1
+          initialDelaySeconds: 5
+          tcpSocket:
+            port: 30001
+        livenessProbe:
+          periodSeconds: 1
+          failureThreshold: 3
+          successThreshold: 1
+          initialDelaySeconds: 5
+          tcpSocket:
+            port: 30001
+        volumeMounts:
+        - mountPath: /hostproc
+          name: proc
+          readOnly: true
+        - mountPath: /sys
+          name: sys
+          readOnly: true
+        - mountPath: /app/data
+          name: data
+      - command:
+        - ./tracer
+        - -procfs
+        - /hostproc
+        - -disable-ebpf
+        image: docker.io/kubeshark/worker:v52.3.82
+        imagePullPolicy: Always
+        name: tracer
+        env:
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: PROFILING_ENABLED
+          value: 'false'
+        - name: SENTRY_ENABLED
+          value: 'false'
+        - name: SENTRY_ENVIRONMENT
+          value: production
+        resources:
+          limits:
+            cpu: 1000m
+            memory: 1500Mi
+          requests:
+            cpu: 50m
+            memory: 50Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+        volumeMounts:
+        - mountPath: /hostproc
+          name: proc
+          readOnly: true
+        - mountPath: /sys
+          name: sys
+          readOnly: true
+        - mountPath: /app/data
+          name: data
+        - mountPath: /etc/os-release
+          name: os-release
+          readOnly: true
+        livenessProbe:
+          failureThreshold: 3
+          initialDelaySeconds: 5
+          periodSeconds: 1
+          successThreshold: 1
+          tcpSocket:
+            port: 30001
+        readinessProbe:
+          failureThreshold: 3
+          initialDelaySeconds: 5
+          periodSeconds: 1
+          successThreshold: 1
+          tcpSocket:
+            port: 30001
+      dnsPolicy: ClusterFirstWithHostNet
+      hostNetwork: false
+      serviceAccountName: my-kubeshark-service-account
+      terminationGracePeriodSeconds: 0
+      tolerations:
+      - effect: NoExecute
+        operator: Exists
+      - effect: NoSchedule
+        operator: Exists
+      affinity:
+        nodeAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            nodeSelectorTerms:
+            - matchExpressions:
+              - key: kubernetes.io/os
+                operator: In
+                values:
+                - linux
+      volumes:
+      - hostPath:
+          path: /proc
+        name: proc
+      - hostPath:
+          path: /sys
+        name: sys
+      - name: lib-modules
+        hostPath:
+          path: /lib/modules
+      - hostPath:
+          path: /etc/os-release
+        name: os-release
+      - name: data
+        emptyDir:
+          sizeLimit: 5000Mi
+      securityContext:
+        fsGroup: 2000
+        runAsNonRoot: true
+        runAsUser: 1000

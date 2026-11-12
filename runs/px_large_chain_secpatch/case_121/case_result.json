@@ -1,0 +1,51 @@
+{
+  "case": 121,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/prometheus-community_alertmanager.yaml",
+  "configuration_index": 4,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-alertmanager"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 12,
+    "kics": 19,
+    "kubescape": 21
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 6,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 744.7,
+  "folder": "loop",
+  "source": "runs/px_large_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container alertmanager: securityContext",
+    "container alertmanager: resources",
+    "container alertmanager: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].env[0].valueFrom.fieldRef.apiVersion"
+  ],
+  "patch_skipped_count": 2
+}

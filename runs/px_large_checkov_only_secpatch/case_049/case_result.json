@@ -1,0 +1,47 @@
+{
+  "case": 49,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/datawire_edge-stack.yaml",
+  "configuration_index": 25,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-edge-stack"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 15
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 281.1,
+  "folder": "loop",
+  "source": "runs/px_large_checkov_only/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container emissary-ingress: securityContext",
+    "container emissary-ingress: imagePullPolicy",
+    "container wait-for-apiext: securityContext",
+    "container wait-for-apiext: resources",
+    "container wait-for-apiext: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.initContainers[0].args[0]"
+  ],
+  "patch_skipped_count": 3
+}
