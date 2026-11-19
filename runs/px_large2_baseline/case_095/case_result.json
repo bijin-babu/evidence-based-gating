@@ -1,0 +1,20 @@
+{
+  "case": 95,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/fluxcd-community_flux2.yaml",
+  "configuration_index": 30,
+  "resource": {
+    "kind": "Deployment",
+    "name": "helm-controller"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 83.1,
+  "initial_failed": 9,
+  "final_failed": 1
+}

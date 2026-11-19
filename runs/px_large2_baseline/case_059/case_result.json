@@ -1,0 +1,20 @@
+{
+  "case": 59,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/aws_aws-vpc-cni.yaml",
+  "configuration_index": 4,
+  "resource": {
+    "kind": "DaemonSet",
+    "name": "aws-node"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 81.2,
+  "initial_failed": 20,
+  "final_failed": 4
+}

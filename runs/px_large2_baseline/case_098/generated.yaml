@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.cluster-overprovisioner/deployment: default
+    app.kubernetes.io/instance: my-cluster-overprovisioner
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: cluster-overprovisioner
+    app.kubernetes.io/version: '3.9'
+    helm.sh/chart: cluster-overprovisioner-0.7.11
+  name: my-cluster-overprovisioner-default
+  namespace: overprovisioner
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app.cluster-overprovisioner/deployment: default
+      app.kubernetes.io/instance: my-cluster-overprovisioner
+      app.kubernetes.io/name: cluster-overprovisioner
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app.cluster-overprovisioner/deployment: default
+        app.kubernetes.io/instance: my-cluster-overprovisioner
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: cluster-overprovisioner
+        app.kubernetes.io/version: '3.9'
+        helm.sh/chart: cluster-overprovisioner-0.7.11
+    spec:
+      containers:
+      - image: registry.k8s.io/pause@sha256:dae74033960698fb6a86e613795357c3f0a711cfa0e91c97fea6d88d7fc35949
+        imagePullPolicy: Always
+        name: cluster-overprovisioner
+        resources:
+          limits:
+            cpu: 1000m
+            memory: 1000Mi
+          requests:
+            cpu: 1000m
+            memory: 1000Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 3
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 3
+      priorityClassName: overprovisioning
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: my-cluster-overprovisioner
+      automountServiceAccountToken: false

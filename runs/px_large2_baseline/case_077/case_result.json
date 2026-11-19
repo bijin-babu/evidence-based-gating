@@ -1,0 +1,20 @@
+{
+  "case": 77,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/kiwigrid_prometheus-thanos.yaml",
+  "configuration_index": 14,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-prometheus-thanos-store-gateway"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 55.3,
+  "initial_failed": 16,
+  "final_failed": 2
+}

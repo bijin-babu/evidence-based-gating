@@ -1,0 +1,57 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  annotations:
+    helm.sh/hook: post-install
+    helm.sh/hook-delete-policy: hook-succeeded
+  labels:
+    app: istio-security
+    chart: security-1.1.0
+    heritage: Helm
+    release: my-istio
+  name: istio-security-post-install
+  namespace: istio-system
+spec:
+  template:
+    metadata:
+      labels:
+        app: istio-security
+        release: my-istio
+    spec:
+      containers:
+      - command:
+        - /bin/bash
+        - /tmp/security/run.sh
+        - /tmp/security/custom-resources.yaml
+        image: quay.io/coreos/hyperkube:v1.7.6_coreos.0@sha256:<digest>
+        imagePullPolicy: Always
+        name: hyperkube
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+        volumeMounts:
+        - mountPath: /tmp/security
+          name: tmp-configmap-security
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 256Mi
+      restartPolicy: OnFailure
+      serviceAccountName: istio-security-post-install-account
+      automountServiceAccountToken: false
+      securityContext:
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      volumes:
+      - configMap:
+          name: istio-security-custom-resources
+        name: tmp-configmap-security

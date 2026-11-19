@@ -1,0 +1,20 @@
+{
+  "case": 58,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/docker-postfix_mail.yaml",
+  "configuration_index": 4,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-mail"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 57.5,
+  "initial_failed": 15,
+  "final_failed": 3
+}

@@ -1,0 +1,50 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    helm.sh/hook: test-success
+  labels:
+    app.kubernetes.io/instance: my-guacamole
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: guacamole
+    app.kubernetes.io/version: 1.5.5
+    helm.sh/chart: guacamole-1.4.1
+  name: my-guacamole-test-connection
+  namespace: my-namespace
+spec:
+  automountServiceAccountToken: false
+  containers:
+  - args:
+    - my-guacamole:80
+    command:
+    - wget
+    image: busybox@sha256:e9954f9b3017a01a0b2521a6c4ca8a94c2e7d792496f2b5c8a12c5f2889f5e25
+    name: wget
+    securityContext:
+      allowPrivilegeEscalation: false
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      runAsUser: 1000
+      capabilities:
+        drop:
+        - ALL
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 200m
+        memory: 256Mi
+    readinessProbe:
+      httpGet:
+        path: /healthz
+        port: 80
+      initialDelaySeconds: 5
+      periodSeconds: 10
+    livenessProbe:
+      httpGet:
+        path: /healthz
+        port: 80
+      initialDelaySeconds: 5
+      periodSeconds: 10
+  restartPolicy: Never

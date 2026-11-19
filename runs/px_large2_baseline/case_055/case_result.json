@@ -1,0 +1,20 @@
+{
+  "case": 55,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/datadog_datadog.yaml",
+  "configuration_index": 20,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-datadog-cluster-agent"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 114.8,
+  "initial_failed": 19,
+  "final_failed": 5
+}

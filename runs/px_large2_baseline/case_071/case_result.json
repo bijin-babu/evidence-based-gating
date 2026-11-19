@@ -1,0 +1,20 @@
+{
+  "case": 71,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/naps_mosquitto.yaml",
+  "configuration_index": 2,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-mosquitto"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 80.8,
+  "initial_failed": 14,
+  "final_failed": 2
+}

@@ -1,0 +1,20 @@
+{
+  "case": 60,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/piraeus-charts_snapshot-controller.yaml",
+  "configuration_index": 10,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-snapshot-controller"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 50.7,
+  "initial_failed": 10,
+  "final_failed": 1
+}

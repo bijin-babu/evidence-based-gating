@@ -1,0 +1,20 @@
+{
+  "case": 68,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/kyverno_kyverno.yaml",
+  "configuration_index": 66,
+  "resource": {
+    "kind": "CronJob",
+    "name": "kyverno-cleanup-update-requests"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": true,
+  "status": "completed",
+  "seconds": 80.9,
+  "initial_failed": 11,
+  "final_failed": 0
+}

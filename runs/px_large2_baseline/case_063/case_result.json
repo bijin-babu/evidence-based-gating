@@ -1,0 +1,20 @@
+{
+  "case": 63,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/outline_outline.yaml",
+  "configuration_index": 17,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-outline-redis-master"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 95.1,
+  "initial_failed": 15,
+  "final_failed": 2
+}

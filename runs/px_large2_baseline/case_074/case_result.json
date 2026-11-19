@@ -1,0 +1,20 @@
+{
+  "case": 74,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/beryju-org_guacamole.yaml",
+  "configuration_index": 6,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-guacamole-test-connection"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 49.1,
+  "initial_failed": 20,
+  "final_failed": 4
+}

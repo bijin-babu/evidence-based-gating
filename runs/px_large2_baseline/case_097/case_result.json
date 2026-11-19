@@ -1,0 +1,20 @@
+{
+  "case": 97,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/jaegertracing_jaeger.yaml",
+  "configuration_index": 12,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-jaeger-cassandra"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 56.6,
+  "initial_failed": 16,
+  "final_failed": 2
+}

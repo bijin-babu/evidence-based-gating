@@ -1,0 +1,20 @@
+{
+  "case": 53,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/cowboysysop_vertical-pod-autoscaler.yaml",
+  "configuration_index": 23,
+  "resource": {
+    "kind": "Job",
+    "name": "my-vertical-pod-autoscaler-crds"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 80.9,
+  "initial_failed": 13,
+  "final_failed": 2
+}

@@ -1,0 +1,20 @@
+{
+  "case": 100,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/datahub_datahub.yaml",
+  "configuration_index": 8,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-datahub-acryl-datahub-actions"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 91.8,
+  "initial_failed": 16,
+  "final_failed": 6
+}

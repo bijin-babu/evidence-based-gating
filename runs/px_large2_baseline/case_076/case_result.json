@@ -1,0 +1,20 @@
+{
+  "case": 76,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/apache-airflow_airflow.yaml",
+  "configuration_index": 29,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-airflow-triggerer"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 113.5,
+  "initial_failed": 12,
+  "final_failed": 4
+}

@@ -1,0 +1,20 @@
+{
+  "case": 99,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/fission-charts_fission-all.yaml",
+  "configuration_index": 59,
+  "resource": {
+    "kind": "Deployment",
+    "name": "kubewatcher"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 82.1,
+  "initial_failed": 15,
+  "final_failed": 3
+}
