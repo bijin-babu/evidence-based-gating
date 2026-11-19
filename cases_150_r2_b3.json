@@ -1,0 +1,302 @@
+[
+ {
+  "dataset_file": "fetch_artifacthub/assets/cowboysysop_mongo-express.yaml",
+  "configuration_index": 5,
+  "kind": "Pod",
+  "case": 101
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/karpenter_karpenter.yaml",
+  "configuration_index": 11,
+  "kind": "Deployment",
+  "case": 102
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/nats_nats.yaml",
+  "configuration_index": 7,
+  "kind": "Pod",
+  "case": 103
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/hpe-storage_hpe-csi-driver.yaml",
+  "configuration_index": 32,
+  "kind": "Deployment",
+  "case": 104
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/makeplane_plane-ce.yaml",
+  "configuration_index": 21,
+  "kind": "StatefulSet",
+  "case": 105
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/fission-charts_fission-all.yaml",
+  "configuration_index": 61,
+  "kind": "Deployment",
+  "case": 106
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/kong-z_graylog.yaml",
+  "configuration_index": 17,
+  "kind": "StatefulSet",
+  "case": 107
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/victoriametrics_victoria-metrics-operator.yaml",
+  "configuration_index": 25,
+  "kind": "Deployment",
+  "case": 108
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/camunda_camunda-platform.yaml",
+  "configuration_index": 52,
+  "kind": "StatefulSet",
+  "case": 109
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/dagster_dagster.yaml",
+  "configuration_index": 21,
+  "kind": "Deployment",
+  "case": 110
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/jupyterhub_jupyterhub.yaml",
+  "configuration_index": 22,
+  "kind": "StatefulSet",
+  "case": 111
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/artifact-hub_artifact-hub.yaml",
+  "configuration_index": 12,
+  "kind": "Deployment",
+  "case": 112
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/fairwinds-stable_vpa.yaml",
+  "configuration_index": 35,
+  "kind": "Pod",
+  "case": 113
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/bitnami_grafana-operator.yaml",
+  "configuration_index": 5,
+  "kind": "Deployment",
+  "case": 114
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/elastic_logstash.yaml",
+  "configuration_index": 2,
+  "kind": "StatefulSet",
+  "case": 115
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/bitnami_odoo.yaml",
+  "configuration_index": 12,
+  "kind": "Deployment",
+  "case": 116
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/smallstep_step-certificates.yaml",
+  "configuration_index": 12,
+  "kind": "Job",
+  "case": 117
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/linkerd2_linkerd-jaeger.yaml",
+  "configuration_index": 11,
+  "kind": "Deployment",
+  "case": 118
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/apache-airflow_airflow.yaml",
+  "configuration_index": 25,
+  "kind": "Deployment",
+  "case": 119
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/graviteeio_apim3.yaml",
+  "configuration_index": 19,
+  "kind": "Ingress",
+  "case": 120
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/ceph-csi_ceph-csi-rbd.yaml",
+  "configuration_index": 13,
+  "kind": "DaemonSet",
+  "case": 121
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/jaegertracing_jaeger.yaml",
+  "configuration_index": 11,
+  "kind": "Deployment",
+  "case": 122
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/elastic_metricbeat.yaml",
+  "configuration_index": 12,
+  "kind": "Deployment",
+  "case": 123
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/bitnami_odoo.yaml",
+  "configuration_index": 13,
+  "kind": "StatefulSet",
+  "case": 124
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/kubevela_vela-core.yaml",
+  "configuration_index": 120,
+  "kind": "Job",
+  "case": 125
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/kyverno_kyverno.yaml",
+  "configuration_index": 65,
+  "kind": "CronJob",
+  "case": 126
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/kubevela_vela-core.yaml",
+  "configuration_index": 118,
+  "kind": "Job",
+  "case": 127
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/airbyte_airbyte.yaml",
+  "configuration_index": 10,
+  "kind": "Deployment",
+  "case": 128
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+  "configuration_index": 70,
+  "kind": "Deployment",
+  "case": 129
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/kyverno_kyverno.yaml",
+  "configuration_index": 58,
+  "kind": "Deployment",
+  "case": 130
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/glasskube_glasskube-operator.yaml",
+  "configuration_index": 23,
+  "kind": "Job",
+  "case": 131
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/elastic_elasticsearch.yaml",
+  "configuration_index": 6,
+  "kind": "Pod",
+  "case": 132
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/argo_argo-cd.yaml",
+  "configuration_index": 3,
+  "kind": "ServiceAccount",
+  "case": 133
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/bitnami_tomcat.yaml",
+  "configuration_index": 6,
+  "kind": "Deployment",
+  "case": 134
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/victoriametrics_victoria-metrics-cluster.yaml",
+  "configuration_index": 6,
+  "kind": "StatefulSet",
+  "case": 135
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/airbyte_airbyte.yaml",
+  "configuration_index": 35,
+  "kind": "Pod",
+  "case": 136
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/haproxytech_haproxy.yaml",
+  "configuration_index": 3,
+  "kind": "Deployment",
+  "case": 137
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/runix_pgadmin4.yaml",
+  "configuration_index": 5,
+  "kind": "Pod",
+  "case": 138
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/grafana_grafana.yaml",
+  "configuration_index": 11,
+  "kind": "Pod",
+  "case": 139
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/grafana_grafana-agent-operator.yaml",
+  "configuration_index": 3,
+  "kind": "Deployment",
+  "case": 140
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/oauth2-proxy_oauth2-proxy.yaml",
+  "configuration_index": 4,
+  "kind": "Deployment",
+  "case": 141
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/graviteeio_apim3.yaml",
+  "configuration_index": 11,
+  "kind": "Deployment",
+  "case": 142
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/bitnami_spring-cloud-dataflow.yaml",
+  "configuration_index": 29,
+  "kind": "Deployment",
+  "case": 143
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/jupyterhub_jupyterhub.yaml",
+  "configuration_index": 27,
+  "kind": "Job",
+  "case": 144
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+  "configuration_index": 55,
+  "kind": "Deployment",
+  "case": 145
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/kyverno_kyverno.yaml",
+  "configuration_index": 81,
+  "kind": "Job",
+  "case": 146
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/apache-solr_solr-operator.yaml",
+  "configuration_index": 25,
+  "kind": "Job",
+  "case": 147
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/grafana_lgtm-distributed.yaml",
+  "configuration_index": 81,
+  "kind": "Deployment",
+  "case": 148
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/cloudposse_istio.yaml",
+  "configuration_index": 41,
+  "kind": "Deployment",
+  "case": 149
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/grafana_mimir-distributed.yaml",
+  "configuration_index": 55,
+  "kind": "StatefulSet",
+  "case": 150
+ }
+]

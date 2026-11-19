@@ -1,0 +1,302 @@
+[
+ {
+  "dataset_file": "fetch_artifacthub/assets/grafana_lgtm-distributed.yaml",
+  "configuration_index": 99,
+  "kind": "StatefulSet",
+  "case": 51
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/prometheus-community_prometheus-adapter.yaml",
+  "configuration_index": 9,
+  "kind": "Deployment",
+  "case": 52
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/cowboysysop_vertical-pod-autoscaler.yaml",
+  "configuration_index": 23,
+  "kind": "Job",
+  "case": 53
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/ory_hydra.yaml",
+  "configuration_index": 14,
+  "kind": "Pod",
+  "case": 54
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/datadog_datadog.yaml",
+  "configuration_index": 20,
+  "kind": "Deployment",
+  "case": 55
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/stackstorm_stackstorm-ha.yaml",
+  "configuration_index": 40,
+  "kind": "Deployment",
+  "case": 56
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/ygqygq2_nacos.yaml",
+  "configuration_index": 12,
+  "kind": "StatefulSet",
+  "case": 57
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/docker-postfix_mail.yaml",
+  "configuration_index": 4,
+  "kind": "StatefulSet",
+  "case": 58
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/aws_aws-vpc-cni.yaml",
+  "configuration_index": 4,
+  "kind": "DaemonSet",
+  "case": 59
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/piraeus-charts_snapshot-controller.yaml",
+  "configuration_index": 10,
+  "kind": "Deployment",
+  "case": 60
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/sonarqube_sonarqube.yaml",
+  "configuration_index": 11,
+  "kind": "StatefulSet",
+  "case": 61
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/argo_argo-cd.yaml",
+  "configuration_index": 4,
+  "kind": "ServiceAccount",
+  "case": 62
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/outline_outline.yaml",
+  "configuration_index": 17,
+  "kind": "StatefulSet",
+  "case": 63
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/mojo2600_pihole.yaml",
+  "configuration_index": 6,
+  "kind": "Deployment",
+  "case": 64
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/graviteeio_apim3.yaml",
+  "configuration_index": 13,
+  "kind": "Deployment",
+  "case": 65
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/atlantis_atlantis.yaml",
+  "configuration_index": 5,
+  "kind": "StatefulSet",
+  "case": 66
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/bitnami-labs_sealed-secrets.yaml",
+  "configuration_index": 9,
+  "kind": "Deployment",
+  "case": 67
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/kyverno_kyverno.yaml",
+  "configuration_index": 66,
+  "kind": "CronJob",
+  "case": 68
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/cloudposse_istio.yaml",
+  "configuration_index": 84,
+  "kind": "Job",
+  "case": 69
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/kubeshark-helm-charts_kubeshark.yaml",
+  "configuration_index": 17,
+  "kind": "Deployment",
+  "case": 70
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/naps_mosquitto.yaml",
+  "configuration_index": 2,
+  "kind": "Deployment",
+  "case": 71
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/verdaccio_verdaccio.yaml",
+  "configuration_index": 3,
+  "kind": "Deployment",
+  "case": 72
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/redpanda-data_redpanda.yaml",
+  "configuration_index": 13,
+  "kind": "Deployment",
+  "case": 73
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/beryju-org_guacamole.yaml",
+  "configuration_index": 6,
+  "kind": "Pod",
+  "case": 74
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/prometheus-community_alertmanager.yaml",
+  "configuration_index": 0,
+  "kind": "ServiceAccount",
+  "case": 75
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/apache-airflow_airflow.yaml",
+  "configuration_index": 29,
+  "kind": "StatefulSet",
+  "case": 76
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/kiwigrid_prometheus-thanos.yaml",
+  "configuration_index": 14,
+  "kind": "StatefulSet",
+  "case": 77
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/grafana_loki-stack.yaml",
+  "configuration_index": 15,
+  "kind": "Pod",
+  "case": 78
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/cowboysysop_vertical-pod-autoscaler.yaml",
+  "configuration_index": 22,
+  "kind": "Pod",
+  "case": 79
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+  "configuration_index": 98,
+  "kind": "Deployment",
+  "case": 80
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+  "configuration_index": 73,
+  "kind": "Deployment",
+  "case": 81
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/grafana_alloy.yaml",
+  "configuration_index": 5,
+  "kind": "DaemonSet",
+  "case": 82
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/headlamp_headlamp.yaml",
+  "configuration_index": 4,
+  "kind": "Deployment",
+  "case": 83
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/grafana_lgtm-distributed.yaml",
+  "configuration_index": 97,
+  "kind": "StatefulSet",
+  "case": 84
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/airbyte_airbyte.yaml",
+  "configuration_index": 2,
+  "kind": "Service",
+  "case": 85
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/grafana_mimir-distributed.yaml",
+  "configuration_index": 53,
+  "kind": "Deployment",
+  "case": 86
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/ygqygq2_nacos.yaml",
+  "configuration_index": 0,
+  "kind": "ServiceAccount",
+  "case": 87
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/redpanda-data_redpanda.yaml",
+  "configuration_index": 1,
+  "kind": "ServiceAccount",
+  "case": 88
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/apache-hadoop-helm_hadoop.yaml",
+  "configuration_index": 11,
+  "kind": "StatefulSet",
+  "case": 89
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/bitnami_matomo.yaml",
+  "configuration_index": 13,
+  "kind": "CronJob",
+  "case": 90
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/datawire_ambassador.yaml",
+  "configuration_index": 22,
+  "kind": "Deployment",
+  "case": 91
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/prometheus-community_kube-state-metrics.yaml",
+  "configuration_index": 4,
+  "kind": "Deployment",
+  "case": 92
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/appscode_kubed.yaml",
+  "configuration_index": 8,
+  "kind": "Deployment",
+  "case": 93
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/apache-airflow_airflow.yaml",
+  "configuration_index": 3,
+  "kind": "ServiceAccount",
+  "case": 94
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/fluxcd-community_flux2.yaml",
+  "configuration_index": 30,
+  "kind": "Deployment",
+  "case": 95
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/prometheus-community_prometheus.yaml",
+  "configuration_index": 21,
+  "kind": "Deployment",
+  "case": 96
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/jaegertracing_jaeger.yaml",
+  "configuration_index": 12,
+  "kind": "StatefulSet",
+  "case": 97
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/deliveryhero_cluster-overprovisioner.yaml",
+  "configuration_index": 3,
+  "kind": "Deployment",
+  "case": 98
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/fission-charts_fission-all.yaml",
+  "configuration_index": 59,
+  "kind": "Deployment",
+  "case": 99
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/datahub_datahub.yaml",
+  "configuration_index": 8,
+  "kind": "Deployment",
+  "case": 100
+ }
+]

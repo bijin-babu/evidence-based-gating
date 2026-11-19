@@ -1,0 +1,302 @@
+[
+ {
+  "dataset_file": "fetch_artifacthub/assets/beryju-org_guacamole.yaml",
+  "configuration_index": 5,
+  "kind": "Deployment",
+  "case": 1
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/zammad_zammad.yaml",
+  "configuration_index": 32,
+  "kind": "Job",
+  "case": 2
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/opsmx_spinnaker.yaml",
+  "configuration_index": 26,
+  "kind": "Job",
+  "case": 3
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/graviteeio_apim3.yaml",
+  "configuration_index": 21,
+  "kind": "Ingress",
+  "case": 4
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/kubernetes-replicator_kubernetes-replicator.yaml",
+  "configuration_index": 3,
+  "kind": "Deployment",
+  "case": 5
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/datahub_datahub.yaml",
+  "configuration_index": 17,
+  "kind": "Job",
+  "case": 6
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/goauthentik_authentik.yaml",
+  "configuration_index": 8,
+  "kind": "Deployment",
+  "case": 7
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/apisix_apisix-dashboard.yaml",
+  "configuration_index": 6,
+  "kind": "Pod",
+  "case": 8
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/grafana_lgtm-distributed.yaml",
+  "configuration_index": 77,
+  "kind": "Deployment",
+  "case": 9
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/prometheus-community_prometheus-cloudwatch-exporter.yaml",
+  "configuration_index": 6,
+  "kind": "Deployment",
+  "case": 10
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/apache-airflow_airflow.yaml",
+  "configuration_index": 7,
+  "kind": "ServiceAccount",
+  "case": 11
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/stackstorm_stackstorm-ha.yaml",
+  "configuration_index": 34,
+  "kind": "Deployment",
+  "case": 12
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/mariadb-operator_mariadb-operator.yaml",
+  "configuration_index": 20,
+  "kind": "Deployment",
+  "case": 13
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+  "configuration_index": 74,
+  "kind": "Deployment",
+  "case": 14
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/bitnami_spring-cloud-dataflow.yaml",
+  "configuration_index": 30,
+  "kind": "Deployment",
+  "case": 15
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/smallstep_step-certificates.yaml",
+  "configuration_index": 11,
+  "kind": "StatefulSet",
+  "case": 16
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+  "configuration_index": 61,
+  "kind": "StatefulSet",
+  "case": 17
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/bytebase_bytebase.yaml",
+  "configuration_index": 1,
+  "kind": "StatefulSet",
+  "case": 18
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/grafana_lgtm-distributed.yaml",
+  "configuration_index": 86,
+  "kind": "Deployment",
+  "case": 19
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/argo_argo-events.yaml",
+  "configuration_index": 1,
+  "kind": "ServiceAccount",
+  "case": 20
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+  "configuration_index": 72,
+  "kind": "Deployment",
+  "case": 21
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/chaos-mesh_chaos-mesh.yaml",
+  "configuration_index": 26,
+  "kind": "Service",
+  "case": 22
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/airbyte_airbyte.yaml",
+  "configuration_index": 36,
+  "kind": "Pod",
+  "case": 23
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/cert-manager_cert-manager.yaml",
+  "configuration_index": 36,
+  "kind": "Deployment",
+  "case": 24
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/bitnami_wordpress.yaml",
+  "configuration_index": 12,
+  "kind": "Deployment",
+  "case": 25
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/codecentric_keycloakx.yaml",
+  "configuration_index": 3,
+  "kind": "StatefulSet",
+  "case": 26
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/linkerd2_linkerd2-cni.yaml",
+  "configuration_index": 4,
+  "kind": "DaemonSet",
+  "case": 27
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/okteto_okteto.yaml",
+  "configuration_index": 51,
+  "kind": "Deployment",
+  "case": 28
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/nextcloud_nextcloud.yaml",
+  "configuration_index": 2,
+  "kind": "Deployment",
+  "case": 29
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/stackstorm_stackstorm-ha.yaml",
+  "configuration_index": 38,
+  "kind": "Deployment",
+  "case": 30
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/grafana_promtail.yaml",
+  "configuration_index": 0,
+  "kind": "ServiceAccount",
+  "case": 31
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/bitnami_redmine.yaml",
+  "configuration_index": 20,
+  "kind": "StatefulSet",
+  "case": 32
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/helm-hass_home-assistant.yaml",
+  "configuration_index": 3,
+  "kind": "Pod",
+  "case": 33
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/node-feature-discovery_node-feature-discovery.yaml",
+  "configuration_index": 11,
+  "kind": "DaemonSet",
+  "case": 34
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+  "configuration_index": 94,
+  "kind": "Deployment",
+  "case": 35
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/elastic_kibana.yaml",
+  "configuration_index": 1,
+  "kind": "Deployment",
+  "case": 36
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/external-secrets-operator_external-secrets.yaml",
+  "configuration_index": 30,
+  "kind": "Deployment",
+  "case": 37
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/keel_keel.yaml",
+  "configuration_index": 4,
+  "kind": "Deployment",
+  "case": 38
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/utkuozdemir_jellyfin.yaml",
+  "configuration_index": 5,
+  "kind": "Deployment",
+  "case": 39
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/kyverno_kyverno.yaml",
+  "configuration_index": 74,
+  "kind": "Pod",
+  "case": 40
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/apisix_apisix-ingress-controller.yaml",
+  "configuration_index": 0,
+  "kind": "ServiceAccount",
+  "case": 41
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+  "configuration_index": 9,
+  "kind": "ServiceAccount",
+  "case": 42
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/gatekeeper_gatekeeper.yaml",
+  "configuration_index": 9,
+  "kind": "Deployment",
+  "case": 43
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/datahub_datahub.yaml",
+  "configuration_index": 10,
+  "kind": "Deployment",
+  "case": 44
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/external-secrets-operator_external-secrets.yaml",
+  "configuration_index": 29,
+  "kind": "Deployment",
+  "case": 45
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/cetic_zabbix.yaml",
+  "configuration_index": 8,
+  "kind": "Deployment",
+  "case": 46
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/hashicorp_consul.yaml",
+  "configuration_index": 75,
+  "kind": "Job",
+  "case": 47
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/dragonfly_dragonfly.yaml",
+  "configuration_index": 29,
+  "kind": "StatefulSet",
+  "case": 48
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/apache-hadoop-helm_hadoop.yaml",
+  "configuration_index": 10,
+  "kind": "StatefulSet",
+  "case": 49
+ },
+ {
+  "dataset_file": "fetch_artifacthub/assets/longhorn_longhorn.yaml",
+  "configuration_index": 37,
+  "kind": "Deployment",
+  "case": 50
+ }
+]
