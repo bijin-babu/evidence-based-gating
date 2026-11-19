@@ -1,0 +1,43 @@
+{
+  "case": 61,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/sonarqube_sonarqube.yaml",
+  "configuration_index": 11,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-sonarqube-postgresql"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 7,
+    "kics": 13,
+    "kubescape": 10
+  },
+  "findings_end": {
+    "checkov": 2,
+    "kics": 7,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 293.9,
+  "llm_seconds": [
+    24.5,
+    26.1,
+    28.3
+  ],
+  "llm_seconds_total": 78.9,
+  "folder": "loop"
+}

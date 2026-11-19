@@ -1,0 +1,91 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  annotations:
+    checksum/config: f17f61a3dc1eeb1ebdf9ffa85e6efc9381a2f6c17bff66cc21749e39bb9b052b
+  labels:
+    app.kubernetes.io/component: hdfs-nn
+    app.kubernetes.io/instance: my-hadoop
+    app.kubernetes.io/name: hadoop
+    helm.sh/chart: hadoop-1.2.0
+  name: my-hadoop-hadoop-hdfs-nn
+  namespace: hadoop-ns
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: hdfs-nn
+      app.kubernetes.io/instance: my-hadoop
+      app.kubernetes.io/name: hadoop
+  serviceName: my-hadoop-hadoop-hdfs-nn
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/component: hdfs-nn
+        app.kubernetes.io/instance: my-hadoop
+        app.kubernetes.io/name: hadoop
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - podAffinityTerm:
+              labelSelector:
+                matchLabels:
+                  app.kubernetes.io/component: hdfs-nn
+                  app.kubernetes.io/instance: my-hadoop
+                  app.kubernetes.io/name: hadoop
+              topologyKey: kubernetes.io/hostname
+            weight: 5
+      containers:
+      - command:
+        - /bin/bash
+        - /tmp/hadoop-config/bootstrap.sh
+        - -d
+        image: farberg/apache-hadoop@sha256:<image-digest>
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 1000
+          capabilities:
+            drop:
+            - ALL
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 9870
+          initialDelaySeconds: 60
+          timeoutSeconds: 2
+        name: hdfs-nn
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 9870
+          initialDelaySeconds: 60
+          timeoutSeconds: 2
+        resources:
+          limits:
+            cpu: 1000m
+            memory: 2048Mi
+          requests:
+            cpu: 10m
+            memory: 256Mi
+        volumeMounts:
+        - mountPath: /tmp/hadoop-config
+          name: hadoop-config
+        - mountPath: /root/hdfs/namenode
+          name: dfs
+      terminationGracePeriodSeconds: 0
+      volumes:
+      - configMap:
+          name: my-hadoop-hadoop
+        name: hadoop-config
+      - emptyDir: {}
+        name: dfs

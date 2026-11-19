@@ -1,0 +1,43 @@
+{
+  "case": 57,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/ygqygq2_nacos.yaml",
+  "configuration_index": 12,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-nacos-mysql-primary"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 15,
+    "kics": 19,
+    "kubescape": 22
+  },
+  "findings_end": {
+    "checkov": 2,
+    "kics": 7,
+    "kubescape": 12
+  },
+  "no_scanner_worse": true,
+  "seconds": 302.5,
+  "llm_seconds": [
+    27.6,
+    30.0,
+    29.8
+  ],
+  "llm_seconds_total": 87.4,
+  "folder": "gated"
+}

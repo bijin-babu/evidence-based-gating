@@ -1,0 +1,35 @@
+[
+  {
+    "iteration": 0,
+    "findings": {
+      "checkov": 10,
+      "kics": 16,
+      "kubescape": 20
+    },
+    "total": 46,
+    "changed": false,
+    "scanner_errors": {}
+  },
+  {
+    "iteration": 1,
+    "findings": {
+      "checkov": 1,
+      "kics": 5,
+      "kubescape": 7
+    },
+    "total": 13,
+    "changed": true,
+    "scanner_errors": {}
+  },
+  {
+    "iteration": 2,
+    "findings": {
+      "checkov": 1,
+      "kics": 5,
+      "kubescape": 7
+    },
+    "total": 13,
+    "changed": false,
+    "scanner_errors": {}
+  }
+]

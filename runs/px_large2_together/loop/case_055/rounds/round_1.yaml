@@ -1,0 +1,272 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: cluster-agent
+    app.kubernetes.io/instance: my-datadog
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: my-datadog
+    app.kubernetes.io/version: '7'
+    helm.sh/chart: datadog-3.71.1
+  name: my-datadog-cluster-agent
+  namespace: monitoring
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: my-datadog-cluster-agent
+  strategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        checksum/api_key: e85ef19231e7440cfaaf2eaf6e25819f7b57585f3aa9550f2c93b9d5d45ad988
+        checksum/application_key: 01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
+        checksum/clusteragent-configmap: 4f221698141ecca55041efc730f7d3c45c3187b5230a7e585b0321e35968f5fc
+        checksum/clusteragent_token: fc070239fd29f90dffd624b0a8f59e74c6a78bd09d805291ad1047f307a7d09f
+        checksum/install_info: b307dcd99630dffdd340d8bd7ef98f3ec6fca25f1fcce13d01f9f44937560bb8
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        admission.datadoghq.com/enabled: 'false'
+        app: my-datadog-cluster-agent
+        app.kubernetes.io/component: cluster-agent
+        app.kubernetes.io/instance: my-datadog
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: my-datadog
+    spec:
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - podAffinityTerm:
+              labelSelector:
+                matchLabels:
+                  app: my-datadog-cluster-agent
+              topologyKey: kubernetes.io/hostname
+            weight: 50
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: DD_POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: DD_HEALTH_PORT
+          value: '5556'
+        - name: DD_API_KEY
+          valueFrom:
+            secretKeyRef:
+              key: api-key
+              name: my-datadog
+              optional: true
+        - name: DD_LANGUAGE_DETECTION_ENABLED
+          value: 'false'
+        - name: DD_LANGUAGE_DETECTION_REPORTING_ENABLED
+          value: 'false'
+        - name: KUBERNETES
+          value: 'yes'
+        - name: DD_ADMISSION_CONTROLLER_ENABLED
+          value: 'true'
+        - name: DD_ADMISSION_CONTROLLER_WEBHOOK_NAME
+          value: datadog-webhook
+        - name: DD_ADMISSION_CONTROLLER_MUTATE_UNLABELLED
+          value: 'false'
+        - name: DD_ADMISSION_CONTROLLER_SERVICE_NAME
+          value: my-datadog-cluster-agent-admission-controller
+        - name: DD_ADMISSION_CONTROLLER_INJECT_CONFIG_MODE
+          value: socket
+        - name: DD_ADMISSION_CONTROLLER_INJECT_CONFIG_LOCAL_SERVICE_NAME
+          value: my-datadog
+        - name: DD_ADMISSION_CONTROLLER_FAILURE_POLICY
+          value: Ignore
+        - name: DD_ADMISSION_CONTROLLER_PORT
+          value: '8000'
+        - name: DD_REMOTE_CONFIGURATION_ENABLED
+          value: 'false'
+        - name: DD_CLUSTER_CHECKS_ENABLED
+          value: 'true'
+        - name: DD_EXTRA_CONFIG_PROVIDERS
+          value: kube_endpoints kube_services
+        - name: DD_EXTRA_LISTENERS
+          value: kube_endpoints kube_services
+        - name: DD_LOG_LEVEL
+          value: INFO
+        - name: DD_LEADER_ELECTION
+          value: 'true'
+        - name: DD_LEADER_ELECTION_DEFAULT_RESOURCE
+          value: configmap
+        - name: DD_LEADER_LEASE_NAME
+          value: my-datadog-leader-election
+        - name: DD_CLUSTER_AGENT_TOKEN_NAME
+          value: my-datadogtoken
+        - name: DD_COLLECT_KUBERNETES_EVENTS
+          value: 'true'
+        - name: DD_CLUSTER_AGENT_KUBERNETES_SERVICE_NAME
+          value: my-datadog-cluster-agent
+        - name: DD_CLUSTER_AGENT_AUTH_TOKEN
+          valueFrom:
+            secretKeyRef:
+              key: token
+              name: my-datadog-cluster-agent
+        - name: DD_CLUSTER_AGENT_COLLECT_KUBERNETES_TAGS
+          value: 'false'
+        - name: DD_KUBE_RESOURCES_NAMESPACE
+          value: monitoring
+        - name: CHART_RELEASE_NAME
+          value: my-datadog
+        - name: AGENT_DAEMONSET
+          value: my-datadog
+        - name: CLUSTER_AGENT_DEPLOYMENT
+          value: my-datadog-cluster-agent
+        - name: DD_ORCHESTRATOR_EXPLORER_ENABLED
+          value: 'true'
+        - name: DD_ORCHESTRATOR_EXPLORER_CONTAINER_SCRUBBING_ENABLED
+          value: 'true'
+        - name: DD_CLUSTER_AGENT_LANGUAGE_DETECTION_PATCHER_ENABLED
+          value: 'false'
+        - name: DD_INSTRUMENTATION_INSTALL_TIME
+          valueFrom:
+            configMapKeyRef:
+              key: install_time
+              name: my-datadog-kpi-telemetry-configmap
+        - name: DD_INSTRUMENTATION_INSTALL_ID
+          valueFrom:
+            configMapKeyRef:
+              key: install_id
+              name: my-datadog-kpi-telemetry-configmap
+        - name: DD_INSTRUMENTATION_INSTALL_TYPE
+          valueFrom:
+            configMapKeyRef:
+              key: install_type
+              name: my-datadog-kpi-telemetry-configmap
+        image: gcr.io/datadoghq/cluster-agent@sha256:abcdef1234567890
+        imagePullPolicy: Always
+        livenessProbe:
+          failureThreshold: 6
+          httpGet:
+            path: /live
+            port: 5556
+            scheme: HTTP
+          initialDelaySeconds: 15
+          periodSeconds: 15
+          successThreshold: 1
+          timeoutSeconds: 5
+        name: cluster-agent
+        ports:
+        - containerPort: 5005
+          name: agentport
+          protocol: TCP
+        - containerPort: 5000
+          name: agentmetrics
+          protocol: TCP
+        - containerPort: 8000
+          name: datadog-webhook
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 6
+          httpGet:
+            path: /ready
+            port: 5556
+            scheme: HTTP
+          initialDelaySeconds: 15
+          periodSeconds: 15
+          successThreshold: 1
+          timeoutSeconds: 5
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 512Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 1000
+          capabilities:
+            drop:
+            - ALL
+        startupProbe:
+          failureThreshold: 6
+          httpGet:
+            path: /startup
+            port: 5556
+            scheme: HTTP
+          initialDelaySeconds: 15
+          periodSeconds: 15
+          successThreshold: 1
+          timeoutSeconds: 5
+        volumeMounts:
+        - mountPath: /opt/datadog-agent/run
+          name: datadogrun
+          readOnly: false
+        - mountPath: /var/log/datadog
+          name: varlog
+          readOnly: false
+        - mountPath: /tmp
+          name: tmpdir
+          readOnly: false
+        - mountPath: /etc/datadog-agent/install_info
+          name: installinfo
+          readOnly: true
+          subPath: install_info
+        - mountPath: /conf.d
+          name: confd
+          readOnly: true
+        - mountPath: /etc/datadog-agent
+          name: config
+      initContainers:
+      - args:
+        - /etc/datadog-agent
+        - /opt
+        command:
+        - cp
+        - -r
+        image: gcr.io/datadoghq/cluster-agent@sha256:abcdef1234567890
+        imagePullPolicy: Always
+        name: init-volume
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 512Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 1000
+        volumeMounts:
+        - mountPath: /opt/datadog-agent
+          name: config
+      nodeSelector:
+        kubernetes.io/os: linux
+      serviceAccountName: my-datadog-cluster-agent
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      volumes:
+      - emptyDir: {}
+        name: datadogrun
+      - emptyDir: {}
+        name: varlog
+      - emptyDir: {}
+        name: tmpdir
+      - configMap:
+          name: my-datadog-installinfo
+        name: installinfo
+      - configMap:
+          items:
+          - key: kubernetes_state_core.yaml.default
+            path: kubernetes_state_core.yaml.default
+          name: my-datadog-cluster-agent-confd
+        name: confd
+      - emptyDir: {}
+        name: config

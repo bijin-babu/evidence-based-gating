@@ -1,0 +1,43 @@
+{
+  "case": 76,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/apache-airflow_airflow.yaml",
+  "configuration_index": 29,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-airflow-triggerer"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 12,
+    "kics": 19,
+    "kubescape": 24
+  },
+  "findings_end": {
+    "checkov": 2,
+    "kics": 8,
+    "kubescape": 9
+  },
+  "no_scanner_worse": true,
+  "seconds": 355.7,
+  "llm_seconds": [
+    48.0,
+    45.4,
+    46.2
+  ],
+  "llm_seconds_total": 139.6,
+  "folder": "loop"
+}

@@ -1,0 +1,43 @@
+{
+  "case": 93,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/appscode_kubed.yaml",
+  "configuration_index": 8,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-kubed"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 16,
+    "kics": 21,
+    "kubescape": 24
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 5,
+    "kubescape": 10
+  },
+  "no_scanner_worse": true,
+  "seconds": 274.2,
+  "llm_seconds": [
+    18.2,
+    17.8,
+    22.0
+  ],
+  "llm_seconds_total": 58.0,
+  "folder": "gated"
+}

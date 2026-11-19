@@ -1,0 +1,43 @@
+{
+  "case": 53,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/cowboysysop_vertical-pod-autoscaler.yaml",
+  "configuration_index": 23,
+  "resource": {
+    "kind": "Job",
+    "name": "my-vertical-pod-autoscaler-crds"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 13,
+    "kics": 17,
+    "kubescape": 23
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 266.1,
+  "llm_seconds": [
+    17.1,
+    16.0,
+    16.4
+  ],
+  "llm_seconds_total": 49.5,
+  "folder": "gated"
+}

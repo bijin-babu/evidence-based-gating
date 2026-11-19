@@ -1,0 +1,43 @@
+{
+  "case": 59,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/aws_aws-vpc-cni.yaml",
+  "configuration_index": 4,
+  "resource": {
+    "kind": "DaemonSet",
+    "name": "aws-node"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 20,
+    "kics": 26,
+    "kubescape": 28
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 7,
+    "kubescape": 9
+  },
+  "no_scanner_worse": true,
+  "seconds": 352.2,
+  "llm_seconds": [
+    44.0,
+    46.6,
+    45.6
+  ],
+  "llm_seconds_total": 136.2,
+  "folder": "loop"
+}

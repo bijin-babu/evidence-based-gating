@@ -1,0 +1,102 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels:
+    app.kubernetes.io/instance: my-prometheus-thanos
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: prometheus-thanos-store-gateway
+    helm.sh/chart: prometheus-thanos-4.9.4
+  name: my-prometheus-thanos-store-gateway
+  namespace: monitoring
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-prometheus-thanos
+      app.kubernetes.io/name: prometheus-thanos-store-gateway
+  serviceName: my-prometheus-thanos-store-gateway
+  template:
+    metadata:
+      annotations:
+        prometheus.io/port: '10902'
+        prometheus.io/scrape: 'true'
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+        container.apparmor.security.beta.kubernetes.io/prometheus-thanos-store-gateway: runtime/default
+      labels:
+        app.kubernetes.io/instance: my-prometheus-thanos
+        app.kubernetes.io/name: prometheus-thanos-store-gateway
+        prometheus-thanos-peer: 'true'
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - store
+        - --data-dir=/data
+        - --log.level=info
+        - "--index-cache.config=type: IN-MEMORY\nconfig:\n  max_size: 500MB\n"
+        - --chunk-pool-size=500MB
+        - "--objstore.config=type: GCS\nconfig:\n  {}\n"
+        image: quay.io/thanos/thanos@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /-/healthy
+            port: http
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 30
+        name: prometheus-thanos-store-gateway
+        ports:
+        - containerPort: 10902
+          name: http
+          protocol: TCP
+        - containerPort: 10901
+          name: grpc
+          protocol: TCP
+        readinessProbe:
+          httpGet:
+            path: /-/ready
+            port: http
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 30
+        resources:
+          limits:
+            cpu: 500m
+            memory: 1Gi
+          requests:
+            cpu: 250m
+            memory: 512Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+        volumeMounts:
+        - mountPath: /data
+          name: storage-volume
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10000
+        seccompProfile:
+          type: RuntimeDefault
+      volumes:
+      - name: storage-volume
+        persistentVolumeClaim:
+          claimName: storage-volume
+  updateStrategy:
+    type: RollingUpdate
+  volumeClaimTemplates:
+  - metadata:
+      name: storage-volume
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 10Gi

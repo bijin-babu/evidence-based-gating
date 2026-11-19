@@ -1,0 +1,102 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  labels:
+    app.kubernetes.io/instance: my-matomo
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: matomo
+    app.kubernetes.io/version: 5.1.1
+    helm.sh/chart: matomo-8.0.11
+  name: my-matomo-archive
+  namespace: my-namespace
+spec:
+  concurrencyPolicy: Forbid
+  jobTemplate:
+    spec:
+      template:
+        metadata:
+          labels:
+            app.kubernetes.io/component: archive
+            app.kubernetes.io/instance: my-matomo
+            app.kubernetes.io/managed-by: Helm
+            app.kubernetes.io/name: matomo
+            app.kubernetes.io/version: 5.1.1
+            helm.sh/chart: matomo-8.0.11
+          annotations:
+            seccomp.security.alpha.kubernetes.io/pod: runtime/default
+        spec:
+          automountServiceAccountToken: false
+          containers:
+          - args:
+            - . /opt/bitnami/scripts/matomo-env.sh && . /opt/bitnami/scripts/libbitnami.sh
+              && . /opt/bitnami/scripts/liblog.sh && /opt/bitnami/scripts/apache/setup.sh
+              && /opt/bitnami/scripts/php/setup.sh && /opt/bitnami/scripts/mysql-client/setup.sh
+              && /opt/bitnami/scripts/matomo/setup.sh && /post-init.sh && /opt/bitnami/php/bin/php
+              /opt/bitnami/matomo/console core:archive
+            command:
+            - /bin/bash
+            - -c
+            env:
+            - name: BITNAMI_DEBUG
+              value: 'false'
+            - name: MATOMO_DATABASE_HOST
+              value: my-matomo-mariadb
+            - name: MATOMO_DATABASE_PORT_NUMBER
+              value: '3306'
+            - name: MATOMO_DATABASE_NAME
+              value: bitnami_matomo
+            - name: MATOMO_DATABASE_USER
+              value: bn_matomo
+            - name: MATOMO_DATABASE_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  key: mariadb-password
+                  name: my-matomo-mariadb
+            envFrom:
+            - secretRef:
+                name: my-matomo-mariadb
+            image: docker.io/bitnami/matomo:5.1.1-debian-12-r1@sha256:example
+            imagePullPolicy: Always
+            name: my-matomo-archive
+            resources:
+              limits:
+                cpu: 500m
+                memory: 512Mi
+              requests:
+                cpu: 200m
+                memory: 256Mi
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop:
+                - ALL
+              privileged: false
+              readOnlyRootFilesystem: true
+              runAsGroup: 1001
+              runAsNonRoot: true
+              runAsUser: 10001
+            volumeMounts:
+            - mountPath: /bitnami/matomo
+              name: matomo-data
+              subPath: mariadb-password
+            - mountPath: /etc/secrets
+              name: my-matomo-mariadb
+              readOnly: true
+          restartPolicy: OnFailure
+          securityContext:
+            fsGroup: 1001
+            fsGroupChangePolicy: Always
+            runAsUser: 10001
+            seccompProfile:
+              type: RuntimeDefault
+            supplementalGroups: []
+            sysctls: []
+          volumes:
+          - name: matomo-data
+            persistentVolumeClaim:
+              claimName: my-matomo-matomo
+          - name: my-matomo-mariadb
+            secret:
+              secretName: my-matomo-mariadb
+  schedule: '*/5 * * * *'
+  suspend: false

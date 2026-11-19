@@ -1,0 +1,43 @@
+{
+  "case": 64,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/mojo2600_pihole.yaml",
+  "configuration_index": 6,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-pihole"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 16,
+    "kics": 19,
+    "kubescape": 22
+  },
+  "findings_end": {
+    "checkov": 2,
+    "kics": 5,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 290.1,
+  "llm_seconds": [
+    24.5,
+    24.8,
+    25.3
+  ],
+  "llm_seconds_total": 74.6,
+  "folder": "loop"
+}
