@@ -1,0 +1,20 @@
+{
+  "case": 106,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/fission-charts_fission-all.yaml",
+  "configuration_index": 61,
+  "resource": {
+    "kind": "Deployment",
+    "name": "router"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 90.5,
+  "initial_failed": 13,
+  "final_failed": 1
+}

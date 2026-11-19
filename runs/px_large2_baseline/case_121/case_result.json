@@ -1,0 +1,20 @@
+{
+  "case": 121,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/ceph-csi_ceph-csi-rbd.yaml",
+  "configuration_index": 13,
+  "resource": {
+    "kind": "DaemonSet",
+    "name": "my-ceph-csi-rbd-nodeplugin"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 105.7,
+  "initial_failed": 21,
+  "final_failed": 6
+}

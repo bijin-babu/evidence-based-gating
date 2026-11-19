@@ -1,0 +1,20 @@
+{
+  "case": 125,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/kubevela_vela-core.yaml",
+  "configuration_index": 120,
+  "resource": {
+    "kind": "Job",
+    "name": "my-vela-core-cluster-gateway-tls-secret-create"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 51.9,
+  "initial_failed": 16,
+  "final_failed": 2
+}

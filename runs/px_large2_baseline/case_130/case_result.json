@@ -1,0 +1,20 @@
+{
+  "case": 130,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/kyverno_kyverno.yaml",
+  "configuration_index": 58,
+  "resource": {
+    "kind": "Deployment",
+    "name": "kyverno-admission-controller"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 70.3,
+  "initial_failed": 8,
+  "final_failed": 1
+}

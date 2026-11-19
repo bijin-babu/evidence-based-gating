@@ -1,0 +1,20 @@
+{
+  "case": 147,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/apache-solr_solr-operator.yaml",
+  "configuration_index": 25,
+  "resource": {
+    "kind": "Job",
+    "name": "my-solr-operator-zookeeper-operator-pre-delete"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 79.6,
+  "initial_failed": 18,
+  "final_failed": 1
+}

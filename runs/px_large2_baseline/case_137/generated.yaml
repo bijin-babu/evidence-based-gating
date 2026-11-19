@@ -1,0 +1,84 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/instance: my-haproxy
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: haproxy
+    app.kubernetes.io/version: 2.9.6
+    helm.sh/chart: haproxy-1.22.0
+  name: my-haproxy
+  namespace: my-namespace
+spec:
+  minReadySeconds: 0
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-haproxy
+      app.kubernetes.io/name: haproxy
+  template:
+    metadata:
+      annotations:
+        checksum/environment: 07c26528640d581f45a64590a4898de6c05be2292f004620ad884cb5af305e6c
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app.kubernetes.io/instance: my-haproxy
+        app.kubernetes.io/name: haproxy
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - -f
+        - /usr/local/etc/haproxy/haproxy.cfg
+        image: haproxytech/haproxy-alpine@sha256:abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
+        imagePullPolicy: Always
+        name: haproxy
+        ports:
+        - containerPort: 80
+          name: http
+          protocol: TCP
+        - containerPort: 443
+          name: https
+          protocol: TCP
+        - containerPort: 1024
+          name: stat
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 250m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 1000
+        volumeMounts:
+        - mountPath: /usr/local/etc/haproxy/haproxy.cfg
+          name: haproxy-config
+          subPath: haproxy.cfg
+        livenessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          tcpSocket:
+            port: 80
+          initialDelaySeconds: 30
+          periodSeconds: 10
+      dnsPolicy: ClusterFirst
+      securityContext:
+        runAsUser: 1000
+        runAsNonRoot: true
+      serviceAccountName: my-haproxy
+      terminationGracePeriodSeconds: 60
+      volumes:
+      - configMap:
+          name: my-haproxy
+        name: haproxy-config

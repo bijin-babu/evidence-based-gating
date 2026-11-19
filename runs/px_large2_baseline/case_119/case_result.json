@@ -1,0 +1,20 @@
+{
+  "case": 119,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/apache-airflow_airflow.yaml",
+  "configuration_index": 25,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-airflow-statsd"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 81.0,
+  "initial_failed": 9,
+  "final_failed": 1
+}

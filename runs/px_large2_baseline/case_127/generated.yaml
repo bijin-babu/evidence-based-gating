@@ -1,0 +1,64 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+    seccomp.security.alpha.kubernetes.io/pod: runtime/default
+  labels:
+    app: vela-core-admission-create
+    app.kubernetes.io/instance: my-vela-core
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: vela-core
+    app.kubernetes.io/version: 1.9.11
+    helm.sh/chart: vela-core-1.9.11
+  name: my-vela-core-admission-create
+  namespace: custom-namespace
+spec:
+  template:
+    metadata:
+      labels:
+        app: vela-core-admission-create
+        app.kubernetes.io/instance: my-vela-core
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: vela-core
+        app.kubernetes.io/version: 1.9.11
+        helm.sh/chart: vela-core-1.9.11
+      name: my-vela-core-admission-create
+      annotations:
+        seccomp.security.alpha.kubernetes.io/container: runtime/default
+    spec:
+      containers:
+      - args:
+        - create
+        - --host=vela-core-webhook,vela-core-webhook.default.svc
+        - --namespace=default
+        - --secret-name=my-vela-core-admission
+        - --key-name=tls.key
+        - --cert-name=tls.crt
+        image: oamdev/kube-webhook-certgen@sha256:abcdef1234567890
+        imagePullPolicy: Always
+        name: create
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+          runAsUser: 10000
+          runAsGroup: 2000
+          runAsNonRoot: true
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 256Mi
+      restartPolicy: OnFailure
+      securityContext:
+        runAsGroup: 2000
+        runAsNonRoot: true
+        runAsUser: 10000
+      serviceAccountName: my-vela-core-admission
+      automountServiceAccountToken: false

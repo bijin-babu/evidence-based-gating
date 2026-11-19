@@ -1,0 +1,81 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  namespace: my-namespace
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-3.3.8
+    component: user-placeholder
+    heritage: Helm
+    release: my-jupyterhub
+  name: user-placeholder
+spec:
+  podManagementPolicy: Parallel
+  replicas: 0
+  selector:
+    matchLabels:
+      app: jupyterhub
+      component: user-placeholder
+      release: my-jupyterhub
+  serviceName: user-placeholder
+  template:
+    metadata:
+      labels:
+        app: jupyterhub
+        component: user-placeholder
+        release: my-jupyterhub
+    spec:
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - preference:
+              matchExpressions:
+              - key: hub.jupyter.org/node-purpose
+                operator: In
+                values:
+                - user
+            weight: 100
+      automountServiceAccountToken: false
+      containers:
+      - image: registry.k8s.io/pause:3.9@sha256:abcdef1234567890
+        imagePullPolicy: Always
+        name: pause
+        resources:
+          requests:
+            memory: 1G
+            cpu: 100m
+          limits:
+            memory: 1G
+            cpu: 200m
+        securityContext:
+          allowPrivilegeEscalation: false
+          runAsGroup: 65534
+          runAsUser: 65534
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        livenessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 15
+          periodSeconds: 20
+        readinessProbe:
+          tcpSocket:
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+      schedulerName: my-jupyterhub-user-scheduler
+      terminationGracePeriodSeconds: 0
+      tolerations:
+      - effect: NoSchedule
+        key: hub.jupyter.org/dedicated
+        operator: Equal
+        value: user
+      - effect: NoSchedule
+        key: hub.jupyter.org_dedicated
+        operator: Equal
+        value: user

@@ -1,0 +1,20 @@
+{
+  "case": 113,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/fairwinds-stable_vpa.yaml",
+  "configuration_index": 35,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-vpa-test-create-vpa"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 81.9,
+  "initial_failed": 12,
+  "final_failed": 1
+}

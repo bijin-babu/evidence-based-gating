@@ -1,0 +1,38 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my-vpa-test-create-vpa
+  labels:
+    helm.sh/chart: vpa-4.5.0
+    app.kubernetes.io/name: vpa
+    app.kubernetes.io/instance: my-vpa
+    app.kubernetes.io/version: 1.0.0
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+    helm.sh/hook: test
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+    helm.sh/hook-weight: '20'
+spec:
+  serviceAccountName: my-vpa-test
+  containers:
+  - name: test
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      runAsUser: 10324
+    image: bitnami/kubectl:1.31
+    imagePullPolicy: Always
+    command:
+    - bash
+    args:
+    - -c
+    - "#!/bin/bash\n\nset -ex\ncat <<EOF | kubectl -n default apply -f -\napiVersion:\
+      \ autoscaling.k8s.io/v1\nkind: VerticalPodAutoscaler\nmetadata:\n  name: test-vpa\n\
+      spec:\n  targetRef:\n    apiVersion: \"apps/v1\"\n    kind:       Deployment\n\
+      \    name:       my-app\n  updatePolicy:\n    updateMode: \"Off\"\nEOF\n\nkubectl\
+      \ -n default describe vpa test-vpa\nkubectl -n default delete vpa test-vpa\n"
+  restartPolicy: Never

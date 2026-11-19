@@ -1,0 +1,20 @@
+{
+  "case": 143,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/bitnami_spring-cloud-dataflow.yaml",
+  "configuration_index": 29,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-spring-cloud-dataflow-server"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 101.0,
+  "initial_failed": 6,
+  "final_failed": 1
+}

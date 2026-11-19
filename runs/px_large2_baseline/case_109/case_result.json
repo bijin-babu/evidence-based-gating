@@ -1,0 +1,20 @@
+{
+  "case": 109,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/camunda_camunda-platform.yaml",
+  "configuration_index": 52,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-camunda-platform-keycloak"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 100.8,
+  "initial_failed": 12,
+  "final_failed": 8
+}

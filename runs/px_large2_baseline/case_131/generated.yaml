@@ -1,0 +1,76 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  annotations:
+    helm.sh/hook: post-install,post-upgrade
+    helm.sh/hook-delete-policy: hook-succeeded,before-hook-creation
+  labels:
+    app: minio-post-job
+    chart: minio-5.0.14
+    heritage: Helm
+    release: my-glasskube-operator
+  name: my-glasskube-operator-minio-post-job
+  namespace: my-namespace
+spec:
+  template:
+    metadata:
+      labels:
+        app: minio-job
+        release: my-glasskube-operator
+      annotations:
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - command:
+        - /bin/sh
+        - /config/add-user
+        env:
+        - name: MINIO_ENDPOINT
+          value: my-glasskube-operator-minio
+        - name: MINIO_PORT
+          value: '9000'
+        image: quay.io/minio/mc@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        name: minio-make-user
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 1000
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 200m
+            memory: 256Mi
+        volumeMounts:
+        - mountPath: /etc/minio/mc
+          name: etc-path
+        - mountPath: /tmp
+          name: tmp
+        - mountPath: /config
+          name: minio-configuration
+      restartPolicy: OnFailure
+      serviceAccountName: minio-sa
+      volumes:
+      - emptyDir: {}
+        name: etc-path
+      - emptyDir: {}
+        name: tmp
+      - name: minio-configuration
+        projected:
+          sources:
+          - configMap:
+              name: my-glasskube-operator-minio
+          - secret:
+              name: my-glasskube-operator-minio

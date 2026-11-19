@@ -1,0 +1,64 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    helm.sh/hook: test
+    helm.sh/hook-delete-policy: hook-succeeded
+    seccomp.security.alpha.kubernetes.io/pod: runtime/default
+  labels:
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: pgadmin4
+    app.kubernetes.io/version: '8.11'
+    helm.sh/chart: pgadmin4-1.29.0
+  name: my-pgadmin4-test-connection
+  namespace: custom-namespace
+spec:
+  automountServiceAccountToken: false
+  containers:
+  - command:
+    - /bin/sh
+    - -ec
+    - 'response=$(wget -qSO - http://${PGADMIN_HOST}:${PGADMIN_PORT} 2>&1) check=$(echo
+      $response | grep -c ''''200 OK''''); echo $check; if [[ $check -gt 0 ]]; then
+      echo "Response OK"; else exit 1; fi
+
+      '
+    env:
+    - name: PGADMIN_HOST
+      value: my-pgadmin4
+    - name: PGADMIN_PORT
+      value: '80'
+    image: docker.io/busybox@sha256:example-digest
+    name: wget
+    resources:
+      limits:
+        cpu: 500m
+        memory: 512Mi
+    securityContext:
+      allowPrivilegeEscalation: false
+      readOnlyRootFilesystem: true
+      capabilities:
+        drop:
+        - ALL
+      seccompProfile:
+        type: RuntimeDefault
+    readinessProbe:
+      exec:
+        command:
+        - cat
+        - /tmp/healthy
+      initialDelaySeconds: 5
+      periodSeconds: 5
+    livenessProbe:
+      exec:
+        command:
+        - cat
+        - /tmp/healthy
+      initialDelaySeconds: 5
+      periodSeconds: 5
+  restartPolicy: Never
+  securityContext:
+    fsGroup: 5051
+    runAsGroup: 5051
+    runAsNonRoot: true
+    runAsUser: 10001

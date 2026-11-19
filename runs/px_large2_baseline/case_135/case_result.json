@@ -1,0 +1,20 @@
+{
+  "case": 135,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/victoriametrics_victoria-metrics-cluster.yaml",
+  "configuration_index": 6,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-victoria-metrics-cluster-vmstorage"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 54.3,
+  "initial_failed": 18,
+  "final_failed": 2
+}

@@ -1,0 +1,20 @@
+{
+  "case": 102,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/karpenter_karpenter.yaml",
+  "configuration_index": 11,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-karpenter"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 91.5,
+  "initial_failed": 11,
+  "final_failed": 3
+}

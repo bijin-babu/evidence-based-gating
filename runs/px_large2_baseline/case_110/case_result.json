@@ -1,0 +1,20 @@
+{
+  "case": 110,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/dagster_dagster.yaml",
+  "configuration_index": 21,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-dagster-daemon"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 60.9,
+  "initial_failed": 19,
+  "final_failed": 9
+}

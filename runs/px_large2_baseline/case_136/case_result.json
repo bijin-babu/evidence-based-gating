@@ -1,0 +1,20 @@
+{
+  "case": 136,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/airbyte_airbyte.yaml",
+  "configuration_index": 35,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-airbyte-airbyte-bootloader"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 85.8,
+  "initial_failed": 14,
+  "final_failed": 2
+}

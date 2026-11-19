@@ -1,0 +1,20 @@
+{
+  "case": 104,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/hpe-storage_hpe-csi-driver.yaml",
+  "configuration_index": 32,
+  "resource": {
+    "kind": "Deployment",
+    "name": "primera3par-csp"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 80.5,
+  "initial_failed": 16,
+  "final_failed": 2
+}

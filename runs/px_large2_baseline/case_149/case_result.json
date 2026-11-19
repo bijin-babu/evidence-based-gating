@@ -1,0 +1,20 @@
+{
+  "case": 149,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/cloudposse_istio.yaml",
+  "configuration_index": 41,
+  "resource": {
+    "kind": "Deployment",
+    "name": "istio-galley"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 86.9,
+  "initial_failed": 17,
+  "final_failed": 1
+}
