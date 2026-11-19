@@ -1,0 +1,42 @@
+{
+  "case": 22,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/chaos-mesh_chaos-mesh.yaml",
+  "configuration_index": 26,
+  "resource": {
+    "kind": "Service",
+    "name": "chaos-dashboard"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 2,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 1
+  },
+  "findings_end": {
+    "checkov": 0,
+    "kics": 2,
+    "kubescape": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 164.1,
+  "llm_seconds": [
+    9.6,
+    9.5
+  ],
+  "llm_seconds_total": 19.1,
+  "folder": "gated"
+}

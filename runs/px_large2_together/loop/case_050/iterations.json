@@ -1,0 +1,46 @@
+[
+  {
+    "iteration": 0,
+    "findings": {
+      "checkov": 19,
+      "kics": 22,
+      "kubescape": 24
+    },
+    "total": 65,
+    "changed": false,
+    "scanner_errors": {}
+  },
+  {
+    "iteration": 1,
+    "findings": {
+      "checkov": 7,
+      "kics": 10,
+      "kubescape": 10
+    },
+    "total": 27,
+    "changed": true,
+    "scanner_errors": {}
+  },
+  {
+    "iteration": 2,
+    "findings": {
+      "checkov": 2,
+      "kics": 5,
+      "kubescape": 10
+    },
+    "total": 17,
+    "changed": true,
+    "scanner_errors": {}
+  },
+  {
+    "iteration": 3,
+    "findings": {
+      "checkov": 1,
+      "kics": 5,
+      "kubescape": 10
+    },
+    "total": 16,
+    "changed": true,
+    "scanner_errors": {}
+  }
+]

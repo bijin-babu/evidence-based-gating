@@ -1,0 +1,43 @@
+{
+  "case": 39,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/utkuozdemir_jellyfin.yaml",
+  "configuration_index": 5,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-jellyfin"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 17,
+    "kics": 22,
+    "kubescape": 26
+  },
+  "findings_end": {
+    "checkov": 2,
+    "kics": 7,
+    "kubescape": 12
+  },
+  "no_scanner_worse": true,
+  "seconds": 269.9,
+  "llm_seconds": [
+    20.1,
+    17.1,
+    17.2
+  ],
+  "llm_seconds_total": 54.4,
+  "folder": "loop"
+}

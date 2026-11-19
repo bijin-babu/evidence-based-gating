@@ -1,0 +1,42 @@
+{
+  "case": 48,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/dragonfly_dragonfly.yaml",
+  "configuration_index": 29,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-dragonfly-redis-replicas"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 2,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 6,
+    "kics": 13,
+    "kubescape": 10
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 8,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 217.4,
+  "llm_seconds": [
+    33.4,
+    36.5
+  ],
+  "llm_seconds_total": 69.9,
+  "folder": "loop"
+}

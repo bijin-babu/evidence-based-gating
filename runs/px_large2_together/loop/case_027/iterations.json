@@ -1,0 +1,48 @@
+[
+  {
+    "iteration": 0,
+    "findings": {
+      "checkov": 16,
+      "kics": 19,
+      "kubescape": 23
+    },
+    "total": 58,
+    "changed": false,
+    "scanner_errors": {}
+  },
+  {
+    "iteration": 1,
+    "findings": {
+      "checkov": 4,
+      "kics": 9,
+      "kubescape": 13
+    },
+    "total": 26,
+    "changed": true,
+    "scanner_errors": {}
+  },
+  {
+    "iteration": 2,
+    "findings": {
+      "checkov": 1,
+      "kics": 6
+    },
+    "total": 7,
+    "changed": true,
+    "scanner_errors": {
+      "kubescape": "RuntimeError: kubescape produced no report"
+    }
+  },
+  {
+    "iteration": 3,
+    "findings": {
+      "checkov": 1,
+      "kics": 7
+    },
+    "total": 8,
+    "changed": true,
+    "scanner_errors": {
+      "kubescape": "RuntimeError: kubescape produced no report"
+    }
+  }
+]

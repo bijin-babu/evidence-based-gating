@@ -1,0 +1,55 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    helm.sh/hook: test
+  labels:
+    app.kubernetes.io/instance: my-apisix-dashboard
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: apisix-dashboard
+    app.kubernetes.io/version: 3.0.0
+    helm.sh/chart: apisix-dashboard-0.8.2
+  name: my-apisix-dashboard-test-connection
+  namespace: my-namespace
+spec:
+  containers:
+  - args:
+    - my-apisix-dashboard:80
+    command:
+    - wget
+    image: busybox@sha256:e98df32632b5c7487e885c5105508c09e88f906ca7b89cffb3b95e39a770076b
+    name: wget
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      runAsUser: 10001
+    resources:
+      limits:
+        cpu: 100m
+        memory: 128Mi
+      requests:
+        cpu: 50m
+        memory: 64Mi
+    readinessProbe:
+      httpGet:
+        path: /healthz
+        port: 8080
+      initialDelaySeconds: 5
+      periodSeconds: 5
+    livenessProbe:
+      httpGet:
+        path: /healthz
+        port: 8080
+      initialDelaySeconds: 5
+      periodSeconds: 5
+  restartPolicy: Never
+  automountServiceAccountToken: false
+  securityContext:
+    runAsUser: 10001
+    runAsNonRoot: true
+    seccompProfile:
+      type: RuntimeDefault

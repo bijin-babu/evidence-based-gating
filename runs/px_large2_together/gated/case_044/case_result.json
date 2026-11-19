@@ -1,0 +1,43 @@
+{
+  "case": 44,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/datahub_datahub.yaml",
+  "configuration_index": 10,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-datahub-datahub-gms"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 14,
+    "kics": 16,
+    "kubescape": 19
+  },
+  "findings_end": {
+    "checkov": 2,
+    "kics": 5,
+    "kubescape": 9
+  },
+  "no_scanner_worse": true,
+  "seconds": 363.3,
+  "llm_seconds": [
+    51.7,
+    46.6,
+    48.4
+  ],
+  "llm_seconds_total": 146.7,
+  "folder": "gated"
+}

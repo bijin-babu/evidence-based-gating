@@ -1,0 +1,43 @@
+{
+  "case": 49,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/apache-hadoop-helm_hadoop.yaml",
+  "configuration_index": 10,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-hadoop-hadoop-hdfs-dn"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 16,
+    "kics": 18,
+    "kubescape": 16
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 5,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 276.4,
+  "llm_seconds": [
+    20.1,
+    19.8,
+    20.7
+  ],
+  "llm_seconds_total": 60.6,
+  "folder": "loop"
+}

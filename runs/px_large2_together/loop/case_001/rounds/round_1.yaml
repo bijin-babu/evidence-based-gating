@@ -1,0 +1,75 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/instance: my-guacamole
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: guacamole
+    app.kubernetes.io/version: 1.5.5
+    helm.sh/chart: guacamole-1.4.1
+  name: my-guacamole-guacd
+  namespace: custom-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-guacamole
+      app.kubernetes.io/name: guacamole-guacd
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: my-guacamole
+        app.kubernetes.io/name: guacamole-guacd
+    spec:
+      containers:
+      - env:
+        - name: SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: my-guacamole
+              key: secret-key
+        image: guacamole/guacd@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        name: guacamole
+        ports:
+        - containerPort: 4822
+          name: guacd
+          protocol: TCP
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 1000
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 4822
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 4822
+          initialDelaySeconds: 30
+          periodSeconds: 10
+      dnsConfig:
+        options:
+        - name: ndots
+          value: '1'
+      securityContext:
+        runAsUser: 1000
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      automountServiceAccountToken: false
+      serviceAccountName: my-guacamole

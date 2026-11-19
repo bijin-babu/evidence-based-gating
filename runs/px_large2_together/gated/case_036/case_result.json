@@ -1,0 +1,43 @@
+{
+  "case": 36,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/elastic_kibana.yaml",
+  "configuration_index": 1,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-kibana-kibana"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 11,
+    "kics": 13,
+    "kubescape": 17
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 5,
+    "kubescape": 10
+  },
+  "no_scanner_worse": true,
+  "seconds": 298.6,
+  "llm_seconds": [
+    28.2,
+    23.2,
+    30.1
+  ],
+  "llm_seconds_total": 81.5,
+  "folder": "gated"
+}

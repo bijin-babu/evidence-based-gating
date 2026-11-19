@@ -1,0 +1,43 @@
+{
+  "case": 50,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/longhorn_longhorn.yaml",
+  "configuration_index": 37,
+  "resource": {
+    "kind": "Deployment",
+    "name": "longhorn-driver-deployer"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 19,
+    "kics": 22,
+    "kubescape": 24
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 5,
+    "kubescape": 10
+  },
+  "no_scanner_worse": true,
+  "seconds": 285.2,
+  "llm_seconds": [
+    23.2,
+    21.9,
+    24.1
+  ],
+  "llm_seconds_total": 69.2,
+  "folder": "loop"
+}

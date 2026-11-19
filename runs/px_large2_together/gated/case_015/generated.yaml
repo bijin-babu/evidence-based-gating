@@ -1,0 +1,187 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: skipper
+    app.kubernetes.io/instance: my-spring-cloud-dataflow
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: spring-cloud-dataflow
+    app.kubernetes.io/version: 2.11.4
+    helm.sh/chart: spring-cloud-dataflow-31.0.2
+  name: my-spring-cloud-dataflow-skipper
+  namespace: custom-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: skipper
+      app.kubernetes.io/instance: my-spring-cloud-dataflow
+      app.kubernetes.io/name: spring-cloud-dataflow
+  strategy:
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        checksum/configuration: 0b1857c5b0ee52290024d95f7240ab6bf77fbe7cecec52366f09578a6ac9d99f
+      labels:
+        app.kubernetes.io/component: skipper
+        app.kubernetes.io/instance: my-spring-cloud-dataflow
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: spring-cloud-dataflow
+        app.kubernetes.io/version: 2.11.4
+        helm.sh/chart: spring-cloud-dataflow-31.0.2
+    spec:
+      affinity:
+        nodeAffinity: null
+        podAffinity: null
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - podAffinityTerm:
+              labelSelector:
+                matchLabels:
+                  app.kubernetes.io/component: skipper
+                  app.kubernetes.io/instance: my-spring-cloud-dataflow
+                  app.kubernetes.io/name: spring-cloud-dataflow
+              topologyKey: kubernetes.io/hostname
+            weight: 1
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: BITNAMI_DEBUG
+          value: 'false'
+        - name: SERVER_PORT
+          value: '7577'
+        - name: SPRING_CLOUD_CONFIG_ENABLED
+          value: 'false'
+        - name: SPRING_CLOUD_KUBERNETES_CONFIG_ENABLE_API
+          value: 'false'
+        - name: SPRING_CLOUD_KUBERNETES_SECRETS_ENABLE_API
+          value: 'false'
+        - name: SPRING_CLOUD_KUBERNETES_SECRETS_PATHS
+          value: /etc/secrets
+        - name: KUBERNETES_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: KUBERNETES_TRUST_CERTIFICATES
+          value: 'false'
+        image: docker.io/bitnami/spring-cloud-skipper@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        livenessProbe:
+          failureThreshold: 6
+          initialDelaySeconds: 120
+          periodSeconds: 20
+          successThreshold: 1
+          tcpSocket:
+            port: http
+          timeoutSeconds: 1
+        name: skipper
+        ports:
+        - containerPort: 7577
+          name: http
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 6
+          httpGet:
+            path: /actuator/health
+            port: http
+          initialDelaySeconds: 120
+          periodSeconds: 20
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: 750m
+            ephemeral-storage: 2Gi
+            memory: 768Mi
+          requests:
+            cpu: 500m
+            ephemeral-storage: 50Mi
+            memory: 512Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: true
+          runAsGroup: 1001
+          runAsNonRoot: true
+          runAsUser: 10000
+          seLinuxOptions: {}
+          seccompProfile:
+            type: RuntimeDefault
+        volumeMounts:
+        - mountPath: /tmp
+          name: empty-dir
+          subPath: tmp-dir
+        - mountPath: /etc/secrets/database
+          name: database
+          readOnly: true
+        - mountPath: /opt/bitnami/spring-cloud-skipper/conf
+          name: config
+          readOnly: true
+        - mountPath: /etc/secrets/rabbitmq
+          name: rabbitmq
+          readOnly: true
+      initContainers:
+      - command:
+        - /scripts/wait-for-backends.sh
+        image: docker.io/bitnami/kubectl@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        name: wait-for-backends
+        resources:
+          limits:
+            cpu: 150m
+            ephemeral-storage: 2Gi
+            memory: 192Mi
+          requests:
+            cpu: 100m
+            ephemeral-storage: 50Mi
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: true
+          runAsGroup: 1001
+          runAsNonRoot: true
+          runAsUser: 10000
+          seLinuxOptions: {}
+          seccompProfile:
+            type: RuntimeDefault
+        volumeMounts:
+        - mountPath: /tmp
+          name: empty-dir
+          subPath: tmp-dir
+        - mountPath: /scripts/wait-for-backends.sh
+          name: scripts
+          subPath: wait-for-backends.sh
+      securityContext:
+        fsGroup: 1001
+        fsGroupChangePolicy: Always
+        runAsUser: 10000
+        supplementalGroups: []
+        sysctls: []
+      serviceAccountName: my-spring-cloud-dataflow
+      volumes:
+      - emptyDir: {}
+        name: empty-dir
+      - name: database
+        secret:
+          secretName: my-spring-cloud-dataflow-mariadb
+      - configMap:
+          items:
+          - key: application.yaml
+            path: application.yml
+          name: my-spring-cloud-dataflow-skipper
+        name: config
+      - name: rabbitmq
+        secret:
+          secretName: my-spring-cloud-dataflow-rabbitmq
+      - configMap:
+          defaultMode: 493
+          name: my-spring-cloud-dataflow-scripts
+        name: scripts

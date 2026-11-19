@@ -1,0 +1,43 @@
+{
+  "case": 18,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/bytebase_bytebase.yaml",
+  "configuration_index": 1,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "bytebase"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 18,
+    "kics": 23,
+    "kubescape": 22
+  },
+  "findings_end": {
+    "checkov": 2,
+    "kics": 7,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 268.5,
+  "llm_seconds": [
+    16.8,
+    17.6,
+    18.1
+  ],
+  "llm_seconds_total": 52.5,
+  "folder": "gated"
+}

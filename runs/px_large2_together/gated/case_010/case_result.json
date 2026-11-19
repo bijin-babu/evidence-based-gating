@@ -1,0 +1,43 @@
+{
+  "case": 10,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/prometheus-community_prometheus-cloudwatch-exporter.yaml",
+  "configuration_index": 6,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-prometheus-cloudwatch-exporter"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 13,
+    "kics": 18,
+    "kubescape": 22
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 270.4,
+  "llm_seconds": [
+    19.5,
+    17.4,
+    17.4
+  ],
+  "llm_seconds_total": 54.3,
+  "folder": "gated"
+}

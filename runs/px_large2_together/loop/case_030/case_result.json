@@ -1,0 +1,43 @@
+{
+  "case": 30,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/stackstorm_stackstorm-ha.yaml",
+  "configuration_index": 38,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-stackstorm-ha-st2timersengine"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 20,
+    "kics": 21,
+    "kubescape": 21
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 5,
+    "kubescape": 9
+  },
+  "no_scanner_worse": true,
+  "seconds": 295.0,
+  "llm_seconds": [
+    25.2,
+    25.0,
+    28.0
+  ],
+  "llm_seconds_total": 78.2,
+  "folder": "loop"
+}

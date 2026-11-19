@@ -1,0 +1,43 @@
+{
+  "case": 46,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/cetic_zabbix.yaml",
+  "configuration_index": 8,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-zabbix-zabbix-webservice"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 18,
+    "kics": 20,
+    "kubescape": 22
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 5,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 269.7,
+  "llm_seconds": [
+    17.7,
+    17.8,
+    18.5
+  ],
+  "llm_seconds_total": 54.0,
+  "folder": "gated"
+}

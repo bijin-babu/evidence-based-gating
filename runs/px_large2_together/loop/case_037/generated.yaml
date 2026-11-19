@@ -1,0 +1,94 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/instance: my-external-secrets
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: external-secrets-webhook
+    app.kubernetes.io/version: v0.10.3
+    helm.sh/chart: external-secrets-0.10.3
+  name: my-external-secrets-webhook
+  namespace: external-secrets
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-external-secrets
+      app.kubernetes.io/name: external-secrets-webhook
+  template:
+    metadata:
+      annotations:
+        container.apparmor.security.beta.kubernetes.io/webhook: runtime/default
+      labels:
+        app.kubernetes.io/instance: my-external-secrets
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: external-secrets-webhook
+        app.kubernetes.io/version: v0.10.3
+        helm.sh/chart: external-secrets-0.10.3
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - webhook
+        - --port=10250
+        - --dns-name=my-external-secrets-webhook.default.svc
+        - --cert-dir=/tmp/certs
+        - --check-interval=5m
+        - --metrics-addr=:8080
+        - --healthz-addr=:8081
+        - --loglevel=info
+        - --zap-time-encoding=epoch
+        image: ghcr.io/external-secrets/external-secrets@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8081
+          initialDelaySeconds: 20
+          periodSeconds: 5
+        name: webhook
+        ports:
+        - containerPort: 8080
+          name: metrics
+          protocol: TCP
+        - containerPort: 10250
+          name: webhook
+          protocol: TCP
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: 8081
+          initialDelaySeconds: 20
+          periodSeconds: 5
+        resources:
+          limits:
+            cpu: 500m
+            memory: 256Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+          seccompProfile:
+            type: RuntimeDefault
+        volumeMounts:
+        - mountPath: /tmp/certs
+          name: certs
+          readOnly: true
+      hostNetwork: false
+      securityContext:
+        fsGroup: 2000
+        runAsGroup: 3000
+        runAsUser: 10001
+      serviceAccountName: external-secrets-webhook
+      volumes:
+      - name: certs
+        secret:
+          secretName: my-external-secrets-webhook

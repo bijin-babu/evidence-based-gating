@@ -1,0 +1,43 @@
+{
+  "case": 14,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+  "configuration_index": 74,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-sentry-metrics-consumer"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 18,
+    "kics": 21,
+    "kubescape": 23
+  },
+  "findings_end": {
+    "checkov": 2,
+    "kics": 6,
+    "kubescape": 10
+  },
+  "no_scanner_worse": true,
+  "seconds": 285.8,
+  "llm_seconds": [
+    21.6,
+    22.6,
+    25.4
+  ],
+  "llm_seconds_total": 69.6,
+  "folder": "gated"
+}

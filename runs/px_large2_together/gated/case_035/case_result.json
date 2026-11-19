@@ -1,0 +1,43 @@
+{
+  "case": 35,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+  "configuration_index": 94,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-sentry-snuba-spans-consumer"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 18,
+    "kics": 21,
+    "kubescape": 23
+  },
+  "findings_end": {
+    "checkov": 2,
+    "kics": 6,
+    "kubescape": 10
+  },
+  "no_scanner_worse": true,
+  "seconds": 279.1,
+  "llm_seconds": [
+    19.1,
+    21.7,
+    22.5
+  ],
+  "llm_seconds_total": 63.3,
+  "folder": "gated"
+}

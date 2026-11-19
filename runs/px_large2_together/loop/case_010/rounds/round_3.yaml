@@ -1,0 +1,86 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: prometheus-cloudwatch-exporter
+    chart: prometheus-cloudwatch-exporter-0.25.3
+    heritage: Helm
+    release: my-prometheus-cloudwatch-exporter
+  name: my-prometheus-cloudwatch-exporter
+  namespace: monitoring
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: prometheus-cloudwatch-exporter
+      release: my-prometheus-cloudwatch-exporter
+  template:
+    metadata:
+      annotations:
+        checksum/config: e8760bf79fab4bf94eeb677c45f5d1b9ef9398f2cbd65e4329b7fe3f22515c0d
+        checksum/secrets: 3566fdbd26da0ca1d3064e5302aedb9a65a1d527d706ec544191b84164cd2f52
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app: prometheus-cloudwatch-exporter
+        release: my-prometheus-cloudwatch-exporter
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: POD_IP
+          valueFrom:
+            fieldRef:
+              fieldPath: status.podIP
+        image: prom/cloudwatch-exporter@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /-/healthy
+            port: container-port
+          initialDelaySeconds: 30
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 5
+        name: prometheus-cloudwatch-exporter
+        ports:
+        - containerPort: 9106
+          name: container-port
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /-/ready
+            port: container-port
+          initialDelaySeconds: 30
+          periodSeconds: 5
+          successThreshold: 1
+          timeoutSeconds: 5
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 65534
+        volumeMounts:
+        - mountPath: /config
+          name: vol-prometheus-cloudwatch-exporter
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: my-prometheus-cloudwatch-exporter
+      volumes:
+      - configMap:
+          defaultMode: 420
+          name: my-prometheus-cloudwatch-exporter
+        name: vol-prometheus-cloudwatch-exporter

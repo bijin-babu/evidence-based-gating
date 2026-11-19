@@ -1,0 +1,78 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/instance: my-external-secrets
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: external-secrets
+    app.kubernetes.io/version: v0.10.3
+    helm.sh/chart: external-secrets-0.10.3
+  name: my-external-secrets
+  namespace: my-namespace
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-external-secrets
+      app.kubernetes.io/name: external-secrets
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: my-external-secrets
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: external-secrets
+        app.kubernetes.io/version: v0.10.3
+        helm.sh/chart: external-secrets-0.10.3
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - --concurrent=1
+        - --metrics-addr=:8080
+        - --loglevel=info
+        - --zap-time-encoding=epoch
+        image: ghcr.io/external-secrets/external-secrets@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        name: external-secrets
+        ports:
+        - containerPort: 8080
+          name: metrics
+          protocol: TCP
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+          seccompProfile:
+            type: RuntimeDefault
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 10
+        resources:
+          requests:
+            memory: 256Mi
+            cpu: 250m
+          limits:
+            memory: 512Mi
+            cpu: 500m
+      dnsPolicy: ClusterFirst
+      hostNetwork: false
+      serviceAccountName: my-external-secrets
+      securityContext:
+        runAsUser: 10000
+        runAsNonRoot: true
+        runAsGroup: 3000
+        fsGroup: 2000

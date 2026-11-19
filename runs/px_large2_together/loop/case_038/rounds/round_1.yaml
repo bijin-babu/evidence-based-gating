@@ -1,0 +1,86 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: keel
+    chart: keel-1.0.3
+    heritage: Helm
+    release: my-keel
+  name: my-keel
+  namespace: keel
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: keel
+      release: my-keel
+  template:
+    metadata:
+      labels:
+        app: keel
+        release: my-keel
+    spec:
+      containers:
+      - command:
+        - /bin/keel
+        env:
+        - name: NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: POLL
+          value: 'true'
+        - name: POLL_DEFAULTSCHEDULE
+          value: '@every 1m'
+        - name: NOTIFICATION_LEVEL
+          value: info
+        envFrom:
+        - secretRef:
+            name: my-keel
+        image: keelhq/keel@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 9300
+          initialDelaySeconds: 30
+          timeoutSeconds: 10
+        name: keel
+        ports:
+        - containerPort: 9300
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 9300
+          initialDelaySeconds: 30
+          timeoutSeconds: 10
+        resources:
+          limits:
+            cpu: 100m
+            memory: 128Mi
+          requests:
+            cpu: 50m
+            memory: 64Mi
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 1000
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: secret-volume
+          mountPath: /etc/secrets
+          readOnly: true
+      serviceAccountName: keel
+      automountServiceAccountToken: false
+      securityContext:
+        runAsUser: 1000
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      volumes:
+      - name: secret-volume
+        secret:
+          secretName: my-keel
