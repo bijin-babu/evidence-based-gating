@@ -1,0 +1,20 @@
+{
+  "case": 7,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/goauthentik_authentik.yaml",
+  "configuration_index": 8,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-authentik-worker"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 85.9,
+  "initial_failed": 17,
+  "final_failed": 3
+}

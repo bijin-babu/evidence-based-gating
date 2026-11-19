@@ -1,0 +1,20 @@
+{
+  "case": 36,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/elastic_kibana.yaml",
+  "configuration_index": 1,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-kibana-kibana"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 86.9,
+  "initial_failed": 11,
+  "final_failed": 3
+}

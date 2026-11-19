@@ -1,0 +1,20 @@
+{
+  "case": 17,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+  "configuration_index": 61,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-sentry-sentry-redis-replicas"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 66.9,
+  "initial_failed": 15,
+  "final_failed": 3
+}

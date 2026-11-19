@@ -1,0 +1,66 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-delete-policy: before-hook-creation
+    helm.sh/hook-weight: '-5'
+    seccomp.security.alpha.kubernetes.io/pod: runtime/default
+  labels:
+    app.kubernetes.io/instance: my-datahub
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: datahub
+    app.kubernetes.io/version: 0.14.0.2
+    helm.sh/chart: datahub-0.4.25
+  name: my-datahub-mysql-setup-job
+  namespace: my-namespace
+spec:
+  template:
+    metadata:
+      annotations:
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: MYSQL_USERNAME
+          value: root
+        - name: MYSQL_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: mysql-root-password
+              name: mysql-secrets
+        - name: MYSQL_HOST
+          value: prerequisites-mysql
+        - name: MYSQL_PORT
+          value: '3306'
+        image: docker.io/acryldata/datahub-mysql-setup@sha256:<digest>
+        imagePullPolicy: Always
+        name: mysql-setup-job
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 300m
+            memory: 256Mi
+        securityContext:
+          runAsUser: 10000
+          runAsNonRoot: true
+          readOnlyRootFilesystem: true
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - name: mysql-secret-volume
+          mountPath: /etc/mysql-secret
+          readOnly: true
+      restartPolicy: Never
+      securityContext:
+        fsGroup: 1000
+        runAsUser: 10000
+      volumes:
+      - name: mysql-secret-volume
+        secret:
+          secretName: mysql-secrets

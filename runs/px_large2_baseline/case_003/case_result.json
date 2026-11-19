@@ -1,0 +1,20 @@
+{
+  "case": 3,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/opsmx_spinnaker.yaml",
+  "configuration_index": 26,
+  "resource": {
+    "kind": "Job",
+    "name": "my-spinnaker-spinnaker-cleanup-using-hal"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 52.6,
+  "initial_failed": 18,
+  "final_failed": 3
+}

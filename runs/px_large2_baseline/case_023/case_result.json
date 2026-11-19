@@ -1,0 +1,20 @@
+{
+  "case": 23,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/airbyte_airbyte.yaml",
+  "configuration_index": 36,
+  "resource": {
+    "kind": "Pod",
+    "name": "airbyte-minio-create-bucket"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 81.7,
+  "initial_failed": 14,
+  "final_failed": 2
+}

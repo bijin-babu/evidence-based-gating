@@ -1,0 +1,20 @@
+{
+  "case": 1,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/beryju-org_guacamole.yaml",
+  "configuration_index": 5,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-guacamole-guacd"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 20.6,
+  "initial_failed": 17,
+  "final_failed": 3
+}

@@ -1,0 +1,110 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  annotations:
+    linkerd.io/created-by: linkerd/helm v1.3.0
+  labels:
+    k8s-app: linkerd-cni
+    linkerd.io/cni-resource: 'true'
+  name: linkerd-cni
+  namespace: linkerd
+spec:
+  selector:
+    matchLabels:
+      k8s-app: linkerd-cni
+  template:
+    metadata:
+      annotations:
+        linkerd.io/created-by: linkerd/helm v1.3.0
+        linkerd.io/inject: disabled
+      labels:
+        k8s-app: linkerd-cni
+        linkerd.io/cni-resource: 'true'
+    spec:
+      containers:
+      - env:
+        - name: DEST_CNI_NET_DIR
+          valueFrom:
+            configMapKeyRef:
+              key: dest_cni_net_dir
+              name: linkerd-cni-config
+        - name: DEST_CNI_BIN_DIR
+          valueFrom:
+            configMapKeyRef:
+              key: dest_cni_bin_dir
+              name: linkerd-cni-config
+        - name: CNI_NETWORK_CONFIG
+          valueFrom:
+            configMapKeyRef:
+              key: cni_network_config
+              name: linkerd-cni-config
+        - name: SLEEP
+          value: 'true'
+        image: cr.l5d.io/linkerd/cni-plugin@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        lifecycle:
+          preStop:
+            exec:
+              command:
+              - /bin/sh
+              - -c
+              - kill -15 1; sleep 15s
+        name: install-cni
+        resources:
+          requests:
+            memory: 64Mi
+            cpu: 100m
+          limits:
+            memory: 128Mi
+            cpu: 200m
+        securityContext:
+          privileged: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 1000
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - mountPath: /host/opt/cni/bin
+          name: cni-bin-dir
+        - mountPath: /host/etc/cni/net.d
+          name: cni-net-dir
+        - mountPath: /tmp
+          name: linkerd-tmp-dir
+        livenessProbe:
+          exec:
+            command:
+            - /bin/sh
+            - -c
+            - 'true'
+        readinessProbe:
+          exec:
+            command:
+            - /bin/sh
+            - -c
+            - 'true'
+      nodeSelector:
+        kubernetes.io/os: linux
+      securityContext:
+        runAsUser: 1000
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: linkerd-cni
+      tolerations:
+      - operator: Exists
+      automountServiceAccountToken: false
+      volumes:
+      - hostPath:
+          path: /opt/cni/bin
+        name: cni-bin-dir
+      - hostPath:
+          path: /etc/cni/net.d
+        name: cni-net-dir
+      - emptyDir: {}
+        name: linkerd-tmp-dir
+  updateStrategy:
+    rollingUpdate:
+      maxUnavailable: 1
+    type: RollingUpdate

@@ -1,0 +1,20 @@
+{
+  "case": 28,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/okteto_okteto.yaml",
+  "configuration_index": 51,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-okteto-okteto-nginx-controller"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 94.0,
+  "initial_failed": 11,
+  "final_failed": 2
+}

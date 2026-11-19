@@ -1,0 +1,107 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: kibana
+    heritage: Helm
+    release: my-kibana
+  name: my-kibana-kibana
+  namespace: kibana-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: kibana
+      release: my-kibana
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      annotations:
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app: kibana
+        release: my-kibana
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        fsGroup: 1000
+      containers:
+      - env:
+        - name: ELASTICSEARCH_HOSTS
+          value: https://elasticsearch-master:9200
+        - name: ELASTICSEARCH_SSL_CERTIFICATEAUTHORITIES
+          value: /usr/share/kibana/config/certs/ca.crt
+        - name: SERVER_HOST
+          value: 0.0.0.0
+        - name: NODE_OPTIONS
+          value: --max-old-space-size=1800
+        - name: ELASTICSEARCH_SERVICEACCOUNTTOKEN
+          value: /usr/share/kibana/config/tokens/es-token
+        envFrom:
+        - secretRef:
+            name: my-kibana-kibana-es-token
+        image: docker.elastic.co/kibana/kibana@sha256:abcdef1234567890
+        imagePullPolicy: Always
+        name: kibana
+        ports:
+        - containerPort: 5601
+        readinessProbe:
+          exec:
+            command:
+            - bash
+            - -c
+            - "#!/usr/bin/env bash -e\n\n# Disable nss cache to avoid filling dentry\
+              \ cache when calling curl\n# This is required with Kibana Docker using\
+              \ nss < 3.52\nexport NSS_SDB_USE_CACHE=no\n\nhttp () {\n    local path=\"\
+              ${1}\"\n    set -- -XGET -s --fail -L\n\n    if [ -n \"${ELASTICSEARCH_USERNAME}\"\
+              \ ] && [ -n \"${ELASTICSEARCH_PASSWORD}\" ]; then\n      set -- \"$@\"\
+              \ -u \"${ELASTICSEARCH_USERNAME}:${ELASTICSEARCH_PASSWORD}\"\n    fi\n\
+              \n    STATUS=$(curl --output /dev/null --write-out \"%{http_code}\"\
+              \ -k \"$@\" \"http://localhost:5601${path}\")\n    if [[ \"${STATUS}\"\
+              \ -eq 200 ]]; then\n      exit 0\n    fi\n\n    echo \"Error: Got HTTP\
+              \ code ${STATUS} but expected a 200\"\n    exit 1\n}\n\nhttp \"/app/kibana\"\
+              \n"
+          failureThreshold: 3
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 3
+          timeoutSeconds: 5
+        livenessProbe:
+          exec:
+            command:
+            - bash
+            - -c
+            - '#!/usr/bin/env bash -e
+
+              curl -s --fail -L http://localhost:5601/app/kibana
+
+              '
+        resources:
+          limits:
+            cpu: 1000m
+            memory: 2Gi
+          requests:
+            cpu: 1000m
+            memory: 2Gi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 1000
+        volumeMounts:
+        - mountPath: /usr/share/kibana/config/certs
+          name: elasticsearch-certs
+          readOnly: true
+        - mountPath: /usr/share/kibana/config/tokens
+          name: kibana-tokens
+          readOnly: true
+      volumes:
+      - emptyDir: {}
+        name: kibana-tokens
+      - name: elasticsearch-certs
+        secret:
+          secretName: elasticsearch-master-certs

@@ -1,0 +1,20 @@
+{
+  "case": 39,
+  "condition": "baseline",
+  "dataset_file": "fetch_artifacthub/assets/utkuozdemir_jellyfin.yaml",
+  "configuration_index": 5,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-jellyfin"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 82.8,
+  "initial_failed": 17,
+  "final_failed": 4
+}
