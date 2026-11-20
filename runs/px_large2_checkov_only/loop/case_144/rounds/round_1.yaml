@@ -1,0 +1,67 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+    helm.sh/hook-weight: '10'
+    seccomp.security.alpha.kubernetes.io/pod: runtime/default
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-3.3.8
+    component: image-puller
+    heritage: Helm
+    hub.jupyter.org/deletable: 'true'
+    release: my-jupyterhub
+  name: hook-image-awaiter
+  namespace: my-namespace
+spec:
+  template:
+    metadata:
+      labels:
+        app: jupyterhub
+        component: image-puller
+        release: my-jupyterhub
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - command:
+        - /image-awaiter
+        - -ca-path=/var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+        - -auth-token-path=/var/run/secrets/kubernetes.io/serviceaccount/token
+        - -api-server-address=https://kubernetes.default.svc:$(KUBERNETES_SERVICE_PORT)
+        - -namespace=default
+        - -daemonset=hook-image-puller
+        - -pod-scheduling-wait-duration=10
+        image: quay.io/jupyterhub/k8s-image-awaiter@sha256:<digest>
+        name: hook-image-awaiter
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          runAsGroup: 65534
+          runAsUser: 65534
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 200m
+            memory: 256Mi
+      restartPolicy: Never
+      serviceAccountName: hook-image-awaiter
+      tolerations:
+      - effect: NoSchedule
+        key: hub.jupyter.org/dedicated
+        operator: Equal
+        value: core
+      - effect: NoSchedule
+        key: hub.jupyter.org_dedicated
+        operator: Equal
+        value: core

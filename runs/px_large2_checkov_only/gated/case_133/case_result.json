@@ -1,0 +1,35 @@
+{
+  "case": 133,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/argo_argo-cd.yaml",
+  "configuration_index": 3,
+  "resource": {
+    "kind": "ServiceAccount",
+    "name": "my-argo-cd-argocd-repo-server"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_clean",
+  "iterations": 1,
+  "llm_calls": 1,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 1
+  },
+  "findings_end": {
+    "checkov": 0
+  },
+  "no_scanner_worse": true,
+  "seconds": 73.7,
+  "llm_seconds": [
+    8.0
+  ],
+  "llm_seconds_total": 8.0,
+  "folder": "gated"
+}

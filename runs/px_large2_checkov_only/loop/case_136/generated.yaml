@@ -1,0 +1,101 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-weight: '0'
+  labels:
+    app.kubernetes.io/instance: my-airbyte
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: airbyte-bootloader
+    app.kubernetes.io/version: 0.64.4
+    helm.sh/chart: airbyte-bootloader-0.594.0
+  name: my-airbyte-airbyte-bootloader
+  namespace: my-namespace
+spec:
+  automountServiceAccountToken: false
+  containers:
+  - env:
+    - name: AIRBYTE_VERSION
+      valueFrom:
+        configMapKeyRef:
+          key: AIRBYTE_VERSION
+          name: my-airbyte-airbyte-env
+    - name: RUN_DATABASE_MIGRATION_ON_STARTUP
+      valueFrom:
+        configMapKeyRef:
+          key: RUN_DATABASE_MIGRATION_ON_STARTUP
+          name: my-airbyte-airbyte-env
+    - name: DATABASE_HOST
+      valueFrom:
+        configMapKeyRef:
+          key: DATABASE_HOST
+          name: my-airbyte-airbyte-env
+    - name: DATABASE_PORT
+      valueFrom:
+        configMapKeyRef:
+          key: DATABASE_PORT
+          name: my-airbyte-airbyte-env
+    - name: DATABASE_DB
+      valueFrom:
+        configMapKeyRef:
+          key: DATABASE_DB
+          name: my-airbyte-airbyte-env
+    - name: DATABASE_URL
+      valueFrom:
+        configMapKeyRef:
+          key: DATABASE_URL
+          name: my-airbyte-airbyte-env
+    envFrom: []
+    volumeMounts:
+    - mountPath: /etc/database-secrets
+      name: database-secret-volume
+      readOnly: true
+    - mountPath: /etc/airbyte-secrets
+      name: airbyte-secret-volume
+      readOnly: true
+    image: airbyte/bootloader@sha256:<IMAGE_DIGEST>
+    imagePullPolicy: Always
+    livenessProbe:
+      httpGet:
+        path: /health
+        port: 8080
+      initialDelaySeconds: 30
+      periodSeconds: 10
+    name: airbyte-bootloader-container
+    readinessProbe:
+      httpGet:
+        path: /ready
+        port: 8080
+      initialDelaySeconds: 30
+      periodSeconds: 10
+    resources:
+      limits:
+        cpu: 500m
+        memory: 512Mi
+      requests:
+        cpu: 250m
+        memory: 256Mi
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsGroup: 10000
+      runAsNonRoot: true
+      runAsUser: 10000
+      seccompProfile:
+        type: RuntimeDefault
+  restartPolicy: Never
+  securityContext:
+    fsGroup: 10000
+    runAsUser: 10000
+  serviceAccountName: airbyte-admin
+  volumes:
+  - name: database-secret-volume
+    secret:
+      secretName: my-airbyte-airbyte-secrets
+  - name: airbyte-secret-volume
+    secret:
+      secretName: my-airbyte-airbyte-secrets

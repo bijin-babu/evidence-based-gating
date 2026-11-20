@@ -1,0 +1,36 @@
+{
+  "case": 144,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/jupyterhub_jupyterhub.yaml",
+  "configuration_index": 27,
+  "resource": {
+    "kind": "Job",
+    "name": "hook-image-awaiter"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 2,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 14
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 159.8,
+  "llm_seconds": [
+    15.5,
+    15.6
+  ],
+  "llm_seconds_total": 31.1,
+  "folder": "loop"
+}

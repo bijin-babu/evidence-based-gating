@@ -1,0 +1,68 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    helm.sh/hook: test
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+    helm.sh/hook-weight: '20'
+    seccomp.security.alpha.kubernetes.io/pod: runtime/default
+  labels:
+    app.kubernetes.io/instance: my-vpa
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: vpa
+    app.kubernetes.io/version: 1.0.0
+    helm.sh/chart: vpa-4.5.0
+  name: my-vpa-test-create-vpa
+  namespace: my-namespace
+spec:
+  containers:
+  - args:
+    - -c
+    - "#!/bin/bash\nset -ex\ncat <<EOF | kubectl -n default apply -f -\napiVersion:\
+      \ autoscaling.k8s.io/v1\nkind: VerticalPodAutoscaler\nmetadata:\n  name: test-vpa\n\
+      spec:\n  targetRef:\n    apiVersion: \"apps/v1\"\n    kind: Deployment\n   \
+      \ name: my-app\n  updatePolicy:\n    updateMode: \"Off\"\nEOF\nkubectl -n default\
+      \ describe vpa test-vpa\nkubectl -n default delete vpa test-vpa\n"
+    command:
+    - bash
+    image: bitnami/kubectl:1.31@sha256:<IMAGE_DIGEST>
+    imagePullPolicy: Always
+    name: test
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      runAsUser: 10324
+      seccompProfile:
+        type: RuntimeDefault
+    resources:
+      requests:
+        cpu: 100m
+        memory: 128Mi
+      limits:
+        cpu: 200m
+        memory: 256Mi
+    livenessProbe:
+      exec:
+        command:
+        - cat
+        - /tmp/healthy
+      initialDelaySeconds: 5
+      periodSeconds: 5
+    readinessProbe:
+      exec:
+        command:
+        - cat
+        - /tmp/ready
+      initialDelaySeconds: 5
+      periodSeconds: 5
+  restartPolicy: Never
+  serviceAccountName: my-vpa-test
+  automountServiceAccountToken: false
+  securityContext:
+    runAsUser: 1000
+    runAsGroup: 3000
+    fsGroup: 2000

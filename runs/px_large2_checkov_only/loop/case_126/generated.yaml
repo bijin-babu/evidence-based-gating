@@ -1,0 +1,59 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  labels:
+    app.kubernetes.io/component: cleanup
+    app.kubernetes.io/instance: my-kyverno
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: my-kyverno
+    app.kubernetes.io/version: 3.2.6
+    helm.sh/chart: kyverno-3.2.6
+  name: kyverno-cleanup-ephemeral-reports
+  namespace: kyverno
+spec:
+  concurrencyPolicy: Forbid
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      backoffLimit: 3
+      template:
+        metadata:
+          annotations:
+            seccomp.security.alpha.kubernetes.io/pod: runtime/default
+        spec:
+          automountServiceAccountToken: false
+          securityContext:
+            runAsUser: 10001
+          containers:
+          - command:
+            - /bin/bash
+            - -c
+            - "set -euo pipefail\nCOUNT=$(kubectl get ephemeralreports.reports.kyverno.io\
+              \ -A | wc -l)\nif [ \"$COUNT\" -gt 10000 ]; then\n  echo \"too many\
+              \ ephemeralreports found ($COUNT), cleaning up...\"\n  kubectl delete\
+              \ ephemeralreports.reports.kyverno.io -A --all\nelse\n  echo \"($COUNT)\
+              \ reports found, no clean up needed\"\nfi\n"
+            image: bitnami/kubectl@sha256:<digest>
+            imagePullPolicy: Always
+            name: cleanup
+            securityContext:
+              allowPrivilegeEscalation: false
+              capabilities:
+                drop:
+                - ALL
+              privileged: false
+              readOnlyRootFilesystem: true
+              runAsNonRoot: true
+              seccompProfile:
+                type: RuntimeDefault
+            resources:
+              requests:
+                cpu: 100m
+                memory: 128Mi
+              limits:
+                cpu: 500m
+                memory: 256Mi
+          restartPolicy: OnFailure
+          serviceAccountName: kyverno-cleanup-jobs
+  schedule: '*/10 * * * *'
+  successfulJobsHistoryLimit: 1

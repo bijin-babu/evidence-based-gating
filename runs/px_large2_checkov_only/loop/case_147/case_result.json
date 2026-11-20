@@ -1,0 +1,36 @@
+{
+  "case": 147,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/apache-solr_solr-operator.yaml",
+  "configuration_index": 25,
+  "resource": {
+    "kind": "Job",
+    "name": "my-solr-operator-zookeeper-operator-pre-delete"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 2,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 18
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 155.2,
+  "llm_seconds": [
+    13.3,
+    13.5
+  ],
+  "llm_seconds_total": 26.8,
+  "folder": "loop"
+}

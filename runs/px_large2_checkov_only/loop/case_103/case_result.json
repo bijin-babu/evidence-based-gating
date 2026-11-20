@@ -1,0 +1,37 @@
+{
+  "case": 103,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/nats_nats.yaml",
+  "configuration_index": 7,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-nats-test-request-reply"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 20
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 245.3,
+  "llm_seconds": [
+    17.9,
+    16.8,
+    18.8
+  ],
+  "llm_seconds_total": 53.5,
+  "folder": "loop"
+}

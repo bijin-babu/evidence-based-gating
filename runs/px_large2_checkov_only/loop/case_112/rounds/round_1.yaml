@@ -1,0 +1,101 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: hub
+    app.kubernetes.io/instance: my-artifact-hub
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: artifact-hub
+    app.kubernetes.io/version: 1.19.0
+    helm.sh/chart: artifact-hub-1.19.0
+  name: hub
+  namespace: my-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: hub
+      app.kubernetes.io/instance: my-artifact-hub
+      app.kubernetes.io/name: artifact-hub
+  template:
+    metadata:
+      annotations:
+        prometheus.io/path: /metrics
+        prometheus.io/port: '8001'
+        prometheus.io/scrape: 'true'
+        seccomp.security.alpha.kubernetes.io/pod: docker/default
+      labels:
+        app.kubernetes.io/component: hub
+        app.kubernetes.io/instance: my-artifact-hub
+        app.kubernetes.io/name: artifact-hub
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - image: artifacthub/hub@sha256:<digest>
+        imagePullPolicy: Always
+        name: hub
+        ports:
+        - containerPort: 8000
+          name: http
+          protocol: TCP
+        volumeMounts:
+        - mountPath: /home/hub/.cfg
+          name: hub-config
+          readOnly: true
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 1000
+          capabilities:
+            drop:
+            - ALL
+        resources:
+          requests:
+            memory: 256Mi
+            cpu: 500m
+          limits:
+            memory: 512Mi
+            cpu: '1'
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8000
+          initialDelaySeconds: 3
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8000
+          initialDelaySeconds: 3
+          periodSeconds: 10
+      initContainers:
+      - command:
+        - sh
+        - -c
+        - until pg_isready; do echo waiting for database; sleep 2; done;
+        env:
+        - name: PGHOST
+          value: my-artifact-hub-postgresql.default
+        - name: PGPORT
+          value: '5432'
+        - name: PGUSER
+          value: postgres
+        image: docker.io/artifacthub/postgres:13.4
+        imagePullPolicy: IfNotPresent
+        name: check-db-ready
+      - command:
+        - kubectl
+        - wait
+        - --namespace=default
+        - --for=condition=complete
+        - job/db-migrator-install
+        - --timeout=60s
+        image: bitnami/kubectl:1.31
+        imagePullPolicy: IfNotPresent
+        name: check-db-migrator-run
+      serviceAccountName: hub
+      volumes:
+      - name: hub-config
+        secret:
+          secretName: hub-config

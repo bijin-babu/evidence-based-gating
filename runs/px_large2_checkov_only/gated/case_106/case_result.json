@@ -1,0 +1,36 @@
+{
+  "case": 106,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/fission-charts_fission-all.yaml",
+  "configuration_index": 61,
+  "resource": {
+    "kind": "Deployment",
+    "name": "router"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 2,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 13
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 177.0,
+  "llm_seconds": [
+    24.5,
+    23.8
+  ],
+  "llm_seconds_total": 48.3,
+  "folder": "gated"
+}

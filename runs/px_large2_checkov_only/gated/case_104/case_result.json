@@ -1,0 +1,37 @@
+{
+  "case": 104,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/hpe-storage_hpe-csi-driver.yaml",
+  "configuration_index": 32,
+  "resource": {
+    "kind": "Deployment",
+    "name": "primera3par-csp"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 16
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 236.1,
+  "llm_seconds": [
+    15.2,
+    14.0,
+    15.2
+  ],
+  "llm_seconds_total": 44.4,
+  "folder": "gated"
+}

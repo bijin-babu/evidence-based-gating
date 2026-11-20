@@ -1,0 +1,37 @@
+{
+  "case": 110,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/dagster_dagster.yaml",
+  "configuration_index": 21,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-dagster-daemon"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 19
+  },
+  "findings_end": {
+    "checkov": 3
+  },
+  "no_scanner_worse": true,
+  "seconds": 269.8,
+  "llm_seconds": [
+    24.8,
+    26.0,
+    27.0
+  ],
+  "llm_seconds_total": 77.8,
+  "folder": "gated"
+}
