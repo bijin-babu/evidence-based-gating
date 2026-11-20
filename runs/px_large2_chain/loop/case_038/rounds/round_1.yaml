@@ -1,0 +1,98 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    container.apparmor.security.beta.kubernetes.io/keel: runtime/default
+  labels:
+    app: keel
+    chart: keel-1.0.3
+    heritage: Helm
+    release: my-keel
+    app.kubernetes.io/name: keel
+    app.kubernetes.io/instance: my-keel
+    app.kubernetes.io/version: 1.0.3
+    app.kubernetes.io/managed-by: Helm
+  name: my-keel
+  namespace: non-default-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: keel
+      release: my-keel
+  template:
+    metadata:
+      annotations:
+        container.apparmor.security.beta.kubernetes.io/keel: runtime/default
+      labels:
+        app: keel
+        release: my-keel
+        app.kubernetes.io/name: keel
+        app.kubernetes.io/instance: my-keel
+        app.kubernetes.io/version: 1.0.3
+        app.kubernetes.io/managed-by: Helm
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - command:
+        - /bin/keel
+        env:
+        - name: NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: POLL
+          value: 'true'
+        - name: POLL_DEFAULTSCHEDULE
+          value: '@every 1m'
+        - name: NOTIFICATION_LEVEL
+          value: info
+        envFrom:
+        - secretRef:
+            name: my-keel
+        - configMapRef:
+            name: my-keel-config
+        image: keelhq/keel@sha256:your_image_digest_here
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 9300
+          initialDelaySeconds: 30
+          timeoutSeconds: 10
+        name: keel
+        ports:
+        - containerPort: 9300
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 9300
+          initialDelaySeconds: 30
+          timeoutSeconds: 10
+        resources:
+          limits:
+            cpu: 100m
+            memory: 128Mi
+          requests:
+            cpu: 50m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        volumeMounts:
+        - mountPath: /etc/secret-volume
+          name: secret-volume
+          readOnly: true
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10000
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: keel
+      volumes:
+      - name: secret-volume
+        secret:
+          secretName: my-keel

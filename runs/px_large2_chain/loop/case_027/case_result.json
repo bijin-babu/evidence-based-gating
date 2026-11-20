@@ -1,0 +1,49 @@
+{
+  "case": 27,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/linkerd2_linkerd2-cni.yaml",
+  "configuration_index": 4,
+  "resource": {
+    "kind": "DaemonSet",
+    "name": "linkerd-cni"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 16,
+    "kics": 19,
+    "kubescape": 23
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 6,
+    "kubescape": 9
+  },
+  "no_scanner_worse": true,
+  "seconds": 764.8,
+  "llm_seconds": [
+    19.8,
+    15.9,
+    17.6,
+    22.2,
+    18.9,
+    17.9,
+    24.3,
+    17.6,
+    17.5
+  ],
+  "llm_seconds_total": 171.7,
+  "folder": "loop"
+}

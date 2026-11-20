@@ -1,0 +1,44 @@
+{
+  "case": 42,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+  "configuration_index": 9,
+  "resource": {
+    "kind": "ServiceAccount",
+    "name": "my-sentry-rabbitmq"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 4,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 1,
+    "kics": 2,
+    "kubescape": 0
+  },
+  "findings_end": {
+    "checkov": 0,
+    "kics": 1,
+    "kubescape": 0
+  },
+  "no_scanner_worse": true,
+  "seconds": 310.6,
+  "llm_seconds": [
+    7.8,
+    5.3,
+    4.8,
+    5.0
+  ],
+  "llm_seconds_total": 22.9,
+  "folder": "loop"
+}

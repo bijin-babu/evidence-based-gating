@@ -1,0 +1,49 @@
+{
+  "case": 21,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+  "configuration_index": 72,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-sentry-ingest-consumer-transactions"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 18,
+    "kics": 21,
+    "kubescape": 23
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 5,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 866.5,
+  "llm_seconds": [
+    23.3,
+    19.6,
+    21.7,
+    24.7,
+    20.6,
+    19.8,
+    26.0,
+    98.1,
+    18.7
+  ],
+  "llm_seconds_total": 272.5,
+  "folder": "loop"
+}

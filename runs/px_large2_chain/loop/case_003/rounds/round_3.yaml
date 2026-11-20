@@ -1,0 +1,92 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  annotations:
+    helm.sh/hook: pre-delete
+    helm.sh/hook-delete-policy: before-hook-creation
+  labels:
+    app: my-spinnaker-spinnaker
+    app.kubernetes.io/component: halyard
+    app.kubernetes.io/instance: my-spinnaker
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: my-spinnaker-spinnaker
+    app.kubernetes.io/version: 2.2.7
+    chart: spinnaker-2.2.7
+    component: halyard
+    heritage: Helm
+    release: my-spinnaker
+  name: my-spinnaker-spinnaker-cleanup-using-hal
+  namespace: my-namespace
+spec:
+  template:
+    metadata:
+      annotations:
+        container.apparmor.security.beta.kubernetes.io/halyard-install: runtime/default
+      labels:
+        app: my-spinnaker-spinnaker
+        app.kubernetes.io/component: halyard
+        app.kubernetes.io/instance: my-spinnaker
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: my-spinnaker-spinnaker
+        app.kubernetes.io/version: 2.2.7
+        chart: spinnaker-2.2.7
+        component: halyard
+        heritage: Helm
+        release: my-spinnaker
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - command:
+        - bash
+        - -xe
+        - /opt/halyard/scripts/clean.sh
+        image: us-docker.pkg.dev/spinnaker-community/docker/halyard@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        livenessProbe:
+          exec:
+            command:
+            - cat
+            - /tmp/healthy
+          initialDelaySeconds: 15
+          periodSeconds: 20
+        name: halyard-install
+        readinessProbe:
+          exec:
+            command:
+            - cat
+            - /tmp/healthy
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        resources:
+          limits:
+            cpu: 200m
+            memory: 256Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 65532
+          seLinuxOptions:
+            level: s0
+        volumeMounts:
+        - mountPath: /opt/halyard/scripts
+          name: halyard-config
+      restartPolicy: OnFailure
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        seLinuxOptions:
+          level: s0
+        seccompProfile:
+          type: RuntimeDefault
+      volumes:
+      - configMap:
+          name: my-spinnaker-spinnaker-halyard-config
+        name: halyard-config
+status: {}

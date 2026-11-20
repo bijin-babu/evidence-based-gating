@@ -1,0 +1,79 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/instance: my-kubernetes-replicator
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: kubernetes-replicator
+    app.kubernetes.io/version: v2.10.2
+    helm.sh/chart: kubernetes-replicator-2.10.2
+  name: my-kubernetes-replicator
+  namespace: my-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-kubernetes-replicator
+      app.kubernetes.io/name: kubernetes-replicator
+  template:
+    metadata:
+      annotations:
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app.kubernetes.io/instance: my-kubernetes-replicator
+        app.kubernetes.io/name: kubernetes-replicator
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - -replicate-secrets=true
+        - -replicate-configmaps=true
+        - -replicate-roles=true
+        - -replicate-role-bindings=true
+        - -replicate-service-accounts=true
+        image: quay.io/mittwald/kubernetes-replicator@sha256:<image-digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: health
+          initialDelaySeconds: 60
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: kubernetes-replicator
+        ports:
+        - containerPort: 9102
+          name: health
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /readyz
+            port: health
+          initialDelaySeconds: 60
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 65532
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 65532
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: my-kubernetes-replicator

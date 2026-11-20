@@ -1,0 +1,11 @@
+apiVersion: v1
+kind: ServiceAccount
+automountServiceAccountToken: true
+metadata:
+  name: my-airflow-worker
+  labels:
+    tier: airflow
+    component: worker
+    release: my-airflow
+    chart: airflow-1.15.0
+    heritage: Helm

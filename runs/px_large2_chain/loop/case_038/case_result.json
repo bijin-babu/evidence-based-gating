@@ -1,0 +1,49 @@
+{
+  "case": 38,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/keel_keel.yaml",
+  "configuration_index": 4,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-keel"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 14,
+    "kics": 16,
+    "kubescape": 16
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 3,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 721.8,
+  "llm_seconds": [
+    13.8,
+    11.8,
+    13.8,
+    17.7,
+    13.2,
+    13.5,
+    18.2,
+    13.3,
+    13.9
+  ],
+  "llm_seconds_total": 129.2,
+  "folder": "loop"
+}

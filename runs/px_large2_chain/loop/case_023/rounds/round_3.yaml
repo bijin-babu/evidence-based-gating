@@ -1,0 +1,110 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    helm.sh/hook: post-install, post-upgrade
+    helm.sh/hook-delete-policy: hook-succeeded, before-hook-creation
+  labels:
+    app: airbyte-minio-create-bucket
+    app.kubernetes.io/component: minio
+    app.kubernetes.io/instance: airbyte
+    app.kubernetes.io/managed-by: helm
+    app.kubernetes.io/name: airbyte-minio-create-bucket
+    app.kubernetes.io/part-of: airbyte
+    app.kubernetes.io/version: 1.0.0
+    environment: production
+    version: 1.0.0
+  name: airbyte-minio-create-bucket
+  namespace: non-default
+spec:
+  automountServiceAccountToken: false
+  containers:
+  - command:
+    - /bin/sh
+    - -c
+    - until (/usr/bin/mc config host add myminio $MINIO_ACCESS_KEY $MINIO_SECRET_KEY);
+      do echo '...waiting...' && sleep 1; done; /usr/bin/mc mb --ignore-existing myminio/state-storage;
+      /usr/bin/mc policy set public myminio/state-storage; /usr/bin/mc mb --ignore-existing
+      myminio/airbyte-dev-logs; /usr/bin/mc policy set public myminio/airbyte-dev-logs;
+    env:
+    - name: MINIO_ENDPOINT
+      valueFrom:
+        configMapKeyRef:
+          key: MINIO_ENDPOINT
+          name: my-airbyte-airbyte-env
+    image: airbyte/mc:1.0.0@sha256:abc123def456
+    imagePullPolicy: Always
+    livenessProbe:
+      exec:
+        command:
+        - /bin/sh
+        - -c
+        - /usr/bin/mc alias list myminio
+      initialDelaySeconds: 5
+      periodSeconds: 10
+    name: minio-mc
+    readinessProbe:
+      exec:
+        command:
+        - /bin/sh
+        - -c
+        - /usr/bin/mc alias list myminio
+      initialDelaySeconds: 5
+      periodSeconds: 10
+    resources:
+      limits:
+        cpu: 200m
+        memory: 256Mi
+      requests:
+        cpu: 100m
+        memory: 128Mi
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsGroup: 10000
+      runAsNonRoot: true
+      runAsUser: 10000
+      seLinuxOptions:
+        level: sandbox
+      seccompProfile:
+        type: RuntimeDefault
+    volumeMounts:
+    - mountPath: /etc/minio-secrets
+      name: minio-secrets
+      readOnly: true
+    - mountPath: /etc/minio-access-key
+      name: minio-access-key
+      readOnly: true
+    - mountPath: /etc/minio-secret-key
+      name: minio-secret-key
+      readOnly: true
+  restartPolicy: OnFailure
+  securityContext:
+    fsGroup: 10000
+    runAsGroup: 10000
+    runAsNonRoot: true
+    runAsUser: 10000
+    seLinuxOptions:
+      level: sandbox
+    seccompProfile:
+      type: RuntimeDefault
+  serviceAccountName: default
+  volumes:
+  - name: minio-secrets
+    secret:
+      secretName: my-airbyte-airbyte-secrets
+  - name: minio-access-key
+    secret:
+      items:
+      - key: MINIO_ACCESS_KEY_ID
+        path: access-key
+      secretName: my-airbyte-airbyte-secrets
+  - name: minio-secret-key
+    secret:
+      items:
+      - key: MINIO_SECRET_ACCESS_KEY
+        path: secret-key
+      secretName: my-airbyte-airbyte-secrets

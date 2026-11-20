@@ -1,0 +1,49 @@
+{
+  "case": 23,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/airbyte_airbyte.yaml",
+  "configuration_index": 36,
+  "resource": {
+    "kind": "Pod",
+    "name": "airbyte-minio-create-bucket"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 14,
+    "kics": 17,
+    "kubescape": 22
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 6
+  },
+  "no_scanner_worse": true,
+  "seconds": 734.9,
+  "llm_seconds": [
+    16.8,
+    11.5,
+    13.4,
+    15.9,
+    15.0,
+    16.3,
+    19.9,
+    16.3,
+    16.7
+  ],
+  "llm_seconds_total": 141.8,
+  "folder": "loop"
+}

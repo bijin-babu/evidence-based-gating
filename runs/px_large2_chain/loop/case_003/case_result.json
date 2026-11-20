@@ -1,0 +1,49 @@
+{
+  "case": 3,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/opsmx_spinnaker.yaml",
+  "configuration_index": 26,
+  "resource": {
+    "kind": "Job",
+    "name": "my-spinnaker-spinnaker-cleanup-using-hal"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 18,
+    "kics": 19,
+    "kubescape": 23
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 3,
+    "kubescape": 6
+  },
+  "no_scanner_worse": true,
+  "seconds": 724.2,
+  "llm_seconds": [
+    14.7,
+    10.7,
+    15.2,
+    19.2,
+    13.2,
+    13.1,
+    17.5,
+    14.1,
+    14.3
+  ],
+  "llm_seconds_total": 132.0,
+  "folder": "loop"
+}

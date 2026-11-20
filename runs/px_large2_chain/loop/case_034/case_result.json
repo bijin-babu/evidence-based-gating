@@ -1,0 +1,49 @@
+{
+  "case": 34,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/node-feature-discovery_node-feature-discovery.yaml",
+  "configuration_index": 11,
+  "resource": {
+    "kind": "DaemonSet",
+    "name": "my-node-feature-discovery-worker"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 8,
+    "kics": 13,
+    "kubescape": 16
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 6,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 794.2,
+  "llm_seconds": [
+    23.4,
+    20.3,
+    20.8,
+    26.9,
+    22.2,
+    20.7,
+    25.1,
+    20.4,
+    20.8
+  ],
+  "llm_seconds_total": 200.6,
+  "folder": "loop"
+}

@@ -1,0 +1,92 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/instance: my-jellyfin
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: jellyfin
+    app.kubernetes.io/version: 10.7.7
+    helm.sh/chart: jellyfin-2.0.0
+  name: my-jellyfin
+  namespace: my-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-jellyfin
+      app.kubernetes.io/name: jellyfin
+  strategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        checksum/configmap: 4e0472b90d851b5b421634039cdb635e77f5860be6a395d331aa154c937a7c47
+        checksum/secret: b0c19c83b2f509fa85ac51398a9bfdaeb4d1f391591c75523f86c364e2918502
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app.kubernetes.io/instance: my-jellyfin
+        app.kubernetes.io/name: jellyfin
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - envFrom:
+        - configMapRef:
+            name: my-jellyfin
+        image: docker.io/linuxserver/jellyfin@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            port: http
+        name: jellyfin
+        ports:
+        - containerPort: 8096
+          name: http
+          protocol: TCP
+        readinessProbe:
+          httpGet:
+            port: http
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            add: []
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+        volumeMounts:
+        - mountPath: /config
+          name: config
+        - mountPath: /data
+          name: data
+        - mountPath: /etc/secrets
+          name: jellyfin-secrets
+          readOnly: true
+      dnsPolicy: ClusterFirst
+      hostNetwork: false
+      securityContext:
+        runAsUser: 10000
+        seLinuxOptions:
+          level: s0
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: my-jellyfin
+      volumes:
+      - name: config
+        persistentVolumeClaim:
+          claimName: my-jellyfin-config
+      - emptyDir: {}
+        name: data
+      - name: jellyfin-secrets
+        secret:
+          secretName: my-jellyfin

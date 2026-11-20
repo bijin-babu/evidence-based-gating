@@ -1,0 +1,45 @@
+{
+  "case": 41,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/apisix_apisix-ingress-controller.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "ServiceAccount",
+    "name": "my-apisix-ingress-controller"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 5,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 1,
+    "kics": 2,
+    "kubescape": 0
+  },
+  "findings_end": {
+    "checkov": 0,
+    "kics": 1,
+    "kubescape": 0
+  },
+  "no_scanner_worse": true,
+  "seconds": 373.4,
+  "llm_seconds": [
+    6.5,
+    3.7,
+    6.5,
+    4.2,
+    4.2
+  ],
+  "llm_seconds_total": 25.1,
+  "folder": "gated"
+}

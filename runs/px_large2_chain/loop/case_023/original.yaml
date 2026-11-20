@@ -1,0 +1,49 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: airbyte-minio-create-bucket
+  annotations:
+    helm.sh/hook: post-install, post-upgrade
+    helm.sh/hook-delete-policy: hook-succeeded, before-hook-creation
+spec:
+  restartPolicy: OnFailure
+  securityContext:
+    fsGroup: 1000
+  containers:
+  - name: minio-mc
+    image: airbyte/mc
+    command:
+    - /bin/sh
+    - -c
+    - until (/usr/bin/mc config host add myminio $MINIO_ENDPOINT $MINIO_ACCESS_KEY
+      $MINIO_SECRET_KEY) do echo '...waiting...' && sleep 1; done; /usr/bin/mc mb
+      --ignore-existing myminio/state-storage; /usr/bin/mc policy set public myminio/state-storage;
+      /usr/bin/mc mb --ignore-existing myminio/airbyte-dev-logs; /usr/bin/mc policy
+      set public myminio/airbyte-dev-logs;
+    securityContext:
+      allowPrivilegeEscalation: false
+      runAsNonRoot: true
+      runAsUser: 1000
+      runAsGroup: 1000
+      readOnlyRootFilesystem: false
+      capabilities:
+        drop:
+        - ALL
+      seccompProfile:
+        type: RuntimeDefault
+    env:
+    - name: MINIO_ACCESS_KEY
+      valueFrom:
+        secretKeyRef:
+          name: my-airbyte-airbyte-secrets
+          key: MINIO_ACCESS_KEY_ID
+    - name: MINIO_SECRET_KEY
+      valueFrom:
+        secretKeyRef:
+          name: my-airbyte-airbyte-secrets
+          key: MINIO_SECRET_ACCESS_KEY
+    - name: MINIO_ENDPOINT
+      valueFrom:
+        configMapKeyRef:
+          name: my-airbyte-airbyte-env
+          key: MINIO_ENDPOINT

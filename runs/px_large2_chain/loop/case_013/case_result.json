@@ -1,0 +1,49 @@
+{
+  "case": 13,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/mariadb-operator_mariadb-operator.yaml",
+  "configuration_index": 20,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-mariadb-operator-webhook"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 19,
+    "kics": 20,
+    "kubescape": 23
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 748.2,
+  "llm_seconds": [
+    19.8,
+    15.2,
+    15.6,
+    18.7,
+    16.7,
+    14.7,
+    20.0,
+    17.2,
+    17.6
+  ],
+  "llm_seconds_total": 155.5,
+  "folder": "loop"
+}

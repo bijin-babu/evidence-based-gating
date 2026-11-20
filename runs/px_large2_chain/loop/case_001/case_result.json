@@ -1,0 +1,49 @@
+{
+  "case": 1,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/beryju-org_guacamole.yaml",
+  "configuration_index": 5,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-guacamole-guacd"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 17,
+    "kics": 21,
+    "kubescape": 25
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 3,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 719.8,
+  "llm_seconds": [
+    14.8,
+    11.8,
+    12.5,
+    16.3,
+    13.3,
+    13.0,
+    17.6,
+    13.6,
+    13.1
+  ],
+  "llm_seconds_total": 126.0,
+  "folder": "loop"
+}

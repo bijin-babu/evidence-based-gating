@@ -1,0 +1,102 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels:
+    app: bytebase
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/version: 2.22.3
+    app.kubernetes.io/name: bytebase
+    app.kubernetes.io/component: server
+    app.kubernetes.io/part-of: bytebase-system
+    app.kubernetes.io/instance: bytebase
+  name: bytebase
+  namespace: bytebase-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: bytebase
+  serviceName: bytebase
+  template:
+    metadata:
+      annotations:
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app: bytebase
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - 'exec bytebase \ --data \ "/var/opt/bytebase" \ --port \ "8080" \ --external-url
+          \ "https://www.bytebase.com/docs/get-started/install/external-url" \ '
+        command:
+        - /bin/sh
+        - -c
+        env:
+        - name: PG_URL
+          value: postgres://username:<REDACTED>@host:port/database
+        - name: PG_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: password
+              name: pg-secret
+        image: bytebase/bytebase@sha256:<image_digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 300
+          periodSeconds: 300
+          timeoutSeconds: 60
+        name: bytebase
+        ports:
+        - containerPort: 8080
+          name: web
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+        resources:
+          limits:
+            cpu: 500m
+            memory: 1Gi
+          requests:
+            cpu: 250m
+            memory: 512Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 1001
+        volumeMounts:
+        - mountPath: /var/opt/bytebase
+          name: bytebase-volume
+        - mountPath: /mnt/bytebase-shared-volume
+          name: bytebase-shared-volume
+        - name: pg-password-volume
+          mountPath: /etc/pg-password
+          readOnly: true
+      securityContext:
+        fsGroup: 2000
+        runAsNonRoot: true
+        runAsUser: 1001
+        seccompProfile:
+          type: RuntimeDefault
+      volumes:
+      - emptyDir: {}
+        name: bytebase-volume
+      - emptyDir: {}
+        name: bytebase-shared-volume
+      - name: pg-password-volume
+        secret:
+          secretName: pg-secret
+          items:
+          - key: password
+            path: pg-password

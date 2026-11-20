@@ -1,0 +1,49 @@
+{
+  "case": 16,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/smallstep_step-certificates.yaml",
+  "configuration_index": 11,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-step-certificates"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 13,
+    "kics": 17,
+    "kubescape": 18
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 6,
+    "kubescape": 6
+  },
+  "no_scanner_worse": true,
+  "seconds": 781.9,
+  "llm_seconds": [
+    22.3,
+    18.7,
+    18.7,
+    22.9,
+    19.5,
+    19.5,
+    25.8,
+    21.9,
+    19.8
+  ],
+  "llm_seconds_total": 189.1,
+  "folder": "gated"
+}

@@ -1,0 +1,43 @@
+{
+  "case": 11,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/apache-airflow_airflow.yaml",
+  "configuration_index": 7,
+  "resource": {
+    "kind": "ServiceAccount",
+    "name": "my-airflow-worker"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 1,
+    "kics": 1,
+    "kubescape": 0
+  },
+  "findings_end": {
+    "checkov": 0,
+    "kics": 1,
+    "kubescape": 0
+  },
+  "no_scanner_worse": true,
+  "seconds": 230.6,
+  "llm_seconds": [
+    7.0,
+    4.2,
+    4.2
+  ],
+  "llm_seconds_total": 15.4,
+  "folder": "loop"
+}

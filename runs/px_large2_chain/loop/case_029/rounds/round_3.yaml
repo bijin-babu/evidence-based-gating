@@ -1,0 +1,139 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    container.apparmor.security.beta.kubernetes.io/nextcloud: runtime/default
+  labels:
+    app.kubernetes.io/component: app
+    app.kubernetes.io/instance: my-nextcloud
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: nextcloud
+    helm.sh/chart: nextcloud-5.5.6
+  name: my-nextcloud
+  namespace: custom-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: app
+      app.kubernetes.io/instance: my-nextcloud
+      app.kubernetes.io/name: nextcloud
+  strategy:
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        seccomp.security.alpha.kubernetes.io/pod: docker/default
+      labels:
+        app.kubernetes.io/component: app
+        app.kubernetes.io/instance: my-nextcloud
+        app.kubernetes.io/name: nextcloud
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: SQLITE_DATABASE
+          value: nextcloud
+        - name: NEXTCLOUD_TRUSTED_DOMAINS
+          value: nextcloud.kube.home
+        - name: NEXTCLOUD_DATA_DIR
+          value: /var/www/html/data
+        image: nextcloud@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            httpHeaders:
+            - name: Host
+              value: nextcloud.kube.home
+            path: /status.php
+            port: 80
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 5
+        name: nextcloud
+        ports:
+        - containerPort: 80
+          name: http
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            httpHeaders:
+            - name: Host
+              value: nextcloud.kube.home
+            path: /status.php
+            port: 80
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 5
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+        volumeMounts:
+        - mountPath: /var/www/
+          name: nextcloud-main
+          readOnly: true
+          subPath: root
+        - mountPath: /var/www/html
+          name: nextcloud-main
+          readOnly: true
+          subPath: html
+        - mountPath: /var/www/html/data
+          name: nextcloud-main
+          readOnly: true
+          subPath: data
+        - mountPath: /var/www/html/config
+          name: nextcloud-main
+          readOnly: true
+          subPath: config
+        - mountPath: /var/www/html/custom_apps
+          name: nextcloud-main
+          readOnly: true
+          subPath: custom_apps
+        - mountPath: /var/www/tmp
+          name: nextcloud-main
+          readOnly: true
+          subPath: tmp
+        - mountPath: /var/www/html/themes
+          name: nextcloud-main
+          readOnly: true
+          subPath: themes
+        - mountPath: /var/www/html/nextcloud-username
+          name: nextcloud-secrets
+          readOnly: true
+          subPath: nextcloud-username
+        - mountPath: /var/www/html/nextcloud-password
+          name: nextcloud-secrets
+          readOnly: true
+          subPath: nextcloud-password
+      securityContext:
+        fsGroup: 33
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      volumes:
+      - emptyDir: {}
+        name: nextcloud-main
+      - name: nextcloud-secrets
+        secret:
+          items:
+          - key: nextcloud-username
+            path: nextcloud-username
+          - key: nextcloud-password
+            path: nextcloud-password
+          secretName: my-nextcloud

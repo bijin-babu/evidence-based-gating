@@ -1,0 +1,49 @@
+{
+  "case": 29,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/nextcloud_nextcloud.yaml",
+  "configuration_index": 2,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-nextcloud"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 16,
+    "kics": 21,
+    "kubescape": 23
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 789.7,
+  "llm_seconds": [
+    24.7,
+    20.6,
+    19.9,
+    25.4,
+    23.4,
+    19.1,
+    21.6,
+    23.1,
+    18.5
+  ],
+  "llm_seconds_total": 196.3,
+  "folder": "gated"
+}

@@ -1,0 +1,49 @@
+{
+  "case": 2,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/zammad_zammad.yaml",
+  "configuration_index": 32,
+  "resource": {
+    "kind": "Job",
+    "name": "my-zammad-init-14c4ad06-2fb1-4665-af44-afab0cb319c1"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 14,
+    "kics": 16,
+    "kubescape": 22
+  },
+  "findings_end": {
+    "checkov": 3,
+    "kics": 6,
+    "kubescape": 10
+  },
+  "no_scanner_worse": true,
+  "seconds": 867.2,
+  "llm_seconds": [
+    31.1,
+    27.9,
+    30.5,
+    31.1,
+    28.4,
+    30.4,
+    32.3,
+    30.7,
+    31.1
+  ],
+  "llm_seconds_total": 273.5,
+  "folder": "gated"
+}

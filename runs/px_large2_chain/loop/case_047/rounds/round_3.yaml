@@ -1,0 +1,102 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  annotations:
+    helm.sh/hook: post-install,post-upgrade
+    helm.sh/hook-delete-policy: hook-succeeded
+    helm.sh/hook-weight: '0'
+  labels:
+    app: consul
+    app.kubernetes.io/component: gateway-resources
+    app.kubernetes.io/instance: my-consul
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: consul
+    app.kubernetes.io/version: 1.2.3
+    chart: consul-helm
+    component: gateway-resources
+    heritage: Helm
+    release: my-consul
+  name: my-consul-consul-gateway-resources
+  namespace: consul-system
+spec:
+  template:
+    metadata:
+      annotations:
+        consul.hashicorp.com/connect-inject: 'false'
+        consul.hashicorp.com/mesh-inject: 'false'
+      labels:
+        app: consul
+        app.kubernetes.io/component: gateway-resources
+        app.kubernetes.io/instance: my-consul
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: consul
+        app.kubernetes.io/version: 1.2.3
+        chart: consul-helm
+        component: gateway-resources
+        release: my-consul
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - gateway-resources
+        - -gateway-class-name=consul
+        - -gateway-class-config-name=consul-api-gateway
+        - -controller-name=consul.hashicorp.com/gateway-controller
+        - -app=consul
+        - -chart=consul-helm
+        - -heritage=Helm
+        - -release-name=my-consul
+        - -component=api-gateway
+        - -deployment-default-instances=1
+        - -deployment-max-instances=1
+        - -deployment-min-instances=1
+        - -service-type=LoadBalancer
+        - -map-privileged-container-ports=0
+        command:
+        - consul-k8s-control-plane
+        image: hashicorp/consul-k8s-control-plane@sha256:<digest_value>
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        name: gateway-resources
+        readinessProbe:
+          httpGet:
+            path: /readiness
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        resources:
+          limits:
+            cpu: 50m
+            memory: 50Mi
+          requests:
+            cpu: 50m
+            memory: 50Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+          seccompProfile:
+            type: RuntimeDefault
+        volumeMounts:
+        - mountPath: /consul/config
+          name: config
+          readOnly: true
+      restartPolicy: Never
+      securityContext:
+        fsGroup: 2000
+        runAsNonRoot: true
+        runAsUser: 10000
+      serviceAccountName: my-consul-consul-gateway-resources
+      volumes:
+      - configMap:
+          name: my-consul-consul-gateway-resources-config
+        name: config
