@@ -1,0 +1,43 @@
+{
+  "case": 140,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/grafana_grafana-agent-operator.yaml",
+  "configuration_index": 3,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-grafana-agent-operator"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 20,
+    "kics": 22,
+    "kubescape": 24
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 261.9,
+  "llm_seconds": [
+    14.8,
+    16.0,
+    16.1
+  ],
+  "llm_seconds_total": 46.9,
+  "folder": "loop"
+}

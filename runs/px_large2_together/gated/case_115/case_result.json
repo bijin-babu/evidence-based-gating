@@ -1,0 +1,43 @@
+{
+  "case": 115,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/elastic_logstash.yaml",
+  "configuration_index": 2,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-logstash-logstash"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 9,
+    "kics": 12,
+    "kubescape": 14
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 5,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 266.1,
+  "llm_seconds": [
+    15.6,
+    17.4,
+    17.1
+  ],
+  "llm_seconds_total": 50.1,
+  "folder": "gated"
+}

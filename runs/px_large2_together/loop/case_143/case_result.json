@@ -1,0 +1,43 @@
+{
+  "case": 143,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/bitnami_spring-cloud-dataflow.yaml",
+  "configuration_index": 29,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-spring-cloud-dataflow-server"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 6,
+    "kics": 9,
+    "kubescape": 11
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 320.7,
+  "llm_seconds": [
+    35.5,
+    34.2,
+    35.5
+  ],
+  "llm_seconds_total": 105.2,
+  "folder": "loop"
+}

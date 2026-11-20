@@ -1,0 +1,43 @@
+{
+  "case": 149,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/cloudposse_istio.yaml",
+  "configuration_index": 41,
+  "resource": {
+    "kind": "Deployment",
+    "name": "istio-galley"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 17,
+    "kics": 20,
+    "kubescape": 0
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 9
+  },
+  "no_scanner_worse": false,
+  "seconds": 278.2,
+  "llm_seconds": [
+    21.3,
+    21.5,
+    21.4
+  ],
+  "llm_seconds_total": 64.2,
+  "folder": "loop"
+}

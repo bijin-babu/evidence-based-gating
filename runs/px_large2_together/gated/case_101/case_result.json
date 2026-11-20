@@ -1,0 +1,43 @@
+{
+  "case": 101,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/cowboysysop_mongo-express.yaml",
+  "configuration_index": 5,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-mongo-express-tests"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 20,
+    "kics": 22,
+    "kubescape": 23
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 9
+  },
+  "no_scanner_worse": true,
+  "seconds": 259.5,
+  "llm_seconds": [
+    16.0,
+    14.2,
+    12.8
+  ],
+  "llm_seconds_total": 43.0,
+  "folder": "gated"
+}

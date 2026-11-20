@@ -1,0 +1,76 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+    helm.sh/hook-weight: '10'
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-3.3.8
+    component: image-puller
+    heritage: Helm
+    hub.jupyter.org/deletable: 'true'
+    release: my-jupyterhub
+  name: hook-image-awaiter
+  namespace: jupyterhub
+spec:
+  template:
+    metadata:
+      labels:
+        app: jupyterhub
+        component: image-puller
+        release: my-jupyterhub
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - command:
+        - /image-awaiter
+        - -ca-path=/var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+        - -auth-token-path=/var/run/secrets/kubernetes.io/serviceaccount/token
+        - -api-server-address=https://kubernetes.default.svc:$(KUBERNETES_SERVICE_PORT)
+        - -namespace=jupyterhub
+        - -daemonset=hook-image-puller
+        - -pod-scheduling-wait-duration=10
+        image: quay.io/jupyterhub/k8s-image-awaiter@sha256:<IMAGE_DIGEST>
+        name: hook-image-awaiter
+        resources:
+          limits:
+            cpu: 200m
+            memory: 256Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsGroup: 65534
+          runAsUser: 65534
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+      restartPolicy: Never
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+        runAsUser: 65534
+        runAsGroup: 65534
+        runAsNonRoot: true
+      serviceAccountName: hook-image-awaiter
+      tolerations:
+      - effect: NoSchedule
+        key: hub.jupyter.org/dedicated
+        operator: Equal
+        value: core

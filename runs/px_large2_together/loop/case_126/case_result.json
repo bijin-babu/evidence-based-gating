@@ -1,0 +1,43 @@
+{
+  "case": 126,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/kyverno_kyverno.yaml",
+  "configuration_index": 65,
+  "resource": {
+    "kind": "CronJob",
+    "name": "kyverno-cleanup-ephemeral-reports"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 11,
+    "kics": 13,
+    "kubescape": 21
+  },
+  "findings_end": {
+    "checkov": 0,
+    "kics": 3,
+    "kubescape": 9
+  },
+  "no_scanner_worse": true,
+  "seconds": 260.0,
+  "llm_seconds": [
+    14.9,
+    14.4,
+    16.3
+  ],
+  "llm_seconds_total": 45.6,
+  "folder": "loop"
+}

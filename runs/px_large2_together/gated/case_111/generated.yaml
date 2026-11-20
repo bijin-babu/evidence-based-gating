@@ -1,0 +1,89 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-3.3.8
+    component: user-placeholder
+    heritage: Helm
+    release: my-jupyterhub
+  name: user-placeholder
+  namespace: jupyterhub
+spec:
+  podManagementPolicy: Parallel
+  replicas: 0
+  selector:
+    matchLabels:
+      app: jupyterhub
+      component: user-placeholder
+      release: my-jupyterhub
+  serviceName: user-placeholder
+  template:
+    metadata:
+      annotations:
+        pod.beta.kubernetes.io/init-containers: '[ { "name": "install-apparmor", "image":
+          "ubuntu:20.04", "command": ["/bin/sh", "-c", "apt-get update && apt-get
+          install -y apparmor"], "securityContext": { "runAsUser": 0 } } ]'
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app: jupyterhub
+        component: user-placeholder
+        release: my-jupyterhub
+    spec:
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - preference:
+              matchExpressions:
+              - key: hub.jupyter.org/node-purpose
+                operator: In
+                values:
+                - user
+              weight: 100
+      automountServiceAccountToken: false
+      containers:
+      - image: registry.k8s.io/pause:3.9@sha256:da86e6ba6ca19c2c2ab9f67f8d6e9f1829847f0bb0e17748a0a2b2b814649fe1
+        livenessProbe:
+          exec:
+            command:
+            - cat
+            - /tmp/healthy
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        name: pause
+        readinessProbe:
+          exec:
+            command:
+            - cat
+            - /tmp/ready
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        resources:
+          limits:
+            cpu: 200m
+            memory: 1G
+          requests:
+            cpu: 100m
+            memory: 1G
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsGroup: 65534
+          runAsUser: 65534
+      schedulerName: my-jupyterhub-user-scheduler
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 0
+      tolerations:
+      - effect: NoSchedule
+        key: hub.jupyter.org/dedicated
+        operator: Equal
+        value: user
+      - effect: NoSchedule
+        key: hub.jupyter.org_dedicated
+        operator: Equal
+        value: user

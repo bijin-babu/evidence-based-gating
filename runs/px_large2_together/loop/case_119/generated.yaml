@@ -1,0 +1,87 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    chart: airflow-1.15.0
+    component: statsd
+    heritage: Helm
+    release: my-airflow
+    tier: airflow
+  name: my-airflow-statsd
+  namespace: my-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      component: statsd
+      release: my-airflow
+      tier: airflow
+  template:
+    metadata:
+      annotations:
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+        pod.alpha.kubernetes.io/init-containers: '[ { "name": "check-apparmor", "image":
+          "busybox", "command": ["apparmor_parser", "-V"], "securityContext": { "privileged":
+          true } } ]'
+      labels:
+        component: statsd
+        release: my-airflow
+        tier: airflow
+    spec:
+      affinity: {}
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - --statsd.mapping-config=/etc/statsd-exporter/mappings.yml
+        image: quay.io/prometheus/statsd-exporter@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /metrics
+            port: 9102
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 5
+        name: statsd
+        ports:
+        - containerPort: 9125
+          name: statsd-ingest
+          protocol: UDP
+        - containerPort: 9102
+          name: statsd-scrape
+        readinessProbe:
+          httpGet:
+            path: /metrics
+            port: 9102
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 5
+        resources:
+          limits:
+            cpu: 100m
+            memory: 128Mi
+          requests:
+            cpu: 50m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        volumeMounts:
+        - mountPath: /etc/statsd-exporter/mappings.yml
+          name: config
+          subPath: mappings.yml
+      nodeSelector: {}
+      securityContext:
+        runAsUser: 65534
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: my-airflow-statsd
+      tolerations: []
+      topologySpreadConstraints: []
+      volumes:
+      - configMap:
+          name: my-airflow-statsd
+        name: config

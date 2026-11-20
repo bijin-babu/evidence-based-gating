@@ -1,0 +1,96 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: my-plane-ce-pgdb-wl
+  namespace: my-namespace
+spec:
+  selector:
+    matchLabels:
+      app.name: default-my-plane-ce-pgdb
+  serviceName: my-plane-ce-pgdb
+  template:
+    metadata:
+      labels:
+        app.name: default-my-plane-ce-pgdb
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: PGDATA
+          value: /var/lib/postgresql/data/plane
+        envFrom:
+        - configMapRef:
+            name: my-plane-ce-pgdb-vars
+            optional: false
+        - secretRef:
+            name: my-plane-ce-pgdb-secrets
+            optional: false
+        image: postgres:15.5-alpine@sha256:<image-digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          exec:
+            command:
+            - pg_isready
+            - -U
+            - postgres
+          initialDelaySeconds: 10
+          periodSeconds: 10
+        name: my-plane-ce-pgdb
+        readinessProbe:
+          exec:
+            command:
+            - pg_isready
+            - -U
+            - postgres
+          initialDelaySeconds: 10
+          periodSeconds: 10
+        resources:
+          limits:
+            cpu: 500m
+            memory: 1Gi
+          requests:
+            cpu: 250m
+            memory: 512Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+        stdin: true
+        tty: true
+        volumeMounts:
+        - mountPath: /var/lib/postgresql/data
+          name: pvc-my-plane-ce-pgdb-vol
+          subPath: ''
+          readOnly: true
+        - mountPath: /etc/secrets
+          name: my-plane-ce-pgdb-secrets
+          readOnly: true
+      securityContext:
+        runAsUser: 10000
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccount: my-plane-ce-srv-account
+      serviceAccountName: my-plane-ce-srv-account
+  volumeClaimTemplates:
+  - apiVersion: v1
+    kind: PersistentVolumeClaim
+    metadata:
+      creationTimestamp: null
+      name: pvc-my-plane-ce-pgdb-vol
+      namespace: my-namespace
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 5Gi
+      storageClassName: longhorn
+      volumeMode: Filesystem
+  volumes:
+  - name: my-plane-ce-pgdb-secrets
+    secret:
+      secretName: my-plane-ce-pgdb-secrets

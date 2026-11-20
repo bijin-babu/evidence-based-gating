@@ -1,0 +1,42 @@
+{
+  "case": 113,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/fairwinds-stable_vpa.yaml",
+  "configuration_index": 35,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-vpa-test-create-vpa"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 2,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 12,
+    "kics": 14,
+    "kubescape": 23
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 9
+  },
+  "no_scanner_worse": true,
+  "seconds": 176.7,
+  "llm_seconds": [
+    15.6,
+    14.8
+  ],
+  "llm_seconds_total": 30.4,
+  "folder": "loop"
+}

@@ -1,0 +1,43 @@
+{
+  "case": 122,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/jaegertracing_jaeger.yaml",
+  "configuration_index": 11,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-jaeger-query"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 17,
+    "kics": 19,
+    "kubescape": 25
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 5,
+    "kubescape": 12
+  },
+  "no_scanner_worse": true,
+  "seconds": 285.1,
+  "llm_seconds": [
+    21.7,
+    23.6,
+    23.2
+  ],
+  "llm_seconds_total": 68.5,
+  "folder": "loop"
+}

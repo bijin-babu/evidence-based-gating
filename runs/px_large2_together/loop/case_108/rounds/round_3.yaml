@@ -1,0 +1,96 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/instance: my-victoria-metrics-operator
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: victoria-metrics-operator
+    helm.sh/chart: victoria-metrics-operator-0.34.8
+  name: my-victoria-metrics-operator
+  namespace: monitoring
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-victoria-metrics-operator
+      app.kubernetes.io/name: victoria-metrics-operator
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: my-victoria-metrics-operator
+        app.kubernetes.io/name: victoria-metrics-operator
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - --zap-log-level=info
+        - --leader-elect
+        - --health-probe-bind-address=:8081
+        - --webhook.enable=true
+        env:
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: OPERATOR_NAME
+          value: victoria-metrics-operator
+        - name: VM_ENABLEDPROMETHEUSCONVERTEROWNERREFERENCES
+          value: 'false'
+        image: victoriametrics/operator@sha256:abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
+        imagePullPolicy: Always
+        livenessProbe:
+          failureThreshold: 3
+          initialDelaySeconds: 5
+          periodSeconds: 15
+          tcpSocket:
+            port: probe
+          timeoutSeconds: 5
+        name: operator
+        ports:
+        - containerPort: 8080
+          name: http
+          protocol: TCP
+        - containerPort: 8081
+          name: probe
+          protocol: TCP
+        - containerPort: 9443
+          name: webhook
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health
+            port: probe
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 15
+          timeoutSeconds: 5
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+        volumeMounts:
+        - mountPath: /tmp/k8s-webhook-server/serving-certs
+          name: cert
+          readOnly: true
+      securityContext:
+        runAsUser: 10000
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: my-victoria-metrics-operator
+      volumes:
+      - name: cert
+        secret:
+          defaultMode: 420
+          secretName: my-victoria-metrics-operator-validation

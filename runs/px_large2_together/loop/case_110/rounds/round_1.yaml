@@ -1,0 +1,143 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations: null
+  labels:
+    app.kubernetes.io/instance: my-dagster
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: dagster
+    app.kubernetes.io/version: 1.8.7
+    component: dagster-daemon
+    deployment: daemon
+    helm.sh/chart: dagster-1.8.7
+  name: my-dagster-daemon
+  namespace: my-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-dagster
+      app.kubernetes.io/name: dagster
+      component: dagster-daemon
+      deployment: daemon
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      annotations:
+        checksum/dagster-instance: b9e5dda9b1bce9d0a9620d1536044898d35e3cf01d57ab0ce49c0857e2ef39e1
+        checksum/dagster-workspace: f72c2cb7b19f03256212402e29d5d23231e4b01173aa2d756d5dfe09180902b4
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app.kubernetes.io/instance: my-dagster
+        app.kubernetes.io/name: dagster
+        component: dagster-daemon
+        deployment: daemon
+    spec:
+      affinity: {}
+      automountServiceAccountToken: false
+      containers:
+      - command:
+        - /bin/bash
+        - -c
+        - dagster-daemon run -w /dagster-workspace/workspace.yaml
+        env:
+        - name: DAGSTER_PG_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: postgresql-password
+              name: dagster-postgresql-secret
+        - name: DAGSTER_DAEMON_HEARTBEAT_TOLERANCE
+          value: '1800'
+        envFrom:
+        - configMapRef:
+            name: my-dagster-daemon-env
+        image: docker.io/dagster/dagster-celery-k8s@sha256:abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
+        imagePullPolicy: Always
+        name: dagster
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 1000
+        volumeMounts:
+        - mountPath: /opt/dagster/dagster_home/dagster.yaml
+          name: dagster-instance
+          subPath: dagster.yaml
+        - mountPath: /dagster-workspace/
+          name: dagster-workspace-yaml
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+      - command:
+        - sh
+        - -c
+        - until pg_isready -h my-dagster-postgresql -p 5432 -U test; do echo waiting
+          for database; sleep 2; done;
+        image: library/postgres:14.6
+        imagePullPolicy: Always
+        name: check-db-ready
+        resources:
+          limits:
+            cpu: 100m
+            memory: 128Mi
+          requests:
+            cpu: 50m
+            memory: 64Mi
+        securityContext:
+          capabilities:
+            drop:
+            - ALL
+      - command:
+        - sh
+        - -c
+        - until nslookup k8s-example-user-code-1; do echo waiting for user service;
+          sleep 2; done
+        image: docker.io/busybox:1.28
+        name: init-user-deployment-k8s-example-user-code-1
+        resources:
+          limits:
+            cpu: 100m
+            memory: 128Mi
+          requests:
+            cpu: 50m
+            memory: 64Mi
+        securityContext:
+          capabilities:
+            drop:
+            - ALL
+      nodeSelector: {}
+      securityContext:
+        runAsUser: 1000
+        runAsNonRoot: true
+      serviceAccountName: my-dagster
+      tolerations: []
+      volumes:
+      - configMap:
+          name: my-dagster-instance
+        name: dagster-instance
+      - configMap:
+          name: my-dagster-workspace-yaml
+        name: dagster-workspace-yaml
+      - name: dagster-postgresql-secret
+        secret:
+          secretName: dagster-postgresql-secret

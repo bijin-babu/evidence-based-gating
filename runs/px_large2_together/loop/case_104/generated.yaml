@@ -1,0 +1,75 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: primera3par-csp
+  name: primera3par-csp
+  namespace: hpe-storage
+  annotations:
+    pod.kubernetes.io/networkpolicy: allowed
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: primera3par-csp
+  template:
+    metadata:
+      labels:
+        app: primera3par-csp
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: CRD_CLIENT_CONFIG_QPS
+          value: '35'
+        - name: CRD_CLIENT_CONFIG_BURST
+          value: '20'
+        image: quay.io/hpestorage/alletra-9000-primera-and-3par-csp@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        name: primera3par-csp
+        ports:
+        - containerPort: 8080
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        resources:
+          limits:
+            cpu: 2000m
+            memory: 1Gi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+        volumeMounts:
+        - mountPath: /var/log
+          name: log-dir
+          readOnly: true
+      priorityClassName: system-cluster-critical
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10000
+        seccompProfile:
+          type: RuntimeDefault
+        sysctls:
+        - name: kernel.msgmax
+          value: '65536'
+      serviceAccountName: hpe-csp-sa
+      volumes:
+      - emptyDir: {}
+        name: log-dir

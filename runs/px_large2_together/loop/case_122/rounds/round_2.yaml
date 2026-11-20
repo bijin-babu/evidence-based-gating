@@ -1,0 +1,137 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: query
+    app.kubernetes.io/instance: my-jaeger
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: jaeger
+    app.kubernetes.io/version: 1.53.0
+    helm.sh/chart: jaeger-3.3.0
+  name: my-jaeger-query
+  namespace: custom-namespace
+  annotations:
+    seccomp.security.alpha.kubernetes.io/pod: runtime/default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: query
+      app.kubernetes.io/instance: my-jaeger
+      app.kubernetes.io/name: jaeger
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/component: query
+        app.kubernetes.io/instance: my-jaeger
+        app.kubernetes.io/name: jaeger
+      annotations:
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - args: null
+        env:
+        - name: SPAN_STORAGE_TYPE
+          value: cassandra
+        - name: CASSANDRA_SERVERS
+          value: my-jaeger-cassandra
+        - name: CASSANDRA_PORT
+          value: '9042'
+        - name: CASSANDRA_KEYSPACE
+          value: jaeger_v1_test
+        - name: CASSANDRA_USERNAME
+          value: user
+        - name: CASSANDRA_PASSWORD_FILE
+          value: /secrets/cassandra-password/password
+        - name: QUERY_BASE_PATH
+          value: /
+        - name: JAEGER_AGENT_PORT
+          value: '6831'
+        image: jaegertracing/jaeger-query@sha256:<digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /
+            port: admin
+        name: my-jaeger-query
+        ports:
+        - containerPort: 16686
+          name: query
+          protocol: TCP
+        - containerPort: 16685
+          name: grpc
+          protocol: TCP
+        - containerPort: 16687
+          name: admin
+          protocol: TCP
+        readinessProbe:
+          httpGet:
+            path: /
+            port: admin
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 100m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+        volumeMounts:
+        - mountPath: /secrets/cassandra-password
+          name: cassandra-password
+          readOnly: true
+      - args: null
+        env:
+        - name: REPORTER_GRPC_HOST_PORT
+          value: my-jaeger-collector:14250
+        image: jaegertracing/jaeger-agent@sha256:<digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /
+            port: admin
+        name: my-jaeger-agent-sidecar
+        ports:
+        - containerPort: 14271
+          name: admin
+          protocol: TCP
+        readinessProbe:
+          httpGet:
+            path: /
+            port: admin
+        resources:
+          limits:
+            cpu: 200m
+            memory: 256Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+      dnsPolicy: ClusterFirst
+      restartPolicy: Always
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10000
+      serviceAccountName: my-jaeger-query
+      volumes:
+      - name: cassandra-password
+        secret:
+          items:
+          - key: password
+            path: password
+          secretName: my-jaeger-cassandra

@@ -1,0 +1,43 @@
+{
+  "case": 112,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/artifact-hub_artifact-hub.yaml",
+  "configuration_index": 12,
+  "resource": {
+    "kind": "Deployment",
+    "name": "hub"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 21,
+    "kics": 22,
+    "kubescape": 24
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 279.5,
+  "llm_seconds": [
+    20.1,
+    22.1,
+    22.1
+  ],
+  "llm_seconds_total": 64.3,
+  "folder": "loop"
+}

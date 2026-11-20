@@ -1,0 +1,43 @@
+{
+  "case": 121,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/ceph-csi_ceph-csi-rbd.yaml",
+  "configuration_index": 13,
+  "resource": {
+    "kind": "DaemonSet",
+    "name": "my-ceph-csi-rbd-nodeplugin"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 21,
+    "kics": 28,
+    "kubescape": 31
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 7,
+    "kubescape": 12
+  },
+  "no_scanner_worse": true,
+  "seconds": 337.7,
+  "llm_seconds": [
+    36.6,
+    41.9,
+    42.0
+  ],
+  "llm_seconds_total": 120.5,
+  "folder": "gated"
+}

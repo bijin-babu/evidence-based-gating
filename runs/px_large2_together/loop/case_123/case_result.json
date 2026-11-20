@@ -1,0 +1,42 @@
+{
+  "case": 123,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/elastic_metricbeat.yaml",
+  "configuration_index": 12,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-metricbeat-kube-state-metrics"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 2,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 15,
+    "kics": 18,
+    "kubescape": 21
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 185.1,
+  "llm_seconds": [
+    18.8,
+    19.0
+  ],
+  "llm_seconds_total": 37.8,
+  "folder": "loop"
+}

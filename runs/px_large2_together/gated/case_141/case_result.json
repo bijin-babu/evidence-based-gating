@@ -1,0 +1,43 @@
+{
+  "case": 141,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/oauth2-proxy_oauth2-proxy.yaml",
+  "configuration_index": 4,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-oauth2-proxy"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 10,
+    "kics": 15,
+    "kubescape": 17
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 5,
+    "kubescape": 6
+  },
+  "no_scanner_worse": true,
+  "seconds": 298.1,
+  "llm_seconds": [
+    29.4,
+    26.9,
+    26.9
+  ],
+  "llm_seconds_total": 83.2,
+  "folder": "gated"
+}

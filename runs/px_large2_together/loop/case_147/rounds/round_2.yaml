@@ -1,0 +1,53 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  annotations:
+    helm.sh/hook: pre-delete
+    helm.sh/hook-delete-policy: hook-succeeded, before-hook-creation, hook-failed
+    helm.sh/hook-weight: '2'
+  name: my-solr-operator-zookeeper-operator-pre-delete
+  namespace: my-namespace
+spec:
+  backoffLimit: 6
+  template:
+    metadata:
+      name: my-solr-operator-zookeeper-operator-pre-delete
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - command:
+        - /scripts/pre-delete.sh
+        image: lachlanevenson/k8s-kubectl@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        name: pre-delete-job
+        resources:
+          limits:
+            cpu: 500m
+            memory: 128Mi
+          requests:
+            cpu: 250m
+            memory: 64Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+        volumeMounts:
+        - mountPath: /scripts
+          name: sh
+          readOnly: true
+      restartPolicy: Never
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10000
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: my-solr-operator-zookeeper-operator-pre-delete
+      volumes:
+      - configMap:
+          defaultMode: 365
+          name: my-solr-operator-zookeeper-operator-pre-delete
+        name: sh

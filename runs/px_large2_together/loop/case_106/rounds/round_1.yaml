@@ -1,0 +1,138 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    application: fission-router
+    chart: fission-all-v1.20.4
+    svc: router
+  name: router
+  namespace: fission
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      application: fission-router
+      svc: router
+  template:
+    metadata:
+      annotations:
+        prometheus.io/path: /metrics
+        prometheus.io/port: '8080'
+        prometheus.io/scrape: 'true'
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        application: fission-router
+        svc: router
+    spec:
+      containers:
+      - args:
+        - --routerPort
+        - '8888'
+        - --executorUrl
+        - http://executor.default
+        command:
+        - /fission-bundle
+        env:
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: ROUTER_ROUND_TRIP_TIMEOUT
+          value: 50ms
+        - name: ROUTER_ROUNDTRIP_TIMEOUT_EXPONENT
+          value: '2'
+        - name: ROUTER_ROUND_TRIP_KEEP_ALIVE_TIME
+          value: 30s
+        - name: ROUTER_ROUND_TRIP_DISABLE_KEEP_ALIVE
+          value: 'true'
+        - name: ROUTER_ROUND_TRIP_MAX_RETRIES
+          value: '10'
+        - name: ROUTER_SVC_ADDRESS_MAX_RETRIES
+          value: '5'
+        - name: ROUTER_SVC_ADDRESS_UPDATE_TIMEOUT
+          value: 30s
+        - name: ROUTER_UNTAP_SERVICE_TIMEOUT
+          value: 3600s
+        - name: USE_ENCODED_PATH
+          value: 'false'
+        - name: DEBUG_ENV
+          value: 'false'
+        - name: PPROF_ENABLED
+          value: 'false'
+        - name: DISPLAY_ACCESS_LOG
+          value: 'false'
+        - name: FISSION_BUILDER_NAMESPACE
+          value: ''
+        - name: FISSION_FUNCTION_NAMESPACE
+          value: ''
+        - name: FISSION_DEFAULT_NAMESPACE
+          value: fission
+        - name: FISSION_RESOURCE_NAMESPACES
+          value: fission
+        - name: KUBE_CLIENT_QPS
+          value: '200'
+        - name: KUBE_CLIENT_BURST
+          value: '500'
+        - name: OTEL_EXPORTER_OTLP_ENDPOINT
+          value: ''
+        - name: OTEL_EXPORTER_OTLP_INSECURE
+          value: 'true'
+        - name: OTEL_TRACES_SAMPLER
+          value: parentbased_traceidratio
+        - name: OTEL_TRACES_SAMPLER_ARG
+          value: '0.1'
+        - name: OTEL_PROPAGATORS
+          value: tracecontext,baggage
+        image: ghcr.io/fission/fission-bundle@sha256:<image_digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /router-healthz
+            port: 8888
+          initialDelaySeconds: 35
+          periodSeconds: 5
+        name: router
+        ports:
+        - containerPort: 8080
+          name: metrics
+        - containerPort: 8888
+          name: http
+        readinessProbe:
+          failureThreshold: 30
+          httpGet:
+            path: /router-healthz
+            port: 8888
+          initialDelaySeconds: 1
+          periodSeconds: 1
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /etc/config/config.yaml
+          name: config-volume
+          subPath: config.yaml
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+      serviceAccountName: fission-router
+      automountServiceAccountToken: false
+      volumes:
+      - configMap:
+          name: feature-config
+        name: config-volume

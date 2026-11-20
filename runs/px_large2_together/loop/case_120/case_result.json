@@ -1,0 +1,43 @@
+{
+  "case": 120,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/graviteeio_apim3.yaml",
+  "configuration_index": 19,
+  "resource": {
+    "kind": "Ingress",
+    "name": "my-apim3-api-management"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 2,
+    "kics": 1,
+    "kubescape": 2
+  },
+  "findings_end": {
+    "checkov": 0,
+    "kics": 1,
+    "kubescape": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 239.4,
+  "llm_seconds": [
+    9.2,
+    9.2,
+    9.2
+  ],
+  "llm_seconds_total": 27.6,
+  "folder": "loop"
+}

@@ -1,0 +1,98 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: sentry
+    chart: sentry-25.7.0
+    heritage: Helm
+    release: my-sentry
+  name: my-sentry-snuba-api
+  namespace: my-namespace
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: my-sentry
+      release: my-sentry
+      role: snuba-api
+  template:
+    metadata:
+      annotations:
+        checksum/config.yaml: 0a1a428135a3b30d2eacbb2d6e489ffa3b0ae13774d1a6725058e62ddd35f5f4
+        checksum/snubaSettingsPy: d5f85a6a8afbc55eebe23801e1a51a0fb4c0428c9a73ef6708d8dc83e079cd49
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app: my-sentry
+        release: my-sentry
+        role: snuba-api
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - env:
+        - name: SNUBA_SETTINGS
+          value: /etc/snuba/settings.py
+        - name: DEFAULT_BROKERS
+          value: my-sentry-kafka:9092
+        - name: CLICKHOUSE_MAX_CONNECTIONS
+          value: '100'
+        envFrom: []
+        volumeMounts:
+        - name: config
+          mountPath: /etc/snuba
+          readOnly: true
+        - name: snuba-env
+          mountPath: /etc/snuba/env
+          readOnly: true
+        image: getsentry/snuba@sha256:abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
+        imagePullPolicy: Always
+        livenessProbe:
+          failureThreshold: 5
+          httpGet:
+            path: /health
+            port: 1218
+            scheme: HTTP
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 2
+        name: sentry-snuba
+        ports:
+        - containerPort: 1218
+        readinessProbe:
+          failureThreshold: 10
+          httpGet:
+            path: /health
+            port: 1218
+            scheme: HTTP
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 2
+        resources:
+          requests:
+            cpu: 500m
+            memory: 512Mi
+          limits:
+            cpu: '1'
+            memory: 1Gi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 1000
+      volumes:
+      - configMap:
+          name: my-sentry-snuba
+        name: config
+      - secret:
+          name: my-sentry-snuba-env
+        name: snuba-env

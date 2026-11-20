@@ -1,0 +1,61 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    helm.sh/hook: test
+  labels:
+    app.kubernetes.io/component: tests
+    app.kubernetes.io/instance: my-mongo-express
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: mongo-express
+    app.kubernetes.io/version: 1.0.2
+    helm.sh/chart: mongo-express-6.5.2
+  name: my-mongo-express-tests
+  namespace: custom-namespace
+spec:
+  automountServiceAccountToken: false
+  containers:
+  - image: ghcr.io/cowboysysop/pytest@sha256:abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
+    imagePullPolicy: Always
+    livenessProbe:
+      httpGet:
+        path: /healthz
+        port: 8080
+    name: tests
+    readinessProbe:
+      httpGet:
+        path: /healthz
+        port: 8080
+    resources:
+      limits:
+        cpu: 500m
+        memory: 256Mi
+      requests:
+        cpu: 100m
+        memory: 128Mi
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      runAsUser: 10000
+    volumeMounts:
+    - mountPath: /tests
+      name: tests
+      readOnly: true
+    workingDir: /tests
+  restartPolicy: Never
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10000
+    seccompProfile:
+      type: RuntimeDefault
+    seLinuxOptions:
+      level: s0
+  serviceAccountName: custom-service-account
+  volumes:
+  - configMap:
+      name: my-mongo-express-tests
+    name: tests

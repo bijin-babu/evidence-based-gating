@@ -1,0 +1,71 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: primera3par-csp
+  name: primera3par-csp
+  namespace: hpe-storage
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: primera3par-csp
+  template:
+    metadata:
+      labels:
+        app: primera3par-csp
+    spec:
+      containers:
+      - env:
+        - name: CRD_CLIENT_CONFIG_QPS
+          value: '35'
+        - name: CRD_CLIENT_CONFIG_BURST
+          value: '20'
+        image: quay.io/hpestorage/alletra-9000-primera-and-3par-csp@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        name: primera3par-csp
+        ports:
+        - containerPort: 8080
+        resources:
+          limits:
+            cpu: 2000m
+            memory: 1Gi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        volumeMounts:
+        - mountPath: /var/log
+          name: log-dir
+          readOnly: true
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 1000
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+      priorityClassName: system-cluster-critical
+      serviceAccountName: hpe-csp-sa
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      volumes:
+      - hostPath:
+          path: /var/log
+        name: log-dir

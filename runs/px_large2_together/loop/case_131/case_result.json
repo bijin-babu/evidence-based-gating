@@ -1,0 +1,42 @@
+{
+  "case": 131,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/glasskube_glasskube-operator.yaml",
+  "configuration_index": 23,
+  "resource": {
+    "kind": "Job",
+    "name": "my-glasskube-operator-minio-post-job"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 2,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 17,
+    "kics": 19,
+    "kubescape": 23
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 5,
+    "kubescape": 10
+  },
+  "no_scanner_worse": true,
+  "seconds": 178.1,
+  "llm_seconds": [
+    14.8,
+    17.2
+  ],
+  "llm_seconds_total": 32.0,
+  "folder": "loop"
+}

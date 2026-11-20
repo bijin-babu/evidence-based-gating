@@ -1,0 +1,43 @@
+{
+  "case": 109,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/camunda_camunda-platform.yaml",
+  "configuration_index": 52,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-camunda-platform-keycloak"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 12,
+    "kics": 16,
+    "kubescape": 21
+  },
+  "findings_end": {
+    "checkov": 2,
+    "kics": 6,
+    "kubescape": 11
+  },
+  "no_scanner_worse": true,
+  "seconds": 315.9,
+  "llm_seconds": [
+    30.7,
+    34.9,
+    34.1
+  ],
+  "llm_seconds_total": 99.7,
+  "folder": "gated"
+}
