@@ -1,0 +1,79 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-sentry-snuba-spans-consumer
+  labels:
+    app: my-sentry
+    chart: sentry-25.7.0
+    release: my-sentry
+    heritage: Helm
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+    meta.helm.sh/release-name: my-sentry
+    meta.helm.sh/release-namespace: default
+    helm.sh/hook: post-install,post-upgrade
+    helm.sh/hook-weight: '12'
+spec:
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: my-sentry
+      release: my-sentry
+      role: snuba-spans-consumer
+  replicas: 1
+  template:
+    metadata:
+      annotations:
+        checksum/snubaSettingsPy: d5f85a6a8afbc55eebe23801e1a51a0fb4c0428c9a73ef6708d8dc83e079cd49
+        checksum/config.yaml: 0a1a428135a3b30d2eacbb2d6e489ffa3b0ae13774d1a6725058e62ddd35f5f4
+      labels:
+        app: my-sentry
+        release: my-sentry
+        role: snuba-spans-consumer
+    spec:
+      affinity: null
+      containers:
+      - name: sentry-snuba
+        image: getsentry/snuba:24.7.1
+        imagePullPolicy: IfNotPresent
+        command:
+        - snuba
+        - consumer
+        - --storage
+        - spans
+        - --consumer-group
+        - snuba-spans-group
+        - --auto-offset-reset
+        - earliest
+        - --max-batch-time-ms
+        - '750'
+        - --health-check-file
+        - /tmp/health.txt
+        livenessProbe:
+          exec:
+            command:
+            - rm
+            - /tmp/health.txt
+          initialDelaySeconds: 5
+          periodSeconds: 320
+        ports:
+        - containerPort: 1218
+        env:
+        - name: SNUBA_SETTINGS
+          value: /etc/snuba/settings.py
+        - name: DEFAULT_BROKERS
+          value: my-sentry-kafka:9092
+        - name: CLICKHOUSE_MAX_CONNECTIONS
+          value: '100'
+        envFrom:
+        - secretRef:
+            name: my-sentry-snuba-env
+        volumeMounts:
+        - mountPath: /etc/snuba
+          name: config
+          readOnly: true
+        resources: {}
+      volumes:
+      - name: config
+        configMap:
+          name: my-sentry-snuba

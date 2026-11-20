@@ -1,0 +1,36 @@
+{
+  "case": 45,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/external-secrets-operator_external-secrets.yaml",
+  "configuration_index": 29,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-external-secrets"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 2,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 13
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 170.7,
+  "llm_seconds": [
+    19.4,
+    22.5
+  ],
+  "llm_seconds_total": 41.9,
+  "folder": "gated"
+}

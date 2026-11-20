@@ -1,0 +1,59 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  annotations:
+    helm.sh/hook: pre-delete
+    helm.sh/hook-delete-policy: before-hook-creation
+  labels:
+    app: my-spinnaker-spinnaker
+    chart: spinnaker-2.2.7
+    component: halyard
+    heritage: Helm
+    release: my-spinnaker
+  name: my-spinnaker-spinnaker-cleanup-using-hal
+  namespace: my-namespace
+spec:
+  template:
+    metadata:
+      labels:
+        app: my-spinnaker-spinnaker
+        chart: spinnaker-2.2.7
+        component: halyard
+        heritage: Helm
+        release: my-spinnaker
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - command:
+        - bash
+        - -xe
+        - /opt/halyard/scripts/clean.sh
+        image: us-docker.pkg.dev/spinnaker-community/docker/halyard@sha256:<image-digest>
+        imagePullPolicy: Always
+        name: halyard-install
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        volumeMounts:
+        - mountPath: /opt/halyard/scripts
+          name: halyard-config
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 200m
+            memory: 256Mi
+      restartPolicy: OnFailure
+      volumes:
+      - configMap:
+          name: my-spinnaker-spinnaker-halyard-config
+        name: halyard-config
+      automountServiceAccountToken: false

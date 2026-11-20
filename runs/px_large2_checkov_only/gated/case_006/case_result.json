@@ -1,0 +1,36 @@
+{
+  "case": 6,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/datahub_datahub.yaml",
+  "configuration_index": 17,
+  "resource": {
+    "kind": "Job",
+    "name": "my-datahub-mysql-setup-job"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_clean",
+  "iterations": 2,
+  "llm_calls": 2,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 11
+  },
+  "findings_end": {
+    "checkov": 0
+  },
+  "no_scanner_worse": true,
+  "seconds": 157.4,
+  "llm_seconds": [
+    14.1,
+    14.6
+  ],
+  "llm_seconds_total": 28.7,
+  "folder": "gated"
+}

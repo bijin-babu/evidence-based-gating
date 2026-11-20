@@ -1,0 +1,148 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/component: backend
+    app.kubernetes.io/instance: my-stackstorm-ha
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: st2api
+    app.kubernetes.io/part-of: stackstorm
+    app.kubernetes.io/version: '3.8'
+    helm.sh/chart: stackstorm-ha-1.1.0
+  name: my-stackstorm-ha-st2api
+  namespace: custom-namespace
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-stackstorm-ha
+      app.kubernetes.io/name: st2api
+  template:
+    metadata:
+      annotations:
+        checksum/config: 3cf0b3c55d12ae0bae09152a641613a976bc6a09c3df2a0bdc72162fe44d27f8
+        checksum/datastore-key: 25bc9a59b187af10237e3b42487edad8f063557732dec1d63de40af4dc1a117e
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app.kubernetes.io/component: backend
+        app.kubernetes.io/instance: my-stackstorm-ha
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: st2api
+        app.kubernetes.io/part-of: stackstorm
+        app.kubernetes.io/version: '3.8'
+        helm.sh/chart: stackstorm-ha-1.1.0
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - command:
+        - /opt/stackstorm/st2/bin/st2api
+        - --config-file=/etc/st2/st2.conf
+        - --config-file=/etc/st2/st2.docker.conf
+        - --config-file=/etc/st2/st2.user.conf
+        envFrom:
+        - configMapRef:
+            name: my-stackstorm-ha-st2-urls
+        image: stackstorm/st2api@sha256:<image-digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 9101
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        name: st2api
+        ports:
+        - containerPort: 9101
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 9101
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        resources:
+          limits:
+            cpu: 100m
+            memory: 300Mi
+          requests:
+            cpu: 25m
+            memory: 150Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 1000
+        volumeMounts:
+        - mountPath: /etc/st2/st2.docker.conf
+          name: st2-config-vol
+          subPath: st2.docker.conf
+        - mountPath: /etc/st2/st2.user.conf
+          name: st2-config-vol
+          subPath: st2.user.conf
+        - mountPath: /etc/st2/keys
+          name: st2-encryption-key-vol
+          readOnly: true
+      imagePullSecrets: null
+      initContainers:
+      - command:
+        - sh
+        - -c
+        - until nc -z -w 2 my-stackstorm-ha-mongodb-headless 27017 && echo mongodb
+          ok; do echo 'Waiting for MongoDB Connection...'; sleep 2; done
+        image: docker.io/library/busybox@sha256:<image-digest>
+        imagePullPolicy: Always
+        name: wait-for-db
+        resources:
+          limits:
+            cpu: 50m
+            memory: 100Mi
+          requests:
+            cpu: 10m
+            memory: 50Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 1000
+      - command:
+        - sh
+        - -c
+        - until nc -z -w 2 my-stackstorm-ha-rabbitmq 5672 && echo rabbitmq ok; do
+          echo 'Waiting for RabbitMQ Connection...'; sleep 2; done
+        image: docker.io/library/busybox@sha256:<image-digest>
+        imagePullPolicy: Always
+        name: wait-for-queue
+        resources:
+          limits:
+            cpu: 50m
+            memory: 100Mi
+          requests:
+            cpu: 10m
+            memory: 50Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 1000
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10000
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - name: st2-encryption-key-vol
+        secret:
+          items:
+          - key: datastore_crypto_key
+            path: datastore_key.json
+          secretName: my-stackstorm-ha-st2-datastore-crypto-key
+      - configMap:
+          name: my-stackstorm-ha-st2-config
+        name: st2-config-vol

@@ -1,0 +1,36 @@
+{
+  "case": 47,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/hashicorp_consul.yaml",
+  "configuration_index": 75,
+  "resource": {
+    "kind": "Job",
+    "name": "my-consul-consul-gateway-resources"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 2,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 8
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 173.3,
+  "llm_seconds": [
+    18.4,
+    26.0
+  ],
+  "llm_seconds_total": 44.4,
+  "folder": "gated"
+}

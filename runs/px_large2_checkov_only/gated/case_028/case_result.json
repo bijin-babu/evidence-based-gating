@@ -1,0 +1,36 @@
+{
+  "case": 28,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/okteto_okteto.yaml",
+  "configuration_index": 51,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-okteto-okteto-nginx-controller"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 2,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 11
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 180.6,
+  "llm_seconds": [
+    25.6,
+    26.3
+  ],
+  "llm_seconds_total": 51.9,
+  "folder": "gated"
+}

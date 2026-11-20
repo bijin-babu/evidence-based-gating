@@ -1,0 +1,36 @@
+{
+  "case": 24,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/cert-manager_cert-manager.yaml",
+  "configuration_index": 36,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-cert-manager-webhook"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 2,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 10
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 167.6,
+  "llm_seconds": [
+    18.6,
+    20.2
+  ],
+  "llm_seconds_total": 38.8,
+  "folder": "loop"
+}

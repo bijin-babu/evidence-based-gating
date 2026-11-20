@@ -1,0 +1,37 @@
+{
+  "case": 7,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/goauthentik_authentik.yaml",
+  "configuration_index": 8,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-authentik-worker"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 17
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 327.6,
+  "llm_seconds": [
+    20.4,
+    95.3,
+    20.3
+  ],
+  "llm_seconds_total": 136.0,
+  "folder": "loop"
+}

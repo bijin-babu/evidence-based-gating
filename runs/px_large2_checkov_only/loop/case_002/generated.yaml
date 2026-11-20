@@ -1,0 +1,179 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  annotations: null
+  labels:
+    app.kubernetes.io/component: zammad-init
+    app.kubernetes.io/instance: my-zammad
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: zammad
+    app.kubernetes.io/version: 6.3.1-156
+    helm.sh/chart: zammad-12.4.0
+  name: my-zammad-init-14c4ad06-2fb1-4665-af44-afab0cb319c1
+  namespace: my-namespace
+spec:
+  template:
+    metadata:
+      annotations: null
+      labels:
+        app.kubernetes.io/component: zammad-init
+        app.kubernetes.io/instance: my-zammad
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: zammad
+        app.kubernetes.io/version: 6.3.1-156
+        helm.sh/chart: zammad-12.4.0
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - command:
+        - /bin/sh
+        - -cx
+        - chmod 770 /opt/zammad/tmp
+        image: alpine:3.20.2@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        name: zammad-volume-permissions
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        securityContext:
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+          allowPrivilegeEscalation: false
+        volumeMounts:
+        - mountPath: /tmp
+          name: my-zammad-tmp
+        - mountPath: /opt/zammad/tmp
+          name: my-zammad-tmp
+      - env:
+        - name: REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: redis-password
+              name: my-zammad-redis-pass
+        - name: MEMCACHE_SERVERS
+          value: my-zammad-memcached:11211
+        - name: RAILS_TRUSTED_PROXIES
+          value: '["127.0.0.1", "::1"]'
+        - name: REDIS_URL
+          value: redis://:$(REDIS_PASSWORD)@my-zammad-redis-master:6379
+        - name: POSTGRESQL_PASS
+          valueFrom:
+            secretKeyRef:
+              key: postgresql-pass
+              name: my-zammad-postgresql-pass
+        - name: DATABASE_URL
+          value: postgres://zammad:$(POSTGRESQL_PASS)@my-zammad-postgresql:5432/zammad_production?pool=50
+        - name: TMP
+          value: /opt/zammad/tmp
+        volumeMounts:
+        - mountPath: /tmp
+          name: my-zammad-tmp
+        - mountPath: /opt/zammad/tmp
+          name: my-zammad-tmp
+        - mountPath: /docker-entrypoint.sh
+          name: my-zammad-init
+          readOnly: true
+          subPath: postgresql-init
+        image: ghcr.io/zammad/zammad:6.3.1-156@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        name: postgresql-init
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+      - env:
+        - name: REDIS_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: redis-password
+              name: my-zammad-redis-pass
+        - name: MEMCACHE_SERVERS
+          value: my-zammad-memcached:11211
+        - name: RAILS_TRUSTED_PROXIES
+          value: '["127.0.0.1", "::1"]'
+        - name: REDIS_URL
+          value: redis://:$(REDIS_PASSWORD)@my-zammad-redis-master:6379
+        - name: POSTGRESQL_PASS
+          valueFrom:
+            secretKeyRef:
+              key: postgresql-pass
+              name: my-zammad-postgresql-pass
+        - name: DATABASE_URL
+          value: postgres://zammad:$(POSTGRESQL_PASS)@my-zammad-postgresql:5432/zammad_production?pool=50
+        - name: TMP
+          value: /opt/zammad/tmp
+        - name: RAILS_CHECK_PENDING_MIGRATIONS
+          value: 'true'
+        volumeMounts:
+        - mountPath: /tmp
+          name: my-zammad-tmp
+        - mountPath: /opt/zammad/tmp
+          name: my-zammad-tmp
+        - mountPath: /docker-entrypoint.sh
+          name: my-zammad-init
+          readOnly: true
+          subPath: elasticsearch-init
+        image: ghcr.io/zammad/zammad:6.3.1-156@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        name: elasticsearch-init
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+      restartPolicy: OnFailure
+      securityContext:
+        fsGroup: 10000
+        fsGroupChangePolicy: Always
+        runAsGroup: 10000
+        runAsNonRoot: true
+        runAsUser: 10000
+        seccompProfile:
+          type: RuntimeDefault
+      volumes:
+      - emptyDir:
+          sizeLimit: 100Mi
+        name: my-zammad-tmp
+      - configMap:
+          defaultMode: 493
+          name: my-zammad-init
+        name: my-zammad-init
+      - name: my-zammad-redis-pass
+        secret:
+          secretName: my-zammad-redis-pass
+      - name: my-zammad-postgresql-pass
+        secret:
+          secretName: my-zammad-postgresql-pass
+  ttlSecondsAfterFinished: 300
