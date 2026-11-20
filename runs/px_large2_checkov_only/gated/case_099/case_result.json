@@ -1,0 +1,36 @@
+{
+  "case": 99,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/fission-charts_fission-all.yaml",
+  "configuration_index": 59,
+  "resource": {
+    "kind": "Deployment",
+    "name": "kubewatcher"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 2,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 15
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 165.1,
+  "llm_seconds": [
+    18.4,
+    17.8
+  ],
+  "llm_seconds_total": 36.2,
+  "folder": "gated"
+}

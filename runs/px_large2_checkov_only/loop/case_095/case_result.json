@@ -1,0 +1,36 @@
+{
+  "case": 95,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/fluxcd-community_flux2.yaml",
+  "configuration_index": 30,
+  "resource": {
+    "kind": "Deployment",
+    "name": "helm-controller"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 2,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 9
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 162.4,
+  "llm_seconds": [
+    16.8,
+    16.7
+  ],
+  "llm_seconds_total": 33.5,
+  "folder": "loop"
+}

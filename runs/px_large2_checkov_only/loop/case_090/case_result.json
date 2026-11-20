@@ -1,0 +1,37 @@
+{
+  "case": 90,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/bitnami_matomo.yaml",
+  "configuration_index": 13,
+  "resource": {
+    "kind": "CronJob",
+    "name": "my-matomo-archive"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_clean",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 10
+  },
+  "findings_end": {
+    "checkov": 0
+  },
+  "no_scanner_worse": true,
+  "seconds": 256.8,
+  "llm_seconds": [
+    24.4,
+    20.1,
+    20.5
+  ],
+  "llm_seconds_total": 65.0,
+  "folder": "loop"
+}

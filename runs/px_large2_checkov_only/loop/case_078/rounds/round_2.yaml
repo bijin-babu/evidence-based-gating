@@ -1,0 +1,68 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    helm.sh/hook: test-success
+    seccomp.security.alpha.kubernetes.io/pod: runtime/default
+  labels:
+    app: loki-stack
+    chart: loki-stack-2.10.2
+    heritage: Helm
+    release: my-loki-stack
+  name: my-loki-stack-test
+  namespace: monitoring
+spec:
+  automountServiceAccountToken: false
+  securityContext:
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+  - args:
+    - /var/lib/loki/test.sh
+    env:
+    - name: LOKI_SERVICE
+      value: my-loki-stack
+    - name: LOKI_PORT
+      value: '3100'
+    image: bats/bats@sha256:d16f1f9475124e0b6705520536419117704583f0c95063c35766467a1e4b8c45
+    imagePullPolicy: Always
+    livenessProbe:
+      exec:
+        command:
+        - cat
+        - /tmp/healthy
+      initialDelaySeconds: 5
+      periodSeconds: 5
+    name: test
+    readinessProbe:
+      exec:
+        command:
+        - cat
+        - /tmp/ready
+      initialDelaySeconds: 5
+      periodSeconds: 5
+    resources:
+      limits:
+        cpu: 500m
+        memory: 128Mi
+      requests:
+        cpu: 250m
+        memory: 64Mi
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      runAsUser: 10001
+      seccompProfile:
+        type: RuntimeDefault
+    volumeMounts:
+    - mountPath: /var/lib/loki
+      name: tests
+  restartPolicy: Never
+  volumes:
+  - configMap:
+      name: my-loki-stack-test
+    name: tests

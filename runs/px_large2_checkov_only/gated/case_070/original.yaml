@@ -1,0 +1,96 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubeshark.co/app: hub
+    helm.sh/chart: kubeshark-52.3.82
+    app.kubernetes.io/name: my-kubeshark
+    app.kubernetes.io/instance: my-kubeshark
+    app.kubernetes.io/version: 52.3.82
+    app.kubernetes.io/managed-by: Helm
+  annotations: null
+  name: my-kubeshark-hub
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubeshark.co/app: hub
+      app.kubernetes.io/name: my-kubeshark
+      app.kubernetes.io/instance: my-kubeshark
+  template:
+    metadata:
+      labels:
+        app.kubeshark.co/app: hub
+        helm.sh/chart: kubeshark-52.3.82
+        app.kubernetes.io/name: my-kubeshark
+        app.kubernetes.io/instance: my-kubeshark
+        app.kubernetes.io/version: 52.3.82
+        app.kubernetes.io/managed-by: Helm
+    spec:
+      dnsPolicy: ClusterFirstWithHostNet
+      serviceAccountName: my-kubeshark-service-account
+      containers:
+      - name: hub
+        command:
+        - ./hub
+        - -port
+        - '8080'
+        env:
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: SENTRY_ENABLED
+          value: 'false'
+        - name: SENTRY_ENVIRONMENT
+          value: production
+        - name: KUBESHARK_CLOUD_API_URL
+          value: https://api.kubeshark.co
+        - name: PROFILING_ENABLED
+          value: 'false'
+        image: docker.io/kubeshark/hub:v52.3.82
+        imagePullPolicy: Always
+        readinessProbe:
+          periodSeconds: 1
+          failureThreshold: 3
+          successThreshold: 1
+          initialDelaySeconds: 3
+          tcpSocket:
+            port: 8080
+        livenessProbe:
+          periodSeconds: 1
+          failureThreshold: 3
+          successThreshold: 1
+          initialDelaySeconds: 3
+          tcpSocket:
+            port: 8080
+        resources:
+          limits:
+            cpu: 1000m
+            memory: 1500Mi
+          requests:
+            cpu: 50m
+            memory: 50Mi
+        volumeMounts:
+        - name: saml-x509-volume
+          mountPath: /etc/saml/x509
+          readOnly: true
+      volumes:
+      - name: saml-x509-volume
+        projected:
+          sources:
+          - secret:
+              name: kubeshark-saml-x509-crt-secret
+              items:
+              - key: AUTH_SAML_X509_CRT
+                path: kubeshark.crt
+          - secret:
+              name: kubeshark-saml-x509-key-secret
+              items:
+              - key: AUTH_SAML_X509_KEY
+                path: kubeshark.key

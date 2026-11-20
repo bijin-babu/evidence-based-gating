@@ -1,0 +1,37 @@
+{
+  "case": 97,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/jaegertracing_jaeger.yaml",
+  "configuration_index": 12,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-jaeger-cassandra"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 16
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 258.1,
+  "llm_seconds": [
+    21.3,
+    20.5,
+    24.4
+  ],
+  "llm_seconds_total": 66.2,
+  "folder": "loop"
+}

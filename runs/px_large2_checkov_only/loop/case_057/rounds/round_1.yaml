@@ -1,0 +1,154 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels:
+    app.kubernetes.io/component: primary
+    app.kubernetes.io/instance: my-nacos
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: mysql
+    app.kubernetes.io/version: 8.0.32
+    helm.sh/chart: mysql-9.5.0
+  name: my-nacos-mysql-primary
+  namespace: non-default-namespace
+spec:
+  podManagementPolicy: ''
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: primary
+      app.kubernetes.io/instance: my-nacos
+      app.kubernetes.io/name: mysql
+  serviceName: my-nacos-mysql-primary
+  template:
+    metadata:
+      annotations:
+        checksum/configuration: 464e3059bf780b23fc4a35631e87ab3c520560d9ae90395a3ec651b98e4958ff
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app.kubernetes.io/component: primary
+        app.kubernetes.io/instance: my-nacos
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: mysql
+        app.kubernetes.io/version: 8.0.32
+        helm.sh/chart: mysql-9.5.0
+    spec:
+      affinity:
+        nodeAffinity: null
+        podAffinity: null
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - podAffinityTerm:
+              labelSelector:
+                matchLabels:
+                  app.kubernetes.io/instance: my-nacos
+                  app.kubernetes.io/name: mysql
+              topologyKey: kubernetes.io/hostname
+            weight: 1
+      containers:
+      - env:
+        - name: BITNAMI_DEBUG
+          value: 'false'
+        - name: MYSQL_ROOT_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: mysql-root-password
+              name: my-nacos-mysql
+        - name: MYSQL_USER
+          value: nacos
+        - name: MYSQL_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: mysql-password
+              name: my-nacos-mysql
+        - name: MYSQL_DATABASE
+          value: nacos
+        - name: MYSQL_REPLICATION_MODE
+          value: master
+        - name: MYSQL_REPLICATION_USER
+          value: replicator
+        - name: MYSQL_REPLICATION_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              key: mysql-replication-password
+              name: my-nacos-mysql
+        envFrom: null
+        image: docker.io/bitnami/mysql:8.0.32-debian-11-r8@sha256:<image-digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          exec:
+            command:
+            - /bin/bash
+            - -ec
+            - "password_aux=\"${MYSQL_ROOT_PASSWORD:-}\"\nif [[ -f \"${MYSQL_ROOT_PASSWORD_FILE:-}\"\
+              \ ]]; then\n  password_aux=$(cat \"${MYSQL_ROOT_PASSWORD_FILE}\")\n\
+              fi\nmysqladmin status -uroot -p\"${password_aux}\"\n"
+          failureThreshold: 3
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: mysql
+        ports:
+        - containerPort: 3306
+          name: mysql
+        readinessProbe:
+          exec:
+            command:
+            - /bin/bash
+            - -ec
+            - "password_aux=\"${MYSQL_ROOT_PASSWORD:-}\"\nif [[ -f \"${MYSQL_ROOT_PASSWORD_FILE:-}\"\
+              \ ]]; then\n  password_aux=$(cat \"${MYSQL_ROOT_PASSWORD_FILE}\")\n\
+              fi\nmysqladmin status -uroot -p\"${password_aux}\"\n"
+          failureThreshold: 3
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: 500m
+            memory: 1Gi
+          requests:
+            cpu: 200m
+            memory: 512Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 1001
+        startupProbe:
+          exec:
+            command:
+            - /bin/bash
+            - -ec
+            - "password_aux=\"${MYSQL_ROOT_PASSWORD:-}\"\nif [[ -f \"${MYSQL_ROOT_PASSWORD_FILE:-}\"\
+              \ ]]; then\n  password_aux=$(cat \"${MYSQL_ROOT_PASSWORD_FILE}\")\n\
+              fi\nmysqladmin status -uroot -p\"${password_aux}\"\n"
+          failureThreshold: 10
+          initialDelaySeconds: 15
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        volumeMounts:
+        - mountPath: /bitnami/mysql
+          name: data
+        - mountPath: /opt/bitnami/mysql/conf/my.cnf
+          name: config
+          subPath: my.cnf
+      initContainers: null
+      securityContext:
+        fsGroup: 1001
+        runAsUser: 10000
+      serviceAccountName: my-nacos-mysql
+      automountServiceAccountToken: false
+      volumes:
+      - configMap:
+          name: my-nacos-mysql-primary
+        name: config
+      - emptyDir: {}
+        name: data
+  updateStrategy:
+    type: RollingUpdate

@@ -1,0 +1,109 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations: {}
+  creationTimestamp: null
+  labels:
+    app.kubernetes.io/instance: my-redpanda
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: console
+    app.kubernetes.io/version: v2.7.0
+    helm.sh/chart: console-0.7.29
+  name: my-redpanda-console
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-redpanda
+      app.kubernetes.io/name: console
+  strategy: {}
+  template:
+    metadata:
+      annotations:
+        checksum-redpanda-chart/config: fc80c9c54cd99f7d900a8781d98b9bf7454e3076866a7c7476d7f623a17ad635
+        checksum/config: 74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b
+      creationTimestamp: null
+      labels:
+        app.kubernetes.io/instance: my-redpanda
+        app.kubernetes.io/name: console
+    spec:
+      affinity: {}
+      automountServiceAccountToken: true
+      containers:
+      - args:
+        - --config.filepath=/etc/console/configs/config.yaml
+        command: null
+        env:
+        - name: KAFKA_TLS_CAFILEPATH
+          value: /mnt/cert/kafka/default/ca.crt
+        - name: KAFKA_SCHEMAREGISTRY_TLS_CAFILEPATH
+          value: /mnt/cert/schemaregistry/default/ca.crt
+        envFrom: []
+        image: docker.redpanda.com/redpandadata/console:v2.7.0
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /admin/health
+            port: http
+          initialDelaySeconds: 0
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        name: console
+        ports:
+        - containerPort: 8080
+          name: http
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /admin/health
+            port: http
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources: {}
+        securityContext:
+          runAsNonRoot: true
+        volumeMounts:
+        - mountPath: /etc/console/configs
+          name: configs
+          readOnly: true
+        - mountPath: /mnt/cert/kafka/default
+          name: kafka-default-cert
+          readOnly: true
+        - mountPath: /mnt/cert/schemaregistry/default
+          name: schemaregistry-default-cert
+          readOnly: true
+        - mountPath: /mnt/cert/adminapi/default
+          name: adminapi-default-cert
+          readOnly: true
+      imagePullSecrets: []
+      initContainers: []
+      nodeSelector: {}
+      priorityClassName: ''
+      securityContext:
+        fsGroup: 99
+        runAsUser: 99
+      serviceAccountName: my-redpanda-console
+      tolerations: []
+      topologySpreadConstraints: []
+      volumes:
+      - configMap:
+          name: my-redpanda-console
+        name: configs
+      - name: kafka-default-cert
+        secret:
+          defaultMode: 272
+          secretName: my-redpanda-default-cert
+      - name: schemaregistry-default-cert
+        secret:
+          defaultMode: 272
+          secretName: my-redpanda-default-cert
+      - name: adminapi-default-cert
+        secret:
+          defaultMode: 272
+          secretName: my-redpanda-default-cert

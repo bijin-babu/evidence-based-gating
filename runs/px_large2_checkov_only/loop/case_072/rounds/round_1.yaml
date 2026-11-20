@@ -1,0 +1,88 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: my-verdaccio
+    app.kubernetes.io/instance: my-verdaccio
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: verdaccio
+    app.kubernetes.io/version: 5.31.1
+    helm.sh/chart: verdaccio-4.17.0
+  name: my-verdaccio
+  namespace: my-namespace
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-verdaccio
+      app.kubernetes.io/name: verdaccio
+  strategy:
+    rollingUpdate: null
+    type: Recreate
+  template:
+    metadata:
+      annotations:
+        checksum/config: 537e1efe866e2711aaa2db1425b8f7295a9a91a31d207952c17ff13ce0e9e53e
+        checksum/htpasswd-secret: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app: my-verdaccio
+        app.kubernetes.io/instance: my-verdaccio
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: verdaccio
+        app.kubernetes.io/version: 5.31.1
+        helm.sh/chart: verdaccio-4.17.0
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: VERDACCIO_PORT
+          value: '4873'
+        image: verdaccio/verdaccio@sha256:<image-digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /-/ping
+            port: http
+        name: verdaccio
+        ports:
+        - containerPort: 4873
+          name: http
+        readinessProbe:
+          httpGet:
+            path: /-/ping
+            port: http
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          runAsUser: 10001
+          capabilities:
+            drop:
+            - ALL
+          seccompProfile:
+            type: RuntimeDefault
+        volumeMounts:
+        - mountPath: /verdaccio/storage
+          name: storage
+          readOnly: false
+        - mountPath: /verdaccio/conf
+          name: config
+          readOnly: true
+      securityContext:
+        fsGroup: 101
+      serviceAccountName: default
+      volumes:
+      - configMap:
+          name: my-verdaccio
+        name: config
+      - name: storage
+        persistentVolumeClaim:
+          claimName: my-verdaccio

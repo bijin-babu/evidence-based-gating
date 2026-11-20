@@ -1,0 +1,66 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    helm.sh/hook: test
+  labels:
+    app.kubernetes.io/component: tests
+    app.kubernetes.io/instance: my-vertical-pod-autoscaler
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: vertical-pod-autoscaler
+    app.kubernetes.io/version: 1.2.1
+    helm.sh/chart: vertical-pod-autoscaler-9.9.0
+  name: my-vertical-pod-autoscaler-tests
+  namespace: my-namespace
+spec:
+  automountServiceAccountToken: false
+  containers:
+  - image: ghcr.io/cowboysysop/pytest@sha256:<image_digest>
+    imagePullPolicy: Always
+    livenessProbe:
+      initialDelaySeconds: 15
+      periodSeconds: 20
+      tcpSocket:
+        port: 8080
+    name: tests
+    readinessProbe:
+      initialDelaySeconds: 5
+      periodSeconds: 10
+      tcpSocket:
+        port: 8080
+    resources:
+      limits:
+        cpu: 500m
+        memory: 256Mi
+      requests:
+        cpu: 100m
+        memory: 128Mi
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      runAsUser: 10000
+    volumeMounts:
+    - mountPath: /tests
+      name: tests
+      readOnly: true
+    - mountPath: /admission-controller-tls-secret
+      name: admission-controller-tls-secret
+      readOnly: true
+    workingDir: /tests
+  restartPolicy: Never
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10000
+    seccompProfile:
+      type: RuntimeDefault
+  volumes:
+  - configMap:
+      name: my-vertical-pod-autoscaler-tests
+    name: tests
+  - name: admission-controller-tls-secret
+    secret:
+      secretName: my-vertical-pod-autoscaler-admission-controller-tls
