@@ -1,0 +1,74 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    helm.sh/hook: test-success
+  labels:
+    app: loki-stack
+    app.kubernetes.io/instance: my-loki-stack
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: loki-stack
+    app.kubernetes.io/version: 2.10.2
+    chart: loki-stack-2.10.2
+    heritage: Helm
+    release: my-loki-stack
+  name: my-loki-stack-test
+  namespace: custom-namespace
+spec:
+  automountServiceAccountToken: false
+  containers:
+  - args:
+    - /var/lib/loki/test.sh
+    env:
+    - name: LOKI_SERVICE
+      value: my-loki-stack
+    - name: LOKI_PORT
+      value: '3100'
+    image: bats/bats@sha256:<image-digest>
+    imagePullPolicy: Always
+    livenessProbe:
+      httpGet:
+        path: /healthz
+        port: 8080
+      initialDelaySeconds: 5
+      periodSeconds: 10
+    name: test
+    readinessProbe:
+      httpGet:
+        path: /healthz
+        port: 8080
+      initialDelaySeconds: 5
+      periodSeconds: 10
+    resources:
+      limits:
+        cpu: 500m
+        memory: 128Mi
+      requests:
+        cpu: 250m
+        memory: 64Mi
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      runAsUser: 10001
+      seccompProfile:
+        type: RuntimeDefault
+    volumeMounts:
+    - mountPath: /var/lib/loki
+      name: tests
+  restartPolicy: Never
+  securityContext:
+    fsGroup: 2000
+    runAsGroup: 3000
+    runAsNonRoot: true
+    runAsUser: 10001
+    seccompProfile:
+      type: RuntimeDefault
+  serviceAccountName: default
+  volumes:
+  - configMap:
+      name: my-loki-stack-test
+    name: tests

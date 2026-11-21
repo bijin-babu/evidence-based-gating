@@ -1,0 +1,49 @@
+{
+  "case": 79,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/cowboysysop_vertical-pod-autoscaler.yaml",
+  "configuration_index": 22,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-vertical-pod-autoscaler-tests"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 20,
+    "kics": 22,
+    "kubescape": 23
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 5,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 709.4,
+  "llm_seconds": [
+    14.1,
+    10.8,
+    12.1,
+    14.9,
+    11.1,
+    11.3,
+    15.8,
+    13.2,
+    13.2
+  ],
+  "llm_seconds_total": 116.5,
+  "folder": "gated"
+}

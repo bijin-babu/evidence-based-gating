@@ -1,0 +1,49 @@
+{
+  "case": 82,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/grafana_alloy.yaml",
+  "configuration_index": 5,
+  "resource": {
+    "kind": "DaemonSet",
+    "name": "my-alloy"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 20,
+    "kics": 21,
+    "kubescape": 24
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 811.1,
+  "llm_seconds": [
+    20.1,
+    16.8,
+    16.5,
+    20.7,
+    20.8,
+    30.2,
+    37.8,
+    26.5,
+    28.3
+  ],
+  "llm_seconds_total": 217.7,
+  "folder": "gated"
+}

@@ -1,0 +1,94 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.cluster-overprovisioner/deployment: default
+    app.kubernetes.io/instance: my-cluster-overprovisioner
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: cluster-overprovisioner
+    app.kubernetes.io/version: '3.9'
+    helm.sh/chart: cluster-overprovisioner-0.7.11
+  name: my-cluster-overprovisioner-default
+  namespace: custom-namespace
+spec:
+  affinity:
+    podAntiAffinity:
+      requiredDuringSchedulingIgnoredDuringExecution:
+      - labelSelector:
+          matchExpressions:
+          - key: app.kubernetes.io/name
+            operator: In
+            values:
+            - cluster-overprovisioner
+        topologyKey: kubernetes.io/hostname
+  replicas: 3
+  selector:
+    matchLabels:
+      app.cluster-overprovisioner/deployment: default
+      app.kubernetes.io/instance: my-cluster-overprovisioner
+      app.kubernetes.io/name: cluster-overprovisioner
+  strategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 1
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app.cluster-overprovisioner/deployment: default
+        app.kubernetes.io/instance: my-cluster-overprovisioner
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: cluster-overprovisioner
+        app.kubernetes.io/version: '3.9'
+        helm.sh/chart: cluster-overprovisioner-0.7.11
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - image: registry.k8s.io/pause@sha256:abcdef1234567890
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 15
+          periodSeconds: 20
+        name: cluster-overprovisioner
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        resources:
+          limits:
+            cpu: 1000m
+            memory: 1000Mi
+          requests:
+            cpu: 1000m
+            memory: 1000Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+          seccompProfile:
+            type: RuntimeDefault
+      priorityClassName: overprovisioning
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10000
+      serviceAccountName: my-cluster-overprovisioner
+      networkPolicy:
+        ingress:
+        - from:
+          - podSelector:
+              matchLabels:
+                app.kubernetes.io/name: cluster-overprovisioner
+        egress:
+        - to:
+          - podSelector:
+              matchLabels:
+                app.kubernetes.io/name: cluster-overprovisioner

@@ -1,0 +1,49 @@
+{
+  "case": 81,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+  "configuration_index": 73,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-sentry-billing-metrics-consumer"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 18,
+    "kics": 21,
+    "kubescape": 23
+  },
+  "findings_end": {
+    "checkov": 2,
+    "kics": 4,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 809.0,
+  "llm_seconds": [
+    21.6,
+    19.0,
+    21.0,
+    26.5,
+    23.5,
+    24.8,
+    29.1,
+    25.0,
+    25.2
+  ],
+  "llm_seconds_total": 215.7,
+  "folder": "gated"
+}

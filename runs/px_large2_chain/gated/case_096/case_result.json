@@ -1,0 +1,49 @@
+{
+  "case": 96,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/prometheus-community_prometheus.yaml",
+  "configuration_index": 21,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-prometheus-server"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 15,
+    "kics": 18,
+    "kubescape": 22
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 3,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 805.2,
+  "llm_seconds": [
+    24.8,
+    21.2,
+    21.6,
+    26.2,
+    22.7,
+    21.7,
+    28.4,
+    21.8,
+    21.9
+  ],
+  "llm_seconds_total": 210.3,
+  "folder": "gated"
+}

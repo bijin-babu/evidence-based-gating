@@ -1,0 +1,49 @@
+{
+  "case": 100,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/datahub_datahub.yaml",
+  "configuration_index": 8,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-datahub-acryl-datahub-actions"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 16,
+    "kics": 18,
+    "kubescape": 20
+  },
+  "findings_end": {
+    "checkov": 2,
+    "kics": 5,
+    "kubescape": 9
+  },
+  "no_scanner_worse": true,
+  "seconds": 778.6,
+  "llm_seconds": [
+    22.4,
+    17.9,
+    19.2,
+    21.9,
+    19.3,
+    19.5,
+    25.0,
+    19.5,
+    19.7
+  ],
+  "llm_seconds_total": 184.4,
+  "folder": "gated"
+}

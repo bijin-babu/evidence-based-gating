@@ -1,0 +1,115 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/instance: my-datahub
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: acryl-datahub-actions
+    app.kubernetes.io/version: 0.0.11
+    helm.sh/chart: acryl-datahub-actions-0.2.147
+  name: my-datahub-acryl-datahub-actions
+  namespace: my-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-datahub
+      app.kubernetes.io/name: acryl-datahub-actions
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: my-datahub
+        app.kubernetes.io/name: acryl-datahub-actions
+    spec:
+      securityContext:
+        seccompProfile:
+          type: Localhost
+        sysctls:
+        - name: kernel.msgmax
+          value: '65536'
+        runAsNonRoot: true
+        runAsUser: 10001
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: DATAHUB_GMS_PROTOCOL
+          value: http
+        - name: DATAHUB_GMS_HOST
+          value: my-datahub-datahub-gms
+        - name: DATAHUB_GMS_PORT
+          value: '8080'
+        - name: GMS_HOST
+          value: my-datahub-datahub-gms
+        - name: GMS_PORT
+          value: '8080'
+        - name: KAFKA_BOOTSTRAP_SERVER
+          value: prerequisites-kafka:9092
+        - name: SCHEMA_REGISTRY_URL
+          value: http://my-datahub-datahub-gms:8080/schema-registry/api/
+        - name: KAFKA_AUTO_OFFSET_POLICY
+          value: latest
+        - name: METADATA_CHANGE_EVENT_NAME
+          value: MetadataChangeEvent_v4
+        - name: FAILED_METADATA_CHANGE_EVENT_NAME
+          value: FailedMetadataChangeEvent_v4
+        - name: METADATA_AUDIT_EVENT_NAME
+          value: MetadataAuditEvent_v4
+        - name: DATAHUB_USAGE_EVENT_NAME
+          value: DataHubUsageEvent_v1
+        - name: METADATA_CHANGE_PROPOSAL_TOPIC_NAME
+          value: MetadataChangeProposal_v1
+        - name: FAILED_METADATA_CHANGE_PROPOSAL_TOPIC_NAME
+          value: FailedMetadataChangeProposal_v1
+        - name: METADATA_CHANGE_LOG_VERSIONED_TOPIC_NAME
+          value: MetadataChangeLog_Versioned_v1
+        - name: METADATA_CHANGE_LOG_TIMESERIES_TOPIC_NAME
+          value: MetadataChangeLog_Timeseries_v1
+        - name: PLATFORM_EVENT_TOPIC_NAME
+          value: PlatformEvent_v1
+        - name: DATAHUB_SYSTEM_CLIENT_ID
+          value: __datahub_system
+        image: docker.io/acryldata/datahub-actions@sha256:<image-digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 9093
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        name: acryl-datahub-actions
+        ports:
+        - containerPort: 9093
+          name: http
+          protocol: TCP
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 9093
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 300m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+        volumeMounts:
+        - mountPath: /etc/datahub/secrets
+          name: datahub-auth-secrets
+          readOnly: true
+      initContainers: null
+      serviceAccountName: default
+      terminationGracePeriodSeconds: 150
+      volumes:
+      - name: datahub-auth-secrets
+        secret:
+          secretName: datahub-auth-secrets

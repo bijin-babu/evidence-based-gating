@@ -1,0 +1,49 @@
+{
+  "case": 70,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/kubeshark-helm-charts_kubeshark.yaml",
+  "configuration_index": 17,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-kubeshark-hub"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 13,
+    "kics": 16,
+    "kubescape": 15
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 3,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 772.9,
+  "llm_seconds": [
+    23.1,
+    17.7,
+    18.7,
+    22.1,
+    17.9,
+    17.7,
+    23.7,
+    19.3,
+    19.9
+  ],
+  "llm_seconds_total": 180.1,
+  "folder": "loop"
+}

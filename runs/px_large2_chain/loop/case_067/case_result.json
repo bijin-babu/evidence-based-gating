@@ -1,0 +1,49 @@
+{
+  "case": 67,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/bitnami-labs_sealed-secrets.yaml",
+  "configuration_index": 9,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-sealed-secrets"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 12,
+    "kics": 15,
+    "kubescape": 21
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 744.2,
+  "llm_seconds": [
+    19.7,
+    14.6,
+    15.3,
+    20.5,
+    14.9,
+    18.7,
+    20.3,
+    13.2,
+    14.6
+  ],
+  "llm_seconds_total": 151.8,
+  "folder": "loop"
+}

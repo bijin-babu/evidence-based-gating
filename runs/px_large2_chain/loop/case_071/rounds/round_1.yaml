@@ -1,0 +1,78 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/instance: my-mosquitto
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: mosquitto
+    app.kubernetes.io/version: 1.6.12
+    helm.sh/chart: mosquitto-1.0.4
+  name: my-mosquitto
+  namespace: my-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-mosquitto
+      app.kubernetes.io/name: mosquitto
+  template:
+    metadata:
+      annotations:
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app.kubernetes.io/instance: my-mosquitto
+        app.kubernetes.io/name: mosquitto
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - image: eclipse-mosquitto@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          tcpSocket:
+            port: 1883
+        name: mosquitto
+        ports:
+        - containerPort: 1883
+          name: mqtt
+          protocol: TCP
+        - containerPort: 8883
+          name: mqttssl
+          protocol: TCP
+        - containerPort: 9001
+          name: mqttws
+          protocol: TCP
+        readinessProbe:
+          tcpSocket:
+            port: 1883
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 100m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 1001
+        volumeMounts:
+        - mountPath: /mosquitto/config
+          name: config-volume
+        - mountPath: /mosquitto/data/
+          name: mosquitto-data
+          subPath: null
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+        seccompProfile:
+          type: RuntimeDefault
+      volumes:
+      - configMap:
+          name: my-mosquitto
+        name: config-volume
+      - emptyDir: {}
+        name: mosquitto-data

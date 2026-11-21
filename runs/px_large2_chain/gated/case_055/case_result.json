@@ -1,0 +1,49 @@
+{
+  "case": 55,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/datadog_datadog.yaml",
+  "configuration_index": 20,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-datadog-cluster-agent"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 19,
+    "kics": 23,
+    "kubescape": 24
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 6,
+    "kubescape": 10
+  },
+  "no_scanner_worse": true,
+  "seconds": 1031.5,
+  "llm_seconds": [
+    50.9,
+    44.7,
+    49.7,
+    50.8,
+    46.6,
+    44.7,
+    48.7,
+    45.6,
+    51.0
+  ],
+  "llm_seconds_total": 432.7,
+  "folder": "gated"
+}

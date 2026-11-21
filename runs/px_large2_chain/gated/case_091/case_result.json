@@ -1,0 +1,49 @@
+{
+  "case": 91,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/datawire_ambassador.yaml",
+  "configuration_index": 22,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-ambassador"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 10,
+    "kics": 15,
+    "kubescape": 14
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 5,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 765.9,
+  "llm_seconds": [
+    19.4,
+    17.1,
+    17.5,
+    23.0,
+    18.7,
+    19.6,
+    21.8,
+    18.2,
+    17.6
+  ],
+  "llm_seconds_total": 172.9,
+  "folder": "gated"
+}

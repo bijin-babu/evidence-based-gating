@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  labels:
+    chart: airflow-1.15.0
+    component: scheduler
+    heritage: Helm
+    release: my-airflow
+    tier: airflow
+  name: my-airflow-scheduler
+  namespace: my-namespace
+automountServiceAccountToken: false

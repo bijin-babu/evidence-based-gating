@@ -1,0 +1,96 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/instance: my-kubed
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: kubed
+    app.kubernetes.io/version: v0.13.2
+    helm.sh/chart: kubed-v0.13.2
+  name: my-kubed
+  namespace: my-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-kubed
+      app.kubernetes.io/name: kubed
+  template:
+    metadata:
+      annotations:
+        checksum/apiregistration.yaml: 86bc02880feacd765336f82085349ce1ad013c5d825047569ec1439362c66944
+        container.security.alpha.kubernetes.io/kubed: runtime/default
+        seccomp.security.alpha.kubernetes.io/pod: docker/default
+      labels:
+        app.kubernetes.io/instance: my-kubed
+        app.kubernetes.io/name: kubed
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - run
+        - --v=3
+        - --secure-port=8443
+        - --audit-log-path=-
+        - --tls-cert-file=/var/serving-cert/tls.crt
+        - --tls-private-key-file=/var/serving-cert/tls.key
+        - --use-kubeapiserver-fqdn-for-aks=true
+        - --enable-analytics=true
+        - --cluster-name=unicorn
+        image: appscode/kubed@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8443
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        name: kubed
+        ports:
+        - containerPort: 8443
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8443
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+        volumeMounts:
+        - mountPath: /srv/kubed
+          name: config
+        - mountPath: /tmp
+          name: scratch
+        - mountPath: /var/serving-cert
+          name: serving-cert
+      securityContext:
+        fsGroup: 65535
+        runAsUser: 10000
+        seLinuxOptions:
+          level: s0
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: my-kubed
+      volumes:
+      - name: config
+        secret:
+          secretName: my-kubed
+      - emptyDir: {}
+        name: scratch
+      - name: serving-cert
+        secret:
+          secretName: my-kubed-apiserver-cert
+          defaultMode: 384

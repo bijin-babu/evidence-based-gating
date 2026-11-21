@@ -1,0 +1,78 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+  labels:
+    app.kubernetes.io/component: crds
+    app.kubernetes.io/instance: my-vertical-pod-autoscaler
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: vertical-pod-autoscaler
+    app.kubernetes.io/version: 1.2.1
+    helm.sh/chart: vertical-pod-autoscaler-9.9.0
+  name: my-vertical-pod-autoscaler-crds
+  namespace: my-namespace
+spec:
+  template:
+    metadata:
+      annotations:
+        container.apparmor.security.beta.kubernetes.io/kubectl: runtime/default
+        pod.networkpolicy.kubernetes.io/policy: my-network-policy
+      labels:
+        app.kubernetes.io/component: crds
+        app.kubernetes.io/instance: my-vertical-pod-autoscaler
+        app.kubernetes.io/name: vertical-pod-autoscaler
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - apply
+        - --filename=/config/verticalpodautoscalercheckpoints.yaml
+        - --filename=/config/verticalpodautoscalers.yaml
+        image: docker.io/bitnami/kubectl:1.29.3@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        name: kubectl
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+        volumeMounts:
+        - mountPath: /config
+          name: config
+          readOnly: true
+      restartPolicy: Never
+      securityContext:
+        runAsGroup: 1001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: my-vertical-pod-autoscaler-crds
+      volumes:
+      - configMap:
+          name: my-vertical-pod-autoscaler-crds
+        name: config

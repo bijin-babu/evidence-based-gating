@@ -1,0 +1,49 @@
+{
+  "case": 54,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/ory_hydra.yaml",
+  "configuration_index": 14,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-hydra-test-connection"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 20,
+    "kics": 23,
+    "kubescape": 24
+  },
+  "findings_end": {
+    "checkov": 4,
+    "kics": 7,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 699.2,
+  "llm_seconds": [
+    14.2,
+    9.2,
+    9.1,
+    12.5,
+    10.1,
+    10.9,
+    15.2,
+    12.7,
+    10.1
+  ],
+  "llm_seconds_total": 104.0,
+  "folder": "loop"
+}

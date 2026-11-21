@@ -1,0 +1,49 @@
+{
+  "case": 69,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/cloudposse_istio.yaml",
+  "configuration_index": 84,
+  "resource": {
+    "kind": "Job",
+    "name": "istio-security-post-install"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 18,
+    "kics": 20,
+    "kubescape": 24
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 3,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 711.0,
+  "llm_seconds": [
+    13.3,
+    9.7,
+    10.8,
+    14.0,
+    11.1,
+    12.6,
+    17.2,
+    12.4,
+    12.8
+  ],
+  "llm_seconds_total": 113.9,
+  "folder": "loop"
+}

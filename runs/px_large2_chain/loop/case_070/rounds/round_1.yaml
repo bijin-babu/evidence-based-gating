@@ -1,0 +1,115 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    container.apparmor.security.beta.kubernetes.io/hub: runtime/default
+    seccomp.security.alpha.kubernetes.io/pod: runtime/default
+  labels:
+    app.kubernetes.io/instance: my-kubeshark
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: my-kubeshark
+    app.kubernetes.io/version: 52.3.82
+    app.kubeshark.co/app: hub
+    helm.sh/chart: kubeshark-52.3.82
+  name: my-kubeshark-hub
+  namespace: custom-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-kubeshark
+      app.kubernetes.io/name: my-kubeshark
+      app.kubeshark.co/app: hub
+  template:
+    metadata:
+      annotations:
+        container.apparmor.security.beta.kubernetes.io/hub: runtime/default
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app.kubernetes.io/instance: my-kubeshark
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: my-kubeshark
+        app.kubernetes.io/version: 52.3.82
+        app.kubeshark.co/app: hub
+        helm.sh/chart: kubeshark-52.3.82
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - command:
+        - ./hub
+        - -port
+        - '8080'
+        env:
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: SENTRY_ENABLED
+          value: 'false'
+        - name: SENTRY_ENVIRONMENT
+          value: production
+        - name: KUBESHARK_CLOUD_API_URL
+          value: https://api.kubeshark.co
+        - name: PROFILING_ENABLED
+          value: 'false'
+        image: docker.io/kubeshark/hub@sha256:<digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          failureThreshold: 3
+          initialDelaySeconds: 3
+          periodSeconds: 1
+          successThreshold: 1
+          tcpSocket:
+            port: 8080
+        name: hub
+        readinessProbe:
+          failureThreshold: 3
+          initialDelaySeconds: 3
+          periodSeconds: 1
+          successThreshold: 1
+          tcpSocket:
+            port: 8080
+        resources:
+          limits:
+            cpu: 1000m
+            memory: 1500Mi
+          requests:
+            cpu: 50m
+            memory: 50Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+        volumeMounts:
+        - mountPath: /etc/saml/x509
+          name: saml-x509-volume
+          readOnly: true
+      dnsPolicy: ClusterFirstWithHostNet
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: my-kubeshark-service-account
+      volumes:
+      - name: saml-x509-volume
+        projected:
+          sources:
+          - secret:
+              items:
+              - key: AUTH_SAML_X509_CRT
+                path: kubeshark.crt
+              name: kubeshark-saml-x509-crt-secret
+          - secret:
+              items:
+              - key: AUTH_SAML_X509_KEY
+                path: kubeshark.key
+              name: kubeshark-saml-x509-key-secret

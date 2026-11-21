@@ -1,0 +1,123 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  annotations:
+    configmap.reloader.stakater.com/reload: my-mail
+  labels:
+    app.kubernetes.io/instance: my-mail
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: mail
+    app.kubernetes.io/version: v4.3.0
+    helm.sh/chart: mail-v4.3.0
+  name: my-mail
+  namespace: my-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-mail
+      app.kubernetes.io/name: mail
+  serviceName: my-mail
+  template:
+    metadata:
+      annotations:
+        checksum/configmap: 2fab381852df5c8e6b8c4343b664359f5983a4a9781285a3374526e8a35d7639
+        date/deploy-date: 2024-09-16 17:41:10.498050409 +0930 ACST m=+0.094844176
+      labels:
+        app.kubernetes.io/instance: my-mail
+        app.kubernetes.io/name: mail
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - envFrom:
+        - configMapRef:
+            name: my-mail
+        image: boky/postfix@sha256:abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
+        imagePullPolicy: Always
+        lifecycle:
+          preStop:
+            exec:
+              command:
+              - bash
+              - -c
+              - touch /tmp/container_is_terminating && while ! [[ "`mailq`" == *empty*
+                ]]; do echo "Flushing queue..." && postfix flush; sleep 1; done; killall5
+                -15 supervisord
+        livenessProbe:
+          exec:
+            command:
+            - sh
+            - -c
+            - ps axf | fgrep -v grep | egrep -q '\{supervisord\}|/usr/bin/supervisord'
+              && ps axf | fgrep -v grep | egrep -q '(/usr/lib/postfix/sbin/|/usr/libexec/postfix/)master'
+          failureThreshold: 2
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        name: mail
+        ports:
+        - containerPort: 587
+          name: smtp
+          protocol: TCP
+        readinessProbe:
+          exec:
+            command:
+            - sh
+            - -c
+            - /scripts/healthcheck.sh
+          failureThreshold: 6
+          initialDelaySeconds: 10
+          periodSeconds: 60
+          timeoutSeconds: 8
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 1001
+        startupProbe:
+          exec:
+            command:
+            - sh
+            - -c
+            - ps axf | fgrep -v grep | egrep -q '\{supervisord\}|/usr/bin/supervisord'
+              && ps axf | fgrep -v grep | fgrep -q "postfix-script" && ps axf | fgrep
+              -v grep | fgrep -q 'opendkim'
+          failureThreshold: 12
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        volumeMounts:
+        - mountPath: /var/spool/postfix
+          name: my-mail
+          readOnly: true
+          subPath: spool
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: my-mail
+      terminationGracePeriodSeconds: 120
+      volumes:
+      - emptyDir: {}
+        name: tmp
+  volumeClaimTemplates:
+  - apiVersion: v1
+    kind: PersistentVolumeClaim
+    metadata:
+      name: my-mail
+      namespace: my-namespace
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 1Gi

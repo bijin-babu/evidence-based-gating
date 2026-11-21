@@ -1,0 +1,49 @@
+{
+  "case": 83,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/headlamp_headlamp.yaml",
+  "configuration_index": 4,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-headlamp"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 13,
+    "kics": 17,
+    "kubescape": 21
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 3,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 764.4,
+  "llm_seconds": [
+    14.3,
+    21.7,
+    19.1,
+    20.3,
+    20.4,
+    22.0,
+    20.1,
+    20.8,
+    12.6
+  ],
+  "llm_seconds_total": 171.3,
+  "folder": "loop"
+}
