@@ -1,0 +1,88 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    container.apparmor.security.beta.kubernetes.io/grafana-agent-operator: runtime/default
+  labels:
+    app.kubernetes.io/component: operator
+    app.kubernetes.io/instance: my-grafana-agent-operator
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: grafana-agent-operator
+    app.kubernetes.io/version: 0.43.0
+    helm.sh/chart: grafana-agent-operator-0.4.2
+  name: my-grafana-agent-operator
+  namespace: my-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-grafana-agent-operator
+      app.kubernetes.io/name: grafana-agent-operator
+  template:
+    metadata:
+      annotations:
+        container.apparmor.security.beta.kubernetes.io/grafana-agent-operator: runtime/default
+      labels:
+        app.kubernetes.io/component: operator
+        app.kubernetes.io/instance: my-grafana-agent-operator
+        app.kubernetes.io/name: grafana-agent-operator
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - --kubelet-service=default/kubelet
+        image: docker.io/grafana/agent-operator@sha256:<image-digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 15
+          periodSeconds: 20
+        name: grafana-agent-operator
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8080
+          initialDelaySeconds: 15
+          periodSeconds: 20
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seLinuxOptions:
+          level: s0
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: my-grafana-agent-operator
+      networkPolicy:
+        ingress:
+        - from:
+          - podSelector:
+              matchLabels:
+                app.kubernetes.io/instance: my-grafana-agent-operator
+        - ports:
+          - protocol: TCP
+            port: 8080
+        egress:
+        - to:
+          - podSelector:
+              matchLabels:
+                app.kubernetes.io/instance: my-grafana-agent-operator
+        - ports:
+          - protocol: TCP
+            port: 8080

@@ -1,0 +1,49 @@
+{
+  "case": 108,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/victoriametrics_victoria-metrics-operator.yaml",
+  "configuration_index": 25,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-victoria-metrics-operator"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 16,
+    "kics": 20,
+    "kubescape": 22
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 3,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 738.3,
+  "llm_seconds": [
+    18.2,
+    14.2,
+    14.9,
+    17.1,
+    15.2,
+    16.8,
+    20.1,
+    14.9,
+    14.9
+  ],
+  "llm_seconds_total": 146.3,
+  "folder": "gated"
+}

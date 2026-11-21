@@ -1,0 +1,85 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    container.apparmor.security.beta.kubernetes.io/elasticsearch: runtime/default
+    seccomp.security.alpha.kubernetes.io/pod: runtime/default
+  labels:
+    app: elasticsearch
+    environment: test
+    app.kubernetes.io/name: elasticsearch
+    app.kubernetes.io/instance: elasticsearch-instance
+    app.kubernetes.io/version: 7.x
+    app.kubernetes.io/component: database
+    app.kubernetes.io/part-of: elastic-stack
+    app.kubernetes.io/managed-by: kubernetes
+  name: my-elasticsearch-xqrdu-test
+  namespace: non-default-namespace
+spec:
+  automountServiceAccountToken: false
+  containers:
+  - command:
+    - sh
+    - -c
+    - '#!/usr/bin/env bash -e
+
+      curl -XGET --fail --cacert /usr/share/elasticsearch/config/certs/tls.crt -u
+      "elastic:$(cat /etc/secrets/elasticsearch-password)" https://elasticsearch-master:9200/_cluster/health?wait_for_status=green&timeout=1s
+
+      '
+    env:
+    - name: ELASTIC_PASSWORD
+      value: /etc/secrets/elasticsearch-password
+    image: docker.elastic.co/elasticsearch/elasticsearch@sha256:<IMAGE_DIGEST>
+    imagePullPolicy: Always
+    livenessProbe:
+      httpGet:
+        path: /healthz
+        port: 9200
+      initialDelaySeconds: 30
+      periodSeconds: 10
+    name: my-elasticsearch-ndfje-test
+    readinessProbe:
+      httpGet:
+        path: /healthz
+        port: 9200
+      initialDelaySeconds: 30
+      periodSeconds: 10
+    resources:
+      limits:
+        cpu: 500m
+        memory: 1Gi
+      requests:
+        cpu: 250m
+        memory: 512Mi
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      runAsUser: 10000
+    volumeMounts:
+    - mountPath: /usr/share/elasticsearch/config/certs
+      name: elasticsearch-certs
+      readOnly: true
+    - mountPath: /etc/secrets/elasticsearch-password
+      name: elasticsearch-password
+      readOnly: true
+      subPath: password
+  restartPolicy: Never
+  securityContext:
+    fsGroup: 1000
+    runAsNonRoot: true
+    runAsUser: 10000
+    seccompProfile:
+      type: RuntimeDefault
+  serviceAccountName: default
+  volumes:
+  - name: elasticsearch-certs
+    secret:
+      secretName: elasticsearch-master-certs
+  - name: elasticsearch-password
+    secret:
+      secretName: elasticsearch-master-credentials

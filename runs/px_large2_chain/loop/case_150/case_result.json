@@ -1,0 +1,49 @@
+{
+  "case": 150,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/grafana_mimir-distributed.yaml",
+  "configuration_index": 55,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-mimir-distributed-alertmanager"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 8,
+    "kics": 13,
+    "kubescape": 15
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 6,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 808.4,
+  "llm_seconds": [
+    32.7,
+    21.7,
+    21.0,
+    26.9,
+    21.5,
+    21.0,
+    27.1,
+    24.4,
+    21.2
+  ],
+  "llm_seconds_total": 217.5,
+  "folder": "loop"
+}

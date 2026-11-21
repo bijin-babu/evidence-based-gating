@@ -1,0 +1,49 @@
+{
+  "case": 105,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/makeplane_plane-ce.yaml",
+  "configuration_index": 21,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-plane-ce-pgdb-wl"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 21,
+    "kics": 25,
+    "kubescape": 26
+  },
+  "findings_end": {
+    "checkov": 2,
+    "kics": 6,
+    "kubescape": 9
+  },
+  "no_scanner_worse": true,
+  "seconds": 739.1,
+  "llm_seconds": [
+    16.8,
+    13.1,
+    15.3,
+    18.8,
+    15.4,
+    15.6,
+    19.8,
+    15.8,
+    16.0
+  ],
+  "llm_seconds_total": 146.6,
+  "folder": "gated"
+}

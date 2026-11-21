@@ -1,0 +1,92 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app.kubernetes.io/instance: my-haproxy
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: haproxy
+    app.kubernetes.io/version: 2.9.6
+    helm.sh/chart: haproxy-1.22.0
+  name: my-haproxy
+  namespace: my-namespace
+spec:
+  minReadySeconds: 0
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-haproxy
+      app.kubernetes.io/name: haproxy
+  template:
+    metadata:
+      annotations:
+        checksum/environment: 07c26528640d581f45a64590a4898de6c05be2292f004620ad884cb5af305e6c
+        container.apparmor.security.beta.kubernetes.io/haproxy: runtime/default
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app.kubernetes.io/instance: my-haproxy
+        app.kubernetes.io/name: haproxy
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - -f
+        - /usr/local/etc/haproxy/haproxy.cfg
+        image: haproxytech/haproxy-alpine@sha256:abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 80
+          initialDelaySeconds: 15
+          periodSeconds: 20
+        name: haproxy
+        ports:
+        - containerPort: 80
+          name: http
+          protocol: TCP
+        - containerPort: 443
+          name: https
+          protocol: TCP
+        - containerPort: 1024
+          name: stat
+          protocol: TCP
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 80
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        resources:
+          limits:
+            cpu: 500m
+            memory: 256Mi
+          requests:
+            cpu: 250m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+        volumeMounts:
+        - mountPath: /usr/local/etc/haproxy/haproxy.cfg
+          name: haproxy-config
+          subPath: haproxy.cfg
+      dnsPolicy: ClusterFirst
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+        sysctls:
+        - name: net.ipv4.ip_local_port_range
+          value: 1024 65535
+      serviceAccountName: my-haproxy
+      terminationGracePeriodSeconds: 60
+      volumes:
+      - configMap:
+          name: my-haproxy
+        name: haproxy-config

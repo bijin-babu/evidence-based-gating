@@ -1,0 +1,97 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    container.apparmor.security.beta.kubernetes.io/statsd: runtime/default
+  labels:
+    app.kubernetes.io/component: statsd
+    app.kubernetes.io/name: statsd
+    app.kubernetes.io/part-of: airflow
+    app.kubernetes.io/version: 1.15.0
+    chart: airflow-1.15.0
+    component: statsd
+    heritage: Helm
+    release: my-airflow
+    tier: airflow
+  name: my-airflow-statsd
+  namespace: my-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      component: statsd
+      release: my-airflow
+      tier: airflow
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/component: statsd
+        app.kubernetes.io/name: statsd
+        app.kubernetes.io/part-of: airflow
+        app.kubernetes.io/version: 1.15.0
+        component: statsd
+        release: my-airflow
+        tier: airflow
+    spec:
+      affinity: {}
+      automountServiceAccountToken: false
+      containers:
+      - args:
+        - --statsd.mapping-config=/etc/statsd-exporter/mappings.yml
+        image: quay.io/prometheus/statsd-exporter@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /metrics
+            port: 9102
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 5
+        name: statsd
+        ports:
+        - containerPort: 9125
+          name: statsd-ingest
+          protocol: UDP
+        - containerPort: 9102
+          name: statsd-scrape
+        readinessProbe:
+          httpGet:
+            path: /metrics
+            port: 9102
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 5
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 100m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+        volumeMounts:
+        - mountPath: /etc/statsd-exporter/mappings.yml
+          name: config
+          subPath: mappings.yml
+      nodeSelector: {}
+      securityContext:
+        runAsUser: 10000
+        seLinuxOptions:
+          level: s0
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: my-airflow-statsd
+      tolerations: []
+      topologySpreadConstraints: []
+      volumes:
+      - configMap:
+          name: my-airflow-statsd
+        name: config
+status: {}

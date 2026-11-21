@@ -1,0 +1,49 @@
+{
+  "case": 117,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/smallstep_step-certificates.yaml",
+  "configuration_index": 12,
+  "resource": {
+    "kind": "Job",
+    "name": "my-step-certificates"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 13,
+    "kics": 15,
+    "kubescape": 23
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 707.7,
+  "llm_seconds": [
+    14.0,
+    10.3,
+    10.8,
+    17.0,
+    11.3,
+    13.0,
+    15.1,
+    13.0,
+    11.3
+  ],
+  "llm_seconds_total": 115.8,
+  "folder": "loop"
+}

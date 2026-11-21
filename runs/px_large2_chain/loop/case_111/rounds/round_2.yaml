@@ -1,0 +1,101 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  annotations:
+    container.apparmor.security.beta.kubernetes.io/pause: runtime/default
+  labels:
+    app: jupyterhub
+    chart: jupyterhub-3.3.8
+    component: user-placeholder
+    heritage: Helm
+    release: my-jupyterhub
+    app.kubernetes.io/name: jupyterhub
+    app.kubernetes.io/instance: my-jupyterhub
+    app.kubernetes.io/version: 3.3.8
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/component: user-placeholder
+  name: user-placeholder
+  namespace: my-namespace
+spec:
+  podManagementPolicy: Parallel
+  replicas: 0
+  selector:
+    matchLabels:
+      app: jupyterhub
+      component: user-placeholder
+      release: my-jupyterhub
+  serviceName: user-placeholder
+  template:
+    metadata:
+      annotations:
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app: jupyterhub
+        component: user-placeholder
+        release: my-jupyterhub
+        app.kubernetes.io/name: jupyterhub
+        app.kubernetes.io/instance: my-jupyterhub
+        app.kubernetes.io/version: 3.3.8
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/component: user-placeholder
+    spec:
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - preference:
+              matchExpressions:
+              - key: hub.jupyter.org/node-purpose
+                operator: In
+                values:
+                - user
+            weight: 100
+      automountServiceAccountToken: false
+      containers:
+      - image: registry.k8s.io/pause:3.9@sha256:abcdef1234567890
+        imagePullPolicy: Always
+        livenessProbe:
+          exec:
+            command:
+            - cat
+            - /tmp/healthy
+          initialDelaySeconds: 15
+          periodSeconds: 20
+        name: pause
+        readinessProbe:
+          exec:
+            command:
+            - cat
+            - /tmp/healthy
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        resources:
+          limits:
+            cpu: 200m
+            memory: 1G
+          requests:
+            cpu: 100m
+            memory: 1G
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsGroup: 65534
+          runAsUser: 65534
+      securityContext:
+        fsGroup: 2000
+        runAsGroup: 3000
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      terminationGracePeriodSeconds: 0
+      tolerations:
+      - effect: NoSchedule
+        key: hub.jupyter.org/dedicated
+        operator: Equal
+        value: user
+      - effect: NoSchedule
+        key: hub.jupyter.org_dedicated
+        operator: Equal
+        value: user

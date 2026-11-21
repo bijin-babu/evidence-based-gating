@@ -1,0 +1,49 @@
+{
+  "case": 138,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/runix_pgadmin4.yaml",
+  "configuration_index": 5,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-pgadmin4-test-connection"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 14,
+    "kics": 20,
+    "kubescape": 22
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 6
+  },
+  "no_scanner_worse": true,
+  "seconds": 712.2,
+  "llm_seconds": [
+    14.4,
+    10.9,
+    11.2,
+    15.6,
+    11.5,
+    11.3,
+    16.6,
+    11.6,
+    14.5
+  ],
+  "llm_seconds_total": 117.6,
+  "folder": "gated"
+}

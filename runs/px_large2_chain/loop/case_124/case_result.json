@@ -1,0 +1,49 @@
+{
+  "case": 124,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/bitnami_odoo.yaml",
+  "configuration_index": 13,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-odoo-postgresql"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 6,
+    "kics": 12,
+    "kubescape": 8
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 6,
+    "kubescape": 6
+  },
+  "no_scanner_worse": true,
+  "seconds": 844.4,
+  "llm_seconds": [
+    29.4,
+    26.2,
+    26.5,
+    30.0,
+    27.1,
+    27.1,
+    30.6,
+    27.7,
+    27.7
+  ],
+  "llm_seconds_total": 252.3,
+  "folder": "loop"
+}

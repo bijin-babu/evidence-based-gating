@@ -1,0 +1,49 @@
+{
+  "case": 107,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/kong-z_graylog.yaml",
+  "configuration_index": 17,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-graylog-mongodb-arbiter"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 15,
+    "kics": 19,
+    "kubescape": 24
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 10
+  },
+  "no_scanner_worse": true,
+  "seconds": 782.5,
+  "llm_seconds": [
+    21.6,
+    19.0,
+    19.2,
+    25.0,
+    18.7,
+    19.4,
+    25.7,
+    19.5,
+    20.2
+  ],
+  "llm_seconds_total": 188.3,
+  "folder": "gated"
+}

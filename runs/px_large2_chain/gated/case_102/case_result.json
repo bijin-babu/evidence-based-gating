@@ -1,0 +1,49 @@
+{
+  "case": 102,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/karpenter_karpenter.yaml",
+  "configuration_index": 11,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-karpenter"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 11,
+    "kics": 15,
+    "kubescape": 14
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 5,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 813.7,
+  "llm_seconds": [
+    25.7,
+    21.5,
+    21.2,
+    24.6,
+    22.5,
+    21.5,
+    26.7,
+    22.7,
+    21.5
+  ],
+  "llm_seconds_total": 207.9,
+  "folder": "gated"
+}

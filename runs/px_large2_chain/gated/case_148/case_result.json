@@ -1,0 +1,49 @@
+{
+  "case": 148,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/grafana_lgtm-distributed.yaml",
+  "configuration_index": 81,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-lgtm-distributed-rollout-operator"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 7,
+    "kics": 9,
+    "kubescape": 14
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 711.9,
+  "llm_seconds": [
+    14.1,
+    11.3,
+    13.2,
+    16.2,
+    11.6,
+    13.2,
+    16.1,
+    11.6,
+    13.7
+  ],
+  "llm_seconds_total": 121.0,
+  "folder": "gated"
+}

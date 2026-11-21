@@ -1,0 +1,49 @@
+{
+  "case": 136,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/airbyte_airbyte.yaml",
+  "configuration_index": 35,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-airbyte-airbyte-bootloader"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "DEFER",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 14,
+    "kics": 16,
+    "kubescape": 22
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 745.6,
+  "llm_seconds": [
+    19.7,
+    14.6,
+    14.5,
+    19.6,
+    15.2,
+    14.9,
+    20.3,
+    18.0,
+    16.7
+  ],
+  "llm_seconds_total": 153.5,
+  "folder": "gated"
+}

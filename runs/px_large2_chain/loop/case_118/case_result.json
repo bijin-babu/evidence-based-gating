@@ -1,0 +1,46 @@
+{
+  "case": 118,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/linkerd2_linkerd-jaeger.yaml",
+  "configuration_index": 11,
+  "resource": {
+    "kind": "Deployment",
+    "name": "collector"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 6,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 9,
+    "kics": 10,
+    "kubescape": 19
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 497.3,
+  "llm_seconds": [
+    16.4,
+    14.3,
+    15.7,
+    19.9,
+    16.8,
+    16.2
+  ],
+  "llm_seconds_total": 99.3,
+  "folder": "loop"
+}

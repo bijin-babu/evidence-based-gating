@@ -1,0 +1,86 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: primera3par-csp
+    app.kubernetes.io/name: primera3par-csp
+    app.kubernetes.io/instance: primera3par-csp
+    app.kubernetes.io/version: 1.0.0
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: hpe-storage
+    app.kubernetes.io/component: controller
+  name: primera3par-csp
+  namespace: hpe-storage
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: primera3par-csp
+  template:
+    metadata:
+      annotations:
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app: primera3par-csp
+        app.kubernetes.io/name: primera3par-csp
+        app.kubernetes.io/instance: primera3par-csp
+        app.kubernetes.io/version: 1.0.0
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/part-of: hpe-storage
+        app.kubernetes.io/component: controller
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: CRD_CLIENT_CONFIG_QPS
+          value: '35'
+        - name: CRD_CLIENT_CONFIG_BURST
+          value: '20'
+        image: quay.io/hpestorage/alletra-9000-primera-and-3par-csp@sha256:<IMAGE_DIGEST>
+        imagePullPolicy: Always
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 3
+        name: primera3par-csp
+        ports:
+        - containerPort: 8080
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 3
+        resources:
+          limits:
+            cpu: 2000m
+            memory: 1Gi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 1001
+        volumeMounts:
+        - mountPath: /var/log/primera3par-csp
+          name: log-dir
+          readOnly: true
+      priorityClassName: system-cluster-critical
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1001
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: hpe-csp-sa
+      volumes:
+      - hostPath:
+          path: /var/log/primera3par-csp
+          type: Directory
+        name: log-dir

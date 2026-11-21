@@ -1,0 +1,46 @@
+{
+  "case": 130,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/kyverno_kyverno.yaml",
+  "configuration_index": 58,
+  "resource": {
+    "kind": "Deployment",
+    "name": "kyverno-admission-controller"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 6,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 8,
+    "kics": 10,
+    "kubescape": 14
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 579.2,
+  "llm_seconds": [
+    32.4,
+    28.8,
+    28.7,
+    33.7,
+    28.6,
+    28.6
+  ],
+  "llm_seconds_total": 180.8,
+  "folder": "gated"
+}

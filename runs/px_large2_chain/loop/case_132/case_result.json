@@ -1,0 +1,49 @@
+{
+  "case": 132,
+  "condition": "iterative",
+  "dataset_file": "fetch_artifacthub/assets/elastic_elasticsearch.yaml",
+  "configuration_index": 6,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-elasticsearch-xqrdu-test"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 19,
+    "kics": 22,
+    "kubescape": 26
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 719.4,
+  "llm_seconds": [
+    17.6,
+    11.9,
+    11.1,
+    16.1,
+    13.8,
+    12.7,
+    17.5,
+    13.9,
+    12.5
+  ],
+  "llm_seconds_total": 127.1,
+  "folder": "loop"
+}

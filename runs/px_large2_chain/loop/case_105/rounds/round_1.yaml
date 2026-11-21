@@ -1,0 +1,105 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: my-plane-ce-pgdb-wl
+  namespace: non-default-namespace
+  labels:
+    app.kubernetes.io/name: my-plane-ce-pgdb
+    app.kubernetes.io/instance: my-plane-ce-pgdb-wl
+    app.kubernetes.io/version: 15.5-alpine
+    app.kubernetes.io/component: database
+    app.kubernetes.io/part-of: my-plane-ce
+    app.kubernetes.io/managed-by: kubernetes
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: my-plane-ce-pgdb
+  serviceName: my-plane-ce-pgdb
+  template:
+    metadata:
+      annotations:
+        container.apparmor.security.beta.kubernetes.io/my-plane-ce-pgdb: runtime/default
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app.kubernetes.io/name: my-plane-ce-pgdb
+        app.kubernetes.io/instance: my-plane-ce-pgdb-wl
+        app.kubernetes.io/version: 15.5-alpine
+        app.kubernetes.io/component: database
+        app.kubernetes.io/part-of: my-plane-ce
+        app.kubernetes.io/managed-by: kubernetes
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: PGDATA
+          value: /var/lib/postgresql/data/plane
+        envFrom:
+        - configMapRef:
+            name: my-plane-ce-pgdb-vars
+            optional: false
+        - secretRef:
+            name: my-plane-ce-pgdb-secrets
+            optional: false
+        image: postgres:15.5-alpine@sha256:<digest>
+        imagePullPolicy: Always
+        livenessProbe:
+          exec:
+            command:
+            - pg_isready
+            - -U
+            - postgres
+          initialDelaySeconds: 10
+          periodSeconds: 10
+        name: my-plane-ce-pgdb
+        readinessProbe:
+          exec:
+            command:
+            - pg_isready
+            - -U
+            - postgres
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        resources:
+          limits:
+            cpu: 1
+            memory: 1Gi
+          requests:
+            cpu: 500m
+            memory: 512Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 1001
+        stdin: false
+        tty: false
+        volumeMounts:
+        - mountPath: /var/lib/postgresql/data
+          name: pvc-my-plane-ce-pgdb-vol
+          subPath: ''
+          readOnly: true
+      securityContext:
+        fsGroup: 2000
+        runAsNonRoot: true
+        runAsUser: 1001
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: my-plane-ce-srv-account
+  volumeClaimTemplates:
+  - apiVersion: v1
+    kind: PersistentVolumeClaim
+    metadata:
+      creationTimestamp: null
+      name: pvc-my-plane-ce-pgdb-vol
+      namespace: non-default-namespace
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 5Gi
+      storageClassName: longhorn
+      volumeMode: Filesystem

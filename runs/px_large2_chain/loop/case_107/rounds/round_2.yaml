@@ -1,0 +1,119 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels:
+    app.kubernetes.io/component: arbiter
+    app.kubernetes.io/instance: my-graylog
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: mongodb
+    helm.sh/chart: mongodb-13.6.6
+  name: my-graylog-mongodb-arbiter
+  namespace: my-namespace
+spec:
+  podManagementPolicy: OrderedReady
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: arbiter
+      app.kubernetes.io/instance: my-graylog
+      app.kubernetes.io/name: mongodb
+  serviceName: my-graylog-mongodb-arbiter-headless
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/component: arbiter
+        app.kubernetes.io/instance: my-graylog
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: mongodb
+        helm.sh/chart: mongodb-13.6.6
+    spec:
+      affinity:
+        nodeAffinity: null
+        podAffinity: null
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - podAffinityTerm:
+              labelSelector:
+                matchLabels:
+                  app.kubernetes.io/component: arbiter
+                  app.kubernetes.io/instance: my-graylog
+                  app.kubernetes.io/name: mongodb
+              topologyKey: kubernetes.io/hostname
+            weight: 1
+      automountServiceAccountToken: false
+      containers:
+      - env:
+        - name: BITNAMI_DEBUG
+          value: 'false'
+        - name: MY_POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: MY_POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: K8S_SERVICE_NAME
+          value: my-graylog-mongodb-arbiter-headless
+        - name: MONGODB_REPLICA_SET_MODE
+          value: arbiter
+        - name: MONGODB_INITIAL_PRIMARY_HOST
+          value: my-graylog-mongodb-0.my-graylog-mongodb-headless.$(MY_POD_NAMESPACE).svc.cluster.local
+        - name: MONGODB_REPLICA_SET_NAME
+          value: rs0
+        - name: MONGODB_ADVERTISED_HOSTNAME
+          value: $(MY_POD_NAME).$(K8S_SERVICE_NAME).$(MY_POD_NAMESPACE).svc.cluster.local
+        - name: MONGODB_PORT_NUMBER
+          value: '27017'
+        - name: MONGODB_ENABLE_IPV6
+          value: 'no'
+        - name: ALLOW_EMPTY_PASSWORD
+          value: 'no'
+        image: docker.io/bitnami/mongodb@sha256:abcdef1234567890abcdef1234567890abcdef1234567890abcdef1234567890
+        imagePullPolicy: Always
+        livenessProbe:
+          failureThreshold: 6
+          initialDelaySeconds: 30
+          periodSeconds: 20
+          successThreshold: 1
+          tcpSocket:
+            port: mongodb
+          timeoutSeconds: 10
+        name: mongodb-arbiter
+        ports:
+        - containerPort: 27017
+          name: mongodb
+        readinessProbe:
+          failureThreshold: 6
+          initialDelaySeconds: 5
+          periodSeconds: 20
+          successThreshold: 1
+          tcpSocket:
+            port: mongodb
+          timeoutSeconds: 10
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+          seLinuxOptions:
+            level: s0
+          seccompProfile:
+            type: RuntimeDefault
+      initContainers: null
+      securityContext:
+        fsGroup: 1001
+        runAsUser: 10001
+        sysctls: []
+      serviceAccountName: my-graylog-mongodb
+    updateStrategy:
+      type: RollingUpdate
