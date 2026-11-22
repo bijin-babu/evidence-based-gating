@@ -1,0 +1,66 @@
+{
+  "case": 127,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/kubevela_vela-core.yaml",
+  "configuration_index": 118,
+  "resource": {
+    "kind": "Job",
+    "name": "my-vela-core-admission-create"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 16,
+    "kics": 19,
+    "kubescape": 22
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 3,
+    "kubescape": 6
+  },
+  "no_scanner_worse": true,
+  "seconds": 722.3,
+  "llm_seconds": [
+    18.4,
+    12.3,
+    12.7,
+    16.9,
+    12.6,
+    13.5,
+    17.2,
+    12.5,
+    14.0
+  ],
+  "llm_seconds_total": 130.1,
+  "folder": "loop",
+  "source": "runs/px_large2_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container create: securityContext",
+    "container create: resources",
+    "container create: livenessProbe",
+    "container create: readinessProbe",
+    "container create: imagePullPolicy",
+    "annotation container.apparmor.security.beta.kubernetes.io/create"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.metadata.name",
+    "$.spec.template.spec.+ networkPolicy",
+    "$.spec.template.spec.automountServiceAccountToken"
+  ],
+  "patch_skipped_count": 4
+}

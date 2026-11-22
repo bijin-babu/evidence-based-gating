@@ -1,0 +1,78 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-zabbix-zabbix-webservice
+  labels:
+    app: my-zabbix-zabbix-webservice
+    app.kubernetes.io/name: zabbix-webservice
+    helm.sh/chart: zabbix-3.1.3
+    app.kubernetes.io/instance: my-zabbix-zabbix-webservice
+    app.kubernetes.io/managed-by: Helm-zabbix-webservice
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: my-zabbix-zabbix-webservice
+  template:
+    metadata:
+      labels:
+        app: my-zabbix-zabbix-webservice
+        app.kubernetes.io/name: zabbix-webservice
+        helm.sh/chart: zabbix-3.1.3
+        app.kubernetes.io/instance: my-zabbix-zabbix-webservice
+        app.kubernetes.io/managed-by: Helm-zabbix-webservice
+      annotations:
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+    spec:
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 1
+            podAffinityTerm:
+              topologyKey: kubernetes.io/hostname
+              labelSelector:
+                matchLabels:
+                  app.kubernetes.io/instance: my-zabbix-zabbix-webservice
+      containers:
+      - name: zabbix-webservice
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+        image: zabbix/zabbix-web-service:ubuntu-6.0.8
+        imagePullPolicy: Always
+        env:
+        - name: ZBX_ALLOWEDIP
+          value: ::/0
+        ports:
+        - name: webservice
+          containerPort: 10053
+          protocol: TCP
+        livenessProbe:
+          httpGet:
+            path: /
+            port: 10053
+          initialDelaySeconds: 10
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /
+            port: 10053
+          initialDelaySeconds: 10
+          periodSeconds: 10
+      imagePullSecrets: null
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10000
+      automountServiceAccountToken: false

@@ -1,0 +1,54 @@
+{
+  "case": 87,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/ygqygq2_nacos.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "ServiceAccount",
+    "name": "my-nacos-mysql"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 4,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 1,
+    "kics": 2,
+    "kubescape": 0
+  },
+  "findings_end": {
+    "checkov": 0,
+    "kics": 1,
+    "kubescape": 0
+  },
+  "no_scanner_worse": true,
+  "seconds": 310.7,
+  "llm_seconds": [
+    7.8,
+    4.9,
+    4.8,
+    5.3
+  ],
+  "llm_seconds_total": 22.8,
+  "folder": "loop",
+  "source": "runs/px_large2_chain/loop",
+  "patch_applied": [
+    "$.automountServiceAccountToken = false"
+  ],
+  "patch_skipped": [
+    "$.metadata.annotations",
+    "$.metadata.namespace",
+    "$.secrets"
+  ],
+  "patch_skipped_count": 3
+}

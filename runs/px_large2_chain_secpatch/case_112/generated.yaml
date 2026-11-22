@@ -1,0 +1,135 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hub
+  labels:
+    app.kubernetes.io/component: hub
+    helm.sh/chart: artifact-hub-1.19.0
+    app.kubernetes.io/name: artifact-hub
+    app.kubernetes.io/instance: my-artifact-hub
+    app.kubernetes.io/version: 1.19.0
+    app.kubernetes.io/managed-by: Helm
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: hub
+      app.kubernetes.io/name: artifact-hub
+      app.kubernetes.io/instance: my-artifact-hub
+  template:
+    metadata:
+      annotations:
+        prometheus.io/scrape: 'true'
+        prometheus.io/path: /metrics
+        prometheus.io/port: '8001'
+        container.apparmor.security.beta.kubernetes.io/hub: runtime/default
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app.kubernetes.io/component: hub
+        app.kubernetes.io/name: artifact-hub
+        app.kubernetes.io/instance: my-artifact-hub
+    spec:
+      serviceAccountName: hub
+      initContainers:
+      - name: check-db-ready
+        image: docker.io/artifacthub/postgres:latest
+        imagePullPolicy: Always
+        env:
+        - name: PGHOST
+          value: my-artifact-hub-postgresql.default
+        - name: PGPORT
+          value: '5432'
+        - name: PGUSER
+          value: postgres
+        command:
+        - sh
+        - -c
+        - until pg_isready; do echo waiting for database; sleep 2; done;
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+        resources:
+          limits:
+            cpu: 500m
+            memory: 128Mi
+          requests:
+            cpu: 250m
+            memory: 64Mi
+      - name: check-db-migrator-run
+        image: bitnami/kubectl:1.31
+        imagePullPolicy: Always
+        command:
+        - kubectl
+        - wait
+        - --namespace=default
+        - --for=condition=complete
+        - job/db-migrator-install
+        - --timeout=60s
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+        resources:
+          limits:
+            cpu: 500m
+            memory: 128Mi
+          requests:
+            cpu: 250m
+            memory: 64Mi
+      containers:
+      - name: hub
+        image: artifacthub/hub:v1.19.0
+        imagePullPolicy: Always
+        volumeMounts:
+        - name: hub-config
+          mountPath: /home/hub/.cfg
+          readOnly: true
+        ports:
+        - name: http
+          containerPort: 8000
+          protocol: TCP
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+        resources:
+          limits:
+            cpu: '1'
+            memory: 512Mi
+          requests:
+            cpu: 500m
+            memory: 256Mi
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /readiness
+            port: 8000
+          initialDelaySeconds: 30
+          periodSeconds: 10
+      volumes:
+      - name: hub-config
+        secret:
+          secretName: hub-config
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault

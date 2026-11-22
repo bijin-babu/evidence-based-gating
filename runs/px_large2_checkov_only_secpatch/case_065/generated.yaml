@@ -1,0 +1,101 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-apim3-portal
+  labels:
+    app.kubernetes.io/name: apim3
+    app.kubernetes.io/instance: my-apim3
+    app.kubernetes.io/version: 4.4.9
+    app.kubernetes.io/component: portal
+    app.kubernetes.io/managed-by: Helm
+    helm.sh/chart: apim3-4.4.9
+  annotations: null
+spec:
+  strategy:
+    rollingUpdate:
+      maxUnavailable: 1
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: apim3
+      app.kubernetes.io/instance: my-apim3
+      app.kubernetes.io/component: portal
+  template:
+    metadata:
+      annotations:
+        chaos.alpha.kubernetes.io/enabled: 'false'
+        checksum/config: fb00b735a2f525a1d70ea649d43fc3d41b5533cd963975c353059339dc1bdb13
+      labels:
+        app.kubernetes.io/name: apim3
+        app.kubernetes.io/instance: my-apim3
+        app.kubernetes.io/version: 4.4.9
+        app.kubernetes.io/component: portal
+    spec:
+      securityContext:
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      affinity: {}
+      nodeSelector: {}
+      topologySpreadConstraints: []
+      tolerations: []
+      terminationGracePeriodSeconds: 30
+      containers:
+      - name: my-apim3-portal
+        image: graviteeio/apim-portal-ui:4.4.9
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsGroup: 10001
+          runAsNonRoot: true
+          runAsUser: 10001
+        env:
+        - name: PORTAL_API_URL
+          value: https://apim.example.com/portal/
+        - name: PORTAL_BASE_HREF
+          value: /
+        envFrom: []
+        ports:
+        - name: http
+          containerPort: 8080
+        lifecycle:
+          preStop:
+            exec:
+              command:
+              - sh
+              - -c
+              - sleep 5 && /usr/sbin/nginx -s quit
+        livenessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /
+            port: http
+          initialDelaySeconds: 10
+          periodSeconds: 30
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /
+            port: http
+          initialDelaySeconds: 10
+          periodSeconds: 30
+        resources:
+          limits:
+            cpu: 100m
+            memory: 128Mi
+          requests:
+            cpu: 50m
+            memory: 64Mi
+        volumeMounts:
+        - name: config
+          mountPath: /usr/share/nginx/html/assets/config.json
+          subPath: config.json
+      volumes:
+      - name: config
+        configMap:
+          name: my-apim3-portal
+      automountServiceAccountToken: false

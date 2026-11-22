@@ -1,0 +1,35 @@
+{
+  "case": 71,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/naps_mosquitto.yaml",
+  "configuration_index": 2,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-mosquitto"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 80.8,
+  "initial_failed": 14,
+  "final_failed": 2,
+  "source": "runs/px_large2_baseline",
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container mosquitto: securityContext",
+    "container mosquitto: resources",
+    "container mosquitto: readinessProbe",
+    "container mosquitto: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace"
+  ],
+  "patch_skipped_count": 1
+}

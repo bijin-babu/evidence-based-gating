@@ -1,0 +1,58 @@
+{
+  "case": 99,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/fission-charts_fission-all.yaml",
+  "configuration_index": 59,
+  "resource": {
+    "kind": "Deployment",
+    "name": "kubewatcher"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 15,
+    "kics": 19,
+    "kubescape": 23
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 343.8,
+  "llm_seconds": [
+    17.1,
+    92.9,
+    18.5
+  ],
+  "llm_seconds_total": 128.5,
+  "folder": "loop",
+  "source": "runs/px_large2_together/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container kubewatcher: securityContext",
+    "container kubewatcher: resources",
+    "container kubewatcher: livenessProbe",
+    "container kubewatcher: readinessProbe",
+    "container kubewatcher: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken"
+  ],
+  "patch_skipped_count": 2
+}

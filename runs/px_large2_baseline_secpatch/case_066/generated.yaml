@@ -1,0 +1,93 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: my-atlantis
+  labels:
+    app: atlantis
+    chart: atlantis-5.5.0
+    helm.sh/chart: atlantis-5.5.0
+    release: my-atlantis
+    heritage: Helm
+spec:
+  serviceName: my-atlantis
+  replicas: 1
+  selector:
+    matchLabels:
+      app: atlantis
+      release: my-atlantis
+  template:
+    metadata:
+      labels:
+        app: atlantis
+        release: my-atlantis
+      annotations:
+        checksum/config: 01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
+        checksum/repo-config: 01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+    spec:
+      hostNetwork: false
+      serviceAccountName: my-atlantis
+      shareProcessNamespace: false
+      automountServiceAccountToken: false
+      securityContext:
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        runAsUser: 10000
+      volumes:
+      - name: atlantis-data
+        persistentVolumeClaim:
+          claimName: my-atlantis-data
+      containers:
+      - name: atlantis
+        image: ghcr.io/runatlantis/atlantis:v0.29.0
+        imagePullPolicy: Always
+        args:
+        - server
+        ports:
+        - name: atlantis
+          containerPort: 4141
+        env:
+        - name: PATH
+          value: /plugins:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+        - name: ATLANTIS_DATA_DIR
+          value: /atlantis-data
+        - name: ATLANTIS_REPO_ALLOWLIST
+          value: <replace-me>
+        - name: ATLANTIS_PORT
+          value: '4141'
+        - name: ATLANTIS_ATLANTIS_URL
+          value: http://
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 4141
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 60
+          timeoutSeconds: 5
+          successThreshold: 1
+          failureThreshold: 5
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 4141
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 60
+          timeoutSeconds: 5
+          successThreshold: 1
+          failureThreshold: 5
+        volumeMounts:
+        - name: atlantis-data
+          mountPath: /atlantis-data
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsUser: 10000

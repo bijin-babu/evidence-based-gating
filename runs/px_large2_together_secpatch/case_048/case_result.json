@@ -1,0 +1,60 @@
+{
+  "case": 48,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/dragonfly_dragonfly.yaml",
+  "configuration_index": 29,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-dragonfly-redis-replicas"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 2,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 6,
+    "kics": 13,
+    "kubescape": 10
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 8,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 217.4,
+  "llm_seconds": [
+    33.4,
+    36.5
+  ],
+  "llm_seconds_total": 69.9,
+  "folder": "loop",
+  "source": "runs/px_large2_together/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container redis: securityContext",
+    "container redis: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].env[5].name",
+    "$.spec.template.spec.containers[0].env[5].value",
+    "$.spec.template.spec.containers[0].env[5].valueFrom",
+    "$.spec.template.spec.containers[0].env[6].name",
+    "$.spec.template.spec.containers[0].env[6].value",
+    "$.spec.template.spec.containers[0].env[6].valueFrom",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 9
+}

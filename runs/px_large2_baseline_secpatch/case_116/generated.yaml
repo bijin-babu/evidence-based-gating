@@ -1,0 +1,133 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-odoo
+  namespace: default
+  labels:
+    app.kubernetes.io/instance: my-odoo
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: odoo
+    app.kubernetes.io/version: 17.0.20240905
+    helm.sh/chart: odoo-26.2.17
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-odoo
+      app.kubernetes.io/name: odoo
+  strategy:
+    rollingUpdate: null
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/instance: my-odoo
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: odoo
+        app.kubernetes.io/version: 17.0.20240905
+        helm.sh/chart: odoo-26.2.17
+    spec:
+      serviceAccountName: my-odoo
+      automountServiceAccountToken: false
+      affinity:
+        podAffinity: null
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - podAffinityTerm:
+              labelSelector:
+                matchLabels:
+                  app.kubernetes.io/instance: my-odoo
+                  app.kubernetes.io/name: odoo
+              topologyKey: kubernetes.io/hostname
+            weight: 1
+        nodeAffinity: null
+      securityContext:
+        fsGroup: 1001
+        fsGroupChangePolicy: Always
+        supplementalGroups: []
+        sysctls: []
+      containers:
+      - name: my-odoo
+        image: docker.io/bitnami/odoo:17.0.20240905-debian-12-r0
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: true
+          runAsGroup: 1001
+          runAsNonRoot: true
+          runAsUser: 1001
+          seLinuxOptions: {}
+          seccompProfile:
+            type: RuntimeDefault
+        env:
+        - name: BITNAMI_DEBUG
+          value: 'false'
+        - name: ALLOW_EMPTY_PASSWORD
+          value: 'no'
+        - name: ODOO_DATABASE_HOST
+          value: my-odoo-postgresql
+        - name: ODOO_DATABASE_PORT_NUMBER
+          value: '5432'
+        - name: ODOO_DATABASE_NAME
+          value: bitnami_odoo
+        - name: ODOO_DATABASE_FILTER
+          value: .*
+        - name: ODOO_DATABASE_USER
+          value: bn_odoo
+        - name: ODOO_DATABASE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: my-odoo-postgresql
+              key: password
+        - name: ODOO_EMAIL
+          value: user@example.com
+        - name: ODOO_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: my-odoo
+              key: odoo-password
+        - name: ODOO_SKIP_BOOTSTRAP
+          value: 'no'
+        - name: ODOO_LOAD_DEMO_DATA
+          value: 'no'
+        envFrom: null
+        ports:
+        - name: http
+          containerPort: 8069
+        livenessProbe:
+          failureThreshold: 6
+          initialDelaySeconds: 600
+          periodSeconds: 30
+          successThreshold: 1
+          timeoutSeconds: 5
+          tcpSocket:
+            port: http
+        readinessProbe:
+          failureThreshold: 12
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 5
+          httpGet:
+            path: /web/health
+            port: http
+        resources:
+          limits:
+            cpu: '1.5'
+            ephemeral-storage: 2Gi
+            memory: 3072Mi
+          requests:
+            cpu: '1.0'
+            ephemeral-storage: 50Mi
+            memory: 2048Mi
+        volumeMounts:
+        - name: odoo-data
+          mountPath: /bitnami/odoo
+      volumes:
+      - name: odoo-data
+        persistentVolumeClaim:
+          claimName: my-odoo

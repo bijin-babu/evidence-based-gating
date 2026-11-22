@@ -1,0 +1,38 @@
+{
+  "case": 138,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/runix_pgadmin4.yaml",
+  "configuration_index": 5,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-pgadmin4-test-connection"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 80.1,
+  "initial_failed": 14,
+  "final_failed": 1,
+  "source": "runs/px_large2_baseline",
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container wget: securityContext",
+    "container wget: resources",
+    "container wget: livenessProbe",
+    "container wget: readinessProbe",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.containers[0].command[2]",
+    "$.spec.containers[0].image"
+  ],
+  "patch_skipped_count": 3
+}

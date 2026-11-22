@@ -1,0 +1,79 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  annotations:
+    helm.sh/hook: test
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+  labels:
+    app.kubernetes.io/component: test-request-reply
+    app.kubernetes.io/instance: my-nats
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: nats
+    app.kubernetes.io/version: 2.10.20
+    helm.sh/chart: nats-1.2.4
+  name: my-nats-test-request-reply
+spec:
+  containers:
+  - args:
+    - sh
+    - -ec
+    - nats reply --echo echo & pid="$!"; sleep 1; nats request echo hi > /tmp/resp;
+      kill "$pid"; wait; grep -qF hi /tmp/resp
+    command:
+    - sh
+    - -ec
+    - "work_dir=\"$(pwd)\"\nmkdir -p \"$XDG_CONFIG_HOME/nats\"\ncd \"$XDG_CONFIG_HOME/nats\"\
+      \nif ! [ -s context ]; then\n  ln -s /etc/nats-contexts context\nfi\nif ! [\
+      \ -f context.txt ]; then\n  echo -n \"default\" > context.txt\nfi\ncd \"$work_dir\"\
+      \nexec /entrypoint.sh \"$@\"\n"
+    - --
+    image: natsio/nats-box:0.14.4
+    name: nats-box
+    volumeMounts:
+    - mountPath: /etc/nats-contexts
+      name: contexts
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      runAsUser: 10000
+    resources:
+      limits:
+        cpu: 200m
+        memory: 256Mi
+      requests:
+        cpu: 100m
+        memory: 128Mi
+    livenessProbe:
+      exec:
+        command:
+        - sh
+        - -c
+        - nats reply --echo echo & pid="$!" && sleep 1 && nats request echo hi > /tmp/resp
+          && grep -qF hi /tmp/resp
+      initialDelaySeconds: 10
+      periodSeconds: 10
+    readinessProbe:
+      exec:
+        command:
+        - sh
+        - -c
+        - nats reply --echo echo & pid="$!" && sleep 1 && nats request echo hi > /tmp/resp
+          && grep -qF hi /tmp/resp
+      initialDelaySeconds: 10
+      periodSeconds: 10
+  enableServiceLinks: false
+  restartPolicy: Never
+  volumes:
+  - name: contexts
+    secret:
+      secretName: my-nats-box-contexts
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10000
+    seccompProfile:
+      type: RuntimeDefault
+  automountServiceAccountToken: false

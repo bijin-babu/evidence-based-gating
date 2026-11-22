@@ -1,0 +1,41 @@
+{
+  "case": 36,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/elastic_kibana.yaml",
+  "configuration_index": 1,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-kibana-kibana"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 86.9,
+  "initial_failed": 11,
+  "final_failed": 3,
+  "source": "runs/px_large2_baseline",
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "patch_applied": [
+    "pod automountServiceAccountToken = false",
+    "container kibana: securityContext",
+    "container kibana: livenessProbe",
+    "container kibana: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].env[3].name",
+    "$.spec.template.spec.containers[0].env[3].value",
+    "$.spec.template.spec.containers[0].env[3].valueFrom",
+    "$.spec.template.spec.containers[0].env[4].name",
+    "$.spec.template.spec.containers[0].env[4].value",
+    "$.spec.template.spec.containers[0].envFrom",
+    "$.spec.template.spec.initContainers"
+  ],
+  "patch_skipped_count": 8
+}

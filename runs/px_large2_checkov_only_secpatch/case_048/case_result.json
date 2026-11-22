@@ -1,0 +1,82 @@
+{
+  "case": 48,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/dragonfly_dragonfly.yaml",
+  "configuration_index": 29,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-dragonfly-redis-replicas"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 6
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 329.7,
+  "llm_seconds": [
+    50.2,
+    40.5,
+    47.3
+  ],
+  "llm_seconds_total": 138.0,
+  "folder": "loop",
+  "source": "runs/px_large2_checkov_only/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].env.length",
+    "$.spec.template.spec.containers[0].env[5].name",
+    "$.spec.template.spec.containers[0].env[5].value",
+    "$.spec.template.spec.containers[0].env[5].valueFrom",
+    "$.spec.template.spec.containers[0].env[6].name",
+    "$.spec.template.spec.containers[0].env[6].value",
+    "$.spec.template.spec.containers[0].env[6].valueFrom",
+    "$.spec.template.spec.containers[0].image",
+    "$.spec.template.spec.containers[0].imagePullPolicy",
+    "$.spec.template.spec.containers[0].livenessProbe.exec.command.length",
+    "$.spec.template.spec.containers[0].livenessProbe.exec.command[0]",
+    "$.spec.template.spec.containers[0].livenessProbe.exec.command[1]",
+    "$.spec.template.spec.containers[0].livenessProbe.failureThreshold",
+    "$.spec.template.spec.containers[0].livenessProbe.successThreshold",
+    "$.spec.template.spec.containers[0].livenessProbe.timeoutSeconds",
+    "$.spec.template.spec.containers[0].name",
+    "$.spec.template.spec.containers[0].ports",
+    "$.spec.template.spec.containers[0].readinessProbe.exec.command.length",
+    "$.spec.template.spec.containers[0].readinessProbe.exec.command[0]",
+    "$.spec.template.spec.containers[0].readinessProbe.exec.command[1]",
+    "$.spec.template.spec.containers[0].readinessProbe.failureThreshold",
+    "$.spec.template.spec.containers[0].readinessProbe.successThreshold",
+    "$.spec.template.spec.containers[0].readinessProbe.timeoutSeconds",
+    "$.spec.template.spec.containers[0].resources.limits.cpu",
+    "$.spec.template.spec.containers[0].resources.limits.ephemeral-storage",
+    "$.spec.template.spec.containers[0].resources.limits.memory",
+    "$.spec.template.spec.containers[0].resources.requests.ephemeral-storage",
+    "$.spec.template.spec.containers[0].resources.requests.memory",
+    "$.spec.template.spec.containers[0].securityContext.runAsGroup",
+    "$.spec.template.spec.containers[0].securityContext.runAsNonRoot",
+    "$.spec.template.spec.containers[0].securityContext.runAsUser",
+    "$.spec.template.spec.containers[0].securityContext.seLinuxOptions",
+    "$.spec.template.spec.containers[0].securityContext.seccompProfile",
+    "$.spec.template.spec.containers[0].startupProbe",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 37
+}

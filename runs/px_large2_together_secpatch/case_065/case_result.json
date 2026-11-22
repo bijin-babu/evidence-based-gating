@@ -1,0 +1,54 @@
+{
+  "case": 65,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/graviteeio_apim3.yaml",
+  "configuration_index": 13,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-apim3-portal"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 2,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 11,
+    "kics": 12,
+    "kubescape": 13
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 6
+  },
+  "no_scanner_worse": true,
+  "seconds": 185.2,
+  "llm_seconds": [
+    18.9,
+    19.6
+  ],
+  "llm_seconds_total": 38.5,
+  "folder": "loop",
+  "source": "runs/px_large2_together/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container my-apim3-portal: securityContext",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].image"
+  ],
+  "patch_skipped_count": 2
+}

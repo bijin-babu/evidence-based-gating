@@ -1,0 +1,67 @@
+{
+  "case": 140,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/grafana_grafana-agent-operator.yaml",
+  "configuration_index": 3,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-grafana-agent-operator"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 20,
+    "kics": 22,
+    "kubescape": 24
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 3,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 715.5,
+  "llm_seconds": [
+    15.8,
+    11.0,
+    10.4,
+    14.1,
+    11.5,
+    15.0,
+    18.5,
+    13.0,
+    14.4
+  ],
+  "llm_seconds_total": 123.7,
+  "folder": "loop",
+  "source": "runs/px_large2_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container grafana-agent-operator: securityContext",
+    "container grafana-agent-operator: resources",
+    "container grafana-agent-operator: livenessProbe",
+    "container grafana-agent-operator: readinessProbe",
+    "container grafana-agent-operator: imagePullPolicy",
+    "annotation container.apparmor.security.beta.kubernetes.io/grafana-agent-operator"
+  ],
+  "patch_skipped": [
+    "$.metadata.annotations",
+    "$.metadata.namespace",
+    "$.spec.template.metadata.labels.app.kubernetes.io/component",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.networkPolicy"
+  ],
+  "patch_skipped_count": 5
+}

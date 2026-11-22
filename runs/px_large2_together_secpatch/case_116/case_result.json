@@ -1,0 +1,58 @@
+{
+  "case": 116,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/bitnami_odoo.yaml",
+  "configuration_index": 12,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-odoo"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 9,
+    "kics": 12,
+    "kubescape": 13
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 286.5,
+  "llm_seconds": [
+    23.5,
+    24.5,
+    23.7
+  ],
+  "llm_seconds_total": 71.7,
+  "folder": "loop",
+  "source": "runs/px_large2_together/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container my-odoo: securityContext",
+    "container my-odoo: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.strategy.rollingUpdate",
+    "$.spec.template.spec.containers[0].env[7].valueFrom",
+    "$.spec.template.spec.containers[0].env[9].valueFrom",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 6
+}

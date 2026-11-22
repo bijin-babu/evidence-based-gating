@@ -1,0 +1,41 @@
+{
+  "case": 87,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/ygqygq2_nacos.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "ServiceAccount",
+    "name": "my-nacos-mysql"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_clean",
+  "iterations": 1,
+  "llm_calls": 1,
+  "decision": "DEFER",
+  "output_unchanged": true,
+  "findings_start": {
+    "checkov": 1
+  },
+  "findings_end": {
+    "checkov": 0
+  },
+  "no_scanner_worse": true,
+  "seconds": 74.0,
+  "llm_seconds": [
+    8.0
+  ],
+  "llm_seconds_total": 8.0,
+  "folder": "loop",
+  "source": "runs/px_large2_checkov_only/loop",
+  "patch_applied": [],
+  "patch_skipped": [
+    "$.metadata.namespace"
+  ],
+  "patch_skipped_count": 1
+}

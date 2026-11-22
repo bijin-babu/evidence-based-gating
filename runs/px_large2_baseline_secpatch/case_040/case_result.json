@@ -1,0 +1,34 @@
+{
+  "case": 40,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/kyverno_kyverno.yaml",
+  "configuration_index": 74,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-kyverno-admission-controller-metrics"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 79.7,
+  "initial_failed": 8,
+  "final_failed": 1,
+  "source": "runs/px_large2_baseline",
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container test: livenessProbe",
+    "container test: readinessProbe",
+    "container test: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace"
+  ],
+  "patch_skipped_count": 1
+}

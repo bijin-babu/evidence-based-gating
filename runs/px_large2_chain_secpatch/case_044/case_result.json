@@ -1,0 +1,80 @@
+{
+  "case": 44,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/datahub_datahub.yaml",
+  "configuration_index": 10,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-datahub-datahub-gms"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 14,
+    "kics": 16,
+    "kubescape": 19
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 3,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 1001.7,
+  "llm_seconds": [
+    46.9,
+    46.3,
+    45.3,
+    47.4,
+    42.9,
+    43.4,
+    47.4,
+    44.1,
+    44.3
+  ],
+  "llm_seconds_total": 408.0,
+  "folder": "loop",
+  "source": "runs/px_large2_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container datahub-gms: securityContext",
+    "container datahub-gms: resources",
+    "container datahub-gms: imagePullPolicy",
+    "annotation container.apparmor.security.beta.kubernetes.io/datahub-gms"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].env[12].name",
+    "$.spec.template.spec.containers[0].env[12].value",
+    "$.spec.template.spec.containers[0].env[12].valueFrom",
+    "$.spec.template.spec.containers[0].env[39].name",
+    "$.spec.template.spec.containers[0].env[39].value",
+    "$.spec.template.spec.containers[0].env[39].valueFrom",
+    "$.spec.template.spec.containers[0].env[40].name",
+    "$.spec.template.spec.containers[0].env[40].value",
+    "$.spec.template.spec.containers[0].env[40].valueFrom",
+    "$.spec.template.spec.containers[0].env[42].name",
+    "$.spec.template.spec.containers[0].env[42].value",
+    "$.spec.template.spec.containers[0].env[42].valueFrom",
+    "$.spec.template.spec.containers[0].env[44].name",
+    "$.spec.template.spec.containers[0].env[44].value",
+    "$.spec.template.spec.containers[0].env[44].valueFrom",
+    "$.spec.template.spec.containers[0].volumeMounts",
+    "$.spec.template.spec.initContainers",
+    "$.spec.template.spec.volumes"
+  ],
+  "patch_skipped_count": 19
+}

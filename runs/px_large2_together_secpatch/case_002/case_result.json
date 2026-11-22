@@ -1,0 +1,83 @@
+{
+  "case": 2,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/zammad_zammad.yaml",
+  "configuration_index": 32,
+  "resource": {
+    "kind": "Job",
+    "name": "my-zammad-init-14c4ad06-2fb1-4665-af44-afab0cb319c1"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 14,
+    "kics": 16,
+    "kubescape": 22
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 317.2,
+  "llm_seconds": [
+    30.0,
+    36.9,
+    33.8
+  ],
+  "llm_seconds_total": 100.7,
+  "folder": "loop",
+  "source": "runs/px_large2_together/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container zammad-volume-permissions: securityContext",
+    "container zammad-volume-permissions: resources",
+    "container zammad-volume-permissions: imagePullPolicy",
+    "container postgresql-init: securityContext",
+    "container postgresql-init: resources",
+    "container postgresql-init: imagePullPolicy",
+    "container elasticsearch-init: securityContext",
+    "container elasticsearch-init: resources",
+    "container elasticsearch-init: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].command[2]",
+    "$.spec.template.spec.containers[1].env[0].name",
+    "$.spec.template.spec.containers[1].env[0].value",
+    "$.spec.template.spec.containers[1].env[0].valueFrom",
+    "$.spec.template.spec.containers[1].env[2].value",
+    "$.spec.template.spec.containers[1].env[3].value",
+    "$.spec.template.spec.containers[1].env[4].name",
+    "$.spec.template.spec.containers[1].env[4].value",
+    "$.spec.template.spec.containers[1].env[4].valueFrom",
+    "$.spec.template.spec.containers[1].env[5].value",
+    "$.spec.template.spec.containers[1].volumeMounts.length",
+    "$.spec.template.spec.containers[2].env[0].name",
+    "$.spec.template.spec.containers[2].env[0].value",
+    "$.spec.template.spec.containers[2].env[0].valueFrom",
+    "$.spec.template.spec.containers[2].env[2].value",
+    "$.spec.template.spec.containers[2].env[3].value",
+    "$.spec.template.spec.containers[2].env[4].name",
+    "$.spec.template.spec.containers[2].env[4].value",
+    "$.spec.template.spec.containers[2].env[4].valueFrom",
+    "$.spec.template.spec.containers[2].env[5].value",
+    "$.spec.template.spec.containers[2].volumeMounts.length",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 23
+}

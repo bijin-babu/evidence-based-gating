@@ -1,0 +1,63 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: kyverno-cleanup-update-requests
+  namespace: default
+  labels:
+    app.kubernetes.io/component: cleanup
+    app.kubernetes.io/instance: my-kyverno
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: my-kyverno
+    app.kubernetes.io/version: 3.2.6
+    helm.sh/chart: kyverno-3.2.6
+spec:
+  schedule: '*/10 * * * *'
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 1
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      backoffLimit: 3
+      template:
+        metadata:
+          annotations:
+            container.apparmor.security.beta.kubernetes.io/cleanup: runtime/default
+            seccomp.security.alpha.kubernetes.io/pod: runtime/default
+        spec:
+          serviceAccountName: kyverno-cleanup-jobs
+          containers:
+          - name: cleanup
+            image: bitnami/kubectl:1.28.5
+            imagePullPolicy: Always
+            command:
+            - /bin/bash
+            - -c
+            - "set -euo pipefail\nCOUNT=$(kubectl get updaterequests.kyverno.io -A\
+              \ | wc -l)\nif [ \"$COUNT\" -gt 10000 ]; then\n  echo \"too many updaterequests\
+              \ found ($COUNT), cleaning up...\"\n  kubectl delete updaterequests.kyverno.io\
+              \ --all -n kyverno\nelse\n  echo \"($COUNT) reports found, no clean\
+              \ up needed\"\nfi\n"
+            securityContext:
+              allowPrivilegeEscalation: false
+              appArmorProfile: runtime/default
+              capabilities:
+                drop:
+                - ALL
+              privileged: false
+              readOnlyRootFilesystem: true
+              runAsNonRoot: true
+              runAsUser: 10001
+              seccompProfile:
+                type: RuntimeDefault
+            resources:
+              limits:
+                cpu: 200m
+                memory: 256Mi
+              requests:
+                cpu: 100m
+                memory: 128Mi
+          restartPolicy: OnFailure
+          securityContext:
+            runAsUser: 10001
+            seccompProfile:
+              type: RuntimeDefault

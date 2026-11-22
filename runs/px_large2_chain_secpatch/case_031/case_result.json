@@ -1,0 +1,50 @@
+{
+  "case": 31,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/grafana_promtail.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "ServiceAccount",
+    "name": "my-promtail"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": true,
+  "findings_start": {
+    "checkov": 1,
+    "kics": 2,
+    "kubescape": 0
+  },
+  "findings_end": {
+    "checkov": 0,
+    "kics": 1,
+    "kubescape": 0
+  },
+  "no_scanner_worse": true,
+  "seconds": 231.2,
+  "llm_seconds": [
+    7.4,
+    4.6,
+    4.6
+  ],
+  "llm_seconds_total": 16.6,
+  "folder": "loop",
+  "source": "runs/px_large2_chain/loop",
+  "patch_applied": [],
+  "patch_skipped": [
+    "$.automountServiceAccountToken",
+    "$.metadata.namespace"
+  ],
+  "patch_skipped_count": 2
+}

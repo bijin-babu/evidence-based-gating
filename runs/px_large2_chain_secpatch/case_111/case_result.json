@@ -1,0 +1,76 @@
+{
+  "case": 111,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/jupyterhub_jupyterhub.yaml",
+  "configuration_index": 22,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "user-placeholder"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 14,
+    "kics": 16,
+    "kubescape": 17
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 5
+  },
+  "no_scanner_worse": true,
+  "seconds": 721.9,
+  "llm_seconds": [
+    13.8,
+    12.4,
+    12.1,
+    17.0,
+    12.4,
+    14.3,
+    18.9,
+    14.5,
+    14.7
+  ],
+  "llm_seconds_total": 130.1,
+  "folder": "loop",
+  "source": "runs/px_large2_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container pause: securityContext",
+    "container pause: resources",
+    "container pause: livenessProbe",
+    "container pause: readinessProbe",
+    "container pause: imagePullPolicy",
+    "annotation container.apparmor.security.beta.kubernetes.io/pause",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.annotations",
+    "$.metadata.labels.app.kubernetes.io/component",
+    "$.metadata.labels.app.kubernetes.io/instance",
+    "$.metadata.labels.app.kubernetes.io/managed-by",
+    "$.metadata.labels.app.kubernetes.io/name",
+    "$.metadata.labels.app.kubernetes.io/version",
+    "$.metadata.namespace",
+    "$.spec.template.metadata.labels.app.kubernetes.io/component",
+    "$.spec.template.metadata.labels.app.kubernetes.io/instance",
+    "$.spec.template.metadata.labels.app.kubernetes.io/managed-by",
+    "$.spec.template.metadata.labels.app.kubernetes.io/name",
+    "$.spec.template.metadata.labels.app.kubernetes.io/version",
+    "$.spec.template.spec.schedulerName"
+  ],
+  "patch_skipped_count": 13
+}

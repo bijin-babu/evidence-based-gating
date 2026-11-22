@@ -1,0 +1,58 @@
+{
+  "case": 61,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/sonarqube_sonarqube.yaml",
+  "configuration_index": 11,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-sonarqube-postgresql"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 7
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 352.0,
+  "llm_seconds": [
+    107.0,
+    26.6,
+    26.7
+  ],
+  "llm_seconds_total": 160.3,
+  "folder": "loop",
+  "source": "runs/px_large2_checkov_only/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container my-sonarqube-postgresql: securityContext",
+    "container my-sonarqube-postgresql: readinessProbe",
+    "container my-sonarqube-postgresql: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[0].podAffinityTerm.namespaces[0]",
+    "$.spec.template.spec.containers[0].env[4].name",
+    "$.spec.template.spec.containers[0].env[4].value",
+    "$.spec.template.spec.containers[0].env[4].valueFrom",
+    "$.spec.template.spec.containers[0].env[6].name",
+    "$.spec.template.spec.containers[0].env[6].value",
+    "$.spec.template.spec.containers[0].env[6].valueFrom",
+    "$.spec.template.spec.containers[0].envFrom",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 11
+}

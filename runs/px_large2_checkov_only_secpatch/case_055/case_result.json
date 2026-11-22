@@ -1,0 +1,56 @@
+{
+  "case": 55,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/datadog_datadog.yaml",
+  "configuration_index": 20,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-datadog-cluster-agent"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 19
+  },
+  "findings_end": {
+    "checkov": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 339.1,
+  "llm_seconds": [
+    48.4,
+    47.8,
+    51.2
+  ],
+  "llm_seconds_total": 147.4,
+  "folder": "loop",
+  "source": "runs/px_large2_checkov_only/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container cluster-agent: securityContext",
+    "container cluster-agent: resources",
+    "container cluster-agent: imagePullPolicy",
+    "container init-volume: securityContext",
+    "container init-volume: resources",
+    "container init-volume: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.metadata.name",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.containers.length",
+    "$.spec.template.spec.containers[0].env[2].valueFrom.secretKeyRef.optional"
+  ],
+  "patch_skipped_count": 5
+}

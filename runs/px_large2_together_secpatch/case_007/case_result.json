@@ -1,0 +1,58 @@
+{
+  "case": 7,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/goauthentik_authentik.yaml",
+  "configuration_index": 8,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-authentik-worker"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 2,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 17,
+    "kics": 22,
+    "kubescape": 23
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 5,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 191.5,
+  "llm_seconds": [
+    21.4,
+    22.7
+  ],
+  "llm_seconds_total": 44.1,
+  "folder": "loop",
+  "source": "runs/px_large2_together/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container worker: securityContext",
+    "container worker: resources",
+    "container worker: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.containers[0].env",
+    "$.spec.template.spec.containers[0].envFrom.length",
+    "$.spec.template.spec.containers[0].volumeMounts",
+    "$.spec.template.spec.volumes"
+  ],
+  "patch_skipped_count": 6
+}

@@ -1,0 +1,97 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  labels:
+    app: vmstorage
+    app.kubernetes.io/name: victoria-metrics-cluster
+    app.kubernetes.io/instance: my-victoria-metrics-cluster
+    helm.sh/chart: victoria-metrics-cluster-0.13.7
+    app.kubernetes.io/managed-by: Helm
+  name: my-victoria-metrics-cluster-vmstorage
+  namespace: default
+spec:
+  serviceName: my-victoria-metrics-cluster-vmstorage
+  selector:
+    matchLabels:
+      app: vmstorage
+      app.kubernetes.io/name: victoria-metrics-cluster
+      app.kubernetes.io/instance: my-victoria-metrics-cluster
+  replicas: 2
+  podManagementPolicy: OrderedReady
+  template:
+    metadata:
+      labels:
+        app: vmstorage
+        app.kubernetes.io/name: victoria-metrics-cluster
+        app.kubernetes.io/instance: my-victoria-metrics-cluster
+        app.kubernetes.io/managed-by: Helm
+    spec:
+      automountServiceAccountToken: false
+      containers:
+      - name: vmstorage
+        image: victoriametrics/vmstorage:v1.103.0-cluster
+        imagePullPolicy: Always
+        args:
+        - --envflag.enable=true
+        - --envflag.prefix=VM_
+        - --loggerFormat=json
+        - --retentionPeriod=1
+        - --storageDataPath=/storage
+        ports:
+        - name: http
+          containerPort: 8482
+        - name: vminsert
+          containerPort: 8400
+        - name: vmselect
+          containerPort: 8401
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /health
+            port: http
+            scheme: HTTP
+          initialDelaySeconds: 5
+          periodSeconds: 15
+          timeoutSeconds: 5
+        livenessProbe:
+          failureThreshold: 10
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          tcpSocket:
+            port: http
+          timeoutSeconds: 5
+        volumeMounts:
+        - name: vmstorage-volume
+          mountPath: /storage
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsUser: 10000
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 100m
+            memory: 256Mi
+      serviceAccountName: my-victoria-metrics-cluster
+      terminationGracePeriodSeconds: 60
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10000
+        seccompProfile:
+          type: RuntimeDefault
+  volumeClaimTemplates:
+  - apiVersion: v1
+    kind: PersistentVolumeClaim
+    metadata:
+      name: vmstorage-volume
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 8Gi

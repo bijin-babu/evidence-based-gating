@@ -1,0 +1,71 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-mosquitto
+  labels:
+    helm.sh/chart: mosquitto-1.0.4
+    app.kubernetes.io/name: mosquitto
+    app.kubernetes.io/instance: my-mosquitto
+    app.kubernetes.io/version: 1.6.12
+    app.kubernetes.io/managed-by: Helm
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: mosquitto
+      app.kubernetes.io/instance: my-mosquitto
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: mosquitto
+        app.kubernetes.io/instance: my-mosquitto
+    spec:
+      securityContext:
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: mosquitto
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 1000
+        image: eclipse-mosquitto:1.6.12
+        imagePullPolicy: Always
+        ports:
+        - name: mqtt
+          containerPort: 1883
+          protocol: TCP
+        - name: mqttssl
+          containerPort: 8883
+          protocol: TCP
+        - name: mqttws
+          containerPort: 9001
+          protocol: TCP
+        livenessProbe:
+          tcpSocket:
+            port: 1883
+        readinessProbe:
+          tcpSocket:
+            port: 1883
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+        volumeMounts:
+        - name: config-volume
+          mountPath: /mosquitto/config
+        - name: mosquitto-data
+          mountPath: /mosquitto/data/
+          subPath: null
+      volumes:
+      - name: config-volume
+        configMap:
+          name: my-mosquitto
+      - name: mosquitto-data
+        emptyDir: {}
+      automountServiceAccountToken: false

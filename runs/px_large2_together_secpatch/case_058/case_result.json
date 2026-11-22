@@ -1,0 +1,58 @@
+{
+  "case": 58,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/docker-postfix_mail.yaml",
+  "configuration_index": 4,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-mail"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 15,
+    "kics": 22,
+    "kubescape": 22
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 7,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 282.1,
+  "llm_seconds": [
+    22.0,
+    22.5,
+    22.1
+  ],
+  "llm_seconds_total": 66.6,
+  "folder": "loop",
+  "source": "runs/px_large2_together/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container mail: securityContext",
+    "container mail: resources",
+    "container mail: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.annotations.seccomp.security.alpha.kubernetes.io/pod",
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].volumeMounts[0].readOnly",
+    "$.spec.volumeClaimTemplates[0].metadata.namespace"
+  ],
+  "patch_skipped_count": 4
+}

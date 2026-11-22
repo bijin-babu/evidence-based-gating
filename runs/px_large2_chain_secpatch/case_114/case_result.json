@@ -1,0 +1,64 @@
+{
+  "case": 114,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/bitnami_grafana-operator.yaml",
+  "configuration_index": 5,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-grafana-operator"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 6,
+    "kics": 9,
+    "kubescape": 10
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 3,
+    "kubescape": 6
+  },
+  "no_scanner_worse": true,
+  "seconds": 787.2,
+  "llm_seconds": [
+    22.8,
+    19.0,
+    19.7,
+    24.7,
+    19.3,
+    21.0,
+    24.5,
+    20.1,
+    21.4
+  ],
+  "llm_seconds_total": 192.5,
+  "folder": "loop",
+  "source": "runs/px_large2_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container grafana-operator: securityContext",
+    "container grafana-operator: imagePullPolicy",
+    "annotation container.apparmor.security.beta.kubernetes.io/grafana-operator"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.strategy.rollingUpdate",
+    "$.spec.strategy.type",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.containers[0].args[0]"
+  ],
+  "patch_skipped_count": 5
+}

@@ -1,0 +1,221 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: my-camunda-platform-keycloak
+  namespace: default
+  labels:
+    app.kubernetes.io/instance: my-camunda-platform
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: keycloak
+    app.kubernetes.io/version: 23.0.7
+    helm.sh/chart: identityKeycloak-19.4.1
+    app.kubernetes.io/component: keycloak
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  podManagementPolicy: Parallel
+  serviceName: my-camunda-platform-keycloak-headless
+  updateStrategy:
+    rollingUpdate: {}
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-camunda-platform
+      app.kubernetes.io/name: keycloak
+      app.kubernetes.io/component: keycloak
+  template:
+    metadata:
+      annotations:
+        checksum/configmap-env-vars: 4113777bbcbda702d4056f0fd38ddba30bd25cfedb91a34f1000617c75782efb
+        checksum/secrets: ffaee1dbd18b4bbc8b0dff25e050c6c1e7229f54b6712a1dd76b3cda3fdc6b19
+      labels:
+        app.kubernetes.io/instance: my-camunda-platform
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: keycloak
+        app.kubernetes.io/version: 23.0.7
+        helm.sh/chart: identityKeycloak-19.4.1
+        app.kubernetes.io/component: keycloak
+    spec:
+      serviceAccountName: my-camunda-platform-keycloak
+      automountServiceAccountToken: false
+      affinity:
+        podAffinity: null
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - podAffinityTerm:
+              labelSelector:
+                matchLabels:
+                  app.kubernetes.io/instance: my-camunda-platform
+                  app.kubernetes.io/name: keycloak
+              topologyKey: kubernetes.io/hostname
+            weight: 1
+        nodeAffinity: null
+      securityContext:
+        fsGroup: 10000
+        fsGroupChangePolicy: Always
+        runAsNonRoot: true
+        supplementalGroups: []
+        sysctls: []
+      enableServiceLinks: true
+      initContainers:
+      - name: init-quarkus-directory
+        image: docker.io/bitnami/keycloak:23.0.7
+        imagePullPolicy: Always
+        command:
+        - /bin/bash
+        args:
+        - -ec
+        - '#!/bin/bash
+
+          cp -r /opt/bitnami/keycloak/lib/quarkus/* /quarkus
+
+          '
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: true
+          runAsGroup: 10000
+          runAsNonRoot: true
+          runAsUser: 10000
+          seccompProfile:
+            type: RuntimeDefault
+        volumeMounts:
+        - name: empty-dir
+          mountPath: /tmp
+          subPath: tmp-dir
+        - name: empty-dir
+          mountPath: /quarkus
+          subPath: app-quarkus-dir
+        resources:
+          limits:
+            cpu: 200m
+            memory: 256Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+      - command:
+        - sh
+        - -c
+        - cp -a /app/keycloak-theme/* /mnt
+        image: camunda/identity:latest
+        imagePullPolicy: Always
+        name: copy-camunda-theme
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+          seccompProfile:
+            type: RuntimeDefault
+        volumeMounts:
+        - mountPath: /mnt
+          name: camunda-theme
+        resources:
+          limits:
+            cpu: 200m
+            memory: 256Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+      containers:
+      - name: keycloak
+        image: docker.io/bitnami/keycloak:23.0.7
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: true
+          runAsGroup: 10000
+          runAsNonRoot: true
+          runAsUser: 10000
+          seccompProfile:
+            type: RuntimeDefault
+        env:
+        - name: KUBERNETES_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        - name: BITNAMI_DEBUG
+          value: 'false'
+        - name: KEYCLOAK_ADMIN_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: my-camunda-platform-keycloak
+              key: admin-password
+        - name: KEYCLOAK_DATABASE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: my-camunda-platform-postgresql
+              key: password
+        - name: KEYCLOAK_HTTP_RELATIVE_PATH
+          value: /auth/
+        - name: KEYCLOAK_PROXY_ADDRESS_FORWARDING
+          value: 'false'
+        envFrom:
+        - configMapRef:
+            name: my-camunda-platform-keycloak-env-vars
+        ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        - name: infinispan
+          containerPort: 7800
+          protocol: TCP
+        livenessProbe:
+          failureThreshold: 3
+          initialDelaySeconds: 300
+          periodSeconds: 1
+          successThreshold: 1
+          timeoutSeconds: 5
+          httpGet:
+            path: /auth/
+            port: http
+        readinessProbe:
+          failureThreshold: 3
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+          httpGet:
+            path: /auth/realms/master
+            port: http
+        volumeMounts:
+        - name: empty-dir
+          mountPath: /tmp
+          subPath: tmp-dir
+        - name: empty-dir
+          mountPath: /opt/bitnami/keycloak/conf
+          subPath: app-conf-dir
+        - name: empty-dir
+          mountPath: /opt/bitnami/keycloak/lib/quarkus
+          subPath: app-quarkus-dir
+        - mountPath: /opt/bitnami/keycloak/themes/identity
+          name: camunda-theme
+        - mountPath: /opt/bitnami/keycloak/data/tmp
+          name: data-tmp
+        resources:
+          limits:
+            cpu: 500m
+            memory: 1Gi
+          requests:
+            cpu: 250m
+            memory: 512Mi
+      volumes:
+      - name: empty-dir
+        emptyDir: {}
+      - emptyDir: {}
+        name: data-tmp
+      - emptyDir:
+          sizeLimit: 10Mi
+        name: camunda-theme

@@ -1,0 +1,64 @@
+{
+  "case": 57,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/ygqygq2_nacos.yaml",
+  "configuration_index": 12,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-nacos-mysql-primary"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 15
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 278.8,
+  "llm_seconds": [
+    25.7,
+    29.9,
+    32.0
+  ],
+  "llm_seconds_total": 87.6,
+  "folder": "loop",
+  "source": "runs/px_large2_checkov_only/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container mysql: securityContext",
+    "container mysql: resources",
+    "container mysql: livenessProbe",
+    "container mysql: readinessProbe",
+    "container mysql: startupProbe",
+    "container mysql: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].env[1].name",
+    "$.spec.template.spec.containers[0].env[1].value",
+    "$.spec.template.spec.containers[0].env[1].valueFrom",
+    "$.spec.template.spec.containers[0].env[3].name",
+    "$.spec.template.spec.containers[0].env[3].value",
+    "$.spec.template.spec.containers[0].env[3].valueFrom",
+    "$.spec.template.spec.containers[0].env[7].name",
+    "$.spec.template.spec.containers[0].env[7].value",
+    "$.spec.template.spec.containers[0].env[7].valueFrom",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 12
+}

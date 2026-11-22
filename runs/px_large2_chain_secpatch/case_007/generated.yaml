@@ -1,0 +1,109 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-authentik-worker
+  namespace: default
+  labels:
+    helm.sh/chart: authentik-2024.8.1
+    app.kubernetes.io/name: authentik
+    app.kubernetes.io/instance: my-authentik
+    app.kubernetes.io/component: worker
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/part-of: authentik
+    app.kubernetes.io/version: 2024.8.1
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: authentik
+      app.kubernetes.io/instance: my-authentik
+      app.kubernetes.io/component: worker
+  template:
+    metadata:
+      labels:
+        helm.sh/chart: authentik-2024.8.1
+        app.kubernetes.io/name: authentik
+        app.kubernetes.io/instance: my-authentik
+        app.kubernetes.io/component: worker
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/part-of: authentik
+        app.kubernetes.io/version: 2024.8.1
+      annotations:
+        checksum/secret: d224bd6c8f5570d648f58073efaa68ab16b5d6d17fd4dd4314f140368ba3f6d6
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+    spec:
+      serviceAccountName: authentik
+      terminationGracePeriodSeconds: 30
+      containers:
+      - name: worker
+        image: ghcr.io/goauthentik/server:2024.8.1
+        imagePullPolicy: Always
+        args:
+        - worker
+        env: null
+        envFrom:
+        - secretRef:
+            name: my-authentik
+        livenessProbe:
+          exec:
+            command:
+            - ak
+            - healthcheck
+          failureThreshold: 3
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        readinessProbe:
+          exec:
+            command:
+            - ak
+            - healthcheck
+          failureThreshold: 3
+          initialDelaySeconds: 5
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        startupProbe:
+          exec:
+            command:
+            - ak
+            - healthcheck
+          failureThreshold: 60
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+      affinity:
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - weight: 100
+            podAffinityTerm:
+              labelSelector:
+                matchLabels:
+                  app.kubernetes.io/name: authentik
+                  app.kubernetes.io/instance: my-authentik
+                  app.kubernetes.io/component: worker
+              topologyKey: kubernetes.io/hostname
+      enableServiceLinks: true
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault

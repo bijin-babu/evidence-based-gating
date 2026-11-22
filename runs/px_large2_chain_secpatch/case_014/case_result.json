@@ -1,0 +1,87 @@
+{
+  "case": 14,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+  "configuration_index": 74,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-sentry-metrics-consumer"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 18,
+    "kics": 21,
+    "kubescape": 23
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 6
+  },
+  "no_scanner_worse": true,
+  "seconds": 798.1,
+  "llm_seconds": [
+    23.4,
+    19.2,
+    22.0,
+    24.2,
+    20.9,
+    22.0,
+    25.8,
+    24.3,
+    24.0
+  ],
+  "llm_seconds_total": 205.8,
+  "folder": "loop",
+  "source": "runs/px_large2_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container sentry-metrics-consumer: securityContext",
+    "container sentry-metrics-consumer: resources",
+    "container sentry-metrics-consumer: readinessProbe",
+    "container sentry-metrics-consumer: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.labels.app.kubernetes.io/component",
+    "$.metadata.labels.app.kubernetes.io/instance",
+    "$.metadata.labels.app.kubernetes.io/name",
+    "$.metadata.labels.app.kubernetes.io/version",
+    "$.metadata.namespace",
+    "$.spec.template.metadata.labels.app.kubernetes.io/component",
+    "$.spec.template.metadata.labels.app.kubernetes.io/instance",
+    "$.spec.template.metadata.labels.app.kubernetes.io/name",
+    "$.spec.template.metadata.labels.app.kubernetes.io/version",
+    "$.spec.template.spec.containers[0].env[3].name",
+    "$.spec.template.spec.containers[0].env[3].value",
+    "$.spec.template.spec.containers[0].env[3].valueFrom",
+    "$.spec.template.spec.containers[0].env[4].name",
+    "$.spec.template.spec.containers[0].env[4].value",
+    "$.spec.template.spec.containers[0].env[4].valueFrom",
+    "$.spec.template.spec.containers[0].env[5].name",
+    "$.spec.template.spec.containers[0].env[5].value",
+    "$.spec.template.spec.containers[0].env[6].name",
+    "$.spec.template.spec.containers[0].env[6].value",
+    "$.spec.template.spec.containers[0].env[7].name",
+    "$.spec.template.spec.containers[0].env[7].value",
+    "$.spec.template.spec.containers[0].env[8].name",
+    "$.spec.template.spec.containers[0].env[8].value",
+    "$.spec.template.spec.containers[0].envFrom",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 26
+}

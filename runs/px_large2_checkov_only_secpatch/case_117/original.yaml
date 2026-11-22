@@ -1,0 +1,49 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: my-step-certificates
+  namespace: default
+  labels:
+    helm.sh/chart: step-certificates-1.26.2
+    app.kubernetes.io/name: step-certificates
+    app.kubernetes.io/instance: my-step-certificates
+    app.kubernetes.io/version: 0.26.2
+    app.kubernetes.io/managed-by: Helm
+spec:
+  template:
+    metadata:
+      name: my-step-certificates
+      labels:
+        app.kubernetes.io/name: step-certificates
+        app.kubernetes.io/instance: my-step-certificates
+    spec:
+      serviceAccountName: my-step-certificates-config
+      restartPolicy: Never
+      volumes:
+      - name: bootstrap
+        configMap:
+          name: my-step-certificates-bootstrap
+      containers:
+      - name: config
+        image: cr.step.sm/smallstep/step-ca-bootstrap:latest
+        imagePullPolicy: IfNotPresent
+        command:
+        - /bin/sh
+        - /home/step/bootstrap/bootstrap.sh
+        volumeMounts:
+        - name: bootstrap
+          mountPath: /home/step/bootstrap
+          readOnly: true
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: false
+          runAsNonRoot: true
+          runAsUser: 1000
+      securityContext:
+        fsGroup: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 1000

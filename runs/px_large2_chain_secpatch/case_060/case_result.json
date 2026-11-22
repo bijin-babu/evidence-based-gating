@@ -1,0 +1,64 @@
+{
+  "case": 60,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/piraeus-charts_snapshot-controller.yaml",
+  "configuration_index": 10,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-snapshot-controller"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 10,
+    "kics": 14,
+    "kubescape": 20
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 3,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 713.9,
+  "llm_seconds": [
+    15.3,
+    11.4,
+    11.5,
+    16.0,
+    11.7,
+    12.0,
+    16.9,
+    11.7,
+    13.5
+  ],
+  "llm_seconds_total": 120.0,
+  "folder": "loop",
+  "source": "runs/px_large2_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container snapshot-controller: securityContext",
+    "container snapshot-controller: resources",
+    "container snapshot-controller: imagePullPolicy",
+    "annotation container.apparmor.security.beta.kubernetes.io/snapshot-controller",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.networkPolicy"
+  ],
+  "patch_skipped_count": 3
+}

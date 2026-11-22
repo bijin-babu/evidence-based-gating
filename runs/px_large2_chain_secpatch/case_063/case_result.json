@@ -1,0 +1,67 @@
+{
+  "case": 63,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/outline_outline.yaml",
+  "configuration_index": 17,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-outline-redis-master"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 15,
+    "kics": 21,
+    "kubescape": 24
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 7,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 852.3,
+  "llm_seconds": [
+    30.0,
+    27.4,
+    27.4,
+    31.5,
+    27.5,
+    29.1,
+    31.2,
+    27.5,
+    28.2
+  ],
+  "llm_seconds_total": 259.8,
+  "folder": "loop",
+  "source": "runs/px_large2_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container redis: securityContext",
+    "container redis: resources",
+    "container redis: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[0].podAffinityTerm.namespaces[0]",
+    "$.spec.template.spec.containers[0].env[2].name",
+    "$.spec.template.spec.containers[0].env[2].value",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 6
+}

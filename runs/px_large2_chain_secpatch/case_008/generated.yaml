@@ -1,0 +1,63 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my-apisix-dashboard-test-connection
+  labels:
+    helm.sh/chart: apisix-dashboard-0.8.2
+    app.kubernetes.io/name: apisix-dashboard
+    app.kubernetes.io/instance: my-apisix-dashboard
+    app.kubernetes.io/version: 3.0.0
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+    helm.sh/hook: test
+spec:
+  containers:
+  - name: wget
+    image: busybox
+    command:
+    - wget
+    args:
+    - my-apisix-dashboard:80
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      runAsUser: 10001
+    resources:
+      limits:
+        cpu: 200m
+        memory: 256Mi
+      requests:
+        cpu: 100m
+        memory: 128Mi
+    livenessProbe:
+      exec:
+        command:
+        - wget
+        - -q
+        - -O-
+        - http://my-apisix-dashboard:80
+      initialDelaySeconds: 5
+      periodSeconds: 10
+    readinessProbe:
+      exec:
+        command:
+        - wget
+        - -q
+        - -O-
+        - http://my-apisix-dashboard:80
+      initialDelaySeconds: 5
+      periodSeconds: 10
+  restartPolicy: Never
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    seccompProfile:
+      type: RuntimeDefault
+    sysctls:
+    - name: net.core.somaxconn
+      value: '1024'
+  automountServiceAccountToken: false

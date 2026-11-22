@@ -1,0 +1,55 @@
+{
+  "case": 95,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/fluxcd-community_flux2.yaml",
+  "configuration_index": 30,
+  "resource": {
+    "kind": "Deployment",
+    "name": "helm-controller"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 9,
+    "kics": 10,
+    "kubescape": 16
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 9
+  },
+  "no_scanner_worse": true,
+  "seconds": 265.1,
+  "llm_seconds": [
+    15.8,
+    16.4,
+    16.8
+  ],
+  "llm_seconds_total": 49.0,
+  "folder": "loop",
+  "source": "runs/px_large2_together/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container manager: resources",
+    "container manager: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.containers[0].args[0]"
+  ],
+  "patch_skipped_count": 3
+}

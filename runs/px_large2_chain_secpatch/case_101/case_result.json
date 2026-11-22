@@ -1,0 +1,65 @@
+{
+  "case": 101,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/cowboysysop_mongo-express.yaml",
+  "configuration_index": 5,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-mongo-express-tests"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 20,
+    "kics": 22,
+    "kubescape": 23
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 692.8,
+  "llm_seconds": [
+    13.2,
+    9.4,
+    10.0,
+    12.8,
+    10.1,
+    10.2,
+    14.2,
+    9.7,
+    9.9
+  ],
+  "llm_seconds_total": 99.5,
+  "folder": "loop",
+  "source": "runs/px_large2_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container tests: securityContext",
+    "container tests: resources",
+    "container tests: livenessProbe",
+    "container tests: readinessProbe",
+    "container tests: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.labels.app.kubernetes.io/part-of",
+    "$.metadata.namespace",
+    "$.spec.serviceAccountName"
+  ],
+  "patch_skipped_count": 3
+}

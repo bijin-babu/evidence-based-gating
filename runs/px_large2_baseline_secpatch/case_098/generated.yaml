@@ -1,0 +1,68 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-cluster-overprovisioner-default
+  namespace: default
+  labels:
+    app.kubernetes.io/name: cluster-overprovisioner
+    helm.sh/chart: cluster-overprovisioner-0.7.11
+    app.kubernetes.io/instance: my-cluster-overprovisioner
+    app.kubernetes.io/version: '3.9'
+    app.kubernetes.io/managed-by: Helm
+    app.cluster-overprovisioner/deployment: default
+spec:
+  strategy:
+    type: Recreate
+  replicas: 3
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: cluster-overprovisioner
+      app.kubernetes.io/instance: my-cluster-overprovisioner
+      app.cluster-overprovisioner/deployment: default
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: cluster-overprovisioner
+        helm.sh/chart: cluster-overprovisioner-0.7.11
+        app.kubernetes.io/instance: my-cluster-overprovisioner
+        app.kubernetes.io/version: '3.9'
+        app.kubernetes.io/managed-by: Helm
+        app.cluster-overprovisioner/deployment: default
+    spec:
+      serviceAccountName: my-cluster-overprovisioner
+      priorityClassName: overprovisioning
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: cluster-overprovisioner
+        image: registry.k8s.io/pause:3.9
+        imagePullPolicy: Always
+        resources:
+          limits:
+            cpu: 1000m
+            memory: 1000Mi
+          requests:
+            cpu: 1000m
+            memory: 1000Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop:
+            - ALL
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 3
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8080
+          initialDelaySeconds: 3
+          periodSeconds: 3
+      automountServiceAccountToken: false

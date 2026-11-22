@@ -1,0 +1,68 @@
+{
+  "case": 32,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/bitnami_redmine.yaml",
+  "configuration_index": 20,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-redmine-postgresql"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 6,
+    "kics": 12,
+    "kubescape": 8
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 6,
+    "kubescape": 6
+  },
+  "no_scanner_worse": true,
+  "seconds": 846.6,
+  "llm_seconds": [
+    29.9,
+    27.7,
+    26.8,
+    31.0,
+    27.2,
+    26.9,
+    30.2,
+    27.4,
+    26.2
+  ],
+  "llm_seconds_total": 253.3,
+  "folder": "loop",
+  "source": "runs/px_large2_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container postgresql: securityContext",
+    "container postgresql: readinessProbe",
+    "container postgresql: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].env[5].name",
+    "$.spec.template.spec.containers[0].env[5].value",
+    "$.spec.template.spec.containers[0].env[5].valueFrom",
+    "$.spec.template.spec.containers[0].env[6].name",
+    "$.spec.template.spec.containers[0].env[6].value",
+    "$.spec.template.spec.containers[0].env[6].valueFrom",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 9
+}

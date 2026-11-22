@@ -1,0 +1,283 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-airbyte-server
+  labels:
+    helm.sh/chart: server-0.594.0
+    app.kubernetes.io/name: server
+    app.kubernetes.io/instance: my-airbyte
+    app.kubernetes.io/version: 0.64.4
+    app.kubernetes.io/managed-by: Helm
+spec:
+  minReadySeconds: 30
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: server
+      app.kubernetes.io/instance: my-airbyte
+  strategy:
+    type: Recreate
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: server
+        app.kubernetes.io/instance: my-airbyte
+    spec:
+      serviceAccountName: airbyte-admin
+      containers:
+      - name: airbyte-server-container
+        image: airbyte/server:0.64.4
+        imagePullPolicy: Always
+        env:
+        - name: LOG_LEVEL
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: LOG_LEVEL
+        - name: LOG4J_CONFIGURATION_FILE
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: LOG4J_CONFIGURATION_FILE
+        - name: AIRBYTE_API_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: AIRBYTE_API_HOST
+        - name: AIRBYTE_VERSION
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: AIRBYTE_VERSION
+        - name: AIRBYTE_EDITION
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: AIRBYTE_EDITION
+        - name: AIRBYTE_URL
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: AIRBYTE_URL
+        - name: CONFIG_ROOT
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: CONFIG_ROOT
+        - name: MICROMETER_METRICS_ENABLED
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: MICROMETER_METRICS_ENABLED
+        - name: MICROMETER_METRICS_STATSD_FLAVOR
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: MICROMETER_METRICS_STATSD_FLAVOR
+        - name: MICRONAUT_ENVIRONMENTS
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: SERVER_MICRONAUT_ENVIRONMENTS
+        - name: SEGMENT_WRITE_KEY
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: SEGMENT_WRITE_KEY
+        - name: STATSD_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: STATSD_HOST
+        - name: STATSD_PORT
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: STATSD_PORT
+        - name: TRACKING_STRATEGY
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: TRACKING_STRATEGY
+        - name: WORKER_ENVIRONMENT
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: WORKER_ENVIRONMENT
+        - name: WORKSPACE_ROOT
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: WORKSPACE_ROOT
+        - name: WEBAPP_URL
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: WEBAPP_URL
+        - name: TEMPORAL_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: TEMPORAL_HOST
+        - name: JOB_MAIN_CONTAINER_CPU_REQUEST
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: JOB_MAIN_CONTAINER_CPU_REQUEST
+        - name: JOB_MAIN_CONTAINER_CPU_LIMIT
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: JOB_MAIN_CONTAINER_CPU_LIMIT
+        - name: JOB_MAIN_CONTAINER_MEMORY_REQUEST
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: JOB_MAIN_CONTAINER_MEMORY_REQUEST
+        - name: JOB_MAIN_CONTAINER_MEMORY_LIMIT
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: JOB_MAIN_CONTAINER_MEMORY_LIMIT
+        - name: CONFIGS_DATABASE_MINIMUM_FLYWAY_MIGRATION_VERSION
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: CONFIGS_DATABASE_MINIMUM_FLYWAY_MIGRATION_VERSION
+        - name: JOBS_DATABASE_MINIMUM_FLYWAY_MIGRATION_VERSION
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: JOBS_DATABASE_MINIMUM_FLYWAY_MIGRATION_VERSION
+        - name: KEYCLOAK_INTERNAL_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: KEYCLOAK_INTERNAL_HOST
+        - name: CONNECTOR_BUILDER_SERVER_API_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: CONNECTOR_BUILDER_SERVER_API_HOST
+        - name: AIRBYTE_API_AUTH_HEADER_NAME
+          value: X-Airbyte-Auth
+        - name: AIRBYTE_API_AUTH_HEADER_VALUE
+          value: Internal server
+        - name: SECRET_PERSISTENCE
+          value: null
+        - name: S3_PATH_STYLE_ACCESS
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: S3_PATH_STYLE_ACCESS
+        - name: STORAGE_TYPE
+          value: MINIO
+        - name: STORAGE_BUCKET_ACTIVITY_PAYLOAD
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: STORAGE_BUCKET_ACTIVITY_PAYLOAD
+        - name: STORAGE_BUCKET_LOG
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: STORAGE_BUCKET_LOG
+        - name: STORAGE_BUCKET_STATE
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: STORAGE_BUCKET_STATE
+        - name: STORAGE_BUCKET_WORKLOAD_OUTPUT
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: STORAGE_BUCKET_WORKLOAD_OUTPUT
+        - name: AWS_ACCESS_KEY_ID
+          valueFrom:
+            secretKeyRef:
+              name: my-airbyte-airbyte-secrets
+              key: MINIO_ACCESS_KEY_ID
+        - name: AWS_SECRET_ACCESS_KEY
+          valueFrom:
+            secretKeyRef:
+              name: my-airbyte-airbyte-secrets
+              key: MINIO_SECRET_ACCESS_KEY
+        - name: MINIO_ENDPOINT
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: MINIO_ENDPOINT
+        - name: DATABASE_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: DATABASE_HOST
+        - name: DATABASE_PORT
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: DATABASE_PORT
+        - name: DATABASE_DB
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: DATABASE_DB
+        - name: DATABASE_USER
+          valueFrom:
+            secretKeyRef:
+              name: my-airbyte-airbyte-secrets
+              key: DATABASE_USER
+        - name: DATABASE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: my-airbyte-airbyte-secrets
+              key: DATABASE_PASSWORD
+        - name: DATABASE_URL
+          valueFrom:
+            configMapKeyRef:
+              name: my-airbyte-airbyte-env
+              key: DATABASE_URL
+        livenessProbe:
+          httpGet:
+            path: /api/v1/health
+            port: http
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 10
+          successThreshold: 1
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /api/v1/health
+            port: http
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 10
+          successThreshold: 1
+          failureThreshold: 3
+        ports:
+        - name: http
+          containerPort: 8001
+          protocol: TCP
+        resources:
+          limits:
+            cpu: 500m
+            memory: 1Gi
+          requests:
+            cpu: 250m
+            memory: 512Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsGroup: 1000
+          runAsNonRoot: true
+          runAsUser: 10000
+          seccompProfile:
+            type: RuntimeDefault
+        volumeMounts: null
+      securityContext:
+        fsGroup: 1000
+      volumes: null

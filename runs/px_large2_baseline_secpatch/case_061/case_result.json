@@ -1,0 +1,33 @@
+{
+  "case": 61,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/sonarqube_sonarqube.yaml",
+  "configuration_index": 11,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-sonarqube-postgresql"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 105.1,
+  "initial_failed": 7,
+  "final_failed": 2,
+  "source": "runs/px_large2_baseline",
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "patch_applied": [
+    "pod securityContext",
+    "container my-sonarqube-postgresql: securityContext",
+    "container my-sonarqube-postgresql: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[0].podAffinityTerm.namespaces[0]"
+  ],
+  "patch_skipped_count": 2
+}

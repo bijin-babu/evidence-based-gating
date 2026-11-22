@@ -1,0 +1,51 @@
+{
+  "case": 79,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/cowboysysop_vertical-pod-autoscaler.yaml",
+  "configuration_index": 22,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-vertical-pod-autoscaler-tests"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 20
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 233.9,
+  "llm_seconds": [
+    14.5,
+    13.3,
+    14.4
+  ],
+  "llm_seconds_total": 42.2,
+  "folder": "loop",
+  "source": "runs/px_large2_checkov_only/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container tests: securityContext",
+    "container tests: resources",
+    "container tests: livenessProbe",
+    "container tests: readinessProbe",
+    "container tests: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace"
+  ],
+  "patch_skipped_count": 1
+}

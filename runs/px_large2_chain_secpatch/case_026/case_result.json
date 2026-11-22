@@ -1,0 +1,63 @@
+{
+  "case": 26,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/codecentric_keycloakx.yaml",
+  "configuration_index": 3,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-keycloakx"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 13,
+    "kics": 19,
+    "kubescape": 22
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 5,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 803.8,
+  "llm_seconds": [
+    25.8,
+    20.9,
+    21.9,
+    26.4,
+    22.4,
+    21.6,
+    29.1,
+    21.2,
+    21.2
+  ],
+  "llm_seconds_total": 210.5,
+  "folder": "loop",
+  "source": "runs/px_large2_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container keycloak: securityContext",
+    "container keycloak: resources",
+    "container keycloak: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.metadata.labels.app.kubernetes.io/component",
+    "$.spec.template.spec.restartPolicy"
+  ],
+  "patch_skipped_count": 3
+}

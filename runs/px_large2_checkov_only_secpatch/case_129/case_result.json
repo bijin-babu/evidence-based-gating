@@ -1,0 +1,53 @@
+{
+  "case": 129,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+  "configuration_index": 70,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-sentry-ingest-occurrences"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 18
+  },
+  "findings_end": {
+    "checkov": 2
+  },
+  "no_scanner_worse": true,
+  "seconds": 259.1,
+  "llm_seconds": [
+    21.4,
+    22.4,
+    23.7
+  ],
+  "llm_seconds_total": 67.5,
+  "folder": "loop",
+  "source": "runs/px_large2_checkov_only/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container sentry-ingest-occurrences: securityContext",
+    "container sentry-ingest-occurrences: resources",
+    "container sentry-ingest-occurrences: readinessProbe",
+    "container sentry-ingest-occurrences: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.annotations.meta.helm.sh/release-namespace",
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 4
+}

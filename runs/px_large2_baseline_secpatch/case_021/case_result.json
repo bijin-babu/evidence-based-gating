@@ -1,0 +1,35 @@
+{
+  "case": 21,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+  "configuration_index": 72,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-sentry-ingest-consumer-transactions"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 88.3,
+  "initial_failed": 18,
+  "final_failed": 3,
+  "source": "runs/px_large2_baseline",
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container sentry-ingest-consumer-transactions: securityContext",
+    "container sentry-ingest-consumer-transactions: resources",
+    "container sentry-ingest-consumer-transactions: readinessProbe",
+    "container sentry-ingest-consumer-transactions: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace"
+  ],
+  "patch_skipped_count": 1
+}

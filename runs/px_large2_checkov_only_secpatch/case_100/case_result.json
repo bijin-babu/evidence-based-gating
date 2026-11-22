@@ -1,0 +1,55 @@
+{
+  "case": 100,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/datahub_datahub.yaml",
+  "configuration_index": 8,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-datahub-acryl-datahub-actions"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 16
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 260.8,
+  "llm_seconds": [
+    23.5,
+    23.1,
+    22.5
+  ],
+  "llm_seconds_total": 69.1,
+  "folder": "loop",
+  "source": "runs/px_large2_checkov_only/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container acryl-datahub-actions: securityContext",
+    "container acryl-datahub-actions: resources",
+    "container acryl-datahub-actions: livenessProbe",
+    "container acryl-datahub-actions: readinessProbe",
+    "container acryl-datahub-actions: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].env[18].value",
+    "$.spec.template.spec.containers[0].env[18].valueFrom",
+    "$.spec.template.spec.containers[0].volumeMounts",
+    "$.spec.template.spec.volumes"
+  ],
+  "patch_skipped_count": 5
+}

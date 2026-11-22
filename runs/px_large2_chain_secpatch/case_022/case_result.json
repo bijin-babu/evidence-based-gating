@@ -1,0 +1,52 @@
+{
+  "case": 22,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/chaos-mesh_chaos-mesh.yaml",
+  "configuration_index": 26,
+  "resource": {
+    "kind": "Service",
+    "name": "chaos-dashboard"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 5,
+  "decision": "DEFER",
+  "output_unchanged": true,
+  "findings_start": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 1
+  },
+  "findings_end": {
+    "checkov": 0,
+    "kics": 2,
+    "kubescape": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 371.7,
+  "llm_seconds": [
+    9.4,
+    6.4,
+    7.0,
+    6.9,
+    6.5
+  ],
+  "llm_seconds_total": 36.2,
+  "folder": "loop",
+  "source": "runs/px_large2_chain/loop",
+  "patch_applied": [],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.type"
+  ],
+  "patch_skipped_count": 2
+}

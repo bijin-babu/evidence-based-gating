@@ -1,0 +1,37 @@
+{
+  "case": 1,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/beryju-org_guacamole.yaml",
+  "configuration_index": 5,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-guacamole-guacd"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 20.6,
+  "initial_failed": 17,
+  "final_failed": 3,
+  "source": "runs/px_large2_baseline",
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container guacamole: securityContext",
+    "container guacamole: resources",
+    "container guacamole: livenessProbe",
+    "container guacamole: readinessProbe",
+    "container guacamole: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace"
+  ],
+  "patch_skipped_count": 1
+}

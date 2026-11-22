@@ -1,0 +1,60 @@
+{
+  "case": 134,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/bitnami_tomcat.yaml",
+  "configuration_index": 6,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-tomcat"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 6,
+    "kics": 9,
+    "kubescape": 8
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 6
+  },
+  "no_scanner_worse": true,
+  "seconds": 287.3,
+  "llm_seconds": [
+    23.4,
+    25.1,
+    23.7
+  ],
+  "llm_seconds_total": 72.2,
+  "folder": "loop",
+  "source": "runs/px_large2_together/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container tomcat: securityContext",
+    "container tomcat: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].env.length",
+    "$.spec.template.spec.containers[0].env[2].name",
+    "$.spec.template.spec.containers[0].env[2].value",
+    "$.spec.template.spec.containers[0].env[2].valueFrom",
+    "$.spec.template.spec.containers[0].env[3].name",
+    "$.spec.template.spec.containers[0].env[3].value",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 8
+}

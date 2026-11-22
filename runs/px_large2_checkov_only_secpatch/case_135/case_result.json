@@ -1,0 +1,49 @@
+{
+  "case": 135,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/victoriametrics_victoria-metrics-cluster.yaml",
+  "configuration_index": 6,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-victoria-metrics-cluster-vmstorage"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 18
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 245.1,
+  "llm_seconds": [
+    17.8,
+    17.0,
+    18.6
+  ],
+  "llm_seconds_total": 53.4,
+  "folder": "loop",
+  "source": "runs/px_large2_checkov_only/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container vmstorage: securityContext",
+    "container vmstorage: resources",
+    "container vmstorage: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace"
+  ],
+  "patch_skipped_count": 1
+}

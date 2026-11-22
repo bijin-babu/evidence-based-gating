@@ -1,0 +1,35 @@
+{
+  "case": 49,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/apache-hadoop-helm_hadoop.yaml",
+  "configuration_index": 10,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-hadoop-hadoop-hdfs-dn"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 54.9,
+  "initial_failed": 16,
+  "final_failed": 1,
+  "source": "runs/px_large2_baseline",
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container hdfs-dn: securityContext",
+    "container hdfs-dn: livenessProbe",
+    "container hdfs-dn: readinessProbe",
+    "container hdfs-dn: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace"
+  ],
+  "patch_skipped_count": 1
+}

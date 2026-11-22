@@ -1,0 +1,63 @@
+{
+  "case": 128,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/airbyte_airbyte.yaml",
+  "configuration_index": 10,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-airbyte-server"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 12
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 325.2,
+  "llm_seconds": [
+    46.5,
+    43.3,
+    43.8
+  ],
+  "llm_seconds_total": 133.6,
+  "folder": "loop",
+  "source": "runs/px_large2_checkov_only/loop",
+  "patch_applied": [
+    "container airbyte-server-container: securityContext",
+    "container airbyte-server-container: resources",
+    "container airbyte-server-container: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.containers[0].env.length",
+    "$.spec.template.spec.containers[0].env[35].name",
+    "$.spec.template.spec.containers[0].env[35].valueFrom.configMapKeyRef",
+    "$.spec.template.spec.containers[0].env[35].valueFrom.secretKeyRef",
+    "$.spec.template.spec.containers[0].env[36].name",
+    "$.spec.template.spec.containers[0].env[36].valueFrom.configMapKeyRef",
+    "$.spec.template.spec.containers[0].env[36].valueFrom.secretKeyRef",
+    "$.spec.template.spec.containers[0].env[37].name",
+    "$.spec.template.spec.containers[0].env[37].valueFrom.configMapKeyRef.key",
+    "$.spec.template.spec.containers[0].env[38].name",
+    "$.spec.template.spec.containers[0].env[38].valueFrom.configMapKeyRef.key",
+    "$.spec.template.spec.containers[0].env[39].name",
+    "$.spec.template.spec.containers[0].env[39].valueFrom.configMapKeyRef.key",
+    "$.spec.template.spec.containers[0].volumeMounts",
+    "$.spec.template.spec.volumes"
+  ],
+  "patch_skipped_count": 17
+}

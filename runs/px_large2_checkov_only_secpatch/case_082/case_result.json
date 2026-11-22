@@ -1,0 +1,55 @@
+{
+  "case": 82,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/grafana_alloy.yaml",
+  "configuration_index": 5,
+  "resource": {
+    "kind": "DaemonSet",
+    "name": "my-alloy"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 20
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 255.6,
+  "llm_seconds": [
+    19.1,
+    21.1,
+    23.6
+  ],
+  "llm_seconds_total": 63.8,
+  "folder": "loop",
+  "source": "runs/px_large2_checkov_only/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container alloy: securityContext",
+    "container alloy: resources",
+    "container alloy: livenessProbe",
+    "container alloy: imagePullPolicy",
+    "container config-reloader: securityContext",
+    "container config-reloader: resources",
+    "container config-reloader: livenessProbe",
+    "container config-reloader: readinessProbe"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.containers[1].image"
+  ],
+  "patch_skipped_count": 3
+}

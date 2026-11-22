@@ -1,0 +1,54 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my-hydra-test-connection
+  namespace: default
+  labels:
+    app.kubernetes.io/name: hydra
+    app.kubernetes.io/instance: my-hydra
+    app.kubernetes.io/version: v2.2.0
+    app.kubernetes.io/managed-by: Helm
+    helm.sh/chart: hydra-0.47.0
+  annotations:
+    helm.sh/hook: test-success
+    seccomp.security.alpha.kubernetes.io/pod: runtime/default
+spec:
+  containers:
+  - name: healthcheck-ready
+    image: busybox:1
+    command:
+    - wget
+    args:
+    - my-hydra-admin:4445/health/ready
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      runAsUser: 10000
+    resources:
+      limits:
+        cpu: 500m
+        memory: 128Mi
+      requests:
+        cpu: 250m
+        memory: 64Mi
+    livenessProbe:
+      httpGet:
+        path: /health/ready
+        port: 4445
+      initialDelaySeconds: 15
+      periodSeconds: 20
+    readinessProbe:
+      httpGet:
+        path: /health/ready
+        port: 4445
+      initialDelaySeconds: 5
+      periodSeconds: 10
+  restartPolicy: Never
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10000
+  automountServiceAccountToken: false

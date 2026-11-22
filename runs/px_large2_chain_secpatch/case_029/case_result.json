@@ -1,0 +1,83 @@
+{
+  "case": 29,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/nextcloud_nextcloud.yaml",
+  "configuration_index": 2,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-nextcloud"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 16,
+    "kics": 21,
+    "kubescape": 23
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 789.7,
+  "llm_seconds": [
+    24.7,
+    20.6,
+    19.9,
+    25.4,
+    23.4,
+    19.1,
+    21.6,
+    23.1,
+    18.5
+  ],
+  "llm_seconds_total": 196.3,
+  "folder": "loop",
+  "source": "runs/px_large2_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container nextcloud: securityContext",
+    "container nextcloud: resources",
+    "container nextcloud: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.annotations",
+    "$.metadata.namespace",
+    "$.spec.strategy.type",
+    "$.spec.template.metadata.annotations.hooks-hash",
+    "$.spec.template.metadata.annotations.nextcloud-config-hash",
+    "$.spec.template.metadata.annotations.php-config-hash",
+    "$.spec.template.spec.containers[0].env.length",
+    "$.spec.template.spec.containers[0].env[1].name",
+    "$.spec.template.spec.containers[0].env[1].value",
+    "$.spec.template.spec.containers[0].env[1].valueFrom",
+    "$.spec.template.spec.containers[0].env[2].name",
+    "$.spec.template.spec.containers[0].env[2].value",
+    "$.spec.template.spec.containers[0].env[2].valueFrom",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.containers[0].volumeMounts[0].readOnly",
+    "$.spec.template.spec.containers[0].volumeMounts[1].readOnly",
+    "$.spec.template.spec.containers[0].volumeMounts[2].readOnly",
+    "$.spec.template.spec.containers[0].volumeMounts[3].readOnly",
+    "$.spec.template.spec.containers[0].volumeMounts[4].readOnly",
+    "$.spec.template.spec.containers[0].volumeMounts[5].readOnly",
+    "$.spec.template.spec.containers[0].volumeMounts[6].readOnly",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 22
+}

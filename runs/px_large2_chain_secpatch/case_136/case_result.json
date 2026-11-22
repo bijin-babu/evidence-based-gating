@@ -1,0 +1,77 @@
+{
+  "case": 136,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/airbyte_airbyte.yaml",
+  "configuration_index": 35,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-airbyte-airbyte-bootloader"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 14,
+    "kics": 16,
+    "kubescape": 22
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 745.6,
+  "llm_seconds": [
+    19.7,
+    14.6,
+    14.5,
+    19.6,
+    15.2,
+    14.9,
+    20.3,
+    18.0,
+    16.7
+  ],
+  "llm_seconds_total": 153.5,
+  "folder": "loop",
+  "source": "runs/px_large2_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container airbyte-bootloader-container: securityContext",
+    "container airbyte-bootloader-container: resources",
+    "container airbyte-bootloader-container: livenessProbe",
+    "container airbyte-bootloader-container: readinessProbe",
+    "container airbyte-bootloader-container: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.labels.app.kubernetes.io/component",
+    "$.metadata.namespace",
+    "$.spec.automountServiceAccountToken",
+    "$.spec.containers[0].env[5].name",
+    "$.spec.containers[0].env[5].valueFrom.configMapKeyRef",
+    "$.spec.containers[0].env[5].valueFrom.secretKeyRef",
+    "$.spec.containers[0].env[6].name",
+    "$.spec.containers[0].env[6].value",
+    "$.spec.containers[0].env[6].valueFrom",
+    "$.spec.containers[0].env[7].name",
+    "$.spec.containers[0].env[7].value",
+    "$.spec.containers[0].env[7].valueFrom",
+    "$.spec.containers[0].volumeMounts",
+    "$.spec.dnsPolicy",
+    "$.spec.hostNetwork",
+    "$.spec.volumes"
+  ],
+  "patch_skipped_count": 16
+}

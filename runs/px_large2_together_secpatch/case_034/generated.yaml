@@ -1,0 +1,142 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: my-node-feature-discovery-worker
+  namespace: default
+  labels:
+    helm.sh/chart: node-feature-discovery-0.16.4
+    app.kubernetes.io/name: node-feature-discovery
+    app.kubernetes.io/instance: my-node-feature-discovery
+    app.kubernetes.io/version: v0.16.4
+    app.kubernetes.io/managed-by: Helm
+    role: worker
+spec:
+  revisionHistoryLimit: null
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: node-feature-discovery
+      app.kubernetes.io/instance: my-node-feature-discovery
+      role: worker
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: node-feature-discovery
+        app.kubernetes.io/instance: my-node-feature-discovery
+        role: worker
+    spec:
+      dnsPolicy: ClusterFirstWithHostNet
+      serviceAccountName: my-node-feature-discovery-worker
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: worker
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+        image: registry.k8s.io/nfd/node-feature-discovery:v0.16.4
+        imagePullPolicy: Always
+        livenessProbe:
+          grpc:
+            port: 8082
+          initialDelaySeconds: 10
+        readinessProbe:
+          failureThreshold: 10
+          grpc:
+            port: 8082
+          initialDelaySeconds: 5
+        env:
+        - name: NODE_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: spec.nodeName
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: POD_UID
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.uid
+        resources:
+          limits:
+            cpu: 100m
+            memory: 512Mi
+          requests:
+            cpu: 5m
+            memory: 64Mi
+        command:
+        - nfd-worker
+        args:
+        - -feature-gates=NodeFeatureAPI=true
+        - -feature-gates=NodeFeatureGroupAPI=false
+        - -metrics=8081
+        ports:
+        - name: metrics
+          containerPort: 8081
+        volumeMounts:
+        - name: host-boot
+          mountPath: /host-boot
+          readOnly: true
+        - name: host-os-release
+          mountPath: /host-etc/os-release
+          readOnly: true
+        - name: host-sys
+          mountPath: /host-sys
+          readOnly: true
+        - name: host-usr-lib
+          mountPath: /host-usr/lib
+          readOnly: true
+        - name: host-lib
+          mountPath: /host-lib
+          readOnly: true
+        - name: host-proc-swaps
+          mountPath: /host-proc/swaps
+          readOnly: true
+        - name: source-d
+          mountPath: /etc/kubernetes/node-feature-discovery/source.d/
+          readOnly: true
+        - name: features-d
+          mountPath: /etc/kubernetes/node-feature-discovery/features.d/
+          readOnly: true
+        - name: nfd-worker-conf
+          mountPath: /etc/kubernetes/node-feature-discovery
+          readOnly: true
+      volumes:
+      - name: host-boot
+        hostPath:
+          path: /boot
+      - name: host-os-release
+        hostPath:
+          path: /etc/os-release
+      - name: host-sys
+        hostPath:
+          path: /sys
+      - name: host-usr-lib
+        hostPath:
+          path: /usr/lib
+      - name: host-lib
+        hostPath:
+          path: /lib
+      - name: host-proc-swaps
+        hostPath:
+          path: /proc/swaps
+      - name: source-d
+        hostPath:
+          path: /etc/kubernetes/node-feature-discovery/source.d/
+      - name: features-d
+        hostPath:
+          path: /etc/kubernetes/node-feature-discovery/features.d/
+      - name: nfd-worker-conf
+        configMap:
+          name: my-node-feature-discovery-worker-conf
+          items:
+          - key: nfd-worker.conf
+            path: nfd-worker.conf

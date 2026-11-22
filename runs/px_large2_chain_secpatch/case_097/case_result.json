@@ -1,0 +1,68 @@
+{
+  "case": 97,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/jaegertracing_jaeger.yaml",
+  "configuration_index": 12,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-jaeger-cassandra"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 16,
+    "kics": 23,
+    "kubescape": 21
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 9,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 851.0,
+  "llm_seconds": [
+    20.2,
+    17.7,
+    18.5,
+    25.7,
+    18.6,
+    18.0,
+    25.5,
+    94.9,
+    18.5
+  ],
+  "llm_seconds_total": 257.6,
+  "folder": "loop",
+  "source": "runs/px_large2_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container my-jaeger-cassandra: securityContext",
+    "container my-jaeger-cassandra: resources",
+    "container my-jaeger-cassandra: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.labels.app.kubernetes.io/instance",
+    "$.metadata.labels.app.kubernetes.io/managed-by",
+    "$.metadata.labels.app.kubernetes.io/name",
+    "$.metadata.labels.app.kubernetes.io/version",
+    "$.metadata.namespace",
+    "$.spec.affinity",
+    "$.spec.template.spec.containers[0].env[0].value",
+    "$.spec.template.spec.containers[0].volumeMounts[0].readOnly"
+  ],
+  "patch_skipped_count": 8
+}

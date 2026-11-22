@@ -1,0 +1,67 @@
+{
+  "case": 107,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/kong-z_graylog.yaml",
+  "configuration_index": 17,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-graylog-mongodb-arbiter"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 15,
+    "kics": 19,
+    "kubescape": 24
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 10
+  },
+  "no_scanner_worse": true,
+  "seconds": 782.5,
+  "llm_seconds": [
+    21.6,
+    19.0,
+    19.2,
+    25.0,
+    18.7,
+    19.4,
+    25.7,
+    19.5,
+    20.2
+  ],
+  "llm_seconds_total": 188.3,
+  "folder": "loop",
+  "source": "runs/px_large2_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container mongodb-arbiter: securityContext",
+    "container mongodb-arbiter: resources",
+    "container mongodb-arbiter: imagePullPolicy",
+    "annotation container.apparmor.security.beta.kubernetes.io/mongodb-arbiter"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].env[10].value",
+    "$.spec.template.updateStrategy",
+    "$.spec.updateStrategy",
+    "$.spec.volumeMounts",
+    "$.spec.volumes"
+  ],
+  "patch_skipped_count": 6
+}

@@ -1,0 +1,61 @@
+{
+  "case": 14,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+  "configuration_index": 74,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-sentry-metrics-consumer"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 18
+  },
+  "findings_end": {
+    "checkov": 2
+  },
+  "no_scanner_worse": true,
+  "seconds": 257.6,
+  "llm_seconds": [
+    21.7,
+    22.3,
+    21.4
+  ],
+  "llm_seconds_total": 65.4,
+  "folder": "loop",
+  "source": "runs/px_large2_checkov_only/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container sentry-metrics-consumer: securityContext",
+    "container sentry-metrics-consumer: resources",
+    "container sentry-metrics-consumer: readinessProbe",
+    "container sentry-metrics-consumer: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.annotations.seccomp.security.alpha.kubernetes.io/pod",
+    "$.metadata.namespace",
+    "$.spec.template.spec.affinity",
+    "$.spec.template.spec.containers[0].env.length",
+    "$.spec.template.spec.containers[0].envFrom",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.containers[0].volumeMounts[0].mountPath",
+    "$.spec.template.spec.containers[0].volumeMounts[0].name",
+    "$.spec.template.spec.containers[0].volumeMounts[1].mountPath",
+    "$.spec.template.spec.containers[0].volumeMounts[1].name",
+    "$.spec.template.spec.containers[0].volumeMounts[1].readOnly",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 12
+}

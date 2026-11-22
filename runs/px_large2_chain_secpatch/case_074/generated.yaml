@@ -1,0 +1,65 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my-guacamole-test-connection
+  labels:
+    app.kubernetes.io/name: guacamole
+    helm.sh/chart: guacamole-1.4.1
+    app.kubernetes.io/instance: my-guacamole
+    app.kubernetes.io/version: 1.5.5
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+    helm.sh/hook: test-success
+spec:
+  containers:
+  - name: wget
+    image: busybox
+    command:
+    - wget
+    args:
+    - my-guacamole:80
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      runAsUser: 10000
+    resources:
+      limits:
+        cpu: 500m
+        memory: 128Mi
+      requests:
+        cpu: 250m
+        memory: 64Mi
+    livenessProbe:
+      httpGet:
+        path: /
+        port: 80
+      initialDelaySeconds: 15
+      periodSeconds: 20
+    readinessProbe:
+      httpGet:
+        path: /
+        port: 80
+      initialDelaySeconds: 5
+      periodSeconds: 10
+  restartPolicy: Never
+  securityContext:
+    fsGroup: 2000
+    runAsGroup: 3000
+    runAsNonRoot: true
+    runAsUser: 10000
+    seccompProfile:
+      type: RuntimeDefault
+    sysctls:
+    - name: kernel.msgmax
+      value: '65536'
+    - name: kernel.msgmnb
+      value: '16384'
+    - name: kernel.shmmax
+      value: '68719476736'
+    - name: kernel.shmall
+      value: '4294967296'
+  automountServiceAccountToken: false

@@ -1,0 +1,72 @@
+{
+  "case": 112,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/artifact-hub_artifact-hub.yaml",
+  "configuration_index": 12,
+  "resource": {
+    "kind": "Deployment",
+    "name": "hub"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 21,
+    "kics": 22,
+    "kubescape": 24
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 767.1,
+  "llm_seconds": [
+    18.6,
+    17.6,
+    17.0,
+    21.4,
+    18.7,
+    20.5,
+    24.1,
+    18.8,
+    18.9
+  ],
+  "llm_seconds_total": 175.6,
+  "folder": "loop",
+  "source": "runs/px_large2_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container hub: securityContext",
+    "container hub: resources",
+    "container hub: livenessProbe",
+    "container hub: readinessProbe",
+    "container hub: imagePullPolicy",
+    "container check-db-ready: securityContext",
+    "container check-db-ready: resources",
+    "container check-db-ready: imagePullPolicy",
+    "container check-db-migrator-run: securityContext",
+    "container check-db-migrator-run: resources",
+    "container check-db-migrator-run: imagePullPolicy",
+    "annotation container.apparmor.security.beta.kubernetes.io/hub",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.annotations",
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken"
+  ],
+  "patch_skipped_count": 3
+}

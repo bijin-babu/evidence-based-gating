@@ -1,0 +1,62 @@
+{
+  "case": 82,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/grafana_alloy.yaml",
+  "configuration_index": 5,
+  "resource": {
+    "kind": "DaemonSet",
+    "name": "my-alloy"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 20,
+    "kics": 21,
+    "kubescape": 24
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 5,
+    "kubescape": 10
+  },
+  "no_scanner_worse": true,
+  "seconds": 282.0,
+  "llm_seconds": [
+    20.4,
+    21.7,
+    23.3
+  ],
+  "llm_seconds_total": 65.4,
+  "folder": "loop",
+  "source": "runs/px_large2_together/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container alloy: securityContext",
+    "container alloy: resources",
+    "container alloy: livenessProbe",
+    "container alloy: imagePullPolicy",
+    "container config-reloader: securityContext",
+    "container config-reloader: resources",
+    "container config-reloader: livenessProbe",
+    "container config-reloader: readinessProbe",
+    "container config-reloader: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken"
+  ],
+  "patch_skipped_count": 2
+}

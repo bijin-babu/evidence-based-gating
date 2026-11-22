@@ -1,0 +1,69 @@
+{
+  "case": 39,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/utkuozdemir_jellyfin.yaml",
+  "configuration_index": 5,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-jellyfin"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 17,
+    "kics": 22,
+    "kubescape": 26
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 5,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 742.1,
+  "llm_seconds": [
+    17.9,
+    14.8,
+    14.6,
+    18.9,
+    18.2,
+    16.0,
+    19.7,
+    14.8,
+    14.4
+  ],
+  "llm_seconds_total": 149.3,
+  "folder": "loop",
+  "source": "runs/px_large2_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container jellyfin: securityContext",
+    "container jellyfin: resources",
+    "container jellyfin: livenessProbe",
+    "container jellyfin: readinessProbe",
+    "container jellyfin: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.strategy.rollingUpdate",
+    "$.spec.strategy.type",
+    "$.spec.template.spec.containers[0].envFrom.length",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 6
+}

@@ -1,0 +1,90 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-verdaccio
+  labels:
+    helm.sh/chart: verdaccio-4.17.0
+    app.kubernetes.io/name: verdaccio
+    app.kubernetes.io/instance: my-verdaccio
+    app.kubernetes.io/version: 5.31.1
+    app.kubernetes.io/managed-by: Helm
+    app: my-verdaccio
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: verdaccio
+      app.kubernetes.io/instance: my-verdaccio
+  strategy:
+    type: Recreate
+    rollingUpdate: null
+  template:
+    metadata:
+      annotations:
+        checksum/config: 537e1efe866e2711aaa2db1425b8f7295a9a91a31d207952c17ff13ce0e9e53e
+        checksum/htpasswd-secret: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+        container.apparmor.security.beta.kubernetes.io/verdaccio: runtime/default
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        helm.sh/chart: verdaccio-4.17.0
+        app.kubernetes.io/name: verdaccio
+        app.kubernetes.io/instance: my-verdaccio
+        app.kubernetes.io/version: 5.31.1
+        app.kubernetes.io/managed-by: Helm
+        app: my-verdaccio
+    spec:
+      serviceAccountName: default
+      securityContext:
+        fsGroup: 101
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: verdaccio
+        image: verdaccio/verdaccio:5.31.1
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 4873
+          name: http
+        livenessProbe:
+          httpGet:
+            path: /-/ping
+            port: http
+        readinessProbe:
+          httpGet:
+            path: /-/ping
+            port: http
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+        volumeMounts:
+        - mountPath: /verdaccio/storage
+          name: storage
+          readOnly: false
+        - mountPath: /verdaccio/conf
+          name: config
+          readOnly: true
+        env:
+        - name: VERDACCIO_PORT
+          value: '4873'
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+      volumes:
+      - name: config
+        configMap:
+          name: my-verdaccio
+      - name: storage
+        persistentVolumeClaim:
+          claimName: my-verdaccio
+      automountServiceAccountToken: false

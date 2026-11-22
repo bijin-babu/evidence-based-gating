@@ -1,0 +1,53 @@
+{
+  "case": 52,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/prometheus-community_prometheus-adapter.yaml",
+  "configuration_index": 9,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-prometheus-adapter"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 2,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 9,
+    "kics": 12,
+    "kubescape": 17
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 188.8,
+  "llm_seconds": [
+    19.9,
+    21.7
+  ],
+  "llm_seconds_total": 41.6,
+  "folder": "loop",
+  "source": "runs/px_large2_together/loop",
+  "patch_applied": [
+    "container prometheus-adapter: resources",
+    "container prometheus-adapter: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.metadata.name",
+    "$.spec.template.spec.automountServiceAccountToken"
+  ],
+  "patch_skipped_count": 3
+}

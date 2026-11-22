@@ -1,0 +1,97 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-apim3-api
+  labels:
+    app.kubernetes.io/name: apim3
+    app.kubernetes.io/instance: my-apim3
+    app.kubernetes.io/version: 4.4.9
+    app.kubernetes.io/component: api
+    app.kubernetes.io/managed-by: Helm
+    helm.sh/chart: apim3-4.4.9
+  annotations: null
+spec:
+  strategy:
+    rollingUpdate:
+      maxUnavailable: 1
+    type: RollingUpdate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: apim3
+      app.kubernetes.io/instance: my-apim3
+      app.kubernetes.io/component: api
+  template:
+    metadata:
+      annotations:
+        chaos.alpha.kubernetes.io/enabled: 'false'
+        checksum/config: 3697c52fb2dee44eb2d6c1ff4e4bd61b978a386b684009dc12d936ed4d2f97e5
+      labels:
+        app.kubernetes.io/name: apim3
+        app.kubernetes.io/instance: my-apim3
+        app.kubernetes.io/version: 4.4.9
+        app.kubernetes.io/component: api
+    spec:
+      securityContext:
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccountName: my-apim3-apim3
+      affinity: {}
+      nodeSelector: {}
+      topologySpreadConstraints: []
+      tolerations: []
+      terminationGracePeriodSeconds: 30
+      initContainers: null
+      containers:
+      - name: my-apim3-api
+        image: graviteeio/apim-management-api:4.4.9
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+        ports:
+        - name: http
+          containerPort: 8083
+        - name: api-techapi
+          containerPort: 18083
+        env:
+        - name: portal.entrypoint
+          value: https://apim.example.com/
+        envFrom: []
+        livenessProbe:
+          failureThreshold: 3
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          tcpSocket:
+            port: http
+        readinessProbe:
+          failureThreshold: 3
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          tcpSocket:
+            port: http
+        startupProbe:
+          failureThreshold: 30
+          periodSeconds: 10
+          tcpSocket:
+            port: http
+        resources:
+          limits:
+            cpu: 500m
+            memory: 1024Mi
+          requests:
+            cpu: 200m
+            memory: 512Mi
+        volumeMounts:
+        - name: config
+          mountPath: /opt/graviteeio-management-api/config/gravitee.yml
+          subPath: gravitee.yml
+      volumes:
+      - name: config
+        configMap:
+          name: my-apim3-api

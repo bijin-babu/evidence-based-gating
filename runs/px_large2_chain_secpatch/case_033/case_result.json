@@ -1,0 +1,68 @@
+{
+  "case": 33,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/helm-hass_home-assistant.yaml",
+  "configuration_index": 3,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-home-assistant-test-connection"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 20,
+    "kics": 22,
+    "kubescape": 24
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 5,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 834.5,
+  "llm_seconds": [
+    14.7,
+    10.2,
+    9.9,
+    13.2,
+    10.3,
+    10.2,
+    13.9,
+    145.7,
+    10.2
+  ],
+  "llm_seconds_total": 238.3,
+  "folder": "loop",
+  "source": "runs/px_large2_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container wget: securityContext",
+    "container wget: resources",
+    "container wget: livenessProbe",
+    "container wget: readinessProbe"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.containers[0].image",
+    "$.spec.hostIPC",
+    "$.spec.hostNetwork",
+    "$.spec.hostPID",
+    "$.spec.imagePullSecrets",
+    "$.spec.serviceAccountName"
+  ],
+  "patch_skipped_count": 7
+}

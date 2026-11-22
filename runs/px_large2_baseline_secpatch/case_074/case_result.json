@@ -1,0 +1,35 @@
+{
+  "case": 74,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/beryju-org_guacamole.yaml",
+  "configuration_index": 6,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-guacamole-test-connection"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 49.1,
+  "initial_failed": 20,
+  "final_failed": 4,
+  "source": "runs/px_large2_baseline",
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "patch_applied": [
+    "pod automountServiceAccountToken = false",
+    "container wget: securityContext",
+    "container wget: resources",
+    "container wget: livenessProbe",
+    "container wget: readinessProbe"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.containers[0].image"
+  ],
+  "patch_skipped_count": 2
+}

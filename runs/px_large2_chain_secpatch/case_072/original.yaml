@@ -1,0 +1,71 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-verdaccio
+  labels:
+    helm.sh/chart: verdaccio-4.17.0
+    app.kubernetes.io/name: verdaccio
+    app.kubernetes.io/instance: my-verdaccio
+    app.kubernetes.io/version: 5.31.1
+    app.kubernetes.io/managed-by: Helm
+    app: my-verdaccio
+spec:
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: verdaccio
+      app.kubernetes.io/instance: my-verdaccio
+  strategy:
+    type: Recreate
+    rollingUpdate: null
+  template:
+    metadata:
+      annotations:
+        checksum/config: 537e1efe866e2711aaa2db1425b8f7295a9a91a31d207952c17ff13ce0e9e53e
+        checksum/htpasswd-secret: 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
+      labels:
+        helm.sh/chart: verdaccio-4.17.0
+        app.kubernetes.io/name: verdaccio
+        app.kubernetes.io/instance: my-verdaccio
+        app.kubernetes.io/version: 5.31.1
+        app.kubernetes.io/managed-by: Helm
+        app: my-verdaccio
+    spec:
+      serviceAccountName: default
+      securityContext:
+        fsGroup: 101
+      containers:
+      - name: verdaccio
+        image: verdaccio/verdaccio:5.31.1
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 4873
+          name: http
+        livenessProbe:
+          httpGet:
+            path: /-/ping
+            port: http
+        readinessProbe:
+          httpGet:
+            path: /-/ping
+            port: http
+        securityContext:
+          runAsUser: 10001
+        volumeMounts:
+        - mountPath: /verdaccio/storage
+          name: storage
+          readOnly: false
+        - mountPath: /verdaccio/conf
+          name: config
+          readOnly: true
+        env:
+        - name: VERDACCIO_PORT
+          value: '4873'
+      volumes:
+      - name: config
+        configMap:
+          name: my-verdaccio
+      - name: storage
+        persistentVolumeClaim:
+          claimName: my-verdaccio

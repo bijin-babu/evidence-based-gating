@@ -1,0 +1,62 @@
+{
+  "case": 43,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/gatekeeper_gatekeeper.yaml",
+  "configuration_index": 9,
+  "resource": {
+    "kind": "Deployment",
+    "name": "gatekeeper-audit"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 6,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 7,
+    "kics": 10,
+    "kubescape": 13
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 3,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 539.0,
+  "llm_seconds": [
+    25.8,
+    22.8,
+    22.5,
+    26.2,
+    21.2,
+    21.5
+  ],
+  "llm_seconds_total": 140.0,
+  "folder": "loop",
+  "source": "runs/px_large2_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container manager: securityContext",
+    "container manager: resources",
+    "container manager: imagePullPolicy",
+    "annotation container.apparmor.security.beta.kubernetes.io/manager"
+  ],
+  "patch_skipped": [
+    "$.metadata.annotations",
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.containers[0].env[0].valueFrom.fieldRef.apiVersion",
+    "$.spec.template.spec.containers[0].env[2].valueFrom.fieldRef.apiVersion"
+  ],
+  "patch_skipped_count": 5
+}

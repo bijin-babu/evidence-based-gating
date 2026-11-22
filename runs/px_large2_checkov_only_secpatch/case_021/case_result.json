@@ -1,0 +1,62 @@
+{
+  "case": 21,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+  "configuration_index": 72,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-sentry-ingest-consumer-transactions"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 18
+  },
+  "findings_end": {
+    "checkov": 2
+  },
+  "no_scanner_worse": true,
+  "seconds": 339.9,
+  "llm_seconds": [
+    21.5,
+    102.8,
+    23.9
+  ],
+  "llm_seconds_total": 148.2,
+  "folder": "loop",
+  "source": "runs/px_large2_checkov_only/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container sentry-ingest-consumer-transactions: securityContext",
+    "container sentry-ingest-consumer-transactions: resources",
+    "container sentry-ingest-consumer-transactions: readinessProbe",
+    "container sentry-ingest-consumer-transactions: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.affinity",
+    "$.spec.template.spec.containers[0].envFrom",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.containers[0].volumeMounts[0].mountPath",
+    "$.spec.template.spec.containers[0].volumeMounts[0].name",
+    "$.spec.template.spec.containers[0].volumeMounts[1].mountPath",
+    "$.spec.template.spec.containers[0].volumeMounts[1].name",
+    "$.spec.template.spec.containers[0].volumeMounts[1].readOnly",
+    "$.spec.template.spec.volumes.length",
+    "$.spec.template.spec.volumes[1].emptyDir",
+    "$.spec.template.spec.volumes[1].name",
+    "$.spec.template.spec.volumes[1].secret"
+  ],
+  "patch_skipped_count": 13
+}

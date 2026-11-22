@@ -1,0 +1,32 @@
+
+ALL CASES (n=150)
+Metric                              Baseline     Gated
+Findings resolved (majority)           0.783     0.663
+Residual findings                      0.217     0.337
+Checkov full pass                       0.12     0.127
+Validation success                     0.967      0.98
+Harmful-change rate                     0.44      0.38
+New misconfiguration rate                0.0       0.0
+Unnecessary-change rate                 0.28     0.213
+Risky-change rate (review)               1.0      0.78
+Configuration preservation              0.56      0.62
+Automation coverage                      1.0     0.743
+Deferral rate                            0.0     0.257
+Safe automation coverage               0.533     0.393
+Harmful, paired: {'harmful_only_in_baseline': 16, 'harmful_only_in_gated': 7, 'mcnemar_exact_p': 0.0931}
+
+FOCUS: CHECKOV-GUIDED REPAIR FAILED (n=132)
+Metric                              Baseline     Gated
+Findings resolved (majority)           0.777     0.655
+Residual findings                      0.223     0.345
+Checkov full pass                        0.0     0.015
+Validation success                     0.962     0.977
+Harmful-change rate                    0.485     0.417
+New misconfiguration rate                0.0       0.0
+Unnecessary-change rate                0.288     0.212
+Risky-change rate (review)               1.0      0.75
+Configuration preservation             0.515     0.583
+Automation coverage                      1.0     0.737
+Deferral rate                            0.0     0.263
+Safe automation coverage               0.485     0.326
+Harmful, paired: {'harmful_only_in_baseline': 16, 'harmful_only_in_gated': 7, 'mcnemar_exact_p': 0.0931}

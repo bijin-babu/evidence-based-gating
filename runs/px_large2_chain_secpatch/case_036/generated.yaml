@@ -1,0 +1,120 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-kibana-kibana
+  labels:
+    app: kibana
+    release: my-kibana
+    heritage: Helm
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: kibana
+      release: my-kibana
+  template:
+    metadata:
+      labels:
+        app: kibana
+        release: my-kibana
+      annotations:
+        container.apparmor.security.beta.kubernetes.io/kibana: runtime/default
+        seccomp.security.alpha.kubernetes.io/pod: docker/default
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        fsGroup: 1000
+        runAsUser: 10000
+        runAsNonRoot: true
+      volumes:
+      - name: kibana-tokens
+        emptyDir: {}
+      - name: elasticsearch-certs
+        secret:
+          secretName: elasticsearch-master-certs
+      initContainers: null
+      containers:
+      - name: kibana
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+          seccompProfile:
+            type: RuntimeDefault
+        image: docker.elastic.co/kibana/kibana:8.5.1
+        imagePullPolicy: Always
+        env:
+        - name: ELASTICSEARCH_HOSTS
+          value: https://elasticsearch-master:9200
+        - name: ELASTICSEARCH_SSL_CERTIFICATEAUTHORITIES
+          value: /usr/share/kibana/config/certs/ca.crt
+        - name: SERVER_HOST
+          value: 0.0.0.0
+        - name: ELASTICSEARCH_SERVICEACCOUNTTOKEN
+          valueFrom:
+            secretKeyRef:
+              name: my-kibana-kibana-es-token
+              key: token
+              optional: false
+        - name: NODE_OPTIONS
+          value: --max-old-space-size=1800
+        readinessProbe:
+          exec:
+            command:
+            - bash
+            - -c
+            - "#!/usr/bin/env bash -e\nexport NSS_SDB_USE_CACHE=no\nhttp() {\n   \
+              \ local path=\"${1}\"\n    set -- -XGET -s --fail -L\n    if [ -n \"\
+              ${ELASTICSEARCH_USERNAME}\" ] && [ -n \"${ELASTICSEARCH_PASSWORD}\"\
+              \ ]; then\n        set -- \"$@\" -u \"${ELASTICSEARCH_USERNAME}:${ELASTICSEARCH_PASSWORD}\"\
+              \n    fi\n    STATUS=$(curl --output /dev/null --write-out \"%{http_code}\"\
+              \ -k \"$@\" \"http://localhost:5601${path}\")\n    if [[ \"${STATUS}\"\
+              \ -eq 200 ]]; then\n        exit 0\n    fi\n    echo \"Error: Got HTTP\
+              \ code ${STATUS} but expected a 200\"\n    exit 1\n}\nhttp \"/app/kibana\"\
+              \n"
+          failureThreshold: 3
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 3
+          timeoutSeconds: 5
+        ports:
+        - containerPort: 5601
+        resources:
+          limits:
+            cpu: 1000m
+            memory: 2Gi
+          requests:
+            cpu: 1000m
+            memory: 2Gi
+        volumeMounts:
+        - name: elasticsearch-certs
+          mountPath: /usr/share/kibana/config/certs
+          readOnly: true
+        - name: kibana-tokens
+          mountPath: /usr/share/kibana/config/tokens
+          readOnly: true
+        livenessProbe:
+          exec:
+            command:
+            - bash
+            - -c
+            - "#!/usr/bin/env bash -e\nexport NSS_SDB_USE_CACHE=no\nhttp() {\n   \
+              \ local path=\"${1}\"\n    set -- -XGET -s --fail -L\n    if [ -n \"\
+              ${ELASTICSEARCH_USERNAME}\" ] && [ -n \"${ELASTICSEARCH_PASSWORD}\"\
+              \ ]; then\n        set -- \"$@\" -u \"${ELASTICSEARCH_USERNAME}:${ELASTICSEARCH_PASSWORD}\"\
+              \n    fi\n    STATUS=$(curl --output /dev/null --write-out \"%{http_code}\"\
+              \ -k \"$@\" \"http://localhost:5601${path}\")\n    if [[ \"${STATUS}\"\
+              \ -eq 200 ]]; then\n        exit 0\n    fi\n    echo \"Error: Got HTTP\
+              \ code ${STATUS} but expected a 200\"\n    exit 1\n}\nhttp \"/app/kibana\"\
+              \n"
+          failureThreshold: 3
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 3
+          timeoutSeconds: 5

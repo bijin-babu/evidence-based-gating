@@ -1,0 +1,64 @@
+{
+  "case": 110,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/dagster_dagster.yaml",
+  "configuration_index": 21,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-dagster-daemon"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 19
+  },
+  "findings_end": {
+    "checkov": 3
+  },
+  "no_scanner_worse": true,
+  "seconds": 269.8,
+  "llm_seconds": [
+    24.8,
+    26.0,
+    27.0
+  ],
+  "llm_seconds_total": 77.8,
+  "folder": "loop",
+  "source": "runs/px_large2_checkov_only/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container dagster: securityContext",
+    "container dagster: resources",
+    "container dagster: livenessProbe",
+    "container dagster: readinessProbe",
+    "container check-db-ready: securityContext",
+    "container check-db-ready: resources",
+    "container check-db-ready: imagePullPolicy",
+    "container init-user-deployment-k8s-example-user-code-1: securityContext",
+    "container init-user-deployment-k8s-example-user-code-1: resources"
+  ],
+  "patch_skipped": [
+    "$.metadata.annotations",
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.containers[0].image",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.containers[0].volumeMounts[0].mountPath",
+    "$.spec.template.spec.containers[0].volumeMounts[0].name",
+    "$.spec.template.spec.containers[0].volumeMounts[0].readOnly",
+    "$.spec.template.spec.containers[0].volumeMounts[0].subPath",
+    "$.spec.template.spec.initContainers[1].image",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 11
+}

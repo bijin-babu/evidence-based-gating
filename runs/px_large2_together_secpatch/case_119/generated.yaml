@@ -1,0 +1,84 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-airflow-statsd
+  labels:
+    tier: airflow
+    component: statsd
+    release: my-airflow
+    chart: airflow-1.15.0
+    heritage: Helm
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      tier: airflow
+      component: statsd
+      release: my-airflow
+  template:
+    metadata:
+      labels:
+        tier: airflow
+        component: statsd
+        release: my-airflow
+      annotations:
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+    spec:
+      nodeSelector: {}
+      affinity: {}
+      tolerations: []
+      topologySpreadConstraints: []
+      serviceAccountName: my-airflow-statsd
+      securityContext:
+        runAsUser: 65534
+        seccompProfile:
+          type: RuntimeDefault
+      restartPolicy: Always
+      containers:
+      - name: statsd
+        image: quay.io/prometheus/statsd-exporter:v0.26.1
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+        args:
+        - --statsd.mapping-config=/etc/statsd-exporter/mappings.yml
+        resources:
+          limits:
+            cpu: 100m
+            memory: 128Mi
+          requests:
+            cpu: 50m
+            memory: 64Mi
+        ports:
+        - name: statsd-ingest
+          protocol: UDP
+          containerPort: 9125
+        - name: statsd-scrape
+          containerPort: 9102
+        livenessProbe:
+          httpGet:
+            path: /metrics
+            port: 9102
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 5
+        readinessProbe:
+          httpGet:
+            path: /metrics
+            port: 9102
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 5
+        volumeMounts:
+        - name: config
+          mountPath: /etc/statsd-exporter/mappings.yml
+          subPath: mappings.yml
+      volumes:
+      - name: config
+        configMap:
+          name: my-airflow-statsd
+      automountServiceAccountToken: false

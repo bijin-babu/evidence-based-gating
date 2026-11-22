@@ -1,0 +1,28 @@
+{
+  "case": 87,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/ygqygq2_nacos.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "ServiceAccount",
+    "name": "my-nacos-mysql"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": true,
+  "status": "completed",
+  "seconds": 44.0,
+  "initial_failed": 1,
+  "final_failed": 0,
+  "source": "runs/px_large2_baseline",
+  "decision": "DEFER",
+  "output_unchanged": true,
+  "patch_applied": [],
+  "patch_skipped": [
+    "$.metadata.namespace"
+  ],
+  "patch_skipped_count": 1
+}

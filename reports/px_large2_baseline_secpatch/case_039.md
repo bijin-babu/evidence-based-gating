@@ -1,0 +1,97 @@
+# case_039 · Deployment `my-jellyfin`
+*px_large2_baseline_secpatch · proposed repair from px_large2_baseline_secpatch/*
+
+## Decision
+
+| Gate | Decision | Why |
+|---|---|---|
+| v1 (scanner evidence) | **ACCEPT** | loop completed; file changed: True; no scanner worse: None |
+| v2 (+ preservation, standard level) | **ACCEPT** | only security settings changed |
+
+## Security-only patch
+
+**Applied (security settings taken from the LLM's proposal):**
+
+- pod securityContext
+- pod automountServiceAccountToken = false
+- container jellyfin: securityContext
+- container jellyfin: resources
+- container jellyfin: livenessProbe
+- container jellyfin: imagePullPolicy
+- annotation seccomp.security.alpha.kubernetes.io/pod
+
+**Skipped – proposed by the LLM but NOT applied (1):** review these by hand if they are needed
+
+- `$.metadata.namespace`
+
+## What changed
+
+| Path | Type |
+|---|---|
+| `$.spec.template.metadata.annotations.seccomp.security.alpha.kubernetes.io/pod` | security setting |
+| `$.spec.template.spec.automountServiceAccountToken` | security setting |
+| `$.spec.template.spec.containers[0].imagePullPolicy` | security setting |
+| `$.spec.template.spec.containers[0].livenessProbe` | security setting |
+| `$.spec.template.spec.containers[0].resources.limits` | security setting |
+| `$.spec.template.spec.containers[0].securityContext.capabilities.add` | security setting |
+| `$.spec.template.spec.containers[0].securityContext.capabilities.drop` | security setting |
+| `$.spec.template.spec.containers[0].securityContext.readOnlyRootFilesystem` | security setting |
+| `$.spec.template.spec.containers[0].securityContext.runAsNonRoot` | security setting |
+| `$.spec.template.spec.containers[0].securityContext.runAsUser` | security setting |
+| `$.spec.template.spec.securityContext.runAsUser` | security setting |
+| `$.spec.template.spec.securityContext.seccompProfile` | security setting |
+
+## Full change (original → proposed)
+
+```diff
+--- original.yaml
++++ proposed.yaml
+@@ -22,4 +22,5 @@
+         checksum/configmap: 4e0472b90d851b5b421634039cdb635e77f5860be6a395d331aa154c937a7c47
+         checksum/secret: b0c19c83b2f509fa85ac51398a9bfdaeb4d1f391591c75523f86c364e2918502
++        seccomp.security.alpha.kubernetes.io/pod: docker/default
+       labels:
+         app.kubernetes.io/name: jellyfin
+@@ -28,5 +29,8 @@
+       hostNetwork: false
+       serviceAccountName: my-jellyfin
+-      securityContext: {}
++      securityContext:
++        runAsUser: 1000
++        seccompProfile:
++          type: RuntimeDefault
+       dnsPolicy: ClusterFirst
+       containers:
+@@ -34,8 +38,11 @@
+         securityContext:
+           capabilities:
+-            add:
+-            - NET_ADMIN
++            drop:
++            - ALL
++          readOnlyRootFilesystem: true
++          runAsNonRoot: true
++          runAsUser: 1000
+         image: docker.io/linuxserver/jellyfin:10.7.7
+-        imagePullPolicy: IfNotPresent
++        imagePullPolicy: Always
+         volumeMounts:
+         - mountPath: /config
+@@ -55,5 +62,11 @@
+           httpGet:
+             port: http
+-        resources: {}
++        resources:
++          limits:
++            cpu: 500m
++            memory: 512Mi
++        livenessProbe:
++          httpGet:
++            port: http
+       volumes:
+       - name: config
+@@ -62,2 +75,3 @@
+       - name: data
+         emptyDir: {}
++      automountServiceAccountToken: false
+```

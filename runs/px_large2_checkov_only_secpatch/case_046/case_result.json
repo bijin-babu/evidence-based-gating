@@ -1,0 +1,51 @@
+{
+  "case": 46,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/cetic_zabbix.yaml",
+  "configuration_index": 8,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-zabbix-zabbix-webservice"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 18
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 256.6,
+  "llm_seconds": [
+    21.3,
+    19.5,
+    24.0
+  ],
+  "llm_seconds_total": 64.8,
+  "folder": "loop",
+  "source": "runs/px_large2_checkov_only/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container zabbix-webservice: securityContext",
+    "container zabbix-webservice: resources",
+    "container zabbix-webservice: livenessProbe",
+    "container zabbix-webservice: readinessProbe",
+    "container zabbix-webservice: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace"
+  ],
+  "patch_skipped_count": 1
+}

@@ -1,0 +1,69 @@
+{
+  "case": 59,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/aws_aws-vpc-cni.yaml",
+  "configuration_index": 4,
+  "resource": {
+    "kind": "DaemonSet",
+    "name": "aws-node"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 20,
+    "kics": 26,
+    "kubescape": 28
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 7,
+    "kubescape": 9
+  },
+  "no_scanner_worse": true,
+  "seconds": 352.2,
+  "llm_seconds": [
+    44.0,
+    46.6,
+    45.6
+  ],
+  "llm_seconds_total": 136.2,
+  "folder": "loop",
+  "source": "runs/px_large2_together/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod hostNetwork = false",
+    "container aws-node: securityContext",
+    "container aws-node: resources",
+    "container aws-node: imagePullPolicy",
+    "container aws-eks-nodeagent: securityContext",
+    "container aws-eks-nodeagent: resources",
+    "container aws-eks-nodeagent: livenessProbe",
+    "container aws-eks-nodeagent: readinessProbe",
+    "container aws-eks-nodeagent: imagePullPolicy",
+    "container aws-vpc-cni-init: securityContext",
+    "container aws-vpc-cni-init: resources",
+    "container aws-vpc-cni-init: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.containers[1].volumeMounts[1].readOnly",
+    "$.spec.template.spec.volumes[0].hostPath.type",
+    "$.spec.template.spec.volumes[1].hostPath.type",
+    "$.spec.template.spec.volumes[2].hostPath.type"
+  ],
+  "patch_skipped_count": 6
+}

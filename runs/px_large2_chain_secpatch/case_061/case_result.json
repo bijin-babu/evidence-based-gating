@@ -1,0 +1,75 @@
+{
+  "case": 61,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/sonarqube_sonarqube.yaml",
+  "configuration_index": 11,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-sonarqube-postgresql"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 7,
+    "kics": 13,
+    "kubescape": 10
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 6,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 847.8,
+  "llm_seconds": [
+    29.6,
+    23.0,
+    23.8,
+    27.7,
+    28.7,
+    29.4,
+    32.8,
+    31.7,
+    28.5
+  ],
+  "llm_seconds_total": 255.2,
+  "folder": "loop",
+  "source": "runs/px_large2_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container my-sonarqube-postgresql: securityContext",
+    "container my-sonarqube-postgresql: readinessProbe",
+    "container my-sonarqube-postgresql: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.labels.app.kubernetes.io/part-of",
+    "$.metadata.namespace",
+    "$.spec.securityContext",
+    "$.spec.template.metadata.labels.app.kubernetes.io/part-of",
+    "$.spec.template.spec.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[0].podAffinityTerm.labelSelector.matchExpressions",
+    "$.spec.template.spec.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[0].podAffinityTerm.labelSelector.matchLabels",
+    "$.spec.template.spec.affinity.podAntiAffinity.preferredDuringSchedulingIgnoredDuringExecution[0].podAffinityTerm.namespaces[0]",
+    "$.spec.template.spec.containers[0].env[4].name",
+    "$.spec.template.spec.containers[0].env[4].value",
+    "$.spec.template.spec.containers[0].env[4].valueFrom",
+    "$.spec.template.spec.containers[0].env[6].name",
+    "$.spec.template.spec.containers[0].env[6].value",
+    "$.spec.template.spec.containers[0].env[6].valueFrom",
+    "$.spec.template.spec.containers[0].envFrom",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 16
+}

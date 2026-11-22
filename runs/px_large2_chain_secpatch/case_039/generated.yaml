@@ -1,0 +1,86 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-jellyfin
+  labels:
+    helm.sh/chart: jellyfin-2.0.0
+    app.kubernetes.io/name: jellyfin
+    app.kubernetes.io/instance: my-jellyfin
+    app.kubernetes.io/version: 10.7.7
+    app.kubernetes.io/managed-by: Helm
+spec:
+  strategy:
+    type: Recreate
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: jellyfin
+      app.kubernetes.io/instance: my-jellyfin
+  template:
+    metadata:
+      annotations:
+        checksum/configmap: 4e0472b90d851b5b421634039cdb635e77f5860be6a395d331aa154c937a7c47
+        checksum/secret: b0c19c83b2f509fa85ac51398a9bfdaeb4d1f391591c75523f86c364e2918502
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app.kubernetes.io/name: jellyfin
+        app.kubernetes.io/instance: my-jellyfin
+    spec:
+      hostNetwork: false
+      serviceAccountName: my-jellyfin
+      securityContext:
+        runAsUser: 10000
+        seLinuxOptions:
+          level: s0
+        seccompProfile:
+          type: RuntimeDefault
+      dnsPolicy: ClusterFirst
+      containers:
+      - name: jellyfin
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            add: []
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+        image: docker.io/linuxserver/jellyfin:10.7.7
+        imagePullPolicy: Always
+        volumeMounts:
+        - mountPath: /config
+          name: config
+        - mountPath: /data
+          name: data
+        envFrom:
+        - configMapRef:
+            name: my-jellyfin
+        - secretRef:
+            name: my-jellyfin
+        ports:
+        - name: http
+          containerPort: 8096
+          protocol: TCP
+        readinessProbe:
+          httpGet:
+            path: /
+            port: http
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        livenessProbe:
+          httpGet:
+            path: /
+            port: http
+      volumes:
+      - name: config
+        persistentVolumeClaim:
+          claimName: my-jellyfin-config
+      - name: data
+        emptyDir: {}
+      automountServiceAccountToken: false

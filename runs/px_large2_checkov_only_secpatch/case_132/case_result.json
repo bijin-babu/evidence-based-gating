@@ -1,0 +1,57 @@
+{
+  "case": 132,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/elastic_elasticsearch.yaml",
+  "configuration_index": 6,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-elasticsearch-xqrdu-test"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 19
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 242.3,
+  "llm_seconds": [
+    16.6,
+    16.0,
+    18.1
+  ],
+  "llm_seconds_total": 50.7,
+  "folder": "loop",
+  "source": "runs/px_large2_checkov_only/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container my-elasticsearch-ndfje-test: securityContext",
+    "container my-elasticsearch-ndfje-test: resources",
+    "container my-elasticsearch-ndfje-test: livenessProbe",
+    "container my-elasticsearch-ndfje-test: readinessProbe",
+    "container my-elasticsearch-ndfje-test: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.containers[0].command[2]",
+    "$.spec.containers[0].env[0].value",
+    "$.spec.containers[0].env[0].valueFrom",
+    "$.spec.containers[0].volumeMounts.length",
+    "$.spec.volumes.length"
+  ],
+  "patch_skipped_count": 6
+}

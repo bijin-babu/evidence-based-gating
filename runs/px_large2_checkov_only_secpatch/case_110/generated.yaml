@@ -1,0 +1,148 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-dagster-daemon
+  labels:
+    helm.sh/chart: dagster-1.8.7
+    app.kubernetes.io/name: dagster
+    app.kubernetes.io/instance: my-dagster
+    app.kubernetes.io/version: 1.8.7
+    app.kubernetes.io/managed-by: Helm
+    component: dagster-daemon
+    deployment: daemon
+  annotations: null
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: dagster
+      app.kubernetes.io/instance: my-dagster
+      component: dagster-daemon
+      deployment: daemon
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: dagster
+        app.kubernetes.io/instance: my-dagster
+        component: dagster-daemon
+        deployment: daemon
+      annotations:
+        checksum/dagster-workspace: f72c2cb7b19f03256212402e29d5d23231e4b01173aa2d756d5dfe09180902b4
+        checksum/dagster-instance: b9e5dda9b1bce9d0a9620d1536044898d35e3cf01d57ab0ce49c0857e2ef39e1
+    spec:
+      imagePullSecrets: []
+      serviceAccountName: my-dagster
+      automountServiceAccountToken: true
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10000
+      initContainers:
+      - name: check-db-ready
+        image: library/postgres:14.6
+        imagePullPolicy: Always
+        command:
+        - sh
+        - -c
+        - until pg_isready -h my-dagster-postgresql -p 5432 -U test; do echo waiting
+          for database; sleep 2; done;
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+        resources:
+          limits:
+            cpu: 100m
+            memory: 128Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+      - name: init-user-deployment-k8s-example-user-code-1
+        image: docker.io/busybox:1.28
+        command:
+        - sh
+        - -c
+        - until nslookup k8s-example-user-code-1; do echo waiting for user service;
+          sleep 2; done
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+        resources:
+          limits:
+            cpu: 100m
+            memory: 128Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+      containers:
+      - name: dagster
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+        imagePullPolicy: Always
+        image: docker.io/dagster/dagster-celery-k8s:1.8.7
+        command:
+        - /bin/bash
+        - -c
+        - dagster-daemon run -w /dagster-workspace/workspace.yaml
+        env:
+        - name: DAGSTER_PG_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: dagster-postgresql-secret
+              key: postgresql-password
+        - name: DAGSTER_DAEMON_HEARTBEAT_TOLERANCE
+          value: '1800'
+        envFrom:
+        - configMapRef:
+            name: my-dagster-daemon-env
+        volumeMounts:
+        - name: dagster-instance
+          mountPath: /opt/dagster/dagster_home/dagster.yaml
+          subPath: dagster.yaml
+        - name: dagster-workspace-yaml
+          mountPath: /dagster-workspace/
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 250m
+            memory: 256Mi
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+      nodeSelector: {}
+      volumes:
+      - name: dagster-instance
+        configMap:
+          name: my-dagster-instance
+      - name: dagster-workspace-yaml
+        configMap:
+          name: my-dagster-workspace-yaml
+      affinity: {}
+      tolerations: []

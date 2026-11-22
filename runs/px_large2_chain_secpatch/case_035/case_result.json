@@ -1,0 +1,74 @@
+{
+  "case": 35,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+  "configuration_index": 94,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-sentry-snuba-spans-consumer"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 18,
+    "kics": 21,
+    "kubescape": 23
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 5,
+    "kubescape": 6
+  },
+  "no_scanner_worse": true,
+  "seconds": 761.5,
+  "llm_seconds": [
+    18.8,
+    15.7,
+    17.0,
+    20.7,
+    17.7,
+    17.5,
+    23.3,
+    19.4,
+    18.9
+  ],
+  "llm_seconds_total": 169.0,
+  "folder": "loop",
+  "source": "runs/px_large2_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container sentry-snuba: securityContext",
+    "container sentry-snuba: resources",
+    "container sentry-snuba: readinessProbe",
+    "container sentry-snuba: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.annotations.container.apparmor.security.beta.kubernetes.io/sentry-snuba",
+    "$.metadata.annotations.seccomp.security.alpha.kubernetes.io/pod",
+    "$.metadata.labels.app.kubernetes.io/component",
+    "$.metadata.labels.app.kubernetes.io/instance",
+    "$.metadata.labels.app.kubernetes.io/name",
+    "$.metadata.labels.app.kubernetes.io/version",
+    "$.metadata.namespace",
+    "$.spec.template.metadata.labels.app.kubernetes.io/component",
+    "$.spec.template.metadata.labels.app.kubernetes.io/instance",
+    "$.spec.template.metadata.labels.app.kubernetes.io/name",
+    "$.spec.template.metadata.labels.app.kubernetes.io/version",
+    "$.spec.template.spec.affinity",
+    "$.spec.template.spec.containers[0].envFrom.length"
+  ],
+  "patch_skipped_count": 13
+}

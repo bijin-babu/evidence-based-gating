@@ -1,0 +1,86 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my-vertical-pod-autoscaler-tests
+  labels:
+    helm.sh/chart: vertical-pod-autoscaler-9.9.0
+    app.kubernetes.io/name: vertical-pod-autoscaler
+    app.kubernetes.io/instance: my-vertical-pod-autoscaler
+    app.kubernetes.io/version: 1.2.1
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/component: tests
+  annotations:
+    helm.sh/hook: test
+spec:
+  containers:
+  - name: tests
+    image: ghcr.io/cowboysysop/pytest:1.0.41
+    imagePullPolicy: Always
+    volumeMounts:
+    - name: tests
+      mountPath: /tests
+      readOnly: true
+    - name: admission-controller-tls-secret
+      mountPath: /admission-controller-tls-secret
+      readOnly: true
+    workingDir: /tests
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsNonRoot: true
+      runAsUser: 10001
+    resources:
+      limits:
+        cpu: 500m
+        memory: 256Mi
+      requests:
+        cpu: 100m
+        memory: 128Mi
+    livenessProbe:
+      exec:
+        command:
+        - cat
+        - /tmp/healthy
+      initialDelaySeconds: 5
+      periodSeconds: 5
+    readinessProbe:
+      exec:
+        command:
+        - cat
+        - /tmp/healthy
+      initialDelaySeconds: 5
+      periodSeconds: 5
+  restartPolicy: Never
+  volumes:
+  - name: tests
+    configMap:
+      name: my-vertical-pod-autoscaler-tests
+  - name: admission-controller-tls-secret
+    secret:
+      secretName: my-vertical-pod-autoscaler-admission-controller-tls
+  securityContext:
+    runAsNonRoot: true
+    runAsUser: 10001
+    seccompProfile:
+      type: RuntimeDefault
+    sysctls:
+    - name: kernel.msgmax
+      value: '65536'
+    - name: kernel.msgmnb
+      value: '64'
+    - name: kernel.msgmni
+      value: '32'
+    - name: kernel.shmall
+      value: '1073741824'
+    - name: kernel.shmmax
+      value: '1073741824'
+    - name: kernel.shmmni
+      value: '4096'
+    - name: net.core.rmem_max
+      value: '16777216'
+    - name: net.core.wmem_max
+      value: '16777216'
+  automountServiceAccountToken: false

@@ -1,0 +1,61 @@
+{
+  "case": 56,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/stackstorm_stackstorm-ha.yaml",
+  "configuration_index": 40,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-stackstorm-ha-st2scheduler"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 20
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 269.3,
+  "llm_seconds": [
+    24.3,
+    26.9,
+    26.5
+  ],
+  "llm_seconds_total": 77.7,
+  "folder": "loop",
+  "source": "runs/px_large2_checkov_only/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container st2scheduler: securityContext",
+    "container st2scheduler: resources",
+    "container st2scheduler: livenessProbe",
+    "container st2scheduler: readinessProbe",
+    "container st2scheduler: imagePullPolicy",
+    "container wait-for-db: securityContext",
+    "container wait-for-db: resources",
+    "container wait-for-db: imagePullPolicy",
+    "container wait-for-queue: securityContext",
+    "container wait-for-queue: resources",
+    "container wait-for-queue: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.imagePullSecrets",
+    "$.spec.template.spec.initContainers[0].command[2]",
+    "$.spec.template.spec.initContainers[1].command[2]"
+  ],
+  "patch_skipped_count": 4
+}

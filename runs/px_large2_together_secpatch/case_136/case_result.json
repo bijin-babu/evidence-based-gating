@@ -1,0 +1,68 @@
+{
+  "case": 136,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/airbyte_airbyte.yaml",
+  "configuration_index": 35,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-airbyte-airbyte-bootloader"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 14,
+    "kics": 16,
+    "kubescape": 22
+  },
+  "findings_end": {
+    "checkov": 2,
+    "kics": 5,
+    "kubescape": 9
+  },
+  "no_scanner_worse": true,
+  "seconds": 278.8,
+  "llm_seconds": [
+    20.9,
+    19.8,
+    23.2
+  ],
+  "llm_seconds_total": 63.9,
+  "folder": "loop",
+  "source": "runs/px_large2_together/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container airbyte-bootloader-container: securityContext",
+    "container airbyte-bootloader-container: resources",
+    "container airbyte-bootloader-container: livenessProbe",
+    "container airbyte-bootloader-container: readinessProbe",
+    "container airbyte-bootloader-container: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.automountServiceAccountToken",
+    "$.spec.containers[0].env[5].name",
+    "$.spec.containers[0].env[5].valueFrom.configMapKeyRef",
+    "$.spec.containers[0].env[5].valueFrom.secretKeyRef",
+    "$.spec.containers[0].env[6].name",
+    "$.spec.containers[0].env[6].valueFrom.secretKeyRef.key",
+    "$.spec.containers[0].env[7].name",
+    "$.spec.containers[0].env[7].valueFrom.configMapKeyRef",
+    "$.spec.containers[0].env[7].valueFrom.secretKeyRef",
+    "$.spec.containers[0].volumeMounts",
+    "$.spec.volumes"
+  ],
+  "patch_skipped_count": 12
+}

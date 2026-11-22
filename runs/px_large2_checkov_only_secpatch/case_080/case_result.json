@@ -1,0 +1,62 @@
+{
+  "case": 80,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/sentry_sentry.yaml",
+  "configuration_index": 98,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-sentry-snuba-transactions-consumer"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 18
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 248.2,
+  "llm_seconds": [
+    19.1,
+    17.4,
+    19.5
+  ],
+  "llm_seconds_total": 56.0,
+  "folder": "loop",
+  "source": "runs/px_large2_checkov_only/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false"
+  ],
+  "patch_skipped": [
+    "$.metadata.annotations.seccomp.security.alpha.kubernetes.io/pod",
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].envFrom",
+    "$.spec.template.spec.containers[0].image",
+    "$.spec.template.spec.containers[0].imagePullPolicy",
+    "$.spec.template.spec.containers[0].livenessProbe.exec",
+    "$.spec.template.spec.containers[0].livenessProbe.httpGet",
+    "$.spec.template.spec.containers[0].livenessProbe.initialDelaySeconds",
+    "$.spec.template.spec.containers[0].livenessProbe.periodSeconds",
+    "$.spec.template.spec.containers[0].name",
+    "$.spec.template.spec.containers[0].ports",
+    "$.spec.template.spec.containers[0].readinessProbe",
+    "$.spec.template.spec.containers[0].resources.limits",
+    "$.spec.template.spec.containers[0].resources.requests",
+    "$.spec.template.spec.containers[0].securityContext",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 17
+}

@@ -1,0 +1,64 @@
+{
+  "case": 71,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/naps_mosquitto.yaml",
+  "configuration_index": 2,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-mosquitto"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 14,
+    "kics": 18,
+    "kubescape": 21
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 3,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 712.1,
+  "llm_seconds": [
+    14.6,
+    11.8,
+    12.0,
+    15.3,
+    12.2,
+    12.1,
+    16.6,
+    12.2,
+    12.7
+  ],
+  "llm_seconds_total": 119.5,
+  "folder": "loop",
+  "source": "runs/px_large2_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container mosquitto: securityContext",
+    "container mosquitto: resources",
+    "container mosquitto: readinessProbe",
+    "annotation container.apparmor.security.beta.kubernetes.io/mosquitto",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].image"
+  ],
+  "patch_skipped_count": 2
+}

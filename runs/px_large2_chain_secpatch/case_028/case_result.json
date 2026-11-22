@@ -1,0 +1,60 @@
+{
+  "case": 28,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/okteto_okteto.yaml",
+  "configuration_index": 51,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-okteto-okteto-nginx-controller"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 11,
+    "kics": 14,
+    "kubescape": 20
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 5,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 829.4,
+  "llm_seconds": [
+    27.0,
+    25.3,
+    22.1,
+    28.2,
+    24.6,
+    27.5,
+    27.5,
+    24.9,
+    22.8
+  ],
+  "llm_seconds_total": 229.9,
+  "folder": "loop",
+  "source": "runs/px_large2_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container controller: securityContext",
+    "container controller: resources"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken"
+  ],
+  "patch_skipped_count": 2
+}

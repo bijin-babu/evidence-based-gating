@@ -1,0 +1,72 @@
+{
+  "case": 131,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/glasskube_glasskube-operator.yaml",
+  "configuration_index": 23,
+  "resource": {
+    "kind": "Job",
+    "name": "my-glasskube-operator-minio-post-job"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 17,
+    "kics": 19,
+    "kubescape": 23
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 6,
+    "kubescape": 8
+  },
+  "no_scanner_worse": true,
+  "seconds": 719.6,
+  "llm_seconds": [
+    14.1,
+    11.6,
+    12.9,
+    16.1,
+    12.8,
+    13.8,
+    18.8,
+    13.7,
+    14.2
+  ],
+  "llm_seconds_total": 128.0,
+  "folder": "loop",
+  "source": "runs/px_large2_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container minio-make-user: securityContext",
+    "container minio-make-user: resources",
+    "container minio-make-user: livenessProbe",
+    "container minio-make-user: readinessProbe",
+    "container minio-make-user: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.labels.app.kubernetes.io/component",
+    "$.metadata.labels.app.kubernetes.io/instance",
+    "$.metadata.labels.app.kubernetes.io/managed-by",
+    "$.metadata.labels.app.kubernetes.io/name",
+    "$.metadata.labels.app.kubernetes.io/part-of",
+    "$.metadata.labels.app.kubernetes.io/version",
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].volumeMounts[0].readOnly",
+    "$.spec.template.spec.containers[0].volumeMounts[1].readOnly",
+    "$.spec.template.spec.containers[0].volumeMounts[2].readOnly"
+  ],
+  "patch_skipped_count": 10
+}

@@ -1,0 +1,42 @@
+{
+  "case": 2,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/zammad_zammad.yaml",
+  "configuration_index": 32,
+  "resource": {
+    "kind": "Job",
+    "name": "my-zammad-init-14c4ad06-2fb1-4665-af44-afab0cb319c1"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 99.0,
+  "initial_failed": 14,
+  "final_failed": 4,
+  "source": "runs/px_large2_baseline",
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "patch_applied": [
+    "pod automountServiceAccountToken = false",
+    "container zammad-volume-permissions: securityContext",
+    "container zammad-volume-permissions: resources",
+    "container zammad-volume-permissions: imagePullPolicy",
+    "container postgresql-init: securityContext",
+    "container postgresql-init: resources",
+    "container postgresql-init: imagePullPolicy",
+    "container elasticsearch-init: securityContext",
+    "container elasticsearch-init: resources",
+    "container elasticsearch-init: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].command[2]",
+    "$.spec.template.spec.containers[1].env[2].value",
+    "$.spec.template.spec.containers[2].env[2].value"
+  ],
+  "patch_skipped_count": 4
+}

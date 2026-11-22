@@ -1,0 +1,79 @@
+{
+  "case": 25,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/bitnami_wordpress.yaml",
+  "configuration_index": 12,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-wordpress"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 6,
+    "kics": 9,
+    "kubescape": 10
+  },
+  "findings_end": {
+    "checkov": 2,
+    "kics": 5,
+    "kubescape": 9
+  },
+  "no_scanner_worse": true,
+  "seconds": 336.0,
+  "llm_seconds": [
+    39.1,
+    39.5,
+    42.0
+  ],
+  "llm_seconds_total": 120.6,
+  "folder": "loop",
+  "source": "runs/px_large2_together/loop",
+  "patch_applied": [
+    "container wordpress: securityContext",
+    "container wordpress: imagePullPolicy",
+    "container prepare-base-dir: securityContext",
+    "container prepare-base-dir: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].envFrom",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.containers[0].volumeMounts[0].mountPath",
+    "$.spec.template.spec.containers[0].volumeMounts[0].name",
+    "$.spec.template.spec.containers[0].volumeMounts[0].subPath",
+    "$.spec.template.spec.containers[0].volumeMounts[1].mountPath",
+    "$.spec.template.spec.containers[0].volumeMounts[1].name",
+    "$.spec.template.spec.containers[0].volumeMounts[1].subPath",
+    "$.spec.template.spec.containers[0].volumeMounts[2].mountPath",
+    "$.spec.template.spec.containers[0].volumeMounts[2].subPath",
+    "$.spec.template.spec.containers[0].volumeMounts[3].mountPath",
+    "$.spec.template.spec.containers[0].volumeMounts[3].subPath",
+    "$.spec.template.spec.containers[0].volumeMounts[4].mountPath",
+    "$.spec.template.spec.containers[0].volumeMounts[4].subPath",
+    "$.spec.template.spec.containers[0].volumeMounts[5].mountPath",
+    "$.spec.template.spec.containers[0].volumeMounts[5].subPath",
+    "$.spec.template.spec.containers[0].volumeMounts[6].mountPath",
+    "$.spec.template.spec.containers[0].volumeMounts[6].subPath",
+    "$.spec.template.spec.containers[0].volumeMounts[7].mountPath",
+    "$.spec.template.spec.containers[0].volumeMounts[7].subPath",
+    "$.spec.template.spec.containers[0].volumeMounts[8].mountPath",
+    "$.spec.template.spec.containers[0].volumeMounts[8].name",
+    "$.spec.template.spec.containers[0].volumeMounts[8].subPath",
+    "$.spec.template.spec.initContainers[0].args[1]",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 26
+}

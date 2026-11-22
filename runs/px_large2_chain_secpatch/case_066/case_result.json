@@ -1,0 +1,72 @@
+{
+  "case": 66,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/atlantis_atlantis.yaml",
+  "configuration_index": 5,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-atlantis"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 13,
+    "kics": 18,
+    "kubescape": 22
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 5,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 778.7,
+  "llm_seconds": [
+    21.3,
+    15.6,
+    22.1,
+    22.7,
+    18.7,
+    17.7,
+    25.1,
+    19.1,
+    24.2
+  ],
+  "llm_seconds_total": 186.5,
+  "folder": "loop",
+  "source": "runs/px_large2_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container atlantis: securityContext",
+    "container atlantis: resources",
+    "annotation container.apparmor.security.beta.kubernetes.io/atlantis",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.labels.app.kubernetes.io/instance",
+    "$.metadata.labels.app.kubernetes.io/managed-by",
+    "$.metadata.labels.app.kubernetes.io/name",
+    "$.metadata.labels.app.kubernetes.io/version",
+    "$.metadata.namespace",
+    "$.spec.template.metadata.labels.app.kubernetes.io/instance",
+    "$.spec.template.metadata.labels.app.kubernetes.io/managed-by",
+    "$.spec.template.metadata.labels.app.kubernetes.io/name",
+    "$.spec.template.metadata.labels.app.kubernetes.io/version",
+    "$.spec.template.spec.containers[0].image",
+    "$.spec.volumeClaimTemplates"
+  ],
+  "patch_skipped_count": 11
+}

@@ -1,0 +1,86 @@
+{
+  "case": 124,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/bitnami_odoo.yaml",
+  "configuration_index": 13,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-odoo-postgresql"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 6,
+    "kics": 12,
+    "kubescape": 8
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 6,
+    "kubescape": 6
+  },
+  "no_scanner_worse": true,
+  "seconds": 844.4,
+  "llm_seconds": [
+    29.4,
+    26.2,
+    26.5,
+    30.0,
+    27.1,
+    27.1,
+    30.6,
+    27.7,
+    27.7
+  ],
+  "llm_seconds_total": 252.3,
+  "folder": "loop",
+  "source": "runs/px_large2_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container postgresql: securityContext",
+    "container postgresql: readinessProbe",
+    "container postgresql: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.annotations",
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].env.length",
+    "$.spec.template.spec.containers[0].env[5].name",
+    "$.spec.template.spec.containers[0].env[5].value",
+    "$.spec.template.spec.containers[0].env[5].valueFrom",
+    "$.spec.template.spec.containers[0].env[6].name",
+    "$.spec.template.spec.containers[0].env[6].value",
+    "$.spec.template.spec.containers[0].env[6].valueFrom",
+    "$.spec.template.spec.containers[0].env[7].name",
+    "$.spec.template.spec.containers[0].env[7].value",
+    "$.spec.template.spec.containers[0].env[8].name",
+    "$.spec.template.spec.containers[0].env[8].value",
+    "$.spec.template.spec.containers[0].env[9].name",
+    "$.spec.template.spec.containers[0].env[9].value",
+    "$.spec.template.spec.containers[0].env[10].name",
+    "$.spec.template.spec.containers[0].env[11].name",
+    "$.spec.template.spec.containers[0].env[11].value",
+    "$.spec.template.spec.containers[0].env[12].name",
+    "$.spec.template.spec.containers[0].env[12].value",
+    "$.spec.template.spec.containers[0].env[13].name",
+    "$.spec.template.spec.containers[0].env[13].value",
+    "$.spec.template.spec.containers[0].env[14].name",
+    "$.spec.template.spec.containers[0].env[14].value",
+    "$.spec.template.spec.containers[0].envFrom",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 27
+}

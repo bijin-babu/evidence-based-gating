@@ -1,0 +1,62 @@
+{
+  "case": 76,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/apache-airflow_airflow.yaml",
+  "configuration_index": 29,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-airflow-triggerer"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 12
+  },
+  "findings_end": {
+    "checkov": 2
+  },
+  "no_scanner_worse": true,
+  "seconds": 329.5,
+  "llm_seconds": [
+    42.8,
+    47.9,
+    46.8
+  ],
+  "llm_seconds_total": 137.5,
+  "folder": "loop",
+  "source": "runs/px_large2_checkov_only/loop",
+  "patch_applied": [
+    "container triggerer: securityContext",
+    "container triggerer: resources",
+    "container triggerer: livenessProbe",
+    "container triggerer: readinessProbe",
+    "container triggerer: imagePullPolicy",
+    "container triggerer-log-groomer: securityContext",
+    "container triggerer-log-groomer: resources",
+    "container triggerer-log-groomer: livenessProbe",
+    "container triggerer-log-groomer: readinessProbe",
+    "container triggerer-log-groomer: imagePullPolicy",
+    "container wait-for-airflow-migrations: securityContext",
+    "container wait-for-airflow-migrations: resources",
+    "container wait-for-airflow-migrations: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.containers[0].volumeMounts.length",
+    "$.spec.template.spec.initContainers[0].volumeMounts.length",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 5
+}

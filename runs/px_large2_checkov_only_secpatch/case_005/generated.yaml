@@ -1,0 +1,72 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-kubernetes-replicator
+  labels:
+    helm.sh/chart: kubernetes-replicator-2.10.2
+    app.kubernetes.io/name: kubernetes-replicator
+    app.kubernetes.io/instance: my-kubernetes-replicator
+    app.kubernetes.io/version: v2.10.2
+    app.kubernetes.io/managed-by: Helm
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: kubernetes-replicator
+      app.kubernetes.io/instance: my-kubernetes-replicator
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: kubernetes-replicator
+        app.kubernetes.io/instance: my-kubernetes-replicator
+    spec:
+      serviceAccountName: my-kubernetes-replicator
+      automountServiceAccountToken: true
+      securityContext:
+        runAsUser: 10000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: kubernetes-replicator
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+        image: quay.io/mittwald/kubernetes-replicator:v2.10.2
+        imagePullPolicy: Always
+        args:
+        - -replicate-secrets=true
+        - -replicate-configmaps=true
+        - -replicate-roles=true
+        - -replicate-role-bindings=true
+        - -replicate-service-accounts=true
+        ports:
+        - name: health
+          containerPort: 9102
+          protocol: TCP
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: health
+          initialDelaySeconds: 60
+          periodSeconds: 10
+          timeoutSeconds: 1
+          successThreshold: 1
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /readyz
+            port: health
+          initialDelaySeconds: 60
+          periodSeconds: 10
+          timeoutSeconds: 1
+          successThreshold: 1
+          failureThreshold: 3
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi

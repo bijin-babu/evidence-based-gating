@@ -1,0 +1,123 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-sentry-ingest-occurrences
+  labels:
+    app: my-sentry
+    chart: sentry-25.7.0
+    release: my-sentry
+    heritage: Helm
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+    meta.helm.sh/release-name: my-sentry
+    meta.helm.sh/release-namespace: default
+    helm.sh/hook: post-install,post-upgrade
+    helm.sh/hook-weight: '10'
+spec:
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app: my-sentry
+      release: my-sentry
+      role: ingest-occurrences
+  replicas: 1
+  template:
+    metadata:
+      annotations:
+        checksum/configYml: 44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a
+        checksum/sentryConfPy: d5f85a6a8afbc55eebe23801e1a51a0fb4c0428c9a73ef6708d8dc83e079cd49
+        checksum/config.yaml: 541cc84e4e68a437fb0bf675bbbe6075ec2124fe7089b62fabca4fb6920270bc
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+      labels:
+        app: my-sentry
+        release: my-sentry
+        role: ingest-occurrences
+    spec:
+      affinity: null
+      containers:
+      - name: sentry-ingest-occurrences
+        image: getsentry/sentry:24.7.1
+        imagePullPolicy: Always
+        command:
+        - sentry
+        args:
+        - run
+        - consumer
+        - ingest-occurrences
+        - --consumer-group
+        - ingest-occurrences
+        - --healthcheck-file-path
+        - /tmp/health.txt
+        livenessProbe:
+          exec:
+            command:
+            - rm
+            - /tmp/health.txt
+          initialDelaySeconds: 5
+          periodSeconds: 320
+        env:
+        - name: C_FORCE_ROOT
+          value: 'true'
+        - name: SNUBA
+          value: http://my-sentry-snuba:1218
+        - name: VROOM
+          value: http://my-sentry-vroom:8085
+        - name: SENTRY_SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: my-sentry-sentry-secret
+              key: key
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: my-sentry-sentry-postgresql
+              key: postgres-password
+        - name: POSTGRES_USER
+          value: postgres
+        - name: POSTGRES_NAME
+          value: sentry
+        - name: POSTGRES_HOST
+          value: my-sentry-sentry-postgresql
+        - name: POSTGRES_PORT
+          value: '5432'
+        volumeMounts:
+        - mountPath: /etc/sentry
+          name: config
+          readOnly: true
+        - mountPath: /var/lib/sentry/files
+          name: sentry-data
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 200m
+            memory: 256Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+        readinessProbe:
+          exec:
+            command:
+            - cat
+            - /tmp/health.txt
+          initialDelaySeconds: 5
+          periodSeconds: 320
+      volumes:
+      - name: config
+        configMap:
+          name: my-sentry-sentry
+      - name: sentry-data
+        emptyDir: {}
+      securityContext:
+        fsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      automountServiceAccountToken: false

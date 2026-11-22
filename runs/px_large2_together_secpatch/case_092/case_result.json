@@ -1,0 +1,54 @@
+{
+  "case": 92,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/prometheus-community_kube-state-metrics.yaml",
+  "configuration_index": 4,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-kube-state-metrics"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 2,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 7,
+    "kics": 12,
+    "kubescape": 16
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 185.0,
+  "llm_seconds": [
+    18.1,
+    19.7
+  ],
+  "llm_seconds_total": 37.8,
+  "folder": "loop",
+  "source": "runs/px_large2_together/loop",
+  "patch_applied": [
+    "container kube-state-metrics: resources",
+    "container kube-state-metrics: livenessProbe",
+    "container kube-state-metrics: readinessProbe",
+    "container kube-state-metrics: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken"
+  ],
+  "patch_skipped_count": 2
+}

@@ -1,0 +1,195 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-spring-cloud-dataflow-server
+  labels:
+    app.kubernetes.io/instance: my-spring-cloud-dataflow
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: spring-cloud-dataflow
+    app.kubernetes.io/version: 2.11.4
+    helm.sh/chart: spring-cloud-dataflow-31.0.2
+    app.kubernetes.io/component: server
+  namespace: default
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: my-spring-cloud-dataflow
+      app.kubernetes.io/name: spring-cloud-dataflow
+      app.kubernetes.io/component: server
+  strategy:
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        checksum/configuration: 94ae20fcfd6992b9bfaf2e68516e8823af97df2825f53126ff03d1e77c003b0c
+      labels:
+        app.kubernetes.io/instance: my-spring-cloud-dataflow
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: spring-cloud-dataflow
+        app.kubernetes.io/version: 2.11.4
+        helm.sh/chart: spring-cloud-dataflow-31.0.2
+        app.kubernetes.io/component: server
+    spec:
+      serviceAccountName: my-spring-cloud-dataflow
+      automountServiceAccountToken: true
+      affinity:
+        podAffinity: null
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - podAffinityTerm:
+              labelSelector:
+                matchLabels:
+                  app.kubernetes.io/instance: my-spring-cloud-dataflow
+                  app.kubernetes.io/name: spring-cloud-dataflow
+                  app.kubernetes.io/component: server
+              topologyKey: kubernetes.io/hostname
+            weight: 1
+        nodeAffinity: null
+      securityContext:
+        fsGroup: 1001
+        fsGroupChangePolicy: Always
+        supplementalGroups: []
+        sysctls: []
+      initContainers:
+      - name: wait-for-backends
+        image: docker.io/bitnami/kubectl:1.31.1-debian-12-r1
+        imagePullPolicy: Always
+        command:
+        - /scripts/wait-for-backends.sh
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: true
+          runAsGroup: 1001
+          runAsNonRoot: true
+          runAsUser: 10001
+          seLinuxOptions: {}
+          seccompProfile:
+            type: RuntimeDefault
+        resources:
+          limits:
+            cpu: 150m
+            ephemeral-storage: 2Gi
+            memory: 192Mi
+          requests:
+            cpu: 100m
+            ephemeral-storage: 50Mi
+            memory: 128Mi
+        volumeMounts:
+        - name: empty-dir
+          mountPath: /tmp
+          subPath: tmp-dir
+        - name: scripts
+          mountPath: /scripts/wait-for-backends.sh
+          subPath: wait-for-backends.sh
+      containers:
+      - name: server
+        image: docker.io/bitnami/spring-cloud-dataflow:2.11.4-debian-12-r5
+        imagePullPolicy: Always
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          privileged: false
+          readOnlyRootFilesystem: true
+          runAsGroup: 1001
+          runAsNonRoot: true
+          runAsUser: 10001
+          seLinuxOptions: {}
+          seccompProfile:
+            type: RuntimeDefault
+        env:
+        - name: BITNAMI_DEBUG
+          value: 'false'
+        - name: SERVER_PORT
+          value: '8080'
+        - name: SPRING_CLOUD_CONFIG_ENABLED
+          value: 'false'
+        - name: SPRING_CLOUD_KUBERNETES_CONFIG_ENABLE_API
+          value: 'false'
+        - name: SPRING_CLOUD_KUBERNETES_SECRETS_ENABLE_API
+          value: 'false'
+        - name: SPRING_CLOUD_KUBERNETES_SECRETS_PATHS
+          value: /etc/secrets
+        - name: SPRING_CLOUD_DATAFLOW_SERVER_URI
+          value: http://my-spring-cloud-dataflow-server.default.svc.cluster.local:8080
+        - name: SPRING_CLOUD_DATAFLOW_FEATURES_STREAMS_ENABLED
+          value: 'true'
+        - name: SPRING_CLOUD_DATAFLOW_FEATURES_TASKS_ENABLED
+          value: 'true'
+        - name: SPRING_CLOUD_DATAFLOW_FEATURES_SCHEDULES_ENABLED
+          value: 'true'
+        - name: SPRING_CLOUD_SKIPPER_CLIENT_SERVER_URI
+          value: http://my-spring-cloud-dataflow-skipper.default.svc.cluster.local/api
+        - name: SPRING_APPLICATION_JSON
+          value: '{ "maven": { "local-repository": null, "remote-repositories": {
+            "repo1": { "url": "https://repo.spring.io/libs-snapshot"} } } }'
+        - name: KUBERNETES_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: KUBERNETES_TRUST_CERTIFICATES
+          value: 'false'
+        - name: SPRING_CLOUD_DATAFLOW_TASK_COMPOSEDTASKRUNNER_URI
+          value: docker://docker.io/bitnami/spring-cloud-dataflow-composed-task-runner:2.11.4-debian-12-r5
+        ports:
+        - name: http
+          containerPort: 8080
+          protocol: TCP
+        livenessProbe:
+          tcpSocket:
+            port: http
+          initialDelaySeconds: 120
+          periodSeconds: 20
+          timeoutSeconds: 1
+          successThreshold: 1
+          failureThreshold: 6
+        readinessProbe:
+          httpGet:
+            path: /management/health
+            port: http
+          initialDelaySeconds: 120
+          periodSeconds: 20
+          timeoutSeconds: 1
+          successThreshold: 1
+          failureThreshold: 6
+        resources:
+          limits:
+            cpu: 750m
+            ephemeral-storage: 2Gi
+            memory: 768Mi
+          requests:
+            cpu: 500m
+            ephemeral-storage: 50Mi
+            memory: 512Mi
+        volumeMounts:
+        - name: empty-dir
+          mountPath: /tmp
+          subPath: tmp-dir
+        - name: database
+          mountPath: /etc/secrets/database
+          readOnly: true
+        - name: config
+          mountPath: /opt/bitnami/spring-cloud-dataflow/conf
+          readOnly: true
+      volumes:
+      - name: empty-dir
+        emptyDir: {}
+      - name: database
+        secret:
+          secretName: my-spring-cloud-dataflow-mariadb
+      - name: config
+        configMap:
+          name: my-spring-cloud-dataflow-server
+          items:
+          - key: application.yaml
+            path: application.yml
+      - name: scripts
+        configMap:
+          name: my-spring-cloud-dataflow-scripts
+          defaultMode: 493

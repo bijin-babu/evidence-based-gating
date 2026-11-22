@@ -1,0 +1,88 @@
+{
+  "case": 121,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/ceph-csi_ceph-csi-rbd.yaml",
+  "configuration_index": 13,
+  "resource": {
+    "kind": "DaemonSet",
+    "name": "my-ceph-csi-rbd-nodeplugin"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 21,
+    "kics": 28,
+    "kubescape": 31
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 7,
+    "kubescape": 12
+  },
+  "no_scanner_worse": true,
+  "seconds": 337.7,
+  "llm_seconds": [
+    36.6,
+    41.9,
+    42.0
+  ],
+  "llm_seconds_total": 120.5,
+  "folder": "loop",
+  "source": "runs/px_large2_together/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod hostNetwork = false",
+    "pod hostPID = false",
+    "container driver-registrar: securityContext",
+    "container driver-registrar: resources",
+    "container driver-registrar: livenessProbe",
+    "container driver-registrar: readinessProbe",
+    "container driver-registrar: imagePullPolicy",
+    "container liveness-prometheus: securityContext",
+    "container liveness-prometheus: resources",
+    "container liveness-prometheus: livenessProbe",
+    "container liveness-prometheus: readinessProbe",
+    "container liveness-prometheus: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.containers[0].image",
+    "$.spec.template.spec.containers[0].imagePullPolicy",
+    "$.spec.template.spec.containers[0].livenessProbe",
+    "$.spec.template.spec.containers[0].name",
+    "$.spec.template.spec.containers[0].readinessProbe",
+    "$.spec.template.spec.containers[0].resources.limits",
+    "$.spec.template.spec.containers[0].resources.requests",
+    "$.spec.template.spec.containers[0].securityContext.allowPrivilegeEscalation",
+    "$.spec.template.spec.containers[0].securityContext.capabilities.add",
+    "$.spec.template.spec.containers[0].securityContext.capabilities.drop",
+    "$.spec.template.spec.containers[0].securityContext.privileged",
+    "$.spec.template.spec.containers[0].securityContext.readOnlyRootFilesystem",
+    "$.spec.template.spec.containers[0].securityContext.runAsNonRoot",
+    "$.spec.template.spec.containers[0].securityContext.runAsUser",
+    "$.spec.template.spec.containers[0].volumeMounts[1].readOnly",
+    "$.spec.template.spec.containers[0].volumeMounts[2].readOnly",
+    "$.spec.template.spec.containers[0].volumeMounts[3].readOnly",
+    "$.spec.template.spec.dnsPolicy",
+    "$.spec.template.spec.volumes[5].hostPath.type",
+    "$.spec.template.spec.volumes[6].hostPath.type",
+    "$.spec.template.spec.volumes[7].hostPath.type",
+    "$.spec.template.spec.volumes[8].hostPath.type",
+    "$.spec.template.spec.volumes[9].hostPath.type"
+  ],
+  "patch_skipped_count": 25
+}

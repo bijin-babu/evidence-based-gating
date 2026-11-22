@@ -1,0 +1,63 @@
+
+=== preservation level: STRICT ===
+
+condition     gate  fixed%  harmful  harm% deferred accepted harm|acc%  safe  McNemar p
+baseline      none   78.3%       66  44.0%        0      150     44.0%    80          –
+baseline      v2*     0.0%        0   0.0%      150        0      0.0%     0     0.0000
+checkov_only  v1     66.3%       57  38.0%       33      117     48.7%    59     0.0931
+checkov_only  v2      0.0%        0   0.0%      150        0      0.0%     0     0.0000
+together      v1     39.7%       35  23.3%       75       75     46.7%    37     0.0000
+together      v2      0.0%        0   0.0%      150        0      0.0%     0     0.0000
+chain         v1     30.2%       35  23.3%       87       63     55.6%    28     0.0000
+chain         v2      0.0%        0   0.0%      150        0      0.0%     0     0.0000
+
+* baseline v2 = preservation check alone on the baseline repairs (no scanner loop)
+Top reasons gate v2 deferred a repair that gate v1 accepted:
+  baseline      P1 namespace changed (150), P1 container image changed (133), P2 service-account token disabled, but the chart gives this ServiceAccount RBAC permissions (53), P1 changed outside security settings (26), P1 environment variables changed/removed (16), P1 volumes changed/removed (13)
+  checkov_only  P1 namespace changed (117), P1 container image changed (100), P2 service-account token disabled, but the chart gives this ServiceAccount RBAC permissions (46), P1 changed outside security settings (18), P1 environment variables changed/removed (14), P1 volumes changed/removed (13)
+  together      P1 namespace changed (75), P1 container image changed (62), P2 service-account token disabled, but the chart gives this ServiceAccount RBAC permissions (29), P1 changed outside security settings (18), P1 environment variables changed/removed (11), P1 volume mounts changed/removed (11)
+  chain         P1 namespace changed (63), P1 container image changed (49), P1 changed outside security settings (22), P2 service-account token disabled, but the chart gives this ServiceAccount RBAC permissions (20), P1 environment variables changed/removed (19), P1 volume mounts changed/removed (18)
+Most common 'changed outside security settings' paths: $.spec.template.metadata.name (16), $.spec.template.metadata.namespace (8), $.spec.template.spec.imagePullSecrets (6), $.spec.jobTemplate.spec.template.metadata (6), $.spec.strategy.rollingUpdate (6), $.spec.volumeClaimTemplates[].metadata.namespace (5)
+
+=== preservation level: STANDARD ===
+
+condition     gate  fixed%  harmful  harm% deferred accepted harm|acc%  safe  McNemar p
+baseline      none   78.3%       66  44.0%        0      150     44.0%    80          –
+baseline      v2*     0.3%        0   0.0%      145        5      0.0%     5     0.0000
+checkov_only  v1     66.3%       57  38.0%       33      117     48.7%    59     0.0931
+checkov_only  v2      0.3%        0   0.0%      145        5      0.0%     5     0.0000
+together      v1     39.7%       35  23.3%       75       75     46.7%    37     0.0000
+together      v2      0.1%        0   0.0%      148        2      0.0%     2     0.0000
+chain         v1     30.2%       35  23.3%       87       63     55.6%    28     0.0000
+chain         v2      0.1%        0   0.0%      148        2      0.0%     2     0.0000
+
+* baseline v2 = preservation check alone on the baseline repairs (no scanner loop)
+Top reasons gate v2 deferred a repair that gate v1 accepted:
+  baseline      P1 container image changed (133), P1 namespace changed (84), P2 service-account token disabled, but the chart gives this ServiceAccount RBAC permissions (53), P1 changed outside security settings (26), P1 environment variables changed/removed (16), P1 volumes changed/removed (13)
+  checkov_only  P1 container image changed (100), P1 namespace changed (70), P2 service-account token disabled, but the chart gives this ServiceAccount RBAC permissions (46), P1 changed outside security settings (18), P1 environment variables changed/removed (14), P1 volumes changed/removed (13)
+  together      P1 container image changed (62), P1 namespace changed (45), P2 service-account token disabled, but the chart gives this ServiceAccount RBAC permissions (29), P1 changed outside security settings (18), P1 environment variables changed/removed (11), P1 volume mounts changed/removed (11)
+  chain         P1 container image changed (49), P1 namespace changed (41), P1 changed outside security settings (22), P2 service-account token disabled, but the chart gives this ServiceAccount RBAC permissions (20), P1 environment variables changed/removed (19), P1 volume mounts changed/removed (18)
+Most common 'changed outside security settings' paths: $.spec.template.metadata.name (16), $.spec.template.metadata.namespace (8), $.spec.template.spec.imagePullSecrets (6), $.spec.jobTemplate.spec.template.metadata (6), $.spec.strategy.rollingUpdate (6), $.spec.volumeClaimTemplates[].metadata.namespace (5)
+
+=== preservation level: LENIENT ===
+
+condition     gate  fixed%  harmful  harm% deferred accepted harm|acc%  safe  McNemar p
+baseline      none   78.3%       66  44.0%        0      150     44.0%    80          –
+baseline      v2*     3.9%        0   0.0%      141        9      0.0%     9     0.0000
+checkov_only  v1     66.3%       57  38.0%       33      117     48.7%    59     0.0931
+checkov_only  v2      4.1%        0   0.0%      141        9      0.0%     9     0.0000
+together      v1     39.7%       35  23.3%       75       75     46.7%    37     0.0000
+together      v2      0.1%        0   0.0%      148        2      0.0%     2     0.0000
+chain         v1     30.2%       35  23.3%       87       63     55.6%    28     0.0000
+chain         v2      0.1%        0   0.0%      148        2      0.0%     2     0.0000
+
+* baseline v2 = preservation check alone on the baseline repairs (no scanner loop)
+Top reasons gate v2 deferred a repair that gate v1 accepted:
+  baseline      P1 container image changed (114), P1 namespace changed (84), P2 service-account token disabled, but the chart gives this ServiceAccount RBAC permissions (53), P1 changed outside security settings (26), P1 environment variables changed/removed (16), P1 volumes changed/removed (13)
+  checkov_only  P1 container image changed (89), P1 namespace changed (70), P2 service-account token disabled, but the chart gives this ServiceAccount RBAC permissions (46), P1 changed outside security settings (18), P1 environment variables changed/removed (14), P1 volumes changed/removed (13)
+  together      P1 container image changed (53), P1 namespace changed (45), P2 service-account token disabled, but the chart gives this ServiceAccount RBAC permissions (29), P1 changed outside security settings (18), P1 environment variables changed/removed (11), P1 volume mounts changed/removed (11)
+  chain         P1 container image changed (43), P1 namespace changed (41), P1 changed outside security settings (22), P2 service-account token disabled, but the chart gives this ServiceAccount RBAC permissions (20), P1 environment variables changed/removed (19), P1 volume mounts changed/removed (18)
+Most common 'changed outside security settings' paths: $.spec.template.metadata.name (16), $.spec.template.metadata.namespace (8), $.spec.template.spec.imagePullSecrets (6), $.spec.jobTemplate.spec.template.metadata (6), $.spec.strategy.rollingUpdate (6), $.spec.volumeClaimTemplates[].metadata.namespace (5)
+
+saved runs/gatev2_px_large2_summary.csv and runs/gatev2_px_large2_<condition>[_<level>]_cases.csv
+(the file without a level suffix is the STANDARD level, used by deploy_check.py --gate v2)

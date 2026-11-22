@@ -1,0 +1,37 @@
+{
+  "case": 103,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/nats_nats.yaml",
+  "configuration_index": 7,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-nats-test-request-reply"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 53.7,
+  "initial_failed": 20,
+  "final_failed": 2,
+  "source": "runs/px_large2_baseline",
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container nats-box: securityContext",
+    "container nats-box: resources",
+    "container nats-box: livenessProbe",
+    "container nats-box: readinessProbe",
+    "container nats-box: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace"
+  ],
+  "patch_skipped_count": 1
+}

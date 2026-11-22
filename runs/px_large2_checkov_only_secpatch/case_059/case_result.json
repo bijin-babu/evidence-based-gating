@@ -1,0 +1,58 @@
+{
+  "case": 59,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/aws_aws-vpc-cni.yaml",
+  "configuration_index": 4,
+  "resource": {
+    "kind": "DaemonSet",
+    "name": "aws-node"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 20
+  },
+  "findings_end": {
+    "checkov": 2
+  },
+  "no_scanner_worse": true,
+  "seconds": 322.6,
+  "llm_seconds": [
+    44.1,
+    43.6,
+    42.9
+  ],
+  "llm_seconds_total": 130.6,
+  "folder": "loop",
+  "source": "runs/px_large2_checkov_only/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod hostNetwork = false",
+    "container aws-node: securityContext",
+    "container aws-node: resources",
+    "container aws-node: imagePullPolicy",
+    "container aws-eks-nodeagent: securityContext",
+    "container aws-eks-nodeagent: resources",
+    "container aws-eks-nodeagent: livenessProbe",
+    "container aws-eks-nodeagent: readinessProbe",
+    "container aws-vpc-cni-init: securityContext",
+    "container aws-vpc-cni-init: resources"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.automountServiceAccountToken",
+    "$.spec.template.spec.containers[1].image",
+    "$.spec.template.spec.initContainers[0].image"
+  ],
+  "patch_skipped_count": 4
+}

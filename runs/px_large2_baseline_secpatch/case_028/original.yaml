@@ -1,0 +1,140 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    helm.sh/chart: okteto-nginx-4.11.2
+    app.kubernetes.io/name: okteto-nginx
+    app.kubernetes.io/instance: my-okteto
+    app.kubernetes.io/version: 1.11.2
+    app.kubernetes.io/part-of: okteto-nginx
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/component: controller
+  name: my-okteto-okteto-nginx-controller
+  namespace: default
+spec:
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: okteto-nginx
+      app.kubernetes.io/instance: my-okteto
+      app.kubernetes.io/component: controller
+  replicas: 2
+  revisionHistoryLimit: 10
+  minReadySeconds: 0
+  template:
+    metadata:
+      labels:
+        helm.sh/chart: okteto-nginx-4.11.2
+        app.kubernetes.io/name: okteto-nginx
+        app.kubernetes.io/instance: my-okteto
+        app.kubernetes.io/version: 1.11.2
+        app.kubernetes.io/part-of: okteto-nginx
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/component: controller
+    spec:
+      dnsPolicy: ClusterFirst
+      containers:
+      - name: controller
+        image: registry.k8s.io/ingress-nginx/controller-chroot:v1.11.2@sha256:21b55a2f0213a18b91612a8c0850167e00a8e34391fd595139a708f9c047e7a8
+        imagePullPolicy: IfNotPresent
+        lifecycle:
+          preStop:
+            exec:
+              command:
+              - /wait-shutdown
+        args:
+        - /nginx-ingress-controller
+        - --publish-service=$(POD_NAMESPACE)/my-okteto-okteto-nginx-controller
+        - --election-id=my-okteto-okteto-nginx-leader
+        - --controller-class=k8s.io/okteto-ingress-nginx
+        - --ingress-class=okteto-nginx
+        - --configmap=$(POD_NAMESPACE)/my-okteto-okteto-nginx-controller
+        - --enable-metrics=false
+        - --default-backend-service=$(POD_NAMESPACE)/$(OKTETO_NAME)-ingress-nginx-defaultbackend
+        securityContext:
+          runAsNonRoot: true
+          runAsUser: 101
+          allowPrivilegeEscalation: true
+          seccompProfile:
+            type: RuntimeDefault
+          capabilities:
+            drop:
+            - ALL
+            add:
+            - NET_BIND_SERVICE
+            - SYS_ADMIN
+            - SYS_CHROOT
+          readOnlyRootFilesystem: false
+        env:
+        - name: POD_NAME
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.name
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        - name: LD_PRELOAD
+          value: /usr/local/lib/libmimalloc.so
+        - name: OKTETO_NAME
+          valueFrom:
+            configMapKeyRef:
+              key: Name
+              name: okteto-helm-release-meta
+        livenessProbe:
+          failureThreshold: 5
+          httpGet:
+            path: /healthz
+            port: 10254
+            scheme: HTTP
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        readinessProbe:
+          failureThreshold: 3
+          httpGet:
+            path: /healthz
+            port: 10254
+            scheme: HTTP
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 1
+        ports:
+        - name: http
+          containerPort: 80
+          protocol: TCP
+        - name: https
+          containerPort: 443
+          protocol: TCP
+        resources:
+          requests:
+            cpu: 100m
+            memory: 90Mi
+      nodeSelector:
+        kubernetes.io/os: linux
+      affinity:
+        nodeAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - preference:
+              matchExpressions:
+              - key: dev.okteto.com/overloaded
+                operator: DoesNotExist
+            weight: 50
+        podAntiAffinity:
+          preferredDuringSchedulingIgnoredDuringExecution:
+          - podAffinityTerm:
+              labelSelector:
+                matchExpressions:
+                - key: app.kubernetes.io/component
+                  operator: In
+                  values:
+                  - controller
+                - key: app.kubernetes.io/name
+                  operator: In
+                  values:
+                  - okteto-nginx
+              topologyKey: kubernetes.io/hostname
+            weight: 100
+      serviceAccountName: my-okteto-okteto-nginx
+      terminationGracePeriodSeconds: 300

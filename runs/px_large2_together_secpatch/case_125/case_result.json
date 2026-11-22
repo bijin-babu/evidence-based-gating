@@ -1,0 +1,59 @@
+{
+  "case": 125,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/kubevela_vela-core.yaml",
+  "configuration_index": 120,
+  "resource": {
+    "kind": "Job",
+    "name": "my-vela-core-cluster-gateway-tls-secret-create"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 16,
+    "kics": 19,
+    "kubescape": 22
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 6
+  },
+  "no_scanner_worse": true,
+  "seconds": 265.9,
+  "llm_seconds": [
+    16.7,
+    15.5,
+    18.7
+  ],
+  "llm_seconds_total": 50.9,
+  "folder": "loop",
+  "source": "runs/px_large2_together/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container create: securityContext",
+    "container create: resources",
+    "container create: livenessProbe",
+    "container create: readinessProbe",
+    "container create: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/container"
+  ],
+  "patch_skipped": [
+    "$.metadata.annotations.seccomp.security.alpha.kubernetes.io/pod",
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken"
+  ],
+  "patch_skipped_count": 3
+}

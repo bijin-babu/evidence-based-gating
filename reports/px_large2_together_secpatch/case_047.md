@@ -1,0 +1,93 @@
+# case_047 · Job `my-consul-consul-gateway-resources`
+*px_large2_together_secpatch · proposed repair from px_large2_together_secpatch/*
+
+## Decision
+
+| Gate | Decision | Why |
+|---|---|---|
+| v1 (scanner evidence) | **ACCEPT** | loop converged_stable; file changed: True; no scanner worse: True |
+| v2 (+ preservation, standard level) | **ACCEPT** | only security settings changed |
+
+## Security-only patch
+
+**Applied (security settings taken from the LLM's proposal):**
+
+- pod securityContext
+- container gateway-resources: securityContext
+- container gateway-resources: livenessProbe
+- container gateway-resources: readinessProbe
+- container gateway-resources: imagePullPolicy
+
+**Skipped – proposed by the LLM but NOT applied (3):** review these by hand if they are needed
+
+- `$.metadata.namespace`
+- `$.spec.template.metadata.name`
+- `$.spec.template.spec.automountServiceAccountToken`
+
+## Findings per scanner
+
+| Scanner | Before | After |
+|---|---|---|
+| checkov | 8 | 1 |
+| kics | 9 | 4 |
+| kubescape | 13 | 7 |
+
+## What changed
+
+| Path | Type |
+|---|---|
+| `$.spec.template.spec.containers[0].imagePullPolicy` | security setting |
+| `$.spec.template.spec.containers[0].livenessProbe` | security setting |
+| `$.spec.template.spec.containers[0].readinessProbe` | security setting |
+| `$.spec.template.spec.containers[0].securityContext.capabilities.add` | security setting |
+| `$.spec.template.spec.containers[0].securityContext.runAsUser` | security setting |
+| `$.spec.template.spec.securityContext` | security setting |
+
+## Full change (original → proposed)
+
+```diff
+--- original.yaml
++++ proposed.yaml
+@@ -34,14 +34,12 @@
+         securityContext:
+           allowPrivilegeEscalation: false
+-          readOnlyRootFilesystem: true
+           capabilities:
+             drop:
+             - ALL
+-            add:
+-            - NET_BIND_SERVICE
++          readOnlyRootFilesystem: true
+           runAsNonRoot: true
++          runAsUser: 10000
+           seccompProfile:
+             type: RuntimeDefault
+-          runAsUser: 100
+         command:
+         - consul-k8s-control-plane
+@@ -72,6 +70,24 @@
+           mountPath: /consul/config
+           readOnly: true
++        livenessProbe:
++          httpGet:
++            path: /healthz
++            port: 8080
++          initialDelaySeconds: 5
++          periodSeconds: 10
++        readinessProbe:
++          httpGet:
++            path: /healthz
++            port: 8080
++          initialDelaySeconds: 5
++          periodSeconds: 10
++        imagePullPolicy: Always
+       volumes:
+       - name: config
+         configMap:
+           name: my-consul-consul-gateway-resources-config
++      securityContext:
++        fsGroup: 2000
++        runAsGroup: 3000
++        runAsNonRoot: true
++        runAsUser: 10000
+```

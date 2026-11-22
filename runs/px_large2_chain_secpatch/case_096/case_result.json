@@ -1,0 +1,71 @@
+{
+  "case": 96,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/prometheus-community_prometheus.yaml",
+  "configuration_index": 21,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-prometheus-server"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 15,
+    "kics": 18,
+    "kubescape": 22
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 3,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 805.2,
+  "llm_seconds": [
+    24.8,
+    21.2,
+    21.6,
+    26.2,
+    22.7,
+    21.7,
+    28.4,
+    21.8,
+    21.9
+  ],
+  "llm_seconds_total": 210.3,
+  "folder": "loop",
+  "source": "runs/px_large2_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container prometheus-server-configmap-reload: securityContext",
+    "container prometheus-server-configmap-reload: resources",
+    "container prometheus-server-configmap-reload: imagePullPolicy",
+    "container prometheus-server: securityContext",
+    "container prometheus-server: resources",
+    "container prometheus-server: imagePullPolicy",
+    "annotation container.apparmor.security.beta.kubernetes.io/prometheus-server",
+    "annotation container.apparmor.security.beta.kubernetes.io/prometheus-server-configmap-reload",
+    "annotation seccomp.security.alpha.kubernetes.io/container",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.strategy.rollingUpdate",
+    "$.spec.strategy.type",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.enableServiceLinks"
+  ],
+  "patch_skipped_count": 5
+}

@@ -1,0 +1,50 @@
+{
+  "case": 111,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/jupyterhub_jupyterhub.yaml",
+  "configuration_index": 22,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "user-placeholder"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 2,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 14
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 162.2,
+  "llm_seconds": [
+    16.7,
+    16.7
+  ],
+  "llm_seconds_total": 33.4,
+  "folder": "loop",
+  "source": "runs/px_large2_checkov_only/loop",
+  "patch_applied": [
+    "container pause: securityContext",
+    "container pause: resources",
+    "container pause: livenessProbe",
+    "container pause: readinessProbe",
+    "container pause: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.securityContext"
+  ],
+  "patch_skipped_count": 2
+}

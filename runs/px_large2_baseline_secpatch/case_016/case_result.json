@@ -1,0 +1,38 @@
+{
+  "case": 16,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/smallstep_step-certificates.yaml",
+  "configuration_index": 11,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-step-certificates"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 59.6,
+  "initial_failed": 13,
+  "final_failed": 6,
+  "source": "runs/px_large2_baseline",
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "patch_applied": [
+    "pod securityContext",
+    "container step-certificates: securityContext",
+    "container step-certificates: resources",
+    "container step-certificates: imagePullPolicy",
+    "container step-certificates-init: securityContext",
+    "container step-certificates-init: resources",
+    "container step-certificates-init: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].env[0].value",
+    "$.spec.template.spec.volumes.length"
+  ],
+  "patch_skipped_count": 3
+}

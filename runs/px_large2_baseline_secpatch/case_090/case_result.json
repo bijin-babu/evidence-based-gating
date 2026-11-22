@@ -1,0 +1,35 @@
+{
+  "case": 90,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/bitnami_matomo.yaml",
+  "configuration_index": 13,
+  "resource": {
+    "kind": "CronJob",
+    "name": "my-matomo-archive"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 85.9,
+  "initial_failed": 10,
+  "final_failed": 2,
+  "source": "runs/px_large2_baseline",
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "patch_applied": [
+    "pod automountServiceAccountToken = false",
+    "container my-matomo-archive: securityContext",
+    "container my-matomo-archive: resources",
+    "container my-matomo-archive: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.jobTemplate.spec.template.spec.containers[0].envFrom",
+    "$.spec.jobTemplate.spec.template.spec.initContainers"
+  ],
+  "patch_skipped_count": 3
+}

@@ -1,0 +1,54 @@
+{
+  "case": 44,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/datahub_datahub.yaml",
+  "configuration_index": 10,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-datahub-datahub-gms"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 14
+  },
+  "findings_end": {
+    "checkov": 2
+  },
+  "no_scanner_worse": true,
+  "seconds": 387.1,
+  "llm_seconds": [
+    67.5,
+    59.7,
+    67.9
+  ],
+  "llm_seconds_total": 195.1,
+  "folder": "loop",
+  "source": "runs/px_large2_checkov_only/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container datahub-gms: securityContext",
+    "container datahub-gms: resources",
+    "container datahub-gms: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.revisionHistoryLimit",
+    "$.spec.template.spec.containers[0].volumeMounts",
+    "$.spec.template.spec.initContainers",
+    "$.spec.template.spec.volumes"
+  ],
+  "patch_skipped_count": 5
+}

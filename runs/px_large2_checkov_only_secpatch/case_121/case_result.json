@@ -1,0 +1,64 @@
+{
+  "case": 121,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/ceph-csi_ceph-csi-rbd.yaml",
+  "configuration_index": 13,
+  "resource": {
+    "kind": "DaemonSet",
+    "name": "my-ceph-csi-rbd-nodeplugin"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 21
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 309.8,
+  "llm_seconds": [
+    38.2,
+    39.0,
+    40.9
+  ],
+  "llm_seconds_total": 118.1,
+  "folder": "loop",
+  "source": "runs/px_large2_checkov_only/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod hostNetwork = false",
+    "pod hostPID = false",
+    "container csi-rbdplugin: securityContext",
+    "container csi-rbdplugin: resources",
+    "container csi-rbdplugin: livenessProbe",
+    "container csi-rbdplugin: readinessProbe",
+    "container csi-rbdplugin: imagePullPolicy",
+    "container driver-registrar: securityContext",
+    "container driver-registrar: resources",
+    "container driver-registrar: livenessProbe",
+    "container driver-registrar: readinessProbe",
+    "container driver-registrar: imagePullPolicy",
+    "container liveness-prometheus: securityContext",
+    "container liveness-prometheus: resources",
+    "container liveness-prometheus: livenessProbe",
+    "container liveness-prometheus: readinessProbe",
+    "container liveness-prometheus: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.dnsPolicy"
+  ],
+  "patch_skipped_count": 3
+}

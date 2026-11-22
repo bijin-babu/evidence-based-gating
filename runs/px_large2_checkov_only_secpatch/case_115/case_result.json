@@ -1,0 +1,49 @@
+{
+  "case": 115,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/elastic_logstash.yaml",
+  "configuration_index": 2,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "my-logstash-logstash"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov"
+  ],
+  "status": "converged_stable",
+  "iterations": 2,
+  "llm_calls": 2,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 9
+  },
+  "findings_end": {
+    "checkov": 1
+  },
+  "no_scanner_worse": true,
+  "seconds": 163.1,
+  "llm_seconds": [
+    16.3,
+    17.9
+  ],
+  "llm_seconds_total": 34.2,
+  "folder": "loop",
+  "source": "runs/px_large2_checkov_only/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container logstash: securityContext",
+    "container logstash: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.metadata.name"
+  ],
+  "patch_skipped_count": 2
+}

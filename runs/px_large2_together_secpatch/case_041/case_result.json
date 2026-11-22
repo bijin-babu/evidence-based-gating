@@ -1,0 +1,51 @@
+{
+  "case": 41,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/apisix_apisix-ingress-controller.yaml",
+  "configuration_index": 0,
+  "resource": {
+    "kind": "ServiceAccount",
+    "name": "my-apisix-ingress-controller"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "DEFER",
+  "output_unchanged": true,
+  "findings_start": {
+    "checkov": 1,
+    "kics": 2,
+    "kubescape": 0
+  },
+  "findings_end": {
+    "checkov": 0,
+    "kics": 1,
+    "kubescape": 0
+  },
+  "no_scanner_worse": true,
+  "seconds": 233.2,
+  "llm_seconds": [
+    6.5,
+    7.0,
+    7.1
+  ],
+  "llm_seconds_total": 20.6,
+  "folder": "loop",
+  "source": "runs/px_large2_together/loop",
+  "patch_applied": [],
+  "patch_skipped": [
+    "$.automountServiceAccountToken",
+    "$.metadata.annotations",
+    "$.metadata.namespace"
+  ],
+  "patch_skipped_count": 3
+}

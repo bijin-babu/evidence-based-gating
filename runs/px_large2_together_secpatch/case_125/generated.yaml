@@ -1,0 +1,77 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: my-vela-core-cluster-gateway-tls-secret-create
+  namespace: default
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-delete-policy: before-hook-creation,hook-succeeded
+  labels:
+    app: my-vela-core-cluster-gateway-tls-secret-create
+    helm.sh/chart: vela-core-1.9.11
+    app.kubernetes.io/name: vela-core
+    app.kubernetes.io/instance: my-vela-core
+    app.kubernetes.io/version: 1.9.11
+    app.kubernetes.io/managed-by: Helm
+spec:
+  template:
+    metadata:
+      name: my-vela-core-cluster-gateway-tls-secret-create
+      labels:
+        app: my-vela-core-cluster-gateway-tls-secret-create
+        helm.sh/chart: vela-core-1.9.11
+        app.kubernetes.io/name: vela-core
+        app.kubernetes.io/instance: my-vela-core
+        app.kubernetes.io/version: 1.9.11
+        app.kubernetes.io/managed-by: Helm
+      annotations:
+        seccomp.security.alpha.kubernetes.io/container: runtime/default
+    spec:
+      containers:
+      - name: create
+        image: oamdev/kube-webhook-certgen:v2.4.1
+        imagePullPolicy: Always
+        args:
+        - create
+        - --host=my-vela-core-cluster-gateway-service,my-vela-core-cluster-gateway-service.default.svc
+        - --namespace=default
+        - --secret-name=my-vela-core-cluster-gateway-tls-v2
+        - --cert-name=tls.crt
+        - --key-name=tls.key
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+          seccompProfile:
+            type: RuntimeDefault
+        resources:
+          limits:
+            cpu: 500m
+            memory: 128Mi
+          requests:
+            cpu: 250m
+            memory: 64Mi
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /readiness
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 10
+      restartPolicy: OnFailure
+      serviceAccountName: my-vela-core-cluster-gateway-admission
+      securityContext:
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault

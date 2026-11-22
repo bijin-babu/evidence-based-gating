@@ -1,0 +1,36 @@
+{
+  "case": 18,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/bytebase_bytebase.yaml",
+  "configuration_index": 1,
+  "resource": {
+    "kind": "StatefulSet",
+    "name": "bytebase"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": false,
+  "status": "completed",
+  "seconds": 57.3,
+  "initial_failed": 18,
+  "final_failed": 1,
+  "source": "runs/px_large2_baseline",
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container bytebase: securityContext",
+    "container bytebase: resources",
+    "container bytebase: readinessProbe"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace",
+    "$.spec.template.spec.containers[0].args[0]",
+    "$.spec.template.spec.containers[0].image"
+  ],
+  "patch_skipped_count": 3
+}

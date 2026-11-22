@@ -1,0 +1,77 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: my-consul-consul-gateway-resources
+  namespace: default
+  labels:
+    app: consul
+    chart: consul-helm
+    heritage: Helm
+    release: my-consul
+    component: gateway-resources
+  annotations:
+    helm.sh/hook: post-install,post-upgrade
+    helm.sh/hook-weight: '0'
+    helm.sh/hook-delete-policy: hook-succeeded
+spec:
+  template:
+    metadata:
+      name: my-consul-consul-gateway-resources
+      labels:
+        app: consul
+        chart: consul-helm
+        release: my-consul
+        component: gateway-resources
+      annotations:
+        consul.hashicorp.com/connect-inject: 'false'
+        consul.hashicorp.com/mesh-inject: 'false'
+    spec:
+      restartPolicy: Never
+      serviceAccountName: my-consul-consul-gateway-resources
+      containers:
+      - name: gateway-resources
+        image: hashicorp/consul-k8s-control-plane:1.5.3
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+          seccompProfile:
+            type: RuntimeDefault
+        command:
+        - consul-k8s-control-plane
+        args:
+        - gateway-resources
+        - -gateway-class-name=consul
+        - -gateway-class-config-name=consul-api-gateway
+        - -controller-name=consul.hashicorp.com/gateway-controller
+        - -app=consul
+        - -chart=consul-helm
+        - -heritage=Helm
+        - -release-name=my-consul
+        - -component=api-gateway
+        - -deployment-default-instances=1
+        - -deployment-max-instances=1
+        - -deployment-min-instances=1
+        - -service-type=LoadBalancer
+        - -map-privileged-container-ports=0
+        resources:
+          limits:
+            cpu: 50m
+            memory: 50Mi
+          requests:
+            cpu: 50m
+            memory: 50Mi
+        volumeMounts:
+        - name: config
+          mountPath: /consul/config
+          readOnly: true
+      volumes:
+      - name: config
+        configMap:
+          name: my-consul-consul-gateway-resources-config
+      securityContext:
+        runAsUser: 10000

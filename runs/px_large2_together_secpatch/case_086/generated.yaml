@@ -1,0 +1,117 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-mimir-distributed-query-scheduler
+  namespace: default
+  labels:
+    helm.sh/chart: mimir-distributed-5.4.1
+    app.kubernetes.io/name: mimir
+    app.kubernetes.io/instance: my-mimir-distributed
+    app.kubernetes.io/component: query-scheduler
+    app.kubernetes.io/version: 2.13.0
+    app.kubernetes.io/managed-by: Helm
+  annotations: {}
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: mimir
+      app.kubernetes.io/instance: my-mimir-distributed
+      app.kubernetes.io/component: query-scheduler
+  strategy:
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+    type: RollingUpdate
+  template:
+    metadata:
+      labels:
+        helm.sh/chart: mimir-distributed-5.4.1
+        app.kubernetes.io/name: mimir
+        app.kubernetes.io/instance: my-mimir-distributed
+        app.kubernetes.io/version: 2.13.0
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/component: query-scheduler
+      annotations:
+        checksum/config: 308b143a911048507e9f00e8a6a3a16d58c4c961d6c487b78ce14bc47acbefb7
+    spec:
+      serviceAccountName: my-mimir-distributed
+      securityContext:
+        fsGroup: 10001
+        runAsGroup: 10001
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: query-scheduler
+        image: grafana/mimir:2.13.0
+        imagePullPolicy: Always
+        args:
+        - -target=query-scheduler
+        - -config.expand-env=true
+        - -config.file=/etc/mimir/mimir.yaml
+        volumeMounts:
+        - name: runtime-config
+          mountPath: /var/mimir
+        - name: config
+          mountPath: /etc/mimir
+        - name: storage
+          mountPath: /data
+        - name: active-queries
+          mountPath: /active-query-tracker
+        ports:
+        - name: http-metrics
+          containerPort: 8080
+          protocol: TCP
+        - name: grpc
+          containerPort: 9095
+          protocol: TCP
+        livenessProbe:
+          httpGet:
+            path: /ready
+            port: http-metrics
+          initialDelaySeconds: 45
+        readinessProbe:
+          httpGet:
+            path: /ready
+            port: http-metrics
+          initialDelaySeconds: 45
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+      topologySpreadConstraints:
+      - maxSkew: 1
+        topologyKey: kubernetes.io/hostname
+        whenUnsatisfiable: ScheduleAnyway
+        labelSelector:
+          matchLabels:
+            app.kubernetes.io/name: mimir
+            app.kubernetes.io/instance: my-mimir-distributed
+            app.kubernetes.io/component: query-scheduler
+      terminationGracePeriodSeconds: 180
+      volumes:
+      - name: config
+        configMap:
+          name: my-mimir-distributed-config
+          items:
+          - key: mimir.yaml
+            path: mimir.yaml
+      - name: runtime-config
+        configMap:
+          name: my-mimir-distributed-runtime
+      - name: storage
+        emptyDir: {}
+      - name: active-queries
+        emptyDir: {}
+      automountServiceAccountToken: false

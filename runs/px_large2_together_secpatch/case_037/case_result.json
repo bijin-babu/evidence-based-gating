@@ -1,0 +1,57 @@
+{
+  "case": 37,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/external-secrets-operator_external-secrets.yaml",
+  "configuration_index": 30,
+  "resource": {
+    "kind": "Deployment",
+    "name": "my-external-secrets-webhook"
+  },
+  "feedback": "together",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "converged_stable",
+  "iterations": 3,
+  "llm_calls": 3,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 12,
+    "kics": 14,
+    "kubescape": 18
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 3,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 275.8,
+  "llm_seconds": [
+    18.7,
+    20.9,
+    20.0
+  ],
+  "llm_seconds_total": 59.6,
+  "folder": "loop",
+  "source": "runs/px_large2_together/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container webhook: securityContext",
+    "container webhook: resources",
+    "container webhook: livenessProbe",
+    "container webhook: imagePullPolicy",
+    "annotation container.apparmor.security.beta.kubernetes.io/webhook"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace"
+  ],
+  "patch_skipped_count": 1
+}

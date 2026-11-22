@@ -1,0 +1,68 @@
+{
+  "case": 147,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/apache-solr_solr-operator.yaml",
+  "configuration_index": 25,
+  "resource": {
+    "kind": "Job",
+    "name": "my-solr-operator-zookeeper-operator-pre-delete"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 18,
+    "kics": 20,
+    "kubescape": 24
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 706.0,
+  "llm_seconds": [
+    13.2,
+    9.5,
+    11.3,
+    14.4,
+    11.0,
+    12.3,
+    16.9,
+    12.8,
+    13.1
+  ],
+  "llm_seconds_total": 114.5,
+  "folder": "loop",
+  "source": "runs/px_large2_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container pre-delete-job: securityContext",
+    "container pre-delete-job: resources",
+    "container pre-delete-job: livenessProbe",
+    "container pre-delete-job: readinessProbe",
+    "container pre-delete-job: imagePullPolicy"
+  ],
+  "patch_skipped": [
+    "$.metadata.annotations.seccomp.security.alpha.kubernetes.io/pod",
+    "$.metadata.labels",
+    "$.metadata.namespace",
+    "$.spec.template.metadata.labels",
+    "$.spec.template.metadata.name",
+    "$.spec.template.spec.annotations",
+    "$.spec.template.spec.automountServiceAccountToken"
+  ],
+  "patch_skipped_count": 7
+}

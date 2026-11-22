@@ -1,0 +1,28 @@
+{
+  "case": 4,
+  "condition": "baseline+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/graviteeio_apim3.yaml",
+  "configuration_index": 21,
+  "resource": {
+    "kind": "Ingress",
+    "name": "my-apim3-gateway"
+  },
+  "model": "pixtral-large",
+  "mode": "all",
+  "temperature": 0.5,
+  "retry": 1,
+  "step": 0,
+  "passed_targeted": true,
+  "status": "completed",
+  "seconds": 78.3,
+  "initial_failed": 1,
+  "final_failed": 0,
+  "source": "runs/px_large2_baseline",
+  "decision": "DEFER",
+  "output_unchanged": true,
+  "patch_applied": [],
+  "patch_skipped": [
+    "$.metadata.namespace"
+  ],
+  "patch_skipped_count": 1
+}

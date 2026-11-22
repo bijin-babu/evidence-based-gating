@@ -1,0 +1,135 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: my-step-certificates
+  namespace: default
+  labels:
+    helm.sh/chart: step-certificates-1.26.2
+    app.kubernetes.io/name: step-certificates
+    app.kubernetes.io/instance: my-step-certificates
+    app.kubernetes.io/version: 0.26.2
+    app.kubernetes.io/managed-by: Helm
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: step-certificates
+      app.kubernetes.io/instance: my-step-certificates
+  serviceName: my-step-certificates
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: step-certificates
+        app.kubernetes.io/instance: my-step-certificates
+    spec:
+      initContainers:
+      - name: step-certificates-init
+        image: busybox:latest
+        imagePullPolicy: Always
+        command:
+        - sleep
+        - '20'
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+        resources:
+          requests:
+            memory: 64Mi
+            cpu: 50m
+      securityContext:
+        fsGroup: 1000
+        runAsGroup: 1000
+        runAsNonRoot: true
+        runAsUser: 10000
+      containers:
+      - name: step-certificates
+        image: cr.step.sm/smallstep/step-ca:0.26.2
+        imagePullPolicy: Always
+        command:
+        - /usr/local/bin/step-ca
+        args:
+        - --password-file
+        - /home/step/secrets/passwords/password
+        - /home/step/config/ca.json
+        workingDir: /home/step
+        env:
+        - name: NAMESPACE
+          value: default
+        ports:
+        - name: https
+          containerPort: 9000
+          protocol: TCP
+        livenessProbe:
+          initialDelaySeconds: 5
+          httpGet:
+            path: /health
+            port: 9000
+            scheme: HTTPS
+        readinessProbe:
+          initialDelaySeconds: 5
+          httpGet:
+            path: /health
+            port: 9000
+            scheme: HTTPS
+        resources:
+          requests:
+            memory: 128Mi
+            cpu: 100m
+          limits:
+            memory: 256Mi
+            cpu: 500m
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+        volumeMounts:
+        - name: certs
+          mountPath: /home/step/certs
+          readOnly: true
+        - name: config
+          mountPath: /home/step/config
+          readOnly: true
+        - name: secrets
+          mountPath: /home/step/secrets
+          readOnly: true
+        - name: ca-password
+          mountPath: /home/step/secrets/passwords
+          readOnly: true
+        - name: database
+          mountPath: /home/step/db
+          readOnly: false
+      volumes:
+      - name: certs
+        configMap:
+          name: my-step-certificates-certs
+      - name: config
+        configMap:
+          name: my-step-certificates-config
+      - name: secrets
+        configMap:
+          name: my-step-certificates-secrets
+      - name: ca-password
+        secret:
+          secretName: my-step-certificates-ca-password
+  volumeClaimTemplates:
+  - metadata:
+      name: database
+      labels:
+        app.kubernetes.io/name: step-certificates
+        app.kubernetes.io/instance: my-step-certificates
+        app.kubernetes.io/managed-by: Helm
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 10Gi

@@ -1,0 +1,80 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: my-datahub-mysql-setup-job
+  labels:
+    helm.sh/chart: datahub-0.4.25
+    app.kubernetes.io/name: datahub
+    app.kubernetes.io/instance: my-datahub
+    app.kubernetes.io/version: 0.14.0.2
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-delete-policy: before-hook-creation
+    helm.sh/hook-weight: '-5'
+spec:
+  template:
+    spec:
+      volumes: null
+      restartPolicy: Never
+      securityContext:
+        fsGroup: 1000
+        runAsUser: 10000
+        seLinuxOptions:
+          level: s0
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+      - name: mysql-setup-job
+        image: docker.io/acryldata/datahub-mysql-setup:v0.14.0.2
+        imagePullPolicy: Always
+        env:
+        - name: MYSQL_USERNAME
+          value: root
+        - name: MYSQL_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: mysql-secrets
+              key: mysql-root-password
+        - name: MYSQL_HOST
+          value: prerequisites-mysql
+        - name: MYSQL_PORT
+          value: '3306'
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+          seLinuxOptions:
+            level: s0
+          seccompProfile:
+            type: RuntimeDefault
+        volumeMounts: null
+        resources:
+          limits:
+            cpu: 500m
+            memory: 512Mi
+          requests:
+            cpu: 300m
+            memory: 256Mi
+        livenessProbe:
+          exec:
+            command:
+            - cat
+            - /tmp/healthy
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        readinessProbe:
+          exec:
+            command:
+            - cat
+            - /tmp/ready
+          initialDelaySeconds: 5
+          periodSeconds: 5
+      automountServiceAccountToken: false
+    metadata:
+      annotations:
+        container.apparmor.security.beta.kubernetes.io/mysql-setup-job: runtime/default

@@ -1,0 +1,64 @@
+{
+  "case": 139,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/grafana_grafana.yaml",
+  "configuration_index": 11,
+  "resource": {
+    "kind": "Pod",
+    "name": "my-grafana-test"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 20,
+    "kics": 22,
+    "kubescape": 25
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 4,
+    "kubescape": 9
+  },
+  "no_scanner_worse": true,
+  "seconds": 693.8,
+  "llm_seconds": [
+    14.1,
+    9.9,
+    9.8,
+    13.1,
+    10.1,
+    10.5,
+    14.1,
+    10.6,
+    10.1
+  ],
+  "llm_seconds_total": 102.3,
+  "folder": "loop",
+  "source": "runs/px_large2_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "pod automountServiceAccountToken = false",
+    "container my-grafana-test: securityContext",
+    "container my-grafana-test: resources",
+    "container my-grafana-test: livenessProbe",
+    "container my-grafana-test: readinessProbe",
+    "container my-grafana-test: imagePullPolicy",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.namespace"
+  ],
+  "patch_skipped_count": 1
+}

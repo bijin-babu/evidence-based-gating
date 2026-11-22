@@ -1,0 +1,80 @@
+{
+  "case": 104,
+  "condition": "iterative+secpatch",
+  "dataset_file": "fetch_artifacthub/assets/hpe-storage_hpe-csi-driver.yaml",
+  "configuration_index": 32,
+  "resource": {
+    "kind": "Deployment",
+    "name": "primera3par-csp"
+  },
+  "feedback": "chain",
+  "model": "pixtral-large",
+  "temperature": 0.5,
+  "max_iter": 3,
+  "scanners": [
+    "checkov",
+    "kics",
+    "kubescape"
+  ],
+  "status": "not_converged",
+  "iterations": 3,
+  "llm_calls": 9,
+  "decision": "ACCEPT",
+  "output_unchanged": false,
+  "findings_start": {
+    "checkov": 16,
+    "kics": 21,
+    "kubescape": 19
+  },
+  "findings_end": {
+    "checkov": 1,
+    "kics": 3,
+    "kubescape": 7
+  },
+  "no_scanner_worse": true,
+  "seconds": 720.5,
+  "llm_seconds": [
+    16.0,
+    10.8,
+    13.4,
+    16.5,
+    12.5,
+    14.1,
+    17.3,
+    12.9,
+    14.1
+  ],
+  "llm_seconds_total": 127.6,
+  "folder": "loop",
+  "source": "runs/px_large2_chain/loop",
+  "patch_applied": [
+    "pod securityContext",
+    "container primera3par-csp: securityContext",
+    "container primera3par-csp: livenessProbe",
+    "container primera3par-csp: readinessProbe",
+    "container primera3par-csp: imagePullPolicy",
+    "annotation container.apparmor.security.beta.kubernetes.io/primera3par-csp",
+    "annotation seccomp.security.alpha.kubernetes.io/pod"
+  ],
+  "patch_skipped": [
+    "$.metadata.labels.app.kubernetes.io/component",
+    "$.metadata.labels.app.kubernetes.io/instance",
+    "$.metadata.labels.app.kubernetes.io/managed-by",
+    "$.metadata.labels.app.kubernetes.io/name",
+    "$.metadata.labels.app.kubernetes.io/part-of",
+    "$.metadata.labels.app.kubernetes.io/version",
+    "$.metadata.namespace",
+    "$.spec.template.metadata.labels.app.kubernetes.io/component",
+    "$.spec.template.metadata.labels.app.kubernetes.io/instance",
+    "$.spec.template.metadata.labels.app.kubernetes.io/managed-by",
+    "$.spec.template.metadata.labels.app.kubernetes.io/name",
+    "$.spec.template.metadata.labels.app.kubernetes.io/part-of",
+    "$.spec.template.metadata.labels.app.kubernetes.io/version",
+    "$.spec.template.spec.automountServiceAccountToken",
+    "$.spec.template.spec.containers[0].volumeMounts",
+    "$.spec.template.spec.networkPolicy",
+    "$.spec.template.spec.restartPolicy",
+    "$.spec.template.spec.volumes"
+  ],
+  "patch_skipped_count": 18
+}

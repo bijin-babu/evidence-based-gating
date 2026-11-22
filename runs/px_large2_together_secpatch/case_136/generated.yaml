@@ -1,0 +1,95 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my-airbyte-airbyte-bootloader
+  labels:
+    helm.sh/chart: airbyte-bootloader-0.594.0
+    app.kubernetes.io/name: airbyte-bootloader
+    app.kubernetes.io/instance: my-airbyte
+    app.kubernetes.io/version: 0.64.4
+    app.kubernetes.io/managed-by: Helm
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-weight: '0'
+    seccomp.security.alpha.kubernetes.io/pod: runtime/default
+spec:
+  serviceAccountName: airbyte-admin
+  restartPolicy: Never
+  containers:
+  - name: airbyte-bootloader-container
+    image: airbyte/bootloader:0.64.4
+    imagePullPolicy: Always
+    env:
+    - name: AIRBYTE_VERSION
+      valueFrom:
+        configMapKeyRef:
+          name: my-airbyte-airbyte-env
+          key: AIRBYTE_VERSION
+    - name: RUN_DATABASE_MIGRATION_ON_STARTUP
+      valueFrom:
+        configMapKeyRef:
+          name: my-airbyte-airbyte-env
+          key: RUN_DATABASE_MIGRATION_ON_STARTUP
+    - name: DATABASE_HOST
+      valueFrom:
+        configMapKeyRef:
+          name: my-airbyte-airbyte-env
+          key: DATABASE_HOST
+    - name: DATABASE_PORT
+      valueFrom:
+        configMapKeyRef:
+          name: my-airbyte-airbyte-env
+          key: DATABASE_PORT
+    - name: DATABASE_DB
+      valueFrom:
+        configMapKeyRef:
+          name: my-airbyte-airbyte-env
+          key: DATABASE_DB
+    - name: DATABASE_USER
+      valueFrom:
+        secretKeyRef:
+          name: my-airbyte-airbyte-secrets
+          key: DATABASE_USER
+    - name: DATABASE_PASSWORD
+      valueFrom:
+        secretKeyRef:
+          name: my-airbyte-airbyte-secrets
+          key: DATABASE_PASSWORD
+    - name: DATABASE_URL
+      valueFrom:
+        configMapKeyRef:
+          name: my-airbyte-airbyte-env
+          key: DATABASE_URL
+    resources:
+      limits:
+        cpu: 500m
+        memory: 512Mi
+      requests:
+        cpu: 250m
+        memory: 256Mi
+    securityContext:
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
+      readOnlyRootFilesystem: true
+      runAsGroup: 10000
+      runAsNonRoot: true
+      runAsUser: 10000
+      seccompProfile:
+        type: RuntimeDefault
+    livenessProbe:
+      httpGet:
+        path: /healthz
+        port: 8080
+      initialDelaySeconds: 15
+      periodSeconds: 20
+    readinessProbe:
+      httpGet:
+        path: /healthz
+        port: 8080
+      initialDelaySeconds: 5
+      periodSeconds: 10
+  securityContext:
+    fsGroup: 10000
+    runAsUser: 10000

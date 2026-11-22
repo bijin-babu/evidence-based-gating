@@ -1,0 +1,90 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  namespace: default
+  name: my-plane-ce-pgdb-wl
+spec:
+  selector:
+    matchLabels:
+      app.name: default-my-plane-ce-pgdb
+  serviceName: my-plane-ce-pgdb
+  template:
+    metadata:
+      labels:
+        app.name: default-my-plane-ce-pgdb
+      annotations:
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+    spec:
+      containers:
+      - image: postgres:15.5-alpine
+        imagePullPolicy: Always
+        name: my-plane-ce-pgdb
+        stdin: true
+        tty: true
+        env:
+        - name: PGDATA
+          value: /var/lib/postgresql/data/plane
+        envFrom:
+        - configMapRef:
+            name: my-plane-ce-pgdb-vars
+            optional: false
+        - secretRef:
+            name: my-plane-ce-pgdb-secrets
+            optional: false
+        volumeMounts:
+        - mountPath: /var/lib/postgresql/data
+          name: pvc-my-plane-ce-pgdb-vol
+          subPath: ''
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10000
+        resources:
+          limits:
+            cpu: 1
+            memory: 1Gi
+          requests:
+            cpu: 500m
+            memory: 512Mi
+        livenessProbe:
+          exec:
+            command:
+            - pg_isready
+            - -U
+            - postgres
+          initialDelaySeconds: 10
+          periodSeconds: 10
+        readinessProbe:
+          exec:
+            command:
+            - pg_isready
+            - -U
+            - postgres
+          initialDelaySeconds: 10
+          periodSeconds: 10
+      serviceAccount: my-plane-ce-srv-account
+      serviceAccountName: my-plane-ce-srv-account
+      securityContext:
+        runAsUser: 10000
+        seccompProfile:
+          type: RuntimeDefault
+      automountServiceAccountToken: false
+  volumeClaimTemplates:
+  - apiVersion: v1
+    kind: PersistentVolumeClaim
+    metadata:
+      creationTimestamp: null
+      namespace: default
+      name: pvc-my-plane-ce-pgdb-vol
+    spec:
+      accessModes:
+      - ReadWriteOnce
+      resources:
+        requests:
+          storage: 5Gi
+      storageClassName: longhorn
+      volumeMode: Filesystem

@@ -1,0 +1,98 @@
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: bytebase
+  namespace: default
+  labels:
+    app: bytebase
+    app.kubernetes.io/version: 2.22.3
+    app.kubernetes.io/managed-by: Helm
+spec:
+  selector:
+    matchLabels:
+      app: bytebase
+  serviceName: bytebase
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: bytebase
+      annotations:
+        container.apparmor.security.beta.kubernetes.io/bytebase: runtime/default
+        seccomp.security.alpha.kubernetes.io/pod: runtime/default
+    spec:
+      containers:
+      - name: bytebase
+        image: bytebase/bytebase:2.22.3
+        imagePullPolicy: Always
+        env:
+        - name: PG_URL
+          value: postgres://username:password@host:port/database
+        command:
+        - /bin/sh
+        - -c
+        args:
+        - 'exec bytebase \
+
+          --data \
+
+          "/var/opt/bytebase" \
+
+          --port \
+
+          "8080" \
+
+          --external-url \
+
+          "https://www.bytebase.com/docs/get-started/install/external-url" \
+
+          '
+        ports:
+        - containerPort: 8080
+          name: web
+        livenessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 300
+          periodSeconds: 300
+          timeoutSeconds: 60
+        volumeMounts:
+        - mountPath: /var/opt/bytebase
+          name: bytebase-volume
+        - mountPath: /mnt/bytebase-shared-volume
+          name: bytebase-shared-volume
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+          readOnlyRootFilesystem: true
+          runAsNonRoot: true
+          runAsUser: 10001
+        resources:
+          limits:
+            cpu: 500m
+            memory: 1Gi
+          requests:
+            cpu: 250m
+            memory: 512Mi
+        readinessProbe:
+          httpGet:
+            path: /healthz
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 5
+      volumes:
+      - name: bytebase-volume
+        emptyDir: {}
+      - name: bytebase-shared-volume
+        emptyDir: {}
+      securityContext:
+        fsGroup: 2000
+        runAsNonRoot: true
+        runAsUser: 10001
+        seccompProfile:
+          type: RuntimeDefault
+      automountServiceAccountToken: false
