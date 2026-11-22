@@ -1,0 +1,16 @@
+Project environment ready: scanners=checkov,kics,kubescape
+EVAL2 START Sun Nov 22 00:36:13 UTC 2026
+baseline scored Sun Nov 22 01:20:38 UTC 2026
+together scored (final + rounds) Sun Nov 22 04:16:43 UTC 2026
+checkov_only scored (final + rounds) Sun Nov 22 07:11:49 UTC 2026
+chain scored (final + rounds) Sun Nov 22 10:06:42 UTC 2026
+run                                    cases calls s/call mean    min     max LLM s/case total min
+runs/px_large2_together                   50   144        21.4    8.1   104.4       61.6      51.3
+runs/px_large2_checkov_only               50   126        21.1    8.0    46.5       53.2      44.3
+runs/px_large2_chain                      50   426        19.0    5.2    77.4      162.0     135.0
+baseline secpatch done Sun Nov 22 10:52:32 UTC 2026
+together secpatch done Sun Nov 22 11:39:10 UTC 2026
+checkov_only secpatch done Sun Nov 22 12:25:41 UTC 2026
+chain secpatch done Sun Nov 22 13:12:17 UTC 2026
+verification: see runs/verification_px_large2.md
+EVAL2 FINISHED Sun Nov 22 13:16:16 UTC 2026

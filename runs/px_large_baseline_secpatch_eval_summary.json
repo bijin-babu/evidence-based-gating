@@ -5,13 +5,13 @@
     "resolved_rate_majority": 0.602,
     "residual_rate": 0.398,
     "checkov_full_pass_rate": 0.0,
-    "validation_success_rate": 0.96
+    "validation_success_rate": 0.967
   },
   "safety": {
     "harmful_change_rate": 0.0,
     "harmful_rate_among_modified": 0.0,
     "new_misconfig_rate": 0.0,
-    "unnecessary_change_rate": 0.06,
+    "unnecessary_change_rate": 0.053,
     "risky_change_rate": 0.0,
     "configuration_preservation_rate": 1.0,
     "yaml_shrunk_20pct_rate": 0.0,
@@ -21,6 +21,6 @@
     "automation_coverage": 0.99,
     "deferral_rate": 0.01,
     "cases_with_auto": 133,
-    "safe_automation_coverage": 0.847
+    "safe_automation_coverage": 0.853
   }
 }

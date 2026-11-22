@@ -101,7 +101,7 @@ case_100 Deployment     ACCEPT applied 11  skipped   4  pod securityContext; pod
 case_101 Deployment     ACCEPT applied  7  skipped   2  pod securityContext; pod automountServiceAccountToken = false; container querier: securityContext
 case_102 Deployment     ACCEPT applied  6  skipped  10  pod securityContext; container kube-rbac-proxy: securityContext; container kube-rbac-proxy: livenessProbe
 case_103 Deployment     ACCEPT applied  8  skipped  22  pod securityContext; pod automountServiceAccountToken = false; container minio: securityContext
-case_104 Job            ACCEPT applied 10  skipped   4  pod securityContext; pod automountServiceAccountToken = false; container db-migrator: securityContext
+case_104 Job            ACCEPT applied 10  skipped   5  pod securityContext; pod automountServiceAccountToken = false; container db-migrator: securityContext
 case_105 DaemonSet      ACCEPT applied  3  skipped   7  pod securityContext; container promtail: securityContext; container promtail: imagePullPolicy
 case_106 Deployment     ACCEPT applied  5  skipped   8  pod securityContext; pod automountServiceAccountToken = false; container zabbix-web: securityContext
 case_107 Pod            ACCEPT applied  6  skipped   4  pod securityContext; pod automountServiceAccountToken = false; container test: securityContext
@@ -129,7 +129,7 @@ case_128 ServiceAccount DEFER  applied  0  skipped   2
 case_129 Pod            ACCEPT applied  6  skipped   5  pod securityContext; pod automountServiceAccountToken = false; container test: securityContext
 case_130 Job            ACCEPT applied  6  skipped   4  pod securityContext; container crds-keep: securityContext; container crds-keep: resources
 case_131 Deployment     ACCEPT applied  6  skipped   3  pod securityContext; container kubernetes-dashboard-web: securityContext; container kubernetes-dashboard-web: livenessProbe
-case_132 Job            ACCEPT applied  2  skipped  13  pod securityContext; pod automountServiceAccountToken = false
+case_132 Job            ACCEPT applied  2  skipped  14  pod securityContext; pod automountServiceAccountToken = false
 case_133 Deployment     ACCEPT applied  8  skipped   2  pod securityContext; container agent: securityContext; container agent: resources
 case_134 Pod            ACCEPT applied  6  skipped   3  pod securityContext; pod automountServiceAccountToken = false; container curl: securityContext
 case_135 Deployment     ACCEPT applied  4  skipped   6  pod securityContext; container istio-proxy: securityContext; container istio-proxy: livenessProbe

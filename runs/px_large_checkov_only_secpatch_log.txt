@@ -129,7 +129,7 @@ case_128 ServiceAccount DEFER  applied  0  skipped   1
 case_129 Pod            ACCEPT applied  7  skipped   1  pod securityContext; pod automountServiceAccountToken = false; container test: securityContext
 case_130 Job            ACCEPT applied  4  skipped   2  pod securityContext; container crds-keep: securityContext; container crds-keep: resources
 case_131 Deployment     ACCEPT applied  5  skipped   2  pod securityContext; container kubernetes-dashboard-web: securityContext; container kubernetes-dashboard-web: livenessProbe
-case_132 Job            ACCEPT applied  4  skipped   2  pod securityContext; pod automountServiceAccountToken = false; container kubectl: resources
+case_132 Job            ACCEPT applied  4  skipped   3  pod securityContext; pod automountServiceAccountToken = false; container kubectl: resources
 case_133 Deployment     ACCEPT applied  7  skipped   3  pod securityContext; container agent: securityContext; container agent: resources
 case_134 Pod            ACCEPT applied  6  skipped   2  pod securityContext; pod automountServiceAccountToken = false; container curl: securityContext
 case_135 Deployment     ACCEPT applied  4  skipped   4  pod securityContext; container istio-proxy: securityContext; container istio-proxy: livenessProbe

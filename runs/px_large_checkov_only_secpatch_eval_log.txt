@@ -162,7 +162,7 @@ case_150 DaemonSet      resolved 10/15  harmful=False
     "harmful_change_rate": 0.0,
     "harmful_rate_among_modified": 0.0,
     "new_misconfig_rate": 0.0,
-    "unnecessary_change_rate": 0.073,
+    "unnecessary_change_rate": 0.067,
     "risky_change_rate": 0.0,
     "configuration_preservation_rate": 1.0,
     "yaml_shrunk_20pct_rate": 0.0,

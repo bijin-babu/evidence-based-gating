@@ -6,7 +6,7 @@
 | Gate | Decision | Why |
 |---|---|---|
 | v1 (scanner evidence) | **ACCEPT** | loop not_converged; file changed: True; no scanner worse: False |
-| v2 (+ preservation, standard level) | **DEFER** | P1 changed outside security settings: $.spec.template.metadata<br>P3 repaired YAML is not valid Kubernetes (kubeconform -strict) |
+| v2 (+ preservation, standard level) | **DEFER** | P3 repaired YAML is not valid Kubernetes (kubeconform -strict) |
 
 ## Security-only patch
 
@@ -15,10 +15,11 @@
 - pod securityContext
 - pod automountServiceAccountToken = false
 
-**Skipped – proposed by the LLM but NOT applied (13):** review these by hand if they are needed
+**Skipped – proposed by the LLM but NOT applied (14):** review these by hand if they are needed
 
 - `$.metadata.labels.app.kubernetes.io/name`
 - `$.metadata.namespace`
+- `$.spec.template.metadata`
 - `$.spec.template.spec.containers[0].command[2]`
 - `$.spec.template.spec.containers[0].image`
 - `$.spec.template.spec.containers[0].imagePullPolicy`
@@ -43,7 +44,6 @@
 
 | Path | Type |
 |---|---|
-| `$.spec.template.metadata` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.automountServiceAccountToken` | security setting |
 | `$.spec.template.spec.securityContext` | security setting |
 
@@ -52,13 +52,6 @@
 ```diff
 --- original.yaml
 +++ proposed.yaml
-@@ -18,5 +18,5 @@
-   backoffLimit: 2
-   template:
--    metadata: null
-+    metadata: {}
-     spec:
-       serviceAccount: kyverno-admission-controller
 @@ -51,2 +51,14 @@
            seccompProfile:
              type: RuntimeDefault

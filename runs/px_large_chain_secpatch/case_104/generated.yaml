@@ -89,4 +89,3 @@ spec:
         seccompProfile:
           type: RuntimeDefault
       automountServiceAccountToken: false
-    metadata: {}

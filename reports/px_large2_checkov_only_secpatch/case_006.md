@@ -6,7 +6,7 @@
 | Gate | Decision | Why |
 |---|---|---|
 | v1 (scanner evidence) | **ACCEPT** | loop converged_clean; file changed: True; no scanner worse: True |
-| v2 (+ preservation, standard level) | **DEFER** | P1 changed outside security settings: $.spec.template.metadata |
+| v2 (+ preservation, standard level) | **ACCEPT** | only security settings changed |
 
 ## Security-only patch
 
@@ -40,7 +40,6 @@
 
 | Path | Type |
 |---|---|
-| `$.spec.template.metadata` | ⚠️ **not a security setting – blocks gate v2** |
 | `$.spec.template.spec.automountServiceAccountToken` | security setting |
 | `$.spec.template.spec.containers[0].imagePullPolicy` | security setting |
 | `$.spec.template.spec.containers[0].securityContext.allowPrivilegeEscalation` | security setting |
@@ -78,9 +77,8 @@
 +          runAsUser: 10000
          volumeMounts: null
          resources:
-@@ -46,2 +53,4 @@
+@@ -46,2 +53,3 @@
              cpu: 300m
              memory: 256Mi
 +      automountServiceAccountToken: false
-+    metadata: {}
 ```

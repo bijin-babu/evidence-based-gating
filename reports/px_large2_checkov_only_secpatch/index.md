@@ -9,7 +9,7 @@ Allowed (security settings): securityContext, resources, livenessProbe, readines
 | [case_003](case_003.md) | Job | my-spinnaker-spinnaker-cleanup-using-hal | ACCEPT | ACCEPT | 5 | 0 |  |
 | [case_004](case_004.md) | Ingress | my-apim3-gateway | DEFER | DEFER | 0 | 0 |  |
 | [case_005](case_005.md) | Deployment | my-kubernetes-replicator | ACCEPT | ACCEPT | 8 | 0 |  |
-| [case_006](case_006.md) | Job | my-datahub-mysql-setup-job | ACCEPT | DEFER | 8 | 1 | P1 changed outside security settings: $.spec.template.metadata |
+| [case_006](case_006.md) | Job | my-datahub-mysql-setup-job | ACCEPT | ACCEPT | 7 | 0 |  |
 | [case_007](case_007.md) | Deployment | my-authentik-worker | ACCEPT | ACCEPT | 6 | 0 |  |
 | [case_008](case_008.md) | Pod | my-apisix-dashboard-test-connection | ACCEPT | ACCEPT | 7 | 0 |  |
 | [case_009](case_009.md) | Deployment | my-lgtm-distributed-loki-distributor | ACCEPT | ACCEPT | 5 | 0 |  |
@@ -149,7 +149,7 @@ Allowed (security settings): securityContext, resources, livenessProbe, readines
 | [case_143](case_143.md) | Deployment | my-spring-cloud-dataflow-server | ACCEPT | ACCEPT | 6 | 0 |  |
 | [case_144](case_144.md) | Job | hook-image-awaiter | ACCEPT | ACCEPT | 5 | 0 |  |
 | [case_145](case_145.md) | Deployment | my-sentry-snuba-api | ACCEPT | ACCEPT | 6 | 0 |  |
-| [case_146](case_146.md) | Job | my-kyverno-migrate-resources | ACCEPT | DEFER | 5 | 1 | P1 changed outside security settings: $.spec.template.metadata |
+| [case_146](case_146.md) | Job | my-kyverno-migrate-resources | ACCEPT | ACCEPT | 4 | 0 |  |
 | [case_147](case_147.md) | Job | my-solr-operator-zookeeper-operator-pre-delete | ACCEPT | ACCEPT | 3 | 0 |  |
 | [case_148](case_148.md) | Deployment | my-lgtm-distributed-rollout-operator | ACCEPT | ACCEPT | 3 | 0 |  |
 | [case_149](case_149.md) | Deployment | istio-galley | ACCEPT | ACCEPT | 6 | 0 |  |

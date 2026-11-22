@@ -17,7 +17,7 @@ metadata:
 spec:
   backoffLimit: 2
   template:
-    metadata: {}
+    metadata: null
     spec:
       serviceAccount: kyverno-admission-controller
       restartPolicy: Never

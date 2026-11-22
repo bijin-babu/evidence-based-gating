@@ -53,4 +53,3 @@ spec:
             cpu: 300m
             memory: 256Mi
       automountServiceAccountToken: false
-    metadata: {}

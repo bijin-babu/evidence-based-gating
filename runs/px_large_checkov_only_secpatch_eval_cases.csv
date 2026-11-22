@@ -130,7 +130,7 @@ case_128,ServiceAccount,my-cert-manager-startupapicheck,iterative+secpatch,check
 case_129,Pod,my-jira-shared-home-permissions-test,iterative+secpatch,checkov kics kubescape,18,18,0,15,3,False,True,True,True,,False,,False,,True,10,0,42,73,73.8,False,,
 case_130,Job,secrets-store-csi-driver-keep-crds,iterative+secpatch,checkov kics kubescape,18,18,0,14,4,False,True,True,True,,False,,False,,True,4,0,39,59,51.3,False,,
 case_131,Deployment,my-kubernetes-dashboard-web,iterative+secpatch,checkov kics kubescape,9,9,0,4,5,False,True,True,True,,False,,False,,True,5,0,82,95,15.9,False,,
-case_132,Job,my-kyverno-scale-to-zero,iterative+secpatch,checkov kics kubescape,9,9,0,7,2,False,True,True,True,,False,,False,,True,5,1,52,65,25.0,False,$.spec.template.metadata,
+case_132,Job,my-kyverno-scale-to-zero,iterative+secpatch,checkov kics kubescape,9,9,0,7,2,False,True,True,True,,False,,False,,True,4,0,52,65,25.0,False,,
 case_133,Deployment,my-emissary-ingress-agent,iterative+secpatch,checkov kics kubescape,20,20,0,16,4,False,True,True,True,,False,,False,,True,7,0,52,86,65.4,False,,
 case_134,Pod,my-step-certificates-test-connection,iterative+secpatch,checkov kics kubescape,20,20,0,16,4,False,True,True,True,,False,,False,,True,6,0,24,57,137.5,False,,
 case_135,Deployment,my-gateway,iterative+secpatch,checkov kics kubescape,9,9,0,4,5,False,True,True,True,,False,,False,,True,6,0,64,79,23.4,False,,

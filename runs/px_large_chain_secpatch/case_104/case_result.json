@@ -51,7 +51,8 @@
     "$.metadata.annotations",
     "$.metadata.labels",
     "$.metadata.namespace",
+    "$.spec.template.metadata",
     "$.spec.ttlSecondsAfterFinished"
   ],
-  "patch_skipped_count": 4
+  "patch_skipped_count": 5
 }

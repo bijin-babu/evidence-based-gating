@@ -1,0 +1,61 @@
+Project environment ready: scanners=checkov,kics,kubescape
+/home/ubuntu/research/gate_kit/runs/px_pilot_baseline/case_001: {'kind': 'ServiceAccount', 'name': 'my-cert-manager-cainjector'} status=completed failed 1 -> 0
+/home/ubuntu/research/gate_kit/runs/px_pilot_baseline/case_002: {'kind': 'ServiceAccount', 'name': 'my-ingress-nginx'} status=completed failed 1 -> 0
+/home/ubuntu/research/gate_kit/runs/px_pilot_baseline/case_003: {'kind': 'ServiceAccount', 'name': 'argocd-application-controller'} status=completed failed 1 -> 0
+/home/ubuntu/research/gate_kit/runs/px_pilot_baseline/case_004: {'kind': 'ServiceAccount', 'name': 'my-prometheus-alertmanager'} status=completed failed 1 -> 0
+/home/ubuntu/research/gate_kit/runs/px_pilot_baseline/case_005: {'kind': 'Deployment', 'name': 'my-grafana'} status=completed failed 12 -> 2
+/home/ubuntu/research/gate_kit/runs/px_pilot_baseline/case_006: {'kind': 'StatefulSet', 'name': 'my-postgresql'} status=completed failed 6 -> 1
+/home/ubuntu/research/gate_kit/runs/px_pilot_baseline/case_007: {'kind': 'Service', 'name': 'my-kubernetes-dashboard-kong-manager'} status=completed failed 1 -> 0
+/home/ubuntu/research/gate_kit/runs/px_pilot_baseline/case_008: {'kind': 'Deployment', 'name': 'my-traefik'} status=completed failed 10 -> 2
+/home/ubuntu/research/gate_kit/runs/px_pilot_baseline/case_009: {'kind': 'Deployment', 'name': 'my-metrics-server'} status=completed failed 9 -> 1
+/home/ubuntu/research/gate_kit/runs/px_pilot_baseline/case_010: {'kind': 'StatefulSet', 'name': 'my-jenkins'} status=completed failed 13 -> 4
+skip /home/ubuntu/research/gate_kit/runs/px_pilot_baseline/case_001 (done)
+skip /home/ubuntu/research/gate_kit/runs/px_pilot_baseline/case_002 (done)
+skip /home/ubuntu/research/gate_kit/runs/px_pilot_baseline/case_003 (done)
+skip /home/ubuntu/research/gate_kit/runs/px_pilot_baseline/case_004 (done)
+skip /home/ubuntu/research/gate_kit/runs/px_pilot_baseline/case_005 (done)
+skip /home/ubuntu/research/gate_kit/runs/px_pilot_baseline/case_006 (done)
+skip /home/ubuntu/research/gate_kit/runs/px_pilot_baseline/case_007 (done)
+skip /home/ubuntu/research/gate_kit/runs/px_pilot_baseline/case_008 (done)
+skip /home/ubuntu/research/gate_kit/runs/px_pilot_baseline/case_009 (done)
+skip /home/ubuntu/research/gate_kit/runs/px_pilot_baseline/case_010 (done)
+scanners: ['checkov'] | feedback: together
+case_001 ServiceAccount findings 1 -> 0  converged_clean  ACCEPT  (1 LLM calls)
+case_002 ServiceAccount findings 1 -> 0  converged_clean  ACCEPT  (1 LLM calls)
+case_003 ServiceAccount findings 1 -> 0  converged_clean  ACCEPT  (1 LLM calls)
+case_004 ServiceAccount findings 1 -> 0  converged_clean  ACCEPT  (1 LLM calls)
+case_005 Deployment   findings 12 -> 2 -> 2 -> 2  converged_stable  ACCEPT  (3 LLM calls)
+case_006 StatefulSet  findings 6 -> 1 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_007 Service      findings 1 -> 0  converged_clean  ACCEPT  (1 LLM calls)
+case_008 Deployment   findings 10 -> 1 -> 1  converged_stable  ACCEPT  (2 LLM calls)
+case_009 Deployment   findings 9 -> 1 -> 1  converged_stable  ACCEPT  (2 LLM calls)
+case_010 StatefulSet  findings 13 -> 1 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+
+10/10 accepted, 0 deferred; mean iterations 1.8
+scanners: ['checkov', 'kics', 'kubescape'] | feedback: together
+case_001 ServiceAccount findings 3 -> 1 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_002 ServiceAccount findings 3 -> 1 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_003 ServiceAccount findings 3 -> 1 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_004 ServiceAccount findings 3 -> 1 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_005 Deployment   findings 47 -> 16 -> 16 -> 16  converged_stable  ACCEPT  (3 LLM calls)
+case_006 StatefulSet  findings 26 -> 13 -> 13 -> 13  not_converged  DEFER  (3 LLM calls)
+case_007 Service      findings 6 -> 3 -> 3 -> 3  converged_stable  ACCEPT  (3 LLM calls)
+case_008 Deployment   findings 40 -> 12 -> 12  converged_stable  ACCEPT  (2 LLM calls)
+case_009 Deployment   findings 35 -> 15 -> 13 -> 13  not_converged  DEFER  (3 LLM calls)
+case_010 StatefulSet  findings 54 -> 17 -> 17  converged_stable  ACCEPT  (2 LLM calls)
+
+8/10 accepted, 2 deferred; mean iterations 2.8
+scanners: ['checkov', 'kics', 'kubescape'] | feedback: chain
+case_001 ServiceAccount findings 3 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_002 ServiceAccount findings 3 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_003 ServiceAccount findings 3 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_004 ServiceAccount findings 3 -> 1 -> 1  converged_stable  ACCEPT  (3 LLM calls)
+case_005 Deployment   findings 47 -> 16 -> 13 -> 13  converged_stable  ACCEPT  (9 LLM calls)
+case_006 StatefulSet  findings 26 -> 13 -> 13 -> 13  not_converged  DEFER  (9 LLM calls)
+case_007 Service      findings 6 -> 3 -> 3  converged_stable  ACCEPT  (5 LLM calls)
+case_008 Deployment   findings 40 -> 11 -> 11 -> 11  not_converged  DEFER  (9 LLM calls)
+case_009 Deployment   findings 35 -> 13 -> 12 -> 12  not_converged  DEFER  (9 LLM calls)
+case_010 StatefulSet  findings 54 -> 22 -> 13 -> 13  not_converged  DEFER  (9 LLM calls)
+
+6/10 accepted, 4 deferred; mean iterations 2.5
+PILOT FINISHED Thu Oct 29 22:58:55 UTC 2026

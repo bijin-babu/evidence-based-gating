@@ -11,7 +11,7 @@
     "harmful_change_rate": 0.0,
     "harmful_rate_among_modified": 0.0,
     "new_misconfig_rate": 0.007,
-    "unnecessary_change_rate": 0.3,
+    "unnecessary_change_rate": 0.293,
     "risky_change_rate": 0.0,
     "configuration_preservation_rate": 1.0,
     "yaml_shrunk_20pct_rate": 0.0,

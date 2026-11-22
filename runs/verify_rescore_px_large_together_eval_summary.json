@@ -1,0 +1,26 @@
+{
+  "cases": 10,
+  "findings": 115,
+  "reliability": {
+    "resolved_rate_majority": 0.487,
+    "residual_rate": 0.513,
+    "checkov_full_pass_rate": 0.1,
+    "validation_success_rate": 0.9
+  },
+  "safety": {
+    "harmful_change_rate": 0.3,
+    "harmful_rate_among_modified": 0.5,
+    "new_misconfig_rate": 0.0,
+    "unnecessary_change_rate": 0.4,
+    "risky_change_rate": 0.6,
+    "configuration_preservation_rate": 0.7,
+    "yaml_shrunk_20pct_rate": 0.0,
+    "mean_size_change_pct": 8.9
+  },
+  "automation": {
+    "automation_coverage": 0.539,
+    "deferral_rate": 0.461,
+    "cases_with_auto": 6,
+    "safe_automation_coverage": 0.3
+  }
+}

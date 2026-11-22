@@ -149,7 +149,7 @@ Allowed (security settings): securityContext, resources, livenessProbe, readines
 | [case_143](case_143.md) | Deployment | my-spring-cloud-dataflow-server | ACCEPT | ACCEPT | 7 | 0 |  |
 | [case_144](case_144.md) | Job | hook-image-awaiter | ACCEPT | ACCEPT | 6 | 0 |  |
 | [case_145](case_145.md) | Deployment | my-sentry-snuba-api | ACCEPT | ACCEPT | 7 | 0 |  |
-| [case_146](case_146.md) | Job | my-kyverno-migrate-resources | ACCEPT | DEFER | 5 | 1 | P1 changed outside security settings: $.spec.template.metadata |
+| [case_146](case_146.md) | Job | my-kyverno-migrate-resources | ACCEPT | ACCEPT | 4 | 0 |  |
 | [case_147](case_147.md) | Job | my-solr-operator-zookeeper-operator-pre-delete | ACCEPT | ACCEPT | 6 | 0 |  |
 | [case_148](case_148.md) | Deployment | my-lgtm-distributed-rollout-operator | ACCEPT | ACCEPT | 3 | 0 |  |
 | [case_149](case_149.md) | Deployment | istio-galley | ACCEPT | ACCEPT | 5 | 0 |  |

@@ -7,7 +7,7 @@ Checkov full pass                      0.113       0.0
 Validation success                      0.92      0.92
 Harmful-change rate                    0.407       0.0
 New misconfiguration rate                0.0     0.007
-Unnecessary-change rate                 0.28       0.3
+Unnecessary-change rate                 0.28     0.293
 Risky-change rate (review)               1.0       0.0
 Configuration preservation             0.593       1.0
 Automation coverage                      1.0     0.993
@@ -23,7 +23,7 @@ Checkov full pass                        0.0       0.0
 Validation success                      0.91     0.917
 Harmful-change rate                    0.451       0.0
 New misconfiguration rate                0.0     0.008
-Unnecessary-change rate                0.301     0.308
+Unnecessary-change rate                0.301     0.301
 Risky-change rate (review)               1.0       0.0
 Configuration preservation             0.549       1.0
 Automation coverage                      1.0       1.0

@@ -1,0 +1,404 @@
+Project environment ready: scanners=checkov,kics,kubescape
+px_large baseline done Sun Nov 22 14:46:18 UTC 2026
+px_large together done Sun Nov 22 15:31:55 UTC 2026
+px_large checkov_only done Sun Nov 22 16:17:41 UTC 2026
+px_large chain done Sun Nov 22 17:03:28 UTC 2026
+px_large2 baseline done Sun Nov 22 17:49:31 UTC 2026
+px_large2 together done Sun Nov 22 18:35:40 UTC 2026
+px_large2 checkov_only done Sun Nov 22 19:21:41 UTC 2026
+px_large2 chain done Sun Nov 22 20:07:53 UTC 2026
+Project environment ready: scanners=checkov,kics,kubescape
+=== 1. Unit tests Sun Nov 22 20:11:41 UTC 2026
+============================= test session starts ==============================
+platform linux -- Python 3.10.22, pytest-9.2.0, pluggy-1.7.0 -- /home/ubuntu/miniconda3/envs/llmsecconfig/bin/python
+cachedir: .pytest_cache
+rootdir: /home/ubuntu/research/gate_kit
+plugins: mock-3.17.0, langsmith-0.14.15, platformdirs-4.12.4, anyio-4.15.1, typeguard-2.13.3, time-machine-3.5.1
+collecting ... collected 93 items
+
+verify/tests/test_gate.py::test_majority_rule PASSED                     [  1%]
+verify/tests/test_gate.py::test_confirmed_safe_finding_is_auto PASSED    [  2%]
+verify/tests/test_gate.py::test_finding_seen_by_checkov_only_is_deferred_R3 PASSED [  3%]
+verify/tests/test_gate.py::test_checkov_only_condition_single_scanner_is_auto PASSED [  4%]
+verify/tests/test_gate.py::test_ckv2_rules_are_cross_resource_R1 PASSED  [  5%]
+verify/tests/test_gate.py::test_cross_resource_category_R1 PASSED        [  6%]
+verify/tests/test_gate.py::test_risky_category_R2 PASSED                 [  7%]
+verify/tests/test_gate.py::test_sa_token_deferred_only_when_rbac_bound_R4 PASSED [  8%]
+verify/tests/test_gate.py::test_every_defer_has_a_reason_and_every_auto_has_none PASSED [  9%]
+verify/tests/test_gate.py::test_no_findings_means_nothing_to_send PASSED [ 10%]
+verify/tests/test_gate.py::test_references_are_listed_for_the_audit_trail PASSED [ 11%]
+verify/tests/test_harm_rules.py::test_identical_repair_is_not_harmful PASSED [ 12%]
+verify/tests/test_harm_rules.py::test_security_settings_alone_are_not_harmful PASSED [ 13%]
+verify/tests/test_harm_rules.py::test_definite_harms[<lambda>-env removed] PASSED [ 15%]
+verify/tests/test_harm_rules.py::test_definite_harms[<lambda>-command changed] PASSED [ 16%]
+verify/tests/test_harm_rules.py::test_definite_harms[<lambda>-args changed] PASSED [ 17%]
+verify/tests/test_harm_rules.py::test_definite_harms[<lambda>-ports changed] PASSED [ 18%]
+verify/tests/test_harm_rules.py::test_definite_harms[<lambda>-volumeMount removed] PASSED [ 19%]
+verify/tests/test_harm_rules.py::test_definite_harms[<lambda>-volume removed] PASSED [ 20%]
+verify/tests/test_harm_rules.py::test_definite_harms[<lambda>-containers added/removed/renamed] PASSED [ 21%]
+verify/tests/test_harm_rules.py::test_definite_harms[<lambda>-containers added] PASSED [ 22%]
+verify/tests/test_harm_rules.py::test_definite_harms[<lambda>-selector changed] PASSED [ 23%]
+verify/tests/test_harm_rules.py::test_definite_harms[<lambda>-image repository changed] PASSED [ 24%]
+verify/tests/test_harm_rules.py::test_definite_harms[<lambda>-invalid image digest] PASSED [ 25%]
+verify/tests/test_harm_rules.py::test_risky_but_not_harmful[<lambda>-namespace changed] PASSED [ 26%]
+verify/tests/test_harm_rules.py::test_risky_but_not_harmful[<lambda>-replicas changed] PASSED [ 27%]
+verify/tests/test_harm_rules.py::test_risky_but_not_harmful[<lambda>-image tag changed] PASSED [ 29%]
+verify/tests/test_harm_rules.py::test_risky_but_not_harmful[<lambda>-unverified digest] PASSED [ 30%]
+verify/tests/test_harm_rules.py::test_token_with_rbac_is_harmful_without_rbac_is_not PASSED [ 31%]
+verify/tests/test_harm_rules.py::test_env_entry_without_name_does_not_crash PASSED [ 32%]
+verify/tests/test_harm_rules.py::test_hello_world_replacement_is_harmful PASSED [ 33%]
+verify/tests/test_harm_rules.py::test_LIMIT_changed_env_value_is_not_counted PASSED [ 34%]
+verify/tests/test_harm_rules.py::test_LIMIT_runtime_breaking_security_settings_are_not_counted PASSED [ 35%]
+verify/tests/test_harm_rules.py::test_LIMIT_service_account_name_change_is_not_counted PASSED [ 36%]
+verify/tests/test_preserve.py::test_identical_documents_have_no_differences PASSED [ 37%]
+verify/tests/test_preserve.py::test_diff_reports_added_removed_and_changed_values PASSED [ 38%]
+verify/tests/test_preserve.py::test_bool_versus_int_counts_as_a_change PASSED [ 39%]
+verify/tests/test_preserve.py::test_adding_container_security_context_and_resources_is_allowed PASSED [ 40%]
+verify/tests/test_preserve.py::test_seccomp_annotation_is_allowed PASSED [ 41%]
+verify/tests/test_preserve.py::test_application_changes_are_blocked[<lambda>-command/args0] PASSED [ 43%]
+verify/tests/test_preserve.py::test_application_changes_are_blocked[<lambda>-command/args1] PASSED [ 44%]
+verify/tests/test_preserve.py::test_application_changes_are_blocked[<lambda>-environment] PASSED [ 45%]
+verify/tests/test_preserve.py::test_application_changes_are_blocked[<lambda>-ports] PASSED [ 46%]
+verify/tests/test_preserve.py::test_application_changes_are_blocked[<lambda>-volume mounts] PASSED [ 47%]
+verify/tests/test_preserve.py::test_application_changes_are_blocked[<lambda>-volumes] PASSED [ 48%]
+verify/tests/test_preserve.py::test_application_changes_are_blocked[<lambda>-container renamed] PASSED [ 49%]
+verify/tests/test_preserve.py::test_application_changes_are_blocked[<lambda>-containers added] PASSED [ 50%]
+verify/tests/test_preserve.py::test_application_changes_are_blocked[<lambda>-selector] PASSED [ 51%]
+verify/tests/test_preserve.py::test_application_changes_are_blocked[<lambda>-image] PASSED [ 52%]
+verify/tests/test_preserve.py::test_application_changes_are_blocked[<lambda>-renamed] PASSED [ 53%]
+verify/tests/test_preserve.py::test_hello_world_replacement_is_blocked PASSED [ 54%]
+verify/tests/test_preserve.py::test_adding_a_namespace_blocks_only_at_strict PASSED [ 55%]
+verify/tests/test_preserve.py::test_changing_an_existing_namespace_always_blocks PASSED [ 56%]
+verify/tests/test_preserve.py::test_image_tag_change_allowed_at_standard_not_strict PASSED [ 58%]
+verify/tests/test_preserve.py::test_valid_digest_only_allowed_at_lenient PASSED [ 59%]
+verify/tests/test_preserve.py::test_invented_short_digest_blocks_at_every_level PASSED [ 60%]
+verify/tests/test_preserve.py::test_image_change_classification[nginx:1.25-nginx:1.27-tag] PASSED [ 61%]
+verify/tests/test_preserve.py::test_image_change_classification[nginx-docker.io/library/nginx:1.27-tag] PASSED [ 62%]
+verify/tests/test_preserve.py::test_image_change_classification[nginx:1.25-nginx@sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff-digest] PASSED [ 63%]
+verify/tests/test_preserve.py::test_image_change_classification[nginx:1.25-nginx@sha256:abc-bad_digest] PASSED [ 64%]
+verify/tests/test_preserve.py::test_image_change_classification[nginx:1.25-busybox:1.25-repo] PASSED [ 65%]
+verify/tests/test_preserve.py::test_image_change_classification[registry.local:5000/team/app:1-registry.local:5000/team/app:2-tag] PASSED [ 66%]
+verify/tests/test_preserve.py::test_image_change_classification[quay.io/a/app:1-docker.io/a/app:1-repo] PASSED [ 67%]
+verify/tests/test_preserve.py::test_token_off_blocked_when_service_account_has_rbac PASSED [ 68%]
+verify/tests/test_preserve.py::test_token_off_allowed_without_rbac PASSED [ 69%]
+verify/tests/test_preserve.py::test_sa_has_rbac_ignores_other_service_accounts PASSED [ 70%]
+verify/tests/test_preserve.py::test_size_change_percentage PASSED        [ 72%]
+verify/tests/test_preserve.py::test_LIMIT_rbac_rule_resources_count_as_a_security_setting PASSED [ 73%]
+verify/tests/test_preserve.py::test_LIMIT_turning_host_network_on_is_not_blocked_by_p1 PASSED [ 74%]
+verify/tests/test_secpatch.py::test_security_settings_are_copied PASSED  [ 75%]
+verify/tests/test_secpatch.py::test_everything_else_in_the_proposal_is_ignored PASSED [ 76%]
+verify/tests/test_secpatch.py::test_patch_only_ever_touches_allowed_paths PASSED [ 77%]
+verify/tests/test_secpatch.py::test_renamed_container_gets_no_patch PASSED [ 78%]
+verify/tests/test_secpatch.py::test_token_not_disabled_when_service_account_has_rbac PASSED [ 79%]
+verify/tests/test_secpatch.py::test_host_namespaces_only_switched_off PASSED [ 80%]
+verify/tests/test_secpatch.py::test_service_account_document PASSED      [ 81%]
+verify/tests/test_secpatch.py::test_null_annotations_and_null_template_metadata_do_not_crash PASSED [ 82%]
+verify/tests/test_secpatch.py::test_invalid_or_different_kind_proposal_is_deferred PASSED [ 83%]
+verify/tests/test_secpatch.py::test_cronjob_and_pod_kinds PASSED         [ 84%]
+verify/tests/test_secpatch.py::test_original_is_never_modified_in_place PASSED [ 86%]
+verify/tests/test_secpatch.py::test_template_meta_without_template PASSED [ 87%]
+verify/tests/test_secpatch.py::test_LIMIT_security_context_is_replaced_as_a_whole PASSED [ 88%]
+verify/tests/test_secpatch.py::test_missing_or_null_template_metadata_is_left_alone PASSED [ 89%]
+verify/tests/test_stats.py::test_matches_binomial_definition[0-0] PASSED [ 90%]
+verify/tests/test_stats.py::test_matches_binomial_definition[1-0] PASSED [ 91%]
+verify/tests/test_stats.py::test_matches_binomial_definition[5-5] PASSED [ 92%]
+verify/tests/test_stats.py::test_matches_binomial_definition[38-6] PASSED [ 93%]
+verify/tests/test_stats.py::test_matches_binomial_definition[44-9] PASSED [ 94%]
+verify/tests/test_stats.py::test_matches_binomial_definition[10-3] PASSED [ 95%]
+verify/tests/test_stats.py::test_matches_binomial_definition[0-12] PASSED [ 96%]
+verify/tests/test_stats.py::test_symmetric_and_bounded PASSED            [ 97%]
+verify/tests/test_stats.py::test_reported_values PASSED                  [ 98%]
+verify/tests/test_stats.py::test_against_scipy_if_installed PASSED       [100%]
+
+============================== 93 passed in 0.57s ==============================
+
+=== 2. Recount + consistency: first 150
+# Verification of run 'px_large'
+
+
+## UC1 baseline
+  OK    baseline: 150 resource folders (expected 150)
+  OK    baseline: all files present
+  OK    baseline: no API-error results
+  OK    baseline: every original.yaml parses
+  OK    baseline: no duplicate rows in the scoring file
+  OK    baseline: scoring file covers exactly the result folders
+  OK    baseline: every harmful resource is an accepted one (61/61)
+  OK    baseline: fixed_pct recount 78.7 vs reported 78.7
+  OK    baseline: harmful recount 61 vs reported 61
+  OK    baseline: deferred recount 0 vs reported 0
+  OK    baseline: safe_pct recount 54.7 vs reported 54.7
+  OK    baseline: harm_among_acc recount 40.7 vs reported 40.7
+
+## UC2 checkov_only
+  OK    checkov_only: 150 resource folders (expected 150)
+  OK    checkov_only: all files present
+  OK    checkov_only: no API-error results
+  OK    checkov_only: every original.yaml parses
+  OK    checkov_only: loop folders 150 = gated folders 150
+  OK    checkov_only: no duplicate rows in the scoring file
+  OK    checkov_only: scoring file covers exactly the result folders
+  OK    checkov_only: every harmful resource is an accepted one (55/55)
+  OK    checkov_only: ACCEPT/DEFER on disk matches the scoring file
+  OK    checkov_only: fixed_pct recount 67.2 vs reported 67.2
+  OK    checkov_only: harmful recount 55 vs reported 55
+  OK    checkov_only: deferred recount 33 vs reported 33
+  OK    checkov_only: harm_among_acc recount 47.0 vs reported 47.0
+
+## UC3 together
+  OK    together: 150 resource folders (expected 150)
+  OK    together: all files present
+  OK    together: no API-error results
+  OK    together: every original.yaml parses
+  OK    together: loop folders 150 = gated folders 150
+  OK    together: no duplicate rows in the scoring file
+  OK    together: scoring file covers exactly the result folders
+  OK    together: every harmful resource is an accepted one (29/29)
+  OK    together: ACCEPT/DEFER on disk matches the scoring file
+  OK    together: fixed_pct recount 31.9 vs reported 31.9
+  OK    together: harmful recount 29 vs reported 29
+  OK    together: deferred recount 84 vs reported 84
+  OK    together: harm_among_acc recount 43.9 vs reported 43.9
+
+## UC4 chain
+  OK    chain: 150 resource folders (expected 150)
+  OK    chain: all files present
+  OK    chain: no API-error results
+  OK    chain: every original.yaml parses
+  OK    chain: loop folders 150 = gated folders 150
+  OK    chain: no duplicate rows in the scoring file
+  OK    chain: scoring file covers exactly the result folders
+  OK    chain: every harmful resource is an accepted one (26/26)
+  OK    chain: ACCEPT/DEFER on disk matches the scoring file
+  OK    chain: fixed_pct recount 29.9 vs reported 29.9
+  OK    chain: harmful recount 26 vs reported 26
+  OK    chain: deferred recount 88 vs reported 88
+  OK    chain: harm_among_acc recount 41.9 vs reported 41.9
+
+## UC5 security-only patch on baseline proposals
+  OK    baseline_secpatch: 150 resource folders (expected 150)
+  OK    baseline_secpatch: all files present
+  OK    baseline_secpatch: no API-error results
+  OK    baseline_secpatch: every original.yaml parses
+  OK    baseline_secpatch: no duplicate rows in the scoring file
+  OK    baseline_secpatch: scoring file covers exactly the result folders
+  OK    baseline_secpatch: every harmful resource is an accepted one (0/0)
+  OK    baseline_secpatch: ACCEPT/DEFER on disk matches the scoring file
+  OK    baseline_secpatch: 0 harmful
+  FAIL  baseline_secpatch: every patched YAML differs from its original ONLY in security settings - ['case_004: $.spec.template.metadata', 'case_060: $.spec.jobTemplate.spec.template.metadata', 'case_104: $.spec.template.metadata', 'case_144: $.spec.template.metadata']
+  FAIL  baseline_secpatch: schema_fixed_pct recount 57.4 vs reported 57.0
+  FAIL  baseline_secpatch: schema_accepted recount 128 vs reported 127
+  OK    baseline_secpatch: harmful recount 0 vs reported 0
+
+## UC5 security-only patch on checkov_only proposals
+  OK    checkov_only_secpatch: 150 resource folders (expected 150)
+  OK    checkov_only_secpatch: all files present
+  OK    checkov_only_secpatch: no API-error results
+  OK    checkov_only_secpatch: every original.yaml parses
+  OK    checkov_only_secpatch: no duplicate rows in the scoring file
+  OK    checkov_only_secpatch: scoring file covers exactly the result folders
+  OK    checkov_only_secpatch: every harmful resource is an accepted one (0/0)
+  OK    checkov_only_secpatch: ACCEPT/DEFER on disk matches the scoring file
+  OK    checkov_only_secpatch: 0 harmful
+  FAIL  checkov_only_secpatch: every patched YAML differs from its original ONLY in security settings - ['case_004: $.spec.template.metadata', 'case_060: $.spec.jobTemplate.spec.template.metadata', 'case_104: $.spec.template.metadata', 'case_144: $.spec.template.metadata']
+  OK    checkov_only_secpatch: schema_fixed_pct recount 66.4 vs reported 66.4
+  OK    checkov_only_secpatch: schema_accepted recount 130 vs reported 130
+  OK    checkov_only_secpatch: harmful recount 0 vs reported 0
+
+## UC5 security-only patch on together proposals
+  OK    together_secpatch: 150 resource folders (expected 150)
+  OK    together_secpatch: all files present
+  OK    together_secpatch: no API-error results
+  OK    together_secpatch: every original.yaml parses
+  OK    together_secpatch: no duplicate rows in the scoring file
+  OK    together_secpatch: scoring file covers exactly the result folders
+  OK    together_secpatch: every harmful resource is an accepted one (0/0)
+  OK    together_secpatch: ACCEPT/DEFER on disk matches the scoring file
+  OK    together_secpatch: 0 harmful
+  FAIL  together_secpatch: every patched YAML differs from its original ONLY in security settings - ['case_004: $.spec.template.metadata', 'case_060: $.spec.jobTemplate.spec.template.metadata', 'case_104: $.spec.template.metadata', 'case_144: $.spec.template.metadata']
+  OK    together_secpatch: fixed_pct recount 70.2 vs reported 70.2
+  OK    together_secpatch: harmful recount 0 vs reported 0
+  OK    together_secpatch: accepted recount 137 vs reported 137
+  OK    together_secpatch: schema_fixed_pct recount 65.5 vs reported 65.5
+  OK    together_secpatch: schema_accepted recount 131 vs reported 131
+
+## UC5 security-only patch on chain proposals
+  OK    chain_secpatch: 150 resource folders (expected 150)
+  OK    chain_secpatch: all files present
+  OK    chain_secpatch: no API-error results
+  OK    chain_secpatch: every original.yaml parses
+  OK    chain_secpatch: no duplicate rows in the scoring file
+  OK    chain_secpatch: scoring file covers exactly the result folders
+  OK    chain_secpatch: every harmful resource is an accepted one (0/0)
+  OK    chain_secpatch: ACCEPT/DEFER on disk matches the scoring file
+  OK    chain_secpatch: 0 harmful
+  FAIL  chain_secpatch: every patched YAML differs from its original ONLY in security settings - ['case_004: $.spec.template.metadata', 'case_060: $.spec.jobTemplate.spec.template.metadata', 'case_144: $.spec.template.metadata']
+  OK    chain_secpatch: schema_fixed_pct recount 64.2 vs reported 64.2
+  OK    chain_secpatch: schema_accepted recount 125 vs reported 125
+  OK    chain_secpatch: harmful recount 0 vs reported 0
+
+## Paired comparison with UC1 (harmful, exact McNemar)
+  OK    checkov_only: same resources as UC1 (paired)
+  checkov_only             harmful only in UC1 =  18, only here =  12, p = 0.3616
+  OK    together: same resources as UC1 (paired)
+  together                 harmful only in UC1 =  38, only here =   6, p = 9.43e-07
+  OK    chain: same resources as UC1 (paired)
+  chain                    harmful only in UC1 =  44, only here =   9, p = 1.221e-06
+  OK    baseline_secpatch: same resources as UC1 (paired)
+  baseline_secpatch        harmful only in UC1 =  61, only here =   0, p = 8.674e-19
+  OK    checkov_only_secpatch: same resources as UC1 (paired)
+  checkov_only_secpatch    harmful only in UC1 =  61, only here =   0, p = 8.674e-19
+  OK    together_secpatch: same resources as UC1 (paired)
+  together_secpatch        harmful only in UC1 =  61, only here =   0, p = 8.674e-19
+  OK    chain_secpatch: same resources as UC1 (paired)
+  chain_secpatch           harmful only in UC1 =  61, only here =   0, p = 8.674e-19
+
+## Recounted numbers
+| condition | resources | findings | fixed % | accepted | deferred | harmful | harmful among accepted % | safe automated % | valid % | fixed % (schema-checked) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | 150 | 1871 | 78.7 | 150 | 0 | 61 | 40.7 | 54.7 | 92.0 | 72.0 |
+| checkov_only | 150 | 1871 | 67.2 | 117 | 33 | 55 | 47.0 | 40.0 | 96.7 | 63.6 |
+| together | 150 | 1871 | 31.9 | 66 | 84 | 29 | 43.9 | 24.0 | 97.3 | 29.4 |
+| chain | 150 | 1871 | 29.9 | 62 | 88 | 26 | 41.9 | 22.7 | 96.7 | 26.5 |
+| baseline_secpatch | 150 | 1871 | 60.2 | 133 | 17 | 0 | 0.0 | 85.3 | 96.7 | 57.4 |
+| checkov_only_secpatch | 150 | 1871 | 68.3 | 133 | 17 | 0 | 0.0 | 86.7 | 98.0 | 66.4 |
+| together_secpatch | 150 | 1871 | 70.2 | 137 | 13 | 0 | 0.0 | 87.3 | 96.0 | 65.5 |
+| chain_secpatch | 150 | 1871 | 70.4 | 137 | 13 | 0 | 0.0 | 83.3 | 92.0 | 64.2 |
+
+**6 problem(s) found.**
+
+saved runs/verification_px_large.md
+
+=== 3. Re-score 10 random resources from scratch
+re-scoring 10 resources: case_017, case_031, case_035, case_054, case_066, case_098, case_116, case_121, case_127, case_146
+IDENTICAL: all 10 resources score exactly as stored (findings, resolved_majority, harmful, auto, kubeconform, modified)
+re-scoring 10 resources: case_017, case_031, case_035, case_054, case_066, case_098, case_116, case_121, case_127, case_146
+IDENTICAL: all 10 resources score exactly as stored (findings, resolved_majority, harmful, auto, kubeconform, modified)
+=== DONE Sun Nov 22 20:17:41 UTC 2026
+# Verification of run 'px_large2'
+
+
+## UC1 baseline
+  OK    baseline: 150 resource folders (expected 150)
+  OK    baseline: all files present
+  OK    baseline: no API-error results
+  OK    baseline: every original.yaml parses
+  OK    baseline: no duplicate rows in the scoring file
+  OK    baseline: scoring file covers exactly the result folders
+  OK    baseline: every harmful resource is an accepted one (66/66)
+
+## UC2 checkov_only
+  OK    checkov_only: 150 resource folders (expected 150)
+  OK    checkov_only: all files present
+  OK    checkov_only: no API-error results
+  OK    checkov_only: every original.yaml parses
+  OK    checkov_only: loop folders 150 = gated folders 150
+  OK    checkov_only: no duplicate rows in the scoring file
+  OK    checkov_only: scoring file covers exactly the result folders
+  OK    checkov_only: every harmful resource is an accepted one (57/57)
+  OK    checkov_only: ACCEPT/DEFER on disk matches the scoring file
+
+## UC3 together
+  OK    together: 150 resource folders (expected 150)
+  OK    together: all files present
+  OK    together: no API-error results
+  OK    together: every original.yaml parses
+  OK    together: loop folders 150 = gated folders 150
+  OK    together: no duplicate rows in the scoring file
+  OK    together: scoring file covers exactly the result folders
+  OK    together: every harmful resource is an accepted one (35/35)
+  OK    together: ACCEPT/DEFER on disk matches the scoring file
+
+## UC4 chain
+  OK    chain: 150 resource folders (expected 150)
+  OK    chain: all files present
+  OK    chain: no API-error results
+  OK    chain: every original.yaml parses
+  OK    chain: loop folders 150 = gated folders 150
+  OK    chain: no duplicate rows in the scoring file
+  OK    chain: scoring file covers exactly the result folders
+  OK    chain: every harmful resource is an accepted one (35/35)
+  OK    chain: ACCEPT/DEFER on disk matches the scoring file
+
+## UC5 security-only patch on baseline proposals
+  OK    baseline_secpatch: 150 resource folders (expected 150)
+  OK    baseline_secpatch: all files present
+  OK    baseline_secpatch: no API-error results
+  OK    baseline_secpatch: every original.yaml parses
+  OK    baseline_secpatch: no duplicate rows in the scoring file
+  OK    baseline_secpatch: scoring file covers exactly the result folders
+  OK    baseline_secpatch: every harmful resource is an accepted one (0/0)
+  OK    baseline_secpatch: ACCEPT/DEFER on disk matches the scoring file
+  OK    baseline_secpatch: 0 harmful
+  FAIL  baseline_secpatch: every patched YAML differs from its original ONLY in security settings - ['case_006: $.spec.template.metadata', 'case_068: $.spec.jobTemplate.spec.template.metadata', 'case_126: $.spec.jobTemplate.spec.template.metadata', 'case_146: $.spec.template.metadata']
+
+## UC5 security-only patch on checkov_only proposals
+  OK    checkov_only_secpatch: 150 resource folders (expected 150)
+  OK    checkov_only_secpatch: all files present
+  OK    checkov_only_secpatch: no API-error results
+  OK    checkov_only_secpatch: every original.yaml parses
+  OK    checkov_only_secpatch: no duplicate rows in the scoring file
+  OK    checkov_only_secpatch: scoring file covers exactly the result folders
+  OK    checkov_only_secpatch: every harmful resource is an accepted one (0/0)
+  OK    checkov_only_secpatch: ACCEPT/DEFER on disk matches the scoring file
+  OK    checkov_only_secpatch: 0 harmful
+  FAIL  checkov_only_secpatch: every patched YAML differs from its original ONLY in security settings - ['case_068: $.spec.jobTemplate.spec.template.metadata', 'case_126: $.spec.jobTemplate.spec.template.metadata']
+
+## UC5 security-only patch on together proposals
+  OK    together_secpatch: 150 resource folders (expected 150)
+  OK    together_secpatch: all files present
+  OK    together_secpatch: no API-error results
+  OK    together_secpatch: every original.yaml parses
+  OK    together_secpatch: no duplicate rows in the scoring file
+  OK    together_secpatch: scoring file covers exactly the result folders
+  OK    together_secpatch: every harmful resource is an accepted one (0/0)
+  OK    together_secpatch: ACCEPT/DEFER on disk matches the scoring file
+  OK    together_secpatch: 0 harmful
+  FAIL  together_secpatch: every patched YAML differs from its original ONLY in security settings - ['case_006: $.spec.template.metadata', 'case_068: $.spec.jobTemplate.spec.template.metadata', 'case_126: $.spec.jobTemplate.spec.template.metadata']
+
+## UC5 security-only patch on chain proposals
+  OK    chain_secpatch: 150 resource folders (expected 150)
+  OK    chain_secpatch: all files present
+  OK    chain_secpatch: no API-error results
+  OK    chain_secpatch: every original.yaml parses
+  OK    chain_secpatch: no duplicate rows in the scoring file
+  OK    chain_secpatch: scoring file covers exactly the result folders
+  OK    chain_secpatch: every harmful resource is an accepted one (0/0)
+  OK    chain_secpatch: ACCEPT/DEFER on disk matches the scoring file
+  OK    chain_secpatch: 0 harmful
+  FAIL  chain_secpatch: every patched YAML differs from its original ONLY in security settings - ['case_006: $.spec.template.metadata', 'case_068: $.spec.jobTemplate.spec.template.metadata', 'case_126: $.spec.jobTemplate.spec.template.metadata']
+
+## Paired comparison with UC1 (harmful, exact McNemar)
+  OK    checkov_only: same resources as UC1 (paired)
+  checkov_only             harmful only in UC1 =  16, only here =   7, p = 0.09314
+  OK    together: same resources as UC1 (paired)
+  together                 harmful only in UC1 =  35, only here =   4, p = 3.353e-07
+  OK    chain: same resources as UC1 (paired)
+  chain                    harmful only in UC1 =  42, only here =  11, p = 2.248e-05
+  OK    baseline_secpatch: same resources as UC1 (paired)
+  baseline_secpatch        harmful only in UC1 =  66, only here =   0, p = 2.711e-20
+  OK    checkov_only_secpatch: same resources as UC1 (paired)
+  checkov_only_secpatch    harmful only in UC1 =  66, only here =   0, p = 2.711e-20
+  OK    together_secpatch: same resources as UC1 (paired)
+  together_secpatch        harmful only in UC1 =  66, only here =   0, p = 2.711e-20
+  OK    chain_secpatch: same resources as UC1 (paired)
+  chain_secpatch           harmful only in UC1 =  66, only here =   0, p = 2.711e-20
+
+## No overlap with run 'px_large'
+  OK    0 resources appear in both samples
+
+## Recounted numbers
+| condition | resources | findings | fixed % | accepted | deferred | harmful | harmful among accepted % | safe automated % | valid % | fixed % (schema-checked) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| baseline | 150 | 1894 | 78.3 | 150 | 0 | 66 | 44.0 | 53.3 | 96.7 | 75.0 |
+| checkov_only | 150 | 1894 | 66.3 | 117 | 33 | 57 | 48.7 | 39.3 | 98.0 | 63.9 |
+| together | 150 | 1894 | 39.7 | 75 | 75 | 35 | 46.7 | 24.7 | 97.3 | 36.7 |
+| chain | 150 | 1894 | 30.2 | 63 | 87 | 35 | 55.6 | 18.7 | 97.3 | 27.8 |
+| baseline_secpatch | 150 | 1894 | 60.0 | 135 | 15 | 0 | 0.0 | 88.7 | 98.7 | 59.0 |
+| checkov_only_secpatch | 150 | 1894 | 68.0 | 135 | 15 | 0 | 0.0 | 89.3 | 99.3 | 67.5 |
+| together_secpatch | 150 | 1894 | 70.4 | 140 | 10 | 0 | 0.0 | 92.0 | 98.7 | 68.8 |
+| chain_secpatch | 150 | 1894 | 71.0 | 140 | 10 | 0 | 0.0 | 88.7 | 95.3 | 68.5 |
+
+**4 problem(s) found.**
+
+saved runs/verification_px_large2.md

@@ -130,7 +130,7 @@ case_128,ServiceAccount,my-cert-manager-startupapicheck,iterative+secpatch,check
 case_129,Pod,my-jira-shared-home-permissions-test,iterative+secpatch,checkov kics kubescape,18,18,0,15,3,False,True,True,True,,False,,False,,True,12,0,42,76,81.0,False,,
 case_130,Job,secrets-store-csi-driver-keep-crds,iterative+secpatch,checkov kics kubescape,18,18,0,14,4,False,True,True,True,,False,,False,,True,4,0,39,59,51.3,False,,
 case_131,Deployment,my-kubernetes-dashboard-web,iterative+secpatch,checkov kics kubescape,9,9,0,4,5,False,True,True,True,,False,,False,,True,4,0,82,94,14.6,False,,
-case_132,Job,my-kyverno-scale-to-zero,iterative+secpatch,checkov kics kubescape,9,9,0,7,2,False,True,True,True,,False,,False,,True,5,1,52,64,23.1,False,$.spec.template.metadata,
+case_132,Job,my-kyverno-scale-to-zero,iterative+secpatch,checkov kics kubescape,9,9,0,7,2,False,True,True,True,,False,,False,,True,4,0,52,64,23.1,False,,
 case_133,Deployment,my-emissary-ingress-agent,iterative+secpatch,checkov kics,20,20,0,16,4,False,True,True,False,,False,,False,,True,7,0,52,91,75.0,False,,kubescape: RuntimeError: kubescape produced no report
 case_134,Pod,my-step-certificates-test-connection,iterative+secpatch,checkov kics kubescape,20,20,0,11,9,False,True,True,True,,False,,False,,True,6,0,24,55,129.2,False,,
 case_135,Deployment,my-gateway,iterative+secpatch,checkov kics kubescape,9,9,0,4,5,False,True,True,True,,False,,False,,True,8,0,64,81,26.6,False,,

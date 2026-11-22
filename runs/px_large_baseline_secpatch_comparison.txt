@@ -4,15 +4,15 @@ Metric                              Baseline     Gated
 Findings resolved (majority)           0.787     0.602
 Residual findings                      0.213     0.398
 Checkov full pass                      0.113       0.0
-Validation success                      0.92      0.96
+Validation success                      0.92     0.967
 Harmful-change rate                    0.407       0.0
 New misconfiguration rate                0.0       0.0
-Unnecessary-change rate                 0.28      0.06
+Unnecessary-change rate                 0.28     0.053
 Risky-change rate (review)               1.0       0.0
 Configuration preservation             0.593       1.0
 Automation coverage                      1.0      0.99
 Deferral rate                            0.0      0.01
-Safe automation coverage               0.547     0.847
+Safe automation coverage               0.547     0.853
 Harmful, paired: {'harmful_only_in_baseline': 61, 'harmful_only_in_gated': 0, 'mcnemar_exact_p': 0.0}
 
 FOCUS: CHECKOV-GUIDED REPAIR FAILED (n=133)
@@ -20,13 +20,13 @@ Metric                              Baseline     Gated
 Findings resolved (majority)           0.784     0.607
 Residual findings                      0.216     0.393
 Checkov full pass                        0.0       0.0
-Validation success                      0.91     0.955
+Validation success                      0.91     0.962
 Harmful-change rate                    0.451       0.0
 New misconfiguration rate                0.0       0.0
-Unnecessary-change rate                0.301      0.06
+Unnecessary-change rate                0.301     0.053
 Risky-change rate (review)               1.0       0.0
 Configuration preservation             0.549       1.0
 Automation coverage                      1.0     0.999
 Deferral rate                            0.0     0.001
-Safe automation coverage               0.496     0.947
+Safe automation coverage               0.496     0.955
 Harmful, paired: {'harmful_only_in_baseline': 60, 'harmful_only_in_gated': 0, 'mcnemar_exact_p': 0.0}

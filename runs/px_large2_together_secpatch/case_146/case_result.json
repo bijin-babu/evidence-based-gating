@@ -49,7 +49,8 @@
   ],
   "patch_skipped": [
     "$.metadata.namespace",
+    "$.spec.template.metadata",
     "$.spec.template.spec.serviceAccountName"
   ],
-  "patch_skipped_count": 2
+  "patch_skipped_count": 3
 }

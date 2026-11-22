@@ -144,7 +144,7 @@ case_142,Deployment,my-apim3-api,iterative+secpatch,checkov kics kubescape,11,11
 case_143,Deployment,my-spring-cloud-dataflow-server,iterative+secpatch,checkov kics kubescape,6,6,0,2,4,False,True,True,True,,False,,False,,True,7,0,195,199,2.1,False,,
 case_144,Job,hook-image-awaiter,iterative+secpatch,checkov kics kubescape,14,14,0,9,5,False,True,True,True,,False,,False,,True,6,2,49,78,59.2,False,$.spec.template.spec.containers[0].livenessProbe; $.spec.template.spec.containers[0].readinessProbe,
 case_145,Deployment,my-sentry-snuba-api,iterative+secpatch,checkov kics kubescape,17,17,0,13,4,False,True,True,True,,False,,False,,True,7,0,73,94,28.8,False,,
-case_146,Job,my-kyverno-migrate-resources,iterative+secpatch,checkov kics kubescape,9,9,0,7,2,False,True,True,True,,False,,False,,True,5,1,63,76,20.6,False,$.spec.template.metadata,
+case_146,Job,my-kyverno-migrate-resources,iterative+secpatch,checkov kics kubescape,9,9,0,7,2,False,True,True,True,,False,,False,,True,4,0,63,76,20.6,False,,
 case_147,Job,my-solr-operator-zookeeper-operator-pre-delete,iterative+secpatch,checkov kics kubescape,18,18,0,14,4,False,True,True,True,,False,,False,,True,6,2,31,66,112.9,False,$.spec.template.spec.containers[0].livenessProbe; $.spec.template.spec.containers[0].readinessProbe,
 case_148,Deployment,my-lgtm-distributed-rollout-operator,iterative+secpatch,checkov kics kubescape,7,7,0,3,4,False,True,True,True,,False,,False,,True,3,0,63,70,11.1,False,,
 case_149,Deployment,istio-galley,iterative+secpatch,checkov kics kubescape,17,17,0,13,4,False,True,True,True,,False,,False,,True,5,0,115,134,16.5,False,,

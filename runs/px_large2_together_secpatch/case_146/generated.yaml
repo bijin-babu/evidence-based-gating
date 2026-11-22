@@ -17,7 +17,7 @@ metadata:
 spec:
   backoffLimit: 2
   template:
-    metadata: {}
+    metadata: null
     spec:
       serviceAccount: my-kyverno-migrate-resources
       restartPolicy: Never

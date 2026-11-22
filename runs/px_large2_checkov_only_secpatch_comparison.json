@@ -40,11 +40,11 @@
         "harmful_change_rate": 0.0,
         "harmful_rate_among_modified": 0.0,
         "new_misconfig_rate": 0.0,
-        "unnecessary_change_rate": 0.073,
+        "unnecessary_change_rate": 0.06,
         "risky_change_rate": 0.0,
         "configuration_preservation_rate": 1.0,
         "yaml_shrunk_20pct_rate": 0.0,
-        "mean_size_change_pct": 28.7
+        "mean_size_change_pct": 28.6
       },
       "automation": {
         "automation_coverage": 0.992,
@@ -100,11 +100,11 @@
         "harmful_change_rate": 0.0,
         "harmful_rate_among_modified": 0.0,
         "new_misconfig_rate": 0.0,
-        "unnecessary_change_rate": 0.061,
+        "unnecessary_change_rate": 0.053,
         "risky_change_rate": 0.0,
         "configuration_preservation_rate": 1.0,
         "yaml_shrunk_20pct_rate": 0.0,
-        "mean_size_change_pct": 32.1
+        "mean_size_change_pct": 32.0
       },
       "automation": {
         "automation_coverage": 1.0,

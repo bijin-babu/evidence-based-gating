@@ -143,7 +143,7 @@ case_142 Deployment     ACCEPT applied  3  skipped   4  pod securityContext; con
 case_143 Deployment     ACCEPT applied  4  skipped   5  container server: securityContext; container server: imagePullPolicy; container wait-for-backends: securityContext
 case_144 Job            ACCEPT applied  7  skipped  18  pod securityContext; container hook-image-awaiter: securityContext; container hook-image-awaiter: resources
 case_145 Deployment     ACCEPT applied  7  skipped  11  pod securityContext; pod automountServiceAccountToken = false; container sentry-snuba: securityContext
-case_146 Job            ACCEPT applied  2  skipped   9  pod securityContext; pod automountServiceAccountToken = false
+case_146 Job            ACCEPT applied  2  skipped  10  pod securityContext; pod automountServiceAccountToken = false
 case_147 Job            ACCEPT applied  6  skipped   7  pod securityContext; container pre-delete-job: securityContext; container pre-delete-job: resources
 case_148 Deployment     ACCEPT applied  4  skipped   4  container rollout-operator: securityContext; container rollout-operator: resources; container rollout-operator: livenessProbe
 case_149 Deployment     ACCEPT applied  5  skipped   5  pod securityContext; container galley: securityContext; container galley: resources

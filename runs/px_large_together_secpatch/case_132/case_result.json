@@ -44,8 +44,9 @@
   "patch_skipped": [
     "$.metadata.namespace",
     "$.spec.template.annotations",
+    "$.spec.template.metadata",
     "$.spec.template.spec.serviceAccount",
     "$.spec.template.spec.serviceAccountName"
   ],
-  "patch_skipped_count": 4
+  "patch_skipped_count": 5
 }

@@ -107,7 +107,7 @@ Allowed (security settings): securityContext, resources, livenessProbe, readines
 | [case_101](case_101.md) | Deployment | my-lgtm-distributed-tempo-querier | ACCEPT | ACCEPT | 14 | 0 |  |
 | [case_102](case_102.md) | Deployment | my-k8sgpt-operator-controller-manager | ACCEPT | ACCEPT | 9 | 0 |  |
 | [case_103](case_103.md) | Deployment | my-mimir-distributed-minio | ACCEPT | ACCEPT | 10 | 0 |  |
-| [case_104](case_104.md) | Job | db-migrator-install | ACCEPT | DEFER | 11 | 1 | P1 changed outside security settings: $.spec.template.metadata |
+| [case_104](case_104.md) | Job | db-migrator-install | ACCEPT | ACCEPT | 10 | 0 |  |
 | [case_105](case_105.md) | DaemonSet | my-grafana-loki-promtail | ACCEPT | ACCEPT | 6 | 0 |  |
 | [case_106](case_106.md) | Deployment | my-zabbix-zabbix-web | ACCEPT | ACCEPT | 6 | 0 |  |
 | [case_107](case_107.md) | Pod | my-confluence-shared-home-permissions-test | ACCEPT | ACCEPT | 10 | 0 |  |
@@ -135,7 +135,7 @@ Allowed (security settings): securityContext, resources, livenessProbe, readines
 | [case_129](case_129.md) | Pod | my-jira-shared-home-permissions-test | ACCEPT | ACCEPT | 10 | 0 |  |
 | [case_130](case_130.md) | Job | secrets-store-csi-driver-keep-crds | ACCEPT | ACCEPT | 6 | 0 |  |
 | [case_131](case_131.md) | Deployment | my-kubernetes-dashboard-web | ACCEPT | ACCEPT | 6 | 0 |  |
-| [case_132](case_132.md) | Job | my-kyverno-scale-to-zero | ACCEPT | DEFER | 3 | 1 | P1 changed outside security settings: $.spec.template.metadata |
+| [case_132](case_132.md) | Job | my-kyverno-scale-to-zero | ACCEPT | DEFER | 2 | 0 | P3 repaired YAML is not valid Kubernetes (kubeconform -strict) |
 | [case_133](case_133.md) | Deployment | my-emissary-ingress-agent | ACCEPT | ACCEPT | 7 | 0 |  |
 | [case_134](case_134.md) | Pod | my-step-certificates-test-connection | ACCEPT | ACCEPT | 6 | 0 |  |
 | [case_135](case_135.md) | Deployment | my-gateway | ACCEPT | ACCEPT | 7 | 0 |  |

@@ -54,6 +54,7 @@
   "patch_skipped": [
     "$.metadata.annotations.seccomp.security.alpha.kubernetes.io/pod",
     "$.metadata.namespace",
+    "$.spec.template.metadata",
     "$.spec.template.spec.containers[0].image",
     "$.spec.template.spec.containers[0].imagePullPolicy",
     "$.spec.template.spec.containers[0].name",
@@ -62,5 +63,5 @@
     "$.spec.template.spec.serviceAccount",
     "$.spec.template.spec.serviceAccountName"
   ],
-  "patch_skipped_count": 9
+  "patch_skipped_count": 10
 }
