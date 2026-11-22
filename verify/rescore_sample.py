@@ -27,11 +27,11 @@ def main():
     pick = sorted(random.sample(sorted(stored), min(a.k, len(stored))))
     dst = f"runs/verify_rescore_{a.prefix}_{a.cond}"
     shutil.rmtree(dst, ignore_errors=True)
-    subs = [s for s in ("gated", "loop") if os.path.isdir(os.path.join(src, s))] or [""]
-    for s in subs:
-        os.makedirs(os.path.join(dst, s), exist_ok=True)
-        for c in pick:
-            os.symlink(os.path.abspath(os.path.join(src, s, c)), os.path.join(dst, s, c))
+    # evaluate.py is given the folder that holds the case_* folders (gated/ for the loop runs)
+    case_src = os.path.join(src, "gated") if os.path.isdir(os.path.join(src, "gated")) else src
+    os.makedirs(dst)
+    for c in pick:
+        os.symlink(os.path.abspath(os.path.join(case_src, c)), os.path.join(dst, c))
     print(f"re-scoring {len(pick)} resources: {', '.join(pick)}")
     subprocess.run([sys.executable, "evaluate.py", dst, "--chart-root", a.chart_root, "--out", f"{dst}_eval"],
                    check=True, stdout=subprocess.DEVNULL)
