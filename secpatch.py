@@ -95,9 +95,11 @@ def build_patch(orig, gen, chart_docs):
                 if k in g and g[k] != c.get(k):
                     c[k] = copy.deepcopy(g[k]); applied.append(f"container {c.get('name')}: {k}")
         ga = (template_meta(copy.deepcopy(gen)).get("annotations") or {})
-        tm = template_meta(out)
+        tm = None                                   # only touch template metadata when an annotation is added
         for k, v in (ga.items() if isinstance(ga, dict) else []):
-            if any(h in str(k).lower() for h in ANNOT_HINTS) and (tm.get("annotations") or {}).get(k) != v:
+            cur = (template_meta(copy.deepcopy(out)).get("annotations") or {})
+            if any(h in str(k).lower() for h in ANNOT_HINTS) and (cur if isinstance(cur, dict) else {}).get(k) != v:
+                tm = tm if tm is not None else template_meta(out)
                 if not isinstance(tm.get("annotations"), dict):
                     tm["annotations"] = {}          # also covers "annotations: null"
                 tm["annotations"][k] = v; applied.append(f"annotation {k}")

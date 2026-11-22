@@ -130,3 +130,17 @@ def test_LIMIT_security_context_is_replaced_as_a_whole():
     g = clone(o); pod_of(g)["securityContext"] = {"runAsNonRoot": True}
     p, _, _ = build_patch(o, g, [o])
     assert "fsGroup" not in pod_of(p)["securityContext"]
+
+
+def test_missing_or_null_template_metadata_is_left_alone():
+    """Found by verify_results.py: the patch used to turn a missing/null pod-template metadata
+    into an empty {} even when no annotation was added (cases 004, 060, 104, 132, 144)."""
+    for meta in (None, "missing"):
+        o = deployment()
+        if meta == "missing":
+            o["spec"]["template"].pop("metadata")
+        else:
+            o["spec"]["template"]["metadata"] = None
+        g = clone(o); container(g)["securityContext"] = SECURE_CTX
+        p, _, _ = build_patch(o, g, [o])
+        assert diff_paths(o, p) == ["$.spec.template.spec.containers[0].securityContext"]
