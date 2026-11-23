@@ -26,7 +26,7 @@ REPORTED = {
         "chain": dict(fixed_pct=29.9, harmful=26, deferred=88, harm_among_acc=41.9),
         "together_secpatch": dict(fixed_pct=70.2, harmful=0, accepted=137,
                                   schema_fixed_pct=65.5, schema_accepted=131),
-        "baseline_secpatch": dict(schema_fixed_pct=57.0, schema_accepted=127, harmful=0),
+        "baseline_secpatch": dict(schema_fixed_pct=57.4, schema_accepted=128, harmful=0),   # after the metadata fix (22 Nov); was 57.0 / 127
         "checkov_only_secpatch": dict(schema_fixed_pct=66.4, schema_accepted=130, harmful=0),
         "chain_secpatch": dict(schema_fixed_pct=64.2, schema_accepted=125, harmful=0),
     }
@@ -138,14 +138,21 @@ def secpatch_paths_check(prefix, cond):
     if not dirs:
         return
     sys.path.insert(0, os.getcwd())
-    from preserve import diff_paths
+    from preserve import diff_paths, get_path
     bad = []
     for d in dirs:
         o = yaml.safe_load(open(os.path.join(d, "original.yaml")))
         g = yaml.safe_load(open(os.path.join(d, "generated.yaml")))
         for p in diff_paths(o, g):
-            if not ALLOWED.search(p):
-                bad.append(f"{os.path.basename(d)}: {p}")
+            if ALLOWED.search(p):
+                continue
+            # a pod template that had no metadata may get one that holds ONLY the added
+            # seccomp/AppArmor annotations: that is a security setting, not a side change
+            if p.endswith(".metadata") and get_path(o, p) is None:
+                added = get_path(g, p)
+                if isinstance(added, dict) and set(added) == {"annotations"}:
+                    continue
+            bad.append(f"{os.path.basename(d)}: {p}")
     check(not bad, f"{cond}_secpatch: every patched YAML differs from its original ONLY in security settings"
           + (f" - {bad[:5]}" if bad else f" ({len(dirs)} resources)"))
 

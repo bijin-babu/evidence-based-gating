@@ -70,9 +70,9 @@
   OK    baseline_secpatch: every harmful resource is an accepted one (0/0)
   OK    baseline_secpatch: ACCEPT/DEFER on disk matches the scoring file
   OK    baseline_secpatch: 0 harmful
-  FAIL  baseline_secpatch: every patched YAML differs from its original ONLY in security settings - ['case_004: $.spec.template.metadata', 'case_060: $.spec.jobTemplate.spec.template.metadata', 'case_104: $.spec.template.metadata', 'case_144: $.spec.template.metadata']
-  FAIL  baseline_secpatch: schema_fixed_pct recount 57.4 vs reported 57.0
-  FAIL  baseline_secpatch: schema_accepted recount 128 vs reported 127
+  OK    baseline_secpatch: every patched YAML differs from its original ONLY in security settings (150 resources)
+  OK    baseline_secpatch: schema_fixed_pct recount 57.4 vs reported 57.4
+  OK    baseline_secpatch: schema_accepted recount 128 vs reported 128
   OK    baseline_secpatch: harmful recount 0 vs reported 0
 
 ## UC5 security-only patch on checkov_only proposals
@@ -85,7 +85,7 @@
   OK    checkov_only_secpatch: every harmful resource is an accepted one (0/0)
   OK    checkov_only_secpatch: ACCEPT/DEFER on disk matches the scoring file
   OK    checkov_only_secpatch: 0 harmful
-  FAIL  checkov_only_secpatch: every patched YAML differs from its original ONLY in security settings - ['case_004: $.spec.template.metadata', 'case_060: $.spec.jobTemplate.spec.template.metadata', 'case_104: $.spec.template.metadata', 'case_144: $.spec.template.metadata']
+  OK    checkov_only_secpatch: every patched YAML differs from its original ONLY in security settings (150 resources)
   OK    checkov_only_secpatch: schema_fixed_pct recount 66.4 vs reported 66.4
   OK    checkov_only_secpatch: schema_accepted recount 130 vs reported 130
   OK    checkov_only_secpatch: harmful recount 0 vs reported 0
@@ -100,7 +100,7 @@
   OK    together_secpatch: every harmful resource is an accepted one (0/0)
   OK    together_secpatch: ACCEPT/DEFER on disk matches the scoring file
   OK    together_secpatch: 0 harmful
-  FAIL  together_secpatch: every patched YAML differs from its original ONLY in security settings - ['case_004: $.spec.template.metadata', 'case_060: $.spec.jobTemplate.spec.template.metadata', 'case_104: $.spec.template.metadata', 'case_144: $.spec.template.metadata']
+  OK    together_secpatch: every patched YAML differs from its original ONLY in security settings (150 resources)
   OK    together_secpatch: fixed_pct recount 70.2 vs reported 70.2
   OK    together_secpatch: harmful recount 0 vs reported 0
   OK    together_secpatch: accepted recount 137 vs reported 137
@@ -117,7 +117,7 @@
   OK    chain_secpatch: every harmful resource is an accepted one (0/0)
   OK    chain_secpatch: ACCEPT/DEFER on disk matches the scoring file
   OK    chain_secpatch: 0 harmful
-  FAIL  chain_secpatch: every patched YAML differs from its original ONLY in security settings - ['case_004: $.spec.template.metadata', 'case_060: $.spec.jobTemplate.spec.template.metadata', 'case_144: $.spec.template.metadata']
+  OK    chain_secpatch: every patched YAML differs from its original ONLY in security settings (150 resources)
   OK    chain_secpatch: schema_fixed_pct recount 64.2 vs reported 64.2
   OK    chain_secpatch: schema_accepted recount 125 vs reported 125
   OK    chain_secpatch: harmful recount 0 vs reported 0
@@ -150,4 +150,4 @@
 | together_secpatch | 150 | 1871 | 70.2 | 137 | 13 | 0 | 0.0 | 87.3 | 96.0 | 65.5 |
 | chain_secpatch | 150 | 1871 | 70.4 | 137 | 13 | 0 | 0.0 | 83.3 | 92.0 | 64.2 |
 
-**6 problem(s) found.**
+**All checks passed.**

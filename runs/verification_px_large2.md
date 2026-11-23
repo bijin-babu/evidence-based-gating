@@ -53,7 +53,7 @@
   OK    baseline_secpatch: every harmful resource is an accepted one (0/0)
   OK    baseline_secpatch: ACCEPT/DEFER on disk matches the scoring file
   OK    baseline_secpatch: 0 harmful
-  FAIL  baseline_secpatch: every patched YAML differs from its original ONLY in security settings - ['case_006: $.spec.template.metadata', 'case_068: $.spec.jobTemplate.spec.template.metadata', 'case_126: $.spec.jobTemplate.spec.template.metadata', 'case_146: $.spec.template.metadata']
+  OK    baseline_secpatch: every patched YAML differs from its original ONLY in security settings (150 resources)
 
 ## UC5 security-only patch on checkov_only proposals
   OK    checkov_only_secpatch: 150 resource folders (expected 150)
@@ -65,7 +65,7 @@
   OK    checkov_only_secpatch: every harmful resource is an accepted one (0/0)
   OK    checkov_only_secpatch: ACCEPT/DEFER on disk matches the scoring file
   OK    checkov_only_secpatch: 0 harmful
-  FAIL  checkov_only_secpatch: every patched YAML differs from its original ONLY in security settings - ['case_068: $.spec.jobTemplate.spec.template.metadata', 'case_126: $.spec.jobTemplate.spec.template.metadata']
+  OK    checkov_only_secpatch: every patched YAML differs from its original ONLY in security settings (150 resources)
 
 ## UC5 security-only patch on together proposals
   OK    together_secpatch: 150 resource folders (expected 150)
@@ -77,7 +77,7 @@
   OK    together_secpatch: every harmful resource is an accepted one (0/0)
   OK    together_secpatch: ACCEPT/DEFER on disk matches the scoring file
   OK    together_secpatch: 0 harmful
-  FAIL  together_secpatch: every patched YAML differs from its original ONLY in security settings - ['case_006: $.spec.template.metadata', 'case_068: $.spec.jobTemplate.spec.template.metadata', 'case_126: $.spec.jobTemplate.spec.template.metadata']
+  OK    together_secpatch: every patched YAML differs from its original ONLY in security settings (150 resources)
 
 ## UC5 security-only patch on chain proposals
   OK    chain_secpatch: 150 resource folders (expected 150)
@@ -89,7 +89,7 @@
   OK    chain_secpatch: every harmful resource is an accepted one (0/0)
   OK    chain_secpatch: ACCEPT/DEFER on disk matches the scoring file
   OK    chain_secpatch: 0 harmful
-  FAIL  chain_secpatch: every patched YAML differs from its original ONLY in security settings - ['case_006: $.spec.template.metadata', 'case_068: $.spec.jobTemplate.spec.template.metadata', 'case_126: $.spec.jobTemplate.spec.template.metadata']
+  OK    chain_secpatch: every patched YAML differs from its original ONLY in security settings (150 resources)
 
 ## Paired comparison with UC1 (harmful, exact McNemar)
   OK    checkov_only: same resources as UC1 (paired)
@@ -122,4 +122,4 @@
 | together_secpatch | 150 | 1894 | 70.4 | 140 | 10 | 0 | 0.0 | 92.0 | 98.7 | 68.8 |
 | chain_secpatch | 150 | 1894 | 71.0 | 140 | 10 | 0 | 0.0 | 88.7 | 95.3 | 68.5 |
 
-**4 problem(s) found.**
+**All checks passed.**
