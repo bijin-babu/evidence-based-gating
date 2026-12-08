@@ -402,3 +402,4 @@ IDENTICAL: all 10 resources score exactly as stored (findings, resolved_majority
 **4 problem(s) found.**
 
 saved runs/verification_px_large2.md
+REDO FINISHED Sun Nov 22 20:17:53 UTC 2026
