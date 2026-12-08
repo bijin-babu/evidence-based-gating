@@ -4,3 +4,5 @@ __pycache__/
 *.key
 litellm_config*.yaml
 *api_key*
+.pytest_cache/
+.vscode/

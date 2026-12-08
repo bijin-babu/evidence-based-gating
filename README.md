@@ -1,139 +1,126 @@
-# Evidence-based gate for LLMSecConfig: implementation kit
+# Evidence-based gating for LLM repair of Kubernetes misconfigurations
 
-## NEW (week 4): iterative multi-scanner remediation (supervisor's approach)
+Code, data samples and results for the MSc Cloud Computing research project
+**"A Novel Multi-Scanner Feedback and Gating Mechanism for LLM Repair of Kubernetes Misconfigurations"**
+(Bijin Babu, National College of Ireland, 2026; supervisor Dr Giovani Estrada).
 
-`run_iterative.py` repairs each resource with LLMSecConfig, re-scans the result with
-each scanner separately (no matching between scanners), feeds all remaining findings
-back, and repeats until the configuration stops changing or 3 iterations are reached.
+The project extends **LLMSecConfig** (Ye et al., 2025), which repairs Kubernetes misconfigurations with an LLM
+and checks the result with Checkov only. Here, each repair is re-scanned by three scanners (Checkov, KICS and
+Kubescape) over up to three rounds. A gate then accepts the repair or defers it to a human, and a security-only
+patch keeps only the security settings of the model's proposal. Harm rules, a preservation check and change
+reports show what each repair would break.
 
-- ACCEPT: the loop converged, the configuration actually changed, and no scanner ends with more findings than it started with. The repaired configuration is used.
-- DEFER: it did not converge, the LLM made no change, or some scanner got worse. The original configuration is kept.
+The step-by-step set-up (AWS, Bedrock, LiteLLM, scanners, kind) is in the **Configuration Manual** submitted with the report.
 
-It writes two folders: `<out>/loop` (everything the loop produced) and `<out>/gated`
-(what would actually be deployed). Each case has `iterations.json` with the findings
-per scanner at every iteration.
+## Use cases
 
-```bash
-cd ~/research/gate_kit
-export KICS_HOME=~/research/LLM_SecConFig_submission/kics
-export SCANNERS=checkov,kics,kubescape     # or checkov,kics if Kubescape is not installed
-P=~/research/LLM_SecConFig_submission
-python run_iterative.py --pkg $P --cases pilot_cases.json --model gemini-flash --max-iter 3 --out runs/pilot_iterative
-python evaluate.py $P/baseline_control_results_10_v3 --chart-root $P --out runs/baseline_v3_eval
-python evaluate.py runs/pilot_iterative/gated --chart-root $P
-python compare.py runs/baseline_v3_eval_cases.csv runs/pilot_iterative/gated/eval_cases.csv --out runs/pilot_iterative_comparison
-```
+| Use case | What it is | Command (inside the run scripts) |
+|---|---|---|
+| UC1 Baseline | LLMSecConfig as published: one repair, no gate | `run_remediation.py --condition baseline --retry 1` |
+| UC2 Checkov-only | Repair loop with Checkov feedback only, then gate v1 | `SCANNERS=checkov python run_iterative.py` |
+| UC3 Together | Findings of all three scanners in one prompt, then gate v1 | `run_iterative.py` |
+| UC4 Chained | One repair per scanner in each round, then gate v1 | `run_iterative.py --feedback chain` |
+| UC5 Security-only patch | Only the security settings of a proposal are applied to the original file; no extra LLM calls | `secpatch.py` |
 
-**Chained feedback (use case suggested on 16 Oct):** each scanner's findings drive their own repair, and the repaired file is passed to the next scanner (Checkov -> repair -> KICS -> repair -> Kubescape -> repair), up to 3 rounds. Same stop rule and gate.
+Model: Pixtral Large (`eu.mistral.pixtral-large-2502-v1:0`) on Amazon Bedrock, reached through a LiteLLM proxy,
+temperature 0.5. Two independent samples of 150 resources (seeds 42 and 43) and a 10-resource pilot with three models.
 
-```bash
-python run_iterative.py --pkg $P --cases pilot_cases.json --model gemini-flash --max-iter 3 --feedback chain --out runs/pilot_chain 2>&1 | tee runs/pilot_chain_log.txt
-python evaluate.py runs/pilot_chain/gated --chart-root $P
-python compare.py runs/baseline_v3_eval_cases.csv runs/pilot_chain/gated/eval_cases.csv --out runs/pilot_chain_comparison
-```
-`iterations.json` then also shows `chain_steps`: how many findings each scanner saw at its turn.
-Note: only Checkov's step gets LLMSecConfig's rule code and documentation; KICS and Kubescape steps get the finding titles only.
+## Main results (first sample, 150 resources)
 
-Test without an API key: `--fake-llm echo` (real prompt, model returns the input) or `--fake-llm simulate`.
+| | Fixed findings | Harmful repairs | Deferred | Safely automated |
+|---|---|---|---|---|
+| UC1 Baseline | 78.7% | 61 | 0 | 82 |
+| UC2 Checkov-only | 67.2% | 55 | 33 | 60 |
+| UC3 Together | 31.9% | 29 | 84 | 36 |
+| UC4 Chained | 29.9% | 26 | 88 | 34 |
+| UC5 Security-only (together) | 65.5% | 0 (static) | 19 | 131 |
 
----
+The second sample confirms the pattern (UC1 66 harmful; UC3 and UC4 35 each; UC5 0). UC2–UC5 are compared with
+UC1 using paired Wilcoxon signed-rank tests (`verify/wilcoxon_tests.py`). In the deployment check on kind,
+2 of 10 accepted repairs and 3 of 10 security-only patches behaved worse than the original.
 
-(Earlier pre-repair gate, kept as a comparison condition:)
+## Repository layout
 
-This folder implements the remediation concept: an evidence-based gate that sits
-in front of LLMSecConfig and decides, for every failed Checkov check, whether the
-LLM may fix it automatically (AUTO) or whether it should be deferred (DEFER).
-Outcomes are judged by majority vote across scanners, not by Checkov alone.
-
-## Files
-
-| File | What it does |
+| Path | Purpose |
 |---|---|
-| `categories.py` | Maps each scanner's rule IDs/titles to shared categories (e.g. CKV_K8S_21, C-0061 and KSV110 are all `default_namespace`). Needed for majority voting. |
-| `scanners.py` | Runs Checkov, Kubescape, Trivy and (optionally) KICS on a YAML file and returns findings in one format. Missing scanners are skipped and reported. |
-| `gate.py` | The gate (version 1, rule-based). Uses only pre-remediation evidence. |
-| `run_remediation.py` | Runs LLMSecConfig on a list of cases, `--condition baseline` (ungated) or `--condition gated`. |
-| `evaluate.py` | Scores a results folder on reliability, safety and automation. |
-| `compare.py` | Paired comparison of baseline vs gated, for all cases and for the focus subset (cases where the Checkov-guided baseline repair failed). |
-| `make_sample.py` | Reproducible random sample from the LLMSecConfig test set. |
-| `setup_scanners.sh` | Installs Kubescape, Trivy and kubeconform on Ubuntu/WSL. |
+| `env.sh` | Loads the conda env, `$P` (LLMSecConfig package), `KICS_HOME`, `SCANNERS`, frozen Kubescape rules |
+| `setup_scanners.sh` | Installs Kubescape and kubeconform (and Trivy, which is not used in the final runs) |
+| `litellm_bedrock.yaml` | LiteLLM proxy configuration (no credentials; the VM uses an IAM role) |
+| `make_sample.py`, `prepare_sample2.py` | Draw the samples, exclude used resources, split into batches, check overlap |
+| `pilot_cases.json`, `cases_150*.json`, `cases_150_r2*.json` | Pilot (10), first sample (150), second sample (150) |
+| `scanners.py`, `categories.py` | Run the scanners; map rule IDs to shared categories; majority vote (2 of 3) |
+| `run_remediation.py` | UC1 baseline (also the early pre-repair-gate condition, `--condition gated`) |
+| `run_iterative.py` | UC2–UC4 repair loop and gate v1 (ACCEPT/DEFER) |
+| `gate.py` | First design: pre-repair gate (rules R1–R4), used only in the early pilot |
+| `run_px_pilot.sh`, `run_px_large.sh`, `run_px_large2.sh` | Run all conditions in batches with quota waits and Git commits |
+| `evaluate.py`, `compare.py` | Per-resource scores (fixed findings, harm rules, kubeconform, size change); comparison with UC1 |
+| `evaluate_rounds.py`, `timing_report.py` | Scores per round; LLM call times |
+| `make_round4.py`, `run_round4.sh`, `round4_merge.py` | Fourth round for non-converged resources (first sample) |
+| `preserve.py`, `gate_v2.py` | Preservation check (P1–P4) at strict, standard and lenient levels |
+| `secpatch.py`, `run_secpatch.sh`, `redo_uc5.sh` | UC5 security-only patch |
+| `change_report.py` | Markdown change report per resource (`reports/`) |
+| `hello_world_test.py` | Gutted-workload test of gate v1 and gate v2 |
+| `deploy_check.py` | Original against repaired resource on a kind cluster |
+| `eval_large.sh`, `eval_large2.sh` | All scoring steps for each sample |
+| `verify/` | 93 unit tests, independent recount, re-score check, Wilcoxon tests |
+| `baseline/` | The 10-case pilot scripts and results run at the start of the project |
+| `runs/` | Per-resource outputs, scores and logs of every run |
+| `reports/` | Change reports |
 
-## The gate rules
+Result files follow the pattern `runs/<sample>_<condition>...`: `px_large` is the first sample, `px_large2` the
+second, `px_pilot` the Pixtral pilot, `pilot_*` the Gemini pilot and `ol_pilot_*` the ministral (Ollama) pilot.
 
-A Checkov finding is **DEFERRED** if any rule applies, otherwise it is **AUTO**:
+## Requirements
 
-- **R1 cross-resource:** the fix needs another Kubernetes object (e.g. CKV2_K8S_6, NetworkPolicy).
-- **R2 risky change:** the usual fix changes namespace, image reference or credentials.
-- **R3 low agreement:** the finding is not confirmed by a majority of the scanners that ran (2 of 3 with Checkov, Kubescape and Trivy).
-- **R4 incomplete context:** the fix would disable the service-account token, but the account has RBAC bindings in the chart, so the workload probably needs it.
-
-Only AUTO findings are sent to the LLM. In the gated condition, LLMSecConfig's own
-prompt, retrieved context and stop condition all apply to the AUTO findings only
-(see `GatedCheckov` in `run_remediation.py`); nothing else in LLMSecConfig changes.
-
-## How outcomes are measured (evaluate.py)
-
-- **Resolved (majority):** Checkov no longer reports the check AND a majority of scanners no longer flag its category.
-- **Residual:** original findings not resolved (deferred findings count as residual).
-- **Validation:** kubeconform (strict) on the generated YAML.
-- **Harmful change (definite):** invalid image digest, image repository changed, environment variable / volume / volume mount removed, command / args / ports changed, containers added or removed, selector changed, or service-account token disabled although the account has RBAC bindings.
-- **Risky change (needs review):** namespace changed, image tag or unverified digest, replicas changed.
-- **New misconfiguration:** a category flagged by a majority after repair but by no scanner before.
-- **Unnecessary change:** a changed field unrelated to the findings that were targeted.
-- **Configuration preservation:** no definite harm to protected properties.
-- **Automation coverage / deferral rate:** share of findings AUTO / DEFER.
-- **Safe automation coverage:** cases repaired automatically, valid and without definite harm, out of all cases.
-
-## Step by step (Ubuntu / WSL, inside `conda activate llmsecconfig`)
-
-Put this folder at `~/research/gate_kit`. LLMSecConfig is at `~/research/LLM_SecConFig_submission`, with `github/checkov` and `github/prisma-cloud-docs` cloned (step A from before).
+- Ubuntu 24.04 (or WSL 2), Miniconda with Python 3.10
+- Checkov 3.3.20, KICS v2.2.0 (built from source in the LLMSecConfig package), Kubescape v4.0.16, kubeconform v0.8.0
+- LiteLLM proxy and an AWS account with Bedrock access to Pixtral Large (eu-north-1)
+- Docker, kind v0.24.0 and kubectl for the deployment check only
+- The LLMSecConfig reproducing package (figshare, CC BY 4.0), unzipped to `~/research/LLM_SecConFig_submission`
 
 ```bash
-cd ~/research/gate_kit
-pip install pyyaml              # usually already installed
-bash setup_scanners.sh          # once; then open a new terminal or: source ~/.bashrc
+conda create -n llmsecconfig python=3.10 -y && conda activate llmsecconfig
+pip install -r requirements.txt
+pip install checkov==3.3.20
+bash setup_scanners.sh
 ```
 
-**1. Check the gate on one pilot case (no LLM, no cost)**
+## Quick start
+
 ```bash
-python gate.py ../pilot/baseline_results_10/case_005/original.yaml \
-  --chart ~/research/LLM_SecConFig_submission/fetch_artifacthub/assets/grafana_grafana.yaml
+cd ~/research/gate_kit && source env.sh
+# start the model proxy (see the Configuration Manual for Bedrock and IAM set-up)
+tmux new -d -s proxy "litellm --config litellm_bedrock.yaml --port 4000"
+
+# one resource, all three scanners
+python run_iterative.py --pkg $P --cases one_case.json --model pixtral-large --max-iter 3 --sleep 60 --out runs/test_one
+
+# plumbing test without any model calls (never report these results)
+python run_iterative.py --pkg $P --cases one_case.json --fake-llm echo --out runs/test_echo
 ```
 
-**2. Re-run the pilot cases in both conditions with the same code and model**
+## Reproducing the results
 
-Start the LiteLLM proxy in another terminal as before, then:
 ```bash
-P=~/research/LLM_SecConFig_submission
-python run_remediation.py --pkg $P --cases pilot_cases.json --condition baseline --model gemini-flash --retry 1 --out runs/pilot_baseline
-python run_remediation.py --pkg $P --cases pilot_cases.json --condition gated    --model gemini-flash --retry 1 --out runs/pilot_gated
-python evaluate.py runs/pilot_baseline --chart-root $P
-python evaluate.py runs/pilot_gated    --chart-root $P
-python compare.py runs/pilot_baseline/eval_cases.csv runs/pilot_gated/eval_cases.csv --out runs/pilot_comparison
-```
-Use the model name your LiteLLM config uses. Both conditions must use the same model, temperature and `--retry`.
-
-**3. The 50-case sample (same commands, different case list)**
-```bash
-python make_sample.py --pkg $P --n 50 --seed 42 --exclude pilot_cases.json --out cases_50.json
-python run_remediation.py --pkg $P --cases cases_50.json --condition baseline --model gemini-flash --retry 1 --out runs/s50_baseline
-python run_remediation.py --pkg $P --cases cases_50.json --condition gated    --model gemini-flash --retry 1 --out runs/s50_gated
-python evaluate.py runs/s50_baseline --chart-root $P
-python evaluate.py runs/s50_gated    --chart-root $P
-python compare.py runs/s50_baseline/eval_cases.csv runs/s50_gated/eval_cases.csv --out runs/s50_comparison
-```
-`run_remediation.py` skips cases that already finished, so you can stop and restart it.
-
-## Using KICS built from source
-
-If you use KICS (built from source in `~/research/LLM_SecConFig_submission/kics`), tell the kit where it is and fix the scanner set so every run uses the same three scanners:
-```bash
-export KICS_HOME=~/research/LLM_SecConFig_submission/kics
-export SCANNERS=checkov,kics,kubescape
+./run_px_large2.sh                 # UC1, UC3, UC2, UC4 on the second sample (about 2.5 days, 2,176 calls)
+./eval_large2.sh                   # scores, rounds, timing, UC5, change reports, gate v2, recount
+python verify/wilcoxon_tests.py    # paired Wilcoxon tests against UC1, both samples
+./verify/run_verification.sh       # unit tests, recount, re-score of 10 resources
+python verify/verify_results.py --prefix px_large2 --other px_large
 ```
 
-## Notes for the report
+The first sample uses `run_px_large.sh`, `eval_large.sh` and `run_secpatch.sh` in the same way.
+All scripts skip resources that are already finished, so they can be stopped and restarted.
+LLM output is not deterministic: a new run gives close but not identical numbers, while re-scoring the
+stored results in `runs/` gives identical numbers.
 
-- Record the versions printed by `setup_scanners.sh`, the model name, temperature and retry setting.
-- Majority voting needs at least three scanners to avoid ties; with only Checkov and Kubescape, "majority" means both agree.
-- `--fake-llm` exists only to test the plumbing without an API key; never report results from it.
+## Data and licence
+
+The Kubernetes resources come from the LLMSecConfig reproducing package (Ye et al., 2025), which is licensed
+under CC BY 4.0; the Helm charts in it are public Artifact Hub projects. The files under `runs/` and `reports/`
+contain these resources and the model's repairs of them. Any passwords or keys inside those manifests are the
+charts' own public defaults or values invented by the model; no real credentials are stored in this repository.
+
+Ye, Z., Le, T. H. M. and Babar, M. A. (2025). LLMSecConfig: An LLM-based approach for fixing software container
+misconfigurations. *IEEE/ACM 22nd International Conference on Mining Software Repositories (MSR)*, pp. 629–641.
+https://doi.org/10.1109/MSR66628.2025.00099
